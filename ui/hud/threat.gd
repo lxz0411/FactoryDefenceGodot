@@ -19,7 +19,7 @@ func refresh(m):
 	$Preview/Side.text = wave.direction
 	$Preview/Name.text = wave.who
 	$Preview/Count.text = "× " + str(wave.count)
-	$Preview.disabled = m.game.teaching
+	$Preview.disabled = m.game.guided
 	$Preparation.visible = not wave.combat
 	$Preparation/Clock.text = wave.clock
 	ink($Preparation/Clock, col)
@@ -31,6 +31,10 @@ func refresh(m):
 		if m.paused
 		else (Color(1.13, 1.13, 1.13) if $Preparation/Launch.is_hovered() else Color.WHITE)
 	)
+	$Preparation/Launch/Title.text = "立刻出怪" if m.game.teaching else D.data.controls.startWave.name
+	$Preparation/Launch/Title.position.x = 34 if m.game.teaching else 12
+	$Preparation/Launch/Bonus.visible = not m.game.teaching
+	$Preparation/Launch/Metal.visible = not m.game.teaching
 	$Preparation/Launch/Bonus.text = "+" + Read.number(wave.bonus)
 	$Combat.visible = wave.combat
 	$Body.material = combat_material if wave.combat else ready_material

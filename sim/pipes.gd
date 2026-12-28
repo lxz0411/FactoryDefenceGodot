@@ -25,18 +25,25 @@ static func valid(key) -> bool:
 	return pair[0] < pair[1] and pair[1] in D.near[pair[0]]
 
 
-static func production_cycle(g, b, level: int) -> float:
-	var cycle = D.data.ores[g.terrain[b.i]].cycle if b.type == "mine" else D.recipes[b.type].cycle
-	return (
-		cycle
-		/ D.production(level)
-		/ (1 + D.rules.boostPercent / 100.0 if b.boost else 1.0)
-		/ g.core_multiplier
+## A cycle has fixed duration. All multipliers affect its cargo exactly
+## once. Keep full precision for storage, in-flight cargo and forecasts.
+static func production_amount(g, b, level: int) -> float:
+	var mining: bool = b.type == "mine"
+	var base: float = (
+		D.data.ores[g.terrain[b.i]].amount * g.mining_bonus(b.i)
+		if mining else D.recipes[b.type].amount
 	)
+	return D.precise(base * D.production(level, mining) * g.core_multiplier)
+
+
+static func input_storage(b, core_level, level := 0) -> int:
+	var size: int = D.recipes[b.type].buffer
+	var base = size * (level if level else b.level)
+	return D.expand(base + maxi(0, 40 - size) * b.get("legacyStorage", 0), core_level)
 
 
 static func storage(b, core_level, level := 0) -> int:
-	return D.expand(D.recipes[b.type].buffer * (level if level else b.level), core_level) + b.get("extra", 0)
+	return input_storage(b, core_level, level) + b.get("extra", 0)
 
 
 static func path_between(a, b, vertical := false) -> Array:
@@ -77,7 +84,7 @@ static func plan(g, path, erase := false) -> Dictionary:
 		result.error = "战役已结束"
 	elif not path:
 		result.error = "请选择管线起点"
-	elif g.teaching:
+	elif g.guided:
 		result.error = Lesson.pipe_issue(g, path, erase)
 	if result.error:
 		return result
@@ -145,7 +152,7 @@ static func connections(origin, neighbors, buildings) -> Array:
 				queue.append(j)
 			var b = buildings.get(j)
 			if mine:
-				if not b or b.off or b.hp <= 0 or D.types[b.type].get("input") != origin.output:
+				if not b or b.off or not D.standing(b) or D.types[b.type].get("input") != origin.output:
 					continue
 			elif not core:
 				continue
@@ -176,14 +183,14 @@ static func rebuild(g):
 	for b in g.plants:
 		var t = D.types[b.type]
 		var ore = D.data.ores.get(g.terrain[b.i], {})
-		b.amount = t.get("amount", ore.get("amount"))
+		b.amount = production_amount(g, b, b.level)
+		b.cycle = ore.cycle if b.type == "mine" else D.recipes[b.type].cycle
 		b.output = t.get("output", ore.get("product"))
-		b.boost = false
 		b.fed = false
 		b.incoming = 0
 		if t.get("input"):
 			b.buffer = clamp(b.get("buffer", 0), 0, storage(b, g.core_level))
-			g.stock[t.input] += b.buffer
+			g.stock[t.input] = D.precise(g.stock[t.input] + b.buffer)
 		b.routes = connections(b, neighbors, g.buildings)
 		b.route = b.routes[0] if b.routes else []
 	for b in g.plants:
@@ -193,18 +200,14 @@ static func rebuild(g):
 		var working := false
 		for route in b.routes:
 			var f = g.buildings[route[-1]]
-			if not b.off and b.hp > 0:
+			if not b.off and D.standing(b):
 				f.fed = true
-				if not b.get("upgrade") and not f.get("upgrade") and route.size() - 1 <= D.rules.shortLength:
-					f.boost = true
 			if f.route:
 				b.linked = true
 				if not f.get("upgrade"):
 					working = true
-		if not b.off and b.hp > 0 and not b.get("upgrade") and working and b.output == "titanium":
+		if not b.off and D.standing(b) and not b.get("upgrade") and working and b.output == "titanium":
 			g.smelting = true
-	for b in g.plants:
-		b.cycle = production_cycle(g, b, b.level)
 	for key in g.transit:
 		g.transit[key] = 0
 	var survivors := []
@@ -218,7 +221,6 @@ static func reserve(g, p) -> bool:
 	if (
 		not p.get("path")
 		or not g.buildings.has(p.path[0])
-		or not p.n is int
 		or p.n <= 0
 		or not g.cap.has(p.key)
 	):
@@ -227,35 +229,39 @@ static func reserve(g, p) -> bool:
 		if not g.pipes.has(edge(p.path[j], p.path[j - 1])):
 			return false
 	var dest = p.path[-1]
-	p.n = mini(p.n, floori(g.free_space(p.key)))
+	p.n = minf(p.n, g.free_space(p.key))
 	if p.key in D.ORE:
 		var b = g.buildings.get(dest)
 		if not b or D.types[b.type].get("input") != p.key:
 			return false
-		p.n = mini(p.n, storage(b, g.core_level) - b.buffer - b.incoming)
-		b.incoming += p.n
+		p.n = minf(p.n, D.precise(storage(b, g.core_level) - b.buffer - b.incoming))
+		if p.n <= 0:
+			return false
+		b.incoming = D.precise(b.incoming + p.n)
 	elif dest not in D.CORE:
 		return false
 	if p.n <= 0:
 		return false
-	g.transit[p.key] += p.n
+	g.transit[p.key] = D.precise(g.transit[p.key] + p.n)
 	return true
 
 
 static func shipment(g, b) -> Array:
 	if b.type != "mine":
 		return b.route
-	if g.stock[b.output] + g.transit[b.output] + b.amount > g.cap[b.output]:
+	if g.free_space(b.output) <= 0:
 		return []
 	var best := INF
 	var choice := []
 	for route in b.routes:
 		var f = g.buildings[route[-1]]
-		var used = f.buffer + f.incoming
+		var used = D.precise(f.buffer + f.incoming)
 		var space := storage(f, g.core_level)
-		if f.get("upgrade") or used + b.amount > space:
+		if f.get("upgrade") or used >= space:
 			continue
 		var score: float = (0 if f.route else 2) + float(used) / space
+		if space - used < b.amount - D.EPS:
+			score += 1.0
 		if score < best:
 			best = score
 			choice = route

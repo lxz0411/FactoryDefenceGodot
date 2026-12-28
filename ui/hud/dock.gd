@@ -4,10 +4,7 @@ const Lesson := preload("res://sim/lesson.gd")
 @onready var lineup = $Tray/Groups/Frontline
 @onready
 var sections := [$Tray/Groups/Industry, $Tray/Groups/Frontline/Defense, $Tray/Groups/Frontline/Support]
-const SHORT_LESSONS := {
-	"academy": ["gun", "mine", "ammo", "pipe", "foundry", "beacon", "wall"],
-	"range": ["mine", "ammo", "power", "pipe", "gun", "arc", "mortar", "rail"]
-}
+const LESSON_TOOLS := ["gun", "mine", "ammo", "pipe", "power", "beacon", "wall", "arc"]
 var cards := {}
 var compact := false
 var tall := false
@@ -110,10 +107,10 @@ var single_line := false
 
 func refresh(m):
 	var g = m.game
-	var goal = Lesson.goal(g) if g.teaching else {}
-	var active = goal.get("tool") if g.teaching and not g.guide_pending else null
+	var goal = Lesson.goal(g) if g.guided else {}
+	var active = goal.get("tool") if g.guided and not g.guide_pending else null
 	var screen := get_viewport_rect().size
-	single_line = g.teaching and screen.x < 795 and screen.y < 1152
+	single_line = g.guided and screen.x < 795 and screen.y < 1152
 	var stacked = (screen.x < 795 or screen.aspect() < 0.95) and not single_line
 	var front := 0
 	for section in sections:
@@ -121,13 +118,13 @@ func refresh(m):
 		for card in section.get_node("Cards").get_children():
 			var key = card.get_meta("tool")
 			var pipe = key == "pipe"
-			card.visible = (pipe or g.equipped(key)) and (not single_line or key in SHORT_LESSONS[g.mode])
+			card.visible = (pipe or g.equipped(key)) and (not g.guided or key in LESSON_TOOLS)
 			if not card.visible:
 				continue
 			units += 1
 			var chosen = m.underground if pipe else m.tool == key
-			var locked = g.teaching and active != key and not (pipe and m.underground)
-			var recommended = g.teaching and not m.tool and not m.underground and active == key
+			var locked = g.guided and active != key and not (pipe and m.underground)
+			var recommended = g.guided and not m.tool and not m.underground and active == key
 			var price = D.rules.pipePrice if pipe else D.types[key].cost
 			card.get_node("Base").material.set_shader_parameter("active", chosen)
 			card.get_node("Base").material.set_shader_parameter("recommended", recommended)

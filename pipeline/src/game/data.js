@@ -72,7 +72,10 @@ export const PRIORITIES=catalog.priorities
 export const CHAIN_TIME=rules.chainTime
 export const facilityLimit=coreLevel=>coreLevel+rules.factoryLimit
 export const maxLevelFor=(b,coreLevel)=>TYPES[b.type].group===2?1:TYPES[b.type].maxLevel??facilityLimit(coreLevel)
-export const productionFactor=level=>level===1?1:(rules.factoryOutput+rules.factoryStep*(level-2))/100
+export const productionFactor=(level,kind='plant')=>{
+  const curve=catalog.curves[kind],n=curve.length
+  return (level<=n?curve[level-1]:curve[n-1]+(curve[n-1]-curve[n-2])*(level-n))/100
+}
 export function levelCost(b){
   if(b.type==='quake')return rules.seismicStep*b.level
   const t=TYPES[b.type]

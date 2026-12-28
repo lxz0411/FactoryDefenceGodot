@@ -260,90 +260,6 @@ clip_text = false
 [node name="Gain" parent="Weapon/Damage/Right" instance=ExtResource("gain")]
 layout_mode = 2
 
-[node name="Range" type="Control" parent="Weapon"]
-layout_mode = 2
-custom_minimum_size = Vector2(0, 24)
-mouse_filter = 2
-
-[node name="Title" type="Label" parent="Weapon/Range"]
-layout_mode = 1
-anchors_preset = -1
-anchor_bottom = 1
-grow_vertical = 2
-offset_right = 143
-mouse_filter = 2
-text = "射程 / 格"
-horizontal_alignment = 0
-vertical_alignment = 1
-theme_override_fonts/font = ExtResource("3_sans")
-theme_override_font_sizes/font_size = 13
-theme_override_colors/font_color = Color(0.662745, 0.756863, 0.823529, 1)
-clip_text = true
-
-[node name="Right" type="HBoxContainer" parent="Weapon/Range"]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1
-anchor_bottom = 1
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-alignment = 2
-theme_override_constants/separation = 5
-
-[node name="Value" type="Label" parent="Weapon/Range/Right"]
-layout_mode = 2
-mouse_filter = 2
-text = "3.65"
-horizontal_alignment = 2
-vertical_alignment = 1
-theme_override_fonts/font = ExtResource("4_digits")
-theme_override_font_sizes/font_size = 14
-theme_override_colors/font_color = Color(0.929412, 0.964706, 1, 1)
-clip_text = false
-
-[node name="Interval" type="Control" parent="Weapon"]
-layout_mode = 2
-custom_minimum_size = Vector2(0, 24)
-mouse_filter = 2
-
-[node name="Title" type="Label" parent="Weapon/Interval"]
-layout_mode = 1
-anchors_preset = -1
-anchor_bottom = 1
-grow_vertical = 2
-offset_right = 143
-mouse_filter = 2
-text = "每轮间隔 / 秒"
-horizontal_alignment = 0
-vertical_alignment = 1
-theme_override_fonts/font = ExtResource("3_sans")
-theme_override_font_sizes/font_size = 13
-theme_override_colors/font_color = Color(0.662745, 0.756863, 0.823529, 1)
-clip_text = true
-
-[node name="Right" type="HBoxContainer" parent="Weapon/Interval"]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1
-anchor_bottom = 1
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-alignment = 2
-theme_override_constants/separation = 5
-
-[node name="Value" type="Label" parent="Weapon/Interval/Right"]
-layout_mode = 2
-mouse_filter = 2
-text = "1.07"
-horizontal_alignment = 2
-vertical_alignment = 1
-theme_override_fonts/font = ExtResource("4_digits")
-theme_override_font_sizes/font_size = 14
-theme_override_colors/font_color = Color(0.929412, 0.964706, 1, 1)
-clip_text = false
-
 [node name="Cost" type="Control" parent="Weapon"]
 layout_mode = 2
 custom_minimum_size = Vector2(0, 24)
@@ -398,135 +314,6 @@ clip_text = false
 [node name="Gain" parent="Weapon/Cost/Right" instance=ExtResource("gain")]
 layout_mode = 2
 modulate = Color(1, 0.36, 0.32, 1)
-
-[node name="Pattern" type="Control" parent="Weapon"]
-visible = false
-layout_mode = 2
-custom_minimum_size = Vector2(0, 24)
-mouse_filter = 2
-
-[node name="Title" type="Label" parent="Weapon/Pattern"]
-layout_mode = 1
-anchors_preset = -1
-anchor_bottom = 1
-grow_vertical = 2
-offset_right = 143
-mouse_filter = 2
-text = "攻击目标"
-horizontal_alignment = 0
-vertical_alignment = 1
-theme_override_fonts/font = ExtResource("3_sans")
-theme_override_font_sizes/font_size = 13
-theme_override_colors/font_color = Color(0.662745, 0.756863, 0.823529, 1)
-clip_text = true
-
-[node name="Right" type="HBoxContainer" parent="Weapon/Pattern"]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1
-anchor_bottom = 1
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-alignment = 2
-theme_override_constants/separation = 5
-
-[node name="Value" type="Label" parent="Weapon/Pattern/Right"]
-layout_mode = 2
-mouse_filter = 2
-text = "范围内所有敌人"
-horizontal_alignment = 2
-vertical_alignment = 1
-theme_override_fonts/font = ExtResource("4_digits")
-theme_override_font_sizes/font_size = 14
-theme_override_colors/font_color = Color(1, 0.792, 0.451, 1)
-clip_text = false
-
-[node name="Fault" type="Control" parent="Weapon"]
-visible = false
-layout_mode = 2
-custom_minimum_size = Vector2(0, 24)
-mouse_filter = 2
-
-[node name="Title" type="Label" parent="Weapon/Fault"]
-layout_mode = 1
-anchors_preset = -1
-anchor_bottom = 1
-grow_vertical = 2
-offset_right = 143
-mouse_filter = 2
-text = "灼热地脉"
-horizontal_alignment = 0
-vertical_alignment = 1
-theme_override_fonts/font = ExtResource("3_sans")
-theme_override_font_sizes/font_size = 13
-theme_override_colors/font_color = Color(0.662745, 0.756863, 0.823529, 1)
-clip_text = true
-
-[node name="Right" type="HBoxContainer" parent="Weapon/Fault"]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1
-anchor_bottom = 1
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-alignment = 2
-theme_override_constants/separation = 5
-
-[node name="Value" type="Label" parent="Weapon/Fault/Right"]
-layout_mode = 2
-mouse_filter = 2
-text = "还需 4 次攻击"
-horizontal_alignment = 2
-vertical_alignment = 1
-theme_override_fonts/font = ExtResource("4_digits")
-theme_override_font_sizes/font_size = 14
-theme_override_colors/font_color = Color(1, 0.578, 0.356, 1)
-clip_text = false
-
-[node name="Tunnel" type="Control" parent="Weapon"]
-visible = false
-layout_mode = 2
-custom_minimum_size = Vector2(0, 24)
-mouse_filter = 2
-
-[node name="Title" type="Label" parent="Weapon/Tunnel"]
-layout_mode = 1
-anchors_preset = -1
-anchor_bottom = 1
-grow_vertical = 2
-offset_right = 143
-mouse_filter = 2
-text = "量子隧穿"
-horizontal_alignment = 0
-vertical_alignment = 1
-theme_override_fonts/font = ExtResource("3_sans")
-theme_override_font_sizes/font_size = 13
-theme_override_colors/font_color = Color(0.662745, 0.756863, 0.823529, 1)
-clip_text = true
-
-[node name="Right" type="HBoxContainer" parent="Weapon/Tunnel"]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1
-anchor_bottom = 1
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-alignment = 2
-theme_override_constants/separation = 5
-
-[node name="Value" type="Label" parent="Weapon/Tunnel/Right"]
-layout_mode = 2
-mouse_filter = 2
-text = "20.0 秒"
-horizontal_alignment = 2
-vertical_alignment = 1
-theme_override_fonts/font = ExtResource("4_digits")
-theme_override_font_sizes/font_size = 14
-theme_override_colors/font_color = Color(0.512, 0.87, 1, 1)
-clip_text = false
 
 [node name="Decision" type="Control" parent="."]
 layout_mode = 2
@@ -759,6 +546,16 @@ texture = ExtResource("8_chevron")
 stretch_mode = 5
 self_modulate = Color(0.439216, 0.917647, 1, 1)
 
+[node name="PriorityTitle" type="Label" parent="."]
+custom_minimum_size = Vector2(0, 29)
+layout_mode = 2
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("3_sans")
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(0.63, 0.76, 0.83, 1)
+text = "设置攻击优先级"
+vertical_alignment = 1
+
 [node name="Priorities" type="Control" parent="."]
 layout_mode = 2
 mouse_filter = 2
@@ -922,9 +719,6 @@ offset_top = -2
 mouse_filter = 2
 color = Color(0.439216, 0.917647, 1, 1)
 
-[connection signal="pressed" from="Tokens/Slot0" to="." method="_skill_info" binds=[0]]
-[connection signal="pressed" from="Tokens/Slot1" to="." method="_skill_info" binds=[1]]
-[connection signal="pressed" from="Tokens/Slot2" to="." method="_skill_info" binds=[2]]
 [connection signal="pressed" from="Options/Choice0" to="." method="_specialize" binds=[0]]
 [connection signal="pressed" from="Options/Choice1" to="." method="_specialize" binds=[1]]
 [connection signal="pressed" from="Priorities/Auto" to="." method="_on_action" binds=["priority/auto"]]

@@ -1,5 +1,6 @@
 [gd_scene format=3]
 
+[ext_resource type="PackedScene" path="res://scenes/hud/markers/resource_gain.tscn" id="delta"]
 [ext_resource type="Theme" path="res://ui/theme/mission.tres" id="1_mission"]
 [ext_resource type="Script" path="res://ui/hud/status_bar.gd" id="2_status_bar"]
 [ext_resource type="Shader" path="res://ui/shaders/console.gdshader" id="3_console"]
@@ -191,6 +192,9 @@ theme_override_font_sizes/font_size = 11
 theme_override_colors/font_color = Color(0.392157, 0.941176, 0.737255, 1)
 clip_text = true
 
+[node name="Gain" parent="Inventory/Metal" instance=ExtResource("delta")]
+layout_mode = 0
+
 [node name="Figure" type="HBoxContainer" parent="Inventory/Metal"]
 layout_mode = 1
 anchors_preset = -1
@@ -317,6 +321,9 @@ theme_override_fonts/font = ExtResource("9_din")
 theme_override_font_sizes/font_size = 11
 theme_override_colors/font_color = Color(0.392157, 0.941176, 0.737255, 1)
 clip_text = true
+
+[node name="Gain" parent="Inventory/Iron" instance=ExtResource("delta")]
+layout_mode = 0
 
 [node name="Figure" type="HBoxContainer" parent="Inventory/Iron"]
 layout_mode = 1
@@ -445,6 +452,9 @@ theme_override_font_sizes/font_size = 11
 theme_override_colors/font_color = Color(0.392157, 0.941176, 0.737255, 1)
 clip_text = true
 
+[node name="Gain" parent="Inventory/Crystal" instance=ExtResource("delta")]
+layout_mode = 0
+
 [node name="Figure" type="HBoxContainer" parent="Inventory/Crystal"]
 layout_mode = 1
 anchors_preset = -1
@@ -571,6 +581,9 @@ theme_override_fonts/font = ExtResource("9_din")
 theme_override_font_sizes/font_size = 11
 theme_override_colors/font_color = Color(0.392157, 0.941176, 0.737255, 1)
 clip_text = true
+
+[node name="Gain" parent="Inventory/Titanium" instance=ExtResource("delta")]
+layout_mode = 0
 
 [node name="Figure" type="HBoxContainer" parent="Inventory/Titanium"]
 layout_mode = 1
@@ -699,6 +712,9 @@ theme_override_font_sizes/font_size = 11
 theme_override_colors/font_color = Color(0.392157, 0.941176, 0.737255, 1)
 clip_text = true
 
+[node name="Gain" parent="Inventory/Ammo" instance=ExtResource("delta")]
+layout_mode = 0
+
 [node name="Figure" type="HBoxContainer" parent="Inventory/Ammo"]
 layout_mode = 1
 anchors_preset = -1
@@ -825,6 +841,9 @@ theme_override_fonts/font = ExtResource("9_din")
 theme_override_font_sizes/font_size = 11
 theme_override_colors/font_color = Color(0.392157, 0.941176, 0.737255, 1)
 clip_text = true
+
+[node name="Gain" parent="Inventory/Power" instance=ExtResource("delta")]
+layout_mode = 0
 
 [node name="Figure" type="HBoxContainer" parent="Inventory/Power"]
 layout_mode = 1

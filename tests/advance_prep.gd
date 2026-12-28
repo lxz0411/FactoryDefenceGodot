@@ -60,6 +60,7 @@ func run():
 	verify_full_rest("dunes")
 	verify_drones()
 	verify_growth()
+	await verify_gains()
 
 
 func verify_partial_job():
@@ -89,8 +90,14 @@ func verify_industry():
 	g.repair_cd = 17.0
 	g.strike_cd = 14.0
 	var real = Battle.restore(g.save())
+	var before = g.stock.duplicate()
 	var clock = Time.get_ticks_usec()
 	g.start_wave()
+	var result = g.events.back()
+	for key in g.stock:
+		var reward = result.reward if key == "metal" else 0
+		var increase = floori(g.stock[key] - reward) - floori(before[key])
+		check(result.gains.get(key, 0) == maxi(0, increase), "net production without prize " + key)
 	print("late battle 13-second skip in ", (Time.get_ticks_usec() - clock) / 1000.0, "ms")
 	for j in 390:
 		real.step()
@@ -187,3 +194,57 @@ func verify_growth():
 			var bonus = 1.04 if key_name in ["gun", "arc"] else 1.0
 			var expected = D.js_round(base_attack * (1.0 + bonus * (.16 * n + .008 * n * n)))
 			check(g.damage_of(b) == expected, key_name + " growth " + str(lv))
+
+
+func verify_gains():
+	var g = Battle.new(712, "campaign", null, true)
+	check(not g.build(615, "mine") and not g.build(613, "foundry"), "a fresh ore line")
+	check(not g.lay_pipe([615, 614, 613]).error and not g.lay_pipe([613, 612, 611, 648]).error, "links")
+	var site = g.buildings[613]
+	g.stock.metal = 60
+	g.next_in = 1.0
+	# Already dispatched stock arrives in the skipped second. Its value must
+	# be visible immediately, while the gain runs on the presentation clock.
+	g.transit.metal = 100
+	g.packets.append({"path": site.route, "key": "metal", "d": 0., "n": 100})
+	app.replace(g)
+	app.refresh()
+	await frames(4)
+	key(KEY_ENTER)
+	await frames(2)
+	var bar = app.hud.dashboard.get_node("StatusBar")
+	var chip = bar.get_node("Inventory/Metal")
+	var gain = chip.get_node("Gain")
+	check(g.stock.metal == 160 and chip.get_node("Figure/Value").text == "160", "sum on first frame")
+	check(gain.is_visible_in_tree() and gain.text == "+100", "arrival shown without a second counter")
+	check(bar.gains.size() == 1 and not bar.get_node("Inventory/Power/Gain").visible, "no zeroes")
+	var y = gain.position.y
+	var opacity = gain.modulate.a
+	await shot("early-start")
+	bar.advance_gains(g, .39)
+	check(gain.position.y < y and gain.modulate.a < opacity and gain.modulate.a > 0., "up and fading")
+	await shot("early-rise")
+	bar.advance_gains(g, .8)
+	check(not gain.visible and bar.gains.is_empty(), "retired after floating")
+	g = Battle.restore(D.load_json("res://tests/late_basin.json"))
+	g.next_in = 13.
+	g.stock.ammo = 0
+	g.stock.power = 0
+	g.stock.metal = 60
+	app.replace(g)
+	app.refresh()
+	await frames(4)
+	key(KEY_ENTER)
+	await frames(2)
+	check(bar.gains.size() >= 2, "simultaneous gains from real factories")
+	for mark in bar.gains:
+		check(mark.get_global_rect().size.x < mark.get_parent().size.x, "within resource chip")
+		check(mark.mouse_filter == Control.MOUSE_FILTER_IGNORE, "gain never blocks resource details")
+	await shot("early-multiple")
+	var fresh = Battle.new()
+	app.replace(fresh)
+	app.refresh()
+	check(bar.gains.is_empty(), "no residual gain on a different field")
+	fresh.next_in = D.TICK
+	fresh.step()
+	check(fresh.events.back().kind == "start" and fresh.events.back().gains.is_empty(), "automatic launch")

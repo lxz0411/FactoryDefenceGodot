@@ -30,6 +30,8 @@ func test_contact():
 		close(e.progress, .425, "no orphaned link")
 	var g = link_arena(["chain"], [])
 	var e = target(g, "crawler", -3, 0, 1.0)
+	# Walk along the segment to remain inside its 0.3-tile radius for the repair.
+	e.to = D.cell(-3, 1)
 	g.move(.1)
 	close(e.progress, .125, "no 3A owner")
 	close(e.hp, e.max, "no passive damage on basic towers")
@@ -45,7 +47,11 @@ func test_contact():
 	g.guns[0].hp = 10
 	Hull.step(g, D.TICK)
 	g.move(.1)
-	close(e.progress, .35, "repair reconnects")
+	close(e.progress, .425, "incomplete repair leaves link disabled")
+	g.guns[0].hp = g.guns[0].maxHp
+	Hull.step(g, D.TICK)
+	g.move(.1)
+	close(e.progress, .475, "full repair reconnects")
 
 
 func geometry():

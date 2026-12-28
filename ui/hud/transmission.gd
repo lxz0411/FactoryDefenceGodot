@@ -2,6 +2,7 @@
 extends "res://ui/control_panel.gd"
 var map_focus := {}
 var last_text := ""
+var text_size := 17
 var tracked_control: Control
 var last_box := Rect2()
 var clock := 0.0
@@ -33,15 +34,13 @@ func arrange(screen: Vector2, _hidden: bool, dock_y: float):
 	var portrait := screen.x < 795
 	var short := screen.y < 784
 	var tall := screen.aspect() < 0.95 or screen.x < 1162
-	var width := minf(480, screen.x * 0.5 - 194)
-	var inset := 157
-	var height := 189 if not short else 165
-	if width < 416:
-		inset = 119
+	# Leave the central build strip clear and keep the panel low in short windows.
+	var width := minf(520, screen.x * 0.5 - 194)
+	var height := clampf(roundf(width * 0.35), 154, 162 if short else 180)
 	if tall:
 		width = minf(665, screen.x - 32)
-		inset = 154 if width >= 493 else 121
-		height = 181
+		height = 176
+	var inset := clampf(roundf(width * 0.31), 119, 157)
 	$Radio/Portrait.offset_right = inset - 15
 	radio.size = Vector2(width, height)
 	radio.position.x = (screen.x - width) * 0.5 if tall else 26
@@ -49,18 +48,23 @@ func arrange(screen: Vector2, _hidden: bool, dock_y: float):
 	body.offset_left = inset
 	body.offset_right = -17
 	$Radio/Text/Wave.visible = body.size.x > 234
-	for j in 3:
+	for j in D.data.exercises.academy.size():
 		var step = body.get_node("Step" + str(j))
-		step.position.x = body.size.x - 117 + j * 16
-		step.visible = body.size.x > 265
-	var points := 17 if body.size.x >= 286 and not short else 14
-	if portrait and body.size.x > 342:
-		points = 17
-	content.add_theme_font_size_override("normal_font_size", points)
-	content.add_theme_font_size_override("bold_font_size", points)
+		step.position.x = body.size.x - 150 + j * 12
+		step.visible = body.size.x > 294
+	text_size = 17 if (body.size.x >= 286 and not short) or (portrait and body.size.x > 342) else 14
 	content.add_theme_constant_override("line_separation", 3 if body.size.x >= 280 and not short else 1)
-	content.offset_top = 52 if not short else 42
-	content.offset_bottom = -37
+	content.offset_top = 49 if height >= 170 else 45
+	_fit_content()
+
+
+func _fit_content():
+	# A long line or a resized window must not shrink the next line.
+	for points in range(text_size, 11, -1):
+		content.add_theme_font_size_override("normal_font_size", points)
+		content.add_theme_font_size_override("bold_font_size", points)
+		if content.get_content_height() <= content.size.y + 1:
+			break
 
 
 func follow_dock(screen: Vector2, dock_y: float):
@@ -100,7 +104,7 @@ func highlight(m, w, hud, line):
 	$Offscreen.hide()
 	$Indicator.hide()
 	var target = line.get("target")
-	if target == null or m.modal or m.watch or m.panel:
+	if target == null or m.modal or m.watch or m.panel or m.drag.has("wall_path"):
 		return
 	var box := _target_box(target, m, hud, w)
 	last_box = box
@@ -150,8 +154,8 @@ func refresh(m, w, hud, dt: float):
 	$Radio/Line.color = color
 	$Radio/Portrait.transmit(line.alert, clock, m.prefs.reduced)
 	ink($Radio/Text/Callsign, tint)
-	$Radio/Text/Wave.text = "第 %d / 3 波" % m.game.plan.wave
-	for j in 3:
+	$Radio/Text/Wave.text = "第 %d / %d 波" % [m.game.plan.wave, D.data.exercises.academy.size()]
+	for j in D.data.exercises.academy.size():
 		body.get_node("Step" + str(j)).color = color if j < m.game.plan.wave else Color("2b4050")
 	for j in 5:
 		var bar = body.get_node("Sound" + str(j))
@@ -160,13 +164,12 @@ func refresh(m, w, hud, dt: float):
 	if last_text != line.text:
 		last_text = line.text
 		content.text = _emphasize(line.text)
-		var points = content.get_theme_font_size("normal_font_size")
-		while content.get_content_height() > content.size.y + 1 and points > 12:
-			points -= 1
-			content.add_theme_font_size_override("normal_font_size", points)
-			content.add_theme_font_size_override("bold_font_size", points)
-	$Radio/Text/Advance.visible = line.advance
-	$Radio/Text/Order.visible = not line.advance
+		_fit_content()
+	var review = line.id == "review"
+	$Radio/Text/Advance.visible = line.advance and not review
+	$Radio/Text/Retry.visible = review
+	$Radio/Text/Finish.visible = review
+	$Radio/Text/Order.visible = not line.advance and not line.title.is_empty()
 	$Radio/Text/Order.text = "◇ " + line.title
 	ink($Radio/Text/Order, tint)
 	highlight(m, w, hud, line)

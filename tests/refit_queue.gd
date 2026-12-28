@@ -108,6 +108,9 @@ func factories():
 	expect(b.get("upgrade", {}).get("remaining") == 6 and g.upgrade(i) != "", "wreck freezes its jobs")
 	b.hp = 1
 	ticks(g, 180)
+	expect(b.level == 2 and b.upgrade.remaining == 6, "partial repair does not advance paid work")
+	b.hp = b.maxHp
+	ticks(g, 180)
 	expect(
 		b.level == 3 and not b.get("upgrade") and b.off and b.progress == .375,
 		"repair resumes and preserves off state"
@@ -216,6 +219,9 @@ func malformed():
 	if g:
 		expect(g.choose(i, "frost") != "", "wreck cannot resume")
 		g.guns[0].hp = 10
+		ticks(g, 1)
+		expect(g.choose(i, "frost") != "" and g.guns[0].upgrade.remaining == 4.8, "repair still incomplete")
+		g.guns[0].hp = g.guns[0].maxHp
 		ticks(g, 1)
 		expect(g.choose(i, "frost") == "" and g.guns[0].get("upgrade"), "repair and choose")
 	var other = setup("arc")

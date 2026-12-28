@@ -7,7 +7,7 @@ func run():
 	app.set_process(false)
 	key(KEY_ENTER)
 	await frames(3)
-	m.profile.grant("range")
+	m.profile.grant("academy")
 	m.prefs.reduced = false
 	for stage in ["campaign", "academy"]:
 		app.sortie(stage, true)

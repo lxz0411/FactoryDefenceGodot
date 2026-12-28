@@ -72,18 +72,33 @@ mouse_filter = 2
 texture = SubResource("Ramp_red")
 expand_mode = 1
 
-[node name="Cracked" type="TextureRect" parent="."]
+[node name="Debuffs" type="HBoxContainer" parent="."]
 visible = false
 layout_mode = 1
-anchors_preset = 5
-anchor_left = 0.5
-anchor_right = 0.5
-offset_left = -11.0
-offset_top = -25.0
-offset_right = 11.0
-offset_bottom = -3.0
+anchor_right = 1.0
+offset_top = -17.0
+offset_bottom = -2.0
 grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+theme_override_constants/separation = 1
+alignment = 1
+
+[node name="Armor" type="TextureRect" parent="Debuffs"]
+custom_minimum_size = Vector2(15, 15)
+layout_mode = 2
 mouse_filter = 2
 texture = ExtResource("2_crack")
 expand_mode = 1
 stretch_mode = 5
+metadata/debuff = 1
+
+[node name="Resistance" type="TextureRect" parent="Debuffs"]
+self_modulate = Color(0.18, 0.66, 1, 1)
+custom_minimum_size = Vector2(15, 15)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("2_crack")
+expand_mode = 1
+stretch_mode = 5
+metadata/debuff = 2

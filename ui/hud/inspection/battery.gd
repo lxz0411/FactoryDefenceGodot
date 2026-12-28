@@ -7,30 +7,19 @@ func refresh(g, b, preview_level: int, height: float):
 	var t = D.types[b.type]
 	equipped = b.skills
 	candidates = D.choices(b)
-	var alive = b.hp > 0
-	var choosing = not candidates.is_empty()
+	var alive = D.standing(b)
+	var choosing = alive and not candidates.is_empty()
 	var small = get_viewport_rect().size.y < 784
 	# On short windows keep the three changing rows together above the tray.
 	var focus := preview_level > 0 and height < 224.
-	var tight := preview_level > 0 and height < 165.
 	$Promotion.visible = not focus and alive and not choosing and b.level < t.maxLevel
-	$Tokens.visible = not focus and alive and not g.teaching and not (small and choosing)
-	$Weapon/Range.visible = not tight
-	$Weapon/Interval.visible = not tight
+	$Tokens.visible = not focus and alive and not g.guided and not (small and choosing)
 	$Decision.visible = alive and choosing
 	$Options.visible = alive and choosing
 	$Weapon.visible = not choosing or preview_level > 0
 	var seismic = b.type == "quake"
-	$Priorities.visible = not seismic and alive and not choosing and not g.teaching
-	$Weapon/Range/Title.text = "攻击半径 / 格" if seismic else "射程 / 格"
-	$Weapon/Pattern.visible = seismic and not focus
-	$Weapon/Fault.visible = seismic and not focus and "magma" in equipped
-	$Weapon/Tunnel.visible = seismic and not focus and "tunnel" in equipped
-	if $Weapon/Fault.visible:
-		var countdown = D.effects.magma.shots - b.get("faultCount", 0)
-		value($Weapon/Fault, "下次震击点燃" if countdown == 1 else "还需 %d 次攻击" % countdown)
-	if $Weapon/Tunnel.visible:
-		value($Weapon/Tunnel, "%.1f 秒" % b.get("tunnelCD", D.effects.tunnel.interval))
+	$Priorities.visible = not seismic and alive and not choosing and not g.guided
+	$PriorityTitle.visible = $Priorities.visible
 	if $Promotion.visible:
 		var total = D.curve(b.level).xp
 		$Promotion/XP.text = "%d / %d" % [b.xp, total]
@@ -54,7 +43,7 @@ func refresh(g, b, preview_level: int, height: float):
 			)
 			slot.set_meta("hint", "info/" + equipped[j] if active else "")
 	if $Options.visible:
-		$Decision/Hint.text = ("每击 %d 电能" % D.shot_cost(b) if t.resource == "power" else "二选一 · 永久")
+		$Decision/Hint.text = "每击 %d %s" % [D.shot_cost(b), D.data.stock[t.resource].name]
 		$Decision/Caption.text = "Lv.%d 选择特化" % D.data.tiers[equipped.size()]
 		for card in $Options.get_children():
 			var id = candidates[card.get_index()]
@@ -76,8 +65,6 @@ func refresh(g, b, preview_level: int, height: float):
 		var damage = g.damage_of(source)
 		var future = g.damage_of(b.merged({"level": preview_level}, true)) if preview_level else damage
 		value($Weapon/Damage, Read.number(damage, 3), Read.number(future, 3) if future > damage else "")
-		value($Weapon/Range, Read.number(D.reach(b)))
-		value($Weapon/Interval, "%.2f" % D.volley_time(b))
 		var cost = D.shot_cost(b, start)
 		var next = D.shot_cost(b, preview_level) if preview_level else cost
 		var unit = D.data.stock[t.resource].name
@@ -97,8 +84,3 @@ func _fit_option(j: int):
 func _specialize(j: int):
 	if j < candidates.size():
 		action.emit("skill/" + candidates[j])
-
-
-func _skill_info(j: int):
-	if j < equipped.size():
-		action.emit("info/" + equipped[j])

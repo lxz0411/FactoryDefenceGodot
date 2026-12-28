@@ -15,7 +15,7 @@ func run():
 	var seen := {}
 	var samples := 0
 	var smallest := 200.0
-	for item in [["range", 2], ["range", 3], ["campaign", 5], ["campaign", 15], ["dunes", 3], ["dunes", 15]]:
+	for item in [["academy", 2], ["academy", 5], ["campaign", 5], ["campaign", 15], ["dunes", 3], ["dunes", 15]]:
 		var g = Battle.new(712, item[0])
 		g.wave = item[1]
 		g.plan = Waves.plan(g.mode, g.seed_value, g.wave)

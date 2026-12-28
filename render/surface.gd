@@ -63,6 +63,12 @@ func refresh(g):
 				sources.append({"i": i, "type": kind, "phase": angle})
 		elif kind in D.ORE and not g.buildings.has(i):
 			key = "deposit-" + kind
+			if g.rich.has(i):
+				# Two smaller outcrops share the authored ore mesh and picking tile.
+				extent = 1.08
+				for side in [-1, 1]:
+					var p := D.pos(i) + Vector3(0.29 * side, 0.04, 0.24 * side)
+					terrain.selectable(i, key, p, angle + side * 0.9, 0.62)
 			selectable = true
 		elif kind in ["nest", "cache"]:
 			key = kind
@@ -71,7 +77,7 @@ func refresh(g):
 		if key:
 			layout.place(terrain, i, kind, key, yaw, extent, selectable, g.teaching)
 		if selectable:
-			sources.append({"i": i, "type": kind, "phase": angle})
+			sources.append({"i": i, "type": kind, "phase": angle, "rich": g.rich.has(i)})
 		if D.xs[i] % 3 == 0 and D.zs[i] % 3 == 0:
 			terrain.add(("dune-sand" if g.desert else "debris") + str(n), D.pos(i), angle)
 	terrain.commit()
@@ -79,10 +85,10 @@ func refresh(g):
 	animated.clear()
 	for b in g.buildings.values():
 		var p := D.pos(b.i)
-		var lift := 0.474 if b.get("wall", {}).get("hp", 0) > 0 else 0.0
+		var lift := 0.474 if D.standing(b.get("wall")) else 0.0
 		if lift:
 			facilities.selectable(b.i, "wall", p)
-		if b.hp <= 0:
+		if not D.standing(b):
 			var shape = b.type if b.type in D.towers else "plant"
 			facilities.selectable(b.i, "wreck-" + shape, D.pos(b.i, lift))
 			continue

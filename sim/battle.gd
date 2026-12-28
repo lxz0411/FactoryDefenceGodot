@@ -13,16 +13,25 @@ const Weapons := preload("res://sim/weapons.gd")
 const Seismic := preload("res://sim/seismograph.gd")
 const ArcLinks := preload("res://sim/arc_links.gd")
 const Save := preload("res://sim/snapshot.gd")
+const LegacyLesson := preload("res://sim/training_archive.gd")
 
 var mode: String
 var seed_value: int
 var classic: bool
 var teaching: bool
+var lesson_since := 0.0
+var free_training: bool:
+	get:
+		return teaching and (lesson == "field" or (lesson == "battle" and wave == Lesson.READY.size()))
+var guided: bool:
+	get:
+		return teaching and not free_training
 var desert: bool
 var radius: int
 var field_bounds: Rect2
 var loadout: Dictionary
 var terrain: Array
+var rich := {}
 var nests: Array
 var terrain_info: Dictionary
 var time := 0.0
@@ -82,6 +91,10 @@ var plan: Dictionary
 var checkpoint = null
 var seen := PackedByteArray()
 var field := PackedInt32Array()
+# Only populated when the permanent layout differs from the live field.
+var reserved_field := PackedInt32Array()
+# Alternate routes for fully repaired tiles awaiting clearance. Never saved.
+var closure_cache := {}
 
 var ended: bool:
 	get:
@@ -107,7 +120,7 @@ func _init(world_seed := 712, stage := "campaign", kit = null, legacy := false, 
 	mode = stage if stage in D.STAGES else "campaign"
 	seed_value = world_seed
 	classic = legacy and mode == "campaign"
-	teaching = mode in ["academy", "range"]
+	teaching = mode == "academy"
 	desert = mode == "dunes"
 	radius = D.DUNE_R if desert else D.R
 	field_bounds = Terrain.playable_rect(self)
@@ -117,11 +130,11 @@ func _init(world_seed := 712, stage := "campaign", kit = null, legacy := false, 
 		terrain.resize(D.MAX_TILES if desert else D.TOTAL)
 	else:
 		terrain = Terrain.generate(mode, seed_value, {"classic": classic})
-	nests = D.nests[mode]
+	nests = D.nests[mode].slice(0, 1) if teaching else D.nests[mode]
 	terrain_info = D.data.desertTerrain if desert else D.data.terrain
 	hp = D.rules.coreHP
 	if teaching:
-		lesson = "munitions" if mode == "range" else "opening"
+		lesson = "opening"
 	else:
 		next_in = D.rules.firstPrep
 	for key in D.data.stock:
@@ -130,9 +143,30 @@ func _init(world_seed := 712, stage := "campaign", kit = null, legacy := false, 
 	stock.metal = D.data.stages[mode].metal
 	if stock.metal == null:
 		stock.metal = Lesson.intake()
+	if teaching:
+		stock.ammo = D.rules.trainingAmmo
 	plan = Waves.plan(mode, seed_value, 1)
 	if not restoring:
+		if teaching:
+			var foundry = D.posts.academy.foundry
+			buildings[foundry] = Hull.building(foundry, "foundry")
+		else:
+			rich = Terrain.rich_deposits(terrain, seed_value)
 		update_world(true)
+
+
+func open_flank():
+	nests = D.nests.academy
+	terrain[nests[1].i] = "nest"
+
+
+func ore_name(i: int) -> String:
+	var label: String = D.data.ores[terrain[i]].name
+	return label.trim_suffix("矿") + "富矿" if rich.has(i) else label
+
+
+func mining_bonus(i: int) -> float:
+	return 1.0 + D.rules.richBonus / 100.0 if rich.has(i) else 1.0
 
 
 func equipped(type) -> bool:
@@ -179,12 +213,12 @@ func grant_supply():
 	for b in plants:
 		var key = D.types[b.type].get("input")
 		if key:
-			reserve[key] = maxi(0, reserve[key] - b.buffer)
+			reserve[key] = D.precise(maxf(0, reserve[key] - b.buffer))
 	gm = {"instant": true, "matrixGrant": D.GM_STOCK - collected.size() + core_level - 1, "reserve": reserve}
 	for key in D.INGOTS:
 		stock[key] = D.GM_STOCK
 	for b in buildings.values():
-		if b.hp > 0:
+		if D.standing(b):
 			Hull.complete_queue(self, b, true)
 	update_world()
 
@@ -201,11 +235,12 @@ func free_space(key) -> float:
 
 func credit(key, n) -> float:
 	var accepted := minf(n, free_space(key))
-	stock[key] = minf(cap[key] - transit[key], D.precise(stock[key] + accepted))
+	stock[key] = D.precise(minf(cap[key] - transit[key], stock[key] + accepted))
 	return accepted
 
 
 func update_world(visibility := false):
+	closure_cache.clear()
 	field = Terrain.flow(terrain, buildings)
 	if visibility:
 		seen = Terrain.vision(buildings, radius, teaching)
@@ -219,8 +254,11 @@ func update_world(visibility := false):
 	guns = []
 	stations = []
 	record_paths = "quake" in loadout.towers
+	var has_breaches := false
 	for i in buildings:
 		var b = buildings[i]
+		if not D.blocks_tile(b):
+			has_breaches = true
 		var t = D.types[b.type]
 		if t.group == 0:
 			plants.append(b)
@@ -230,13 +268,14 @@ func update_world(visibility := false):
 				record_paths = true
 		if b.type == "repair":
 			stations.append(b)
+	reserved_field = Terrain.flow(terrain, buildings, -1, true) if has_breaches else PackedInt32Array()
 	Pipes.rebuild(self)
 	revision += 1
 
 
 func toggle(i):
 	var b = buildings.get(i)
-	if not b or b.hp <= 0 or D.types[b.type].group == 2 or ended or b.get("upgrade") or teaching:
+	if not b or not D.standing(b) or D.types[b.type].group == 2 or ended or b.get("upgrade") or guided:
 		return
 	b.off = not b.off
 	update_world()
@@ -246,7 +285,7 @@ func set_priority(i, key) -> String:
 	var b = buildings.get(i)
 	if (
 		not b
-		or b.hp <= 0
+		or not D.standing(b)
 		or b.type not in D.towers
 		or b.type == "quake"
 		or ended
@@ -292,6 +331,10 @@ func save(with_checkpoint := true) -> Dictionary:
 static func restore(state):
 	if not Save.valid(state):
 		return null
+	if state.version < Lesson.MERGED_SINCE and state.get("mode") in ["academy", "range"]:
+		var lesson_game = new(int(state.get("seed", 712)), "academy", state.get("loadout"))
+		LegacyLesson.resume(lesson_game, state)
+		return lesson_game
 	var g = new(
 		int(state.get("seed", 712)),
 		str(state.get("mode", "campaign")),
@@ -303,15 +346,24 @@ static func restore(state):
 
 
 func start_wave() -> bool:
-	if phase != "prep" or (teaching and lesson not in ["ready", "detour", "last"]):
+	if phase != "prep" or (teaching and not Lesson.can_start(self)):
 		return false
-	checkpoint = save(false)
-	checkpoint.nextIn = null if teaching else D.rules.prep
+	if not free_training or not checkpoint:
+		checkpoint = save(false)
+		checkpoint.nextIn = null if teaching else D.rules.prep
 	var skipped := (
 		0.0 if teaching or next_in == null else clampf(next_in, 0.0, maxf(D.rules.firstPrep, D.rules.prep))
 	)
+	var gains := {}
 	if skipped > 1e-7:
+		var before := stock.duplicate()
 		_finish_preparation(skipped)
+		# Match the visible integer totals. Exclude ore already consumed in
+		# the same interval, packets still in flight and the early-start prize.
+		for key in stock:
+			var increase := floori(stock[key]) - floori(before[key])
+			if increase > 0:
+				gains[key] = increase
 	var reward := credit("metal", D.early(skipped))
 	if teaching:
 		lesson = "battle"
@@ -323,7 +375,7 @@ func start_wave() -> bool:
 	wave += 1
 	started_with = hp
 	next_in = 0
-	publish("start", {"wave": wave, "reward": reward})
+	publish("start", {"wave": wave, "reward": reward, "gains": gains})
 	return true
 
 
@@ -351,6 +403,8 @@ func spawn(s):
 		e.gate = s.source
 	if cfg.get("pulse"):
 		e.pulseIn = cfg.pulse.interval
+	if cfg.get("nearPulse"):
+		e.nearPulseIn = cfg.nearPulse.interval
 	enemies.append(e)
 
 
@@ -406,7 +460,10 @@ func move(dt: float):
 				e.hp = 0
 				hp = maxi(0, hp - D.bugs[e.type].hit)
 				lost += 1
-				publish("hitCore", {"i": e.from, "loss": D.bugs[e.type].hit})
+				publish("hitCore", {
+					"i": e.from, "loss": D.bugs[e.type].hit, "attackers": e.get("attackers", []),
+					"armor": D.armor(e), "magic": D.resistance(e, "magic")
+				})
 				continue
 			e.to = Terrain.next_tile(e.from, field, prev)
 		Seismic.position_on_path(e)
@@ -429,7 +486,10 @@ func combat(dt: float):
 		arc_links.shocked.clear()
 		shells = []
 		quakes = []
-		var reward := credit("metal", D.rules.waveReward + wave * D.rules.waveIncrement)
+		var bonus = (
+			Lesson.reward(wave, stock.metal) if teaching else D.rules.waveReward + wave * D.rules.waveIncrement
+		)
+		var reward := credit("metal", bonus)
 		phase = "victory" if wave == D.data.waves.size() and not endless else "prep"
 		if teaching:
 			Lesson.after_wave(self)

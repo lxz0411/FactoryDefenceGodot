@@ -78,6 +78,8 @@ func _draw():
 		var type = g.terrain[i]
 		if type in D.ORE or type == "cache":
 			var p = where(i)
+			if g.rich.has(i):
+				draw_circle(p, 3.45, Color(D.data.ores[type].color), false, 0.95, true)
 			draw_circle(p, 2.3, Color("0e2632"))
 			draw_circle(
 				p, 1.78, Color("85ffc1" if type == "cache" else D.data.ores[type].color), true, -1, true

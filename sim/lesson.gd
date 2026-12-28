@@ -1,6 +1,18 @@
-## The lesson advances on committed orders and actual deliveries, not UI clicks.
+## Training reacts to actual orders, deliveries, refits and enemy sightings.
 extends RefCounted
 const D := preload("res://sim/catalog.gd")
+const MERGED_SINCE := 12
+const READY := ["ready", "detour", "supply", "counter", "types", "field"]
+const STEPS := [
+	["opening", "ready"],
+	["scout", "located", "gaps", "detour"],
+	["munitions", "supply"],
+	["alloy", "forged", "upgrade", "elite", "counter"],
+	["armor", "energy", "electric", "types"],
+	["front", "field"],
+	["review", "complete"]
+]
+const DELIVERIES := {"munitions": "ammo", "alloy": "foundry", "energy": "power"}
 
 
 static func line_price(plant):
@@ -12,20 +24,36 @@ static func line_price(plant):
 	return (forward + back) * D.rules.pipePrice
 
 
-static func reserve():
-	return clampi(D.rules.trainingReserve, 0, D.cost({"type": "gun", "level": 1}) - 1)
-
-
 static func intake():
-	return D.types.gun.cost + D.types.mine.cost + D.types.ammo.cost + line_price("ammo") + reserve()
+	return D.types.gun.cost + D.types.beacon.cost + D.types.wall.cost * 2
 
 
-static func materials():
-	return D.types.mine.cost + D.types.foundry.cost + maxi(0, line_price("foundry") - reserve())
+static func reward(wave, metal := 0.0):
+	match wave:
+		2:
+			return D.types.mine.cost + D.types.ammo.cost + line_price("ammo")
+		3:
+			# Salvaged parts cover most of the first two upgrades. The first
+			# delivery still matters without making the player wait for nine.
+			var gun := {"type": "gun", "level": 1}
+			var refits = D.cost(gun) + D.cost(gun, 2)
+			var salvage = maxf(0, refits - metal - D.recipes.foundry.amount)
+			return D.types.mine.cost + line_price("foundry") + salvage
+		4:
+			return D.types.mine.cost + D.types.power.cost + line_price("power") + D.types.arc.cost
+	return 0
 
 
 static func can_refit(g, i):
-	return i == D.posts.academy.gun and g.lesson in ["estimate", "upgrade", "elite"]
+	return can_select(g, i) and g.buildings[i].level < D.data.tiers[0]
+
+
+static func can_select(g, i):
+	return i == D.posts.academy.gun and g.lesson in ["upgrade", "elite"]
+
+
+static func can_start(g) -> bool:
+	return g.wave < READY.size() and g.lesson == READY[g.wave] and not g.guide_pending
 
 
 static func info(id, at = null, tool = null) -> Dictionary:
@@ -66,71 +94,39 @@ static func goal(g, sites = null) -> Dictionary:
 		return {}
 	var buildings = g.buildings if sites == null else sites
 	var p = D.posts.academy
-	var q = D.posts["range"]
-	if g.lesson == "battle":
-		return info(("rangeWave" if g.mode == "range" else "passWave") + str(g.wave))
-	if g.mode == "range":
-		match g.lesson:
-			"munitions":
-				return line(buildings, q, "ammo", "rangeIron", "rangeAmmo", "loadingAmmo")
-			"energy":
-				return line(buildings, q, "power", "rangeCrystal", "rangePower", "loadingPower")
-			"ballistics":
-				return info("rangeGun", q.gun, "gun")
-			"electric":
-				return info("rangeArc", q.arc, "arc")
-			"salvo":
-				return (
-					info("rangeRail", q.rail, "rail")
-					if buildings.has(q.mortar)
-					else info("rangeMortar", q.mortar, "mortar")
-				)
-			"ready":
-				return info("rangeReady")
-			"armor", "types":
-				return info(g.lesson)
-			"detour":
-				return info("rangeDetour")
-			"last":
-				return info("rangeLast")
-			"complete":
-				return info("rangeComplete")
-	var b = buildings.get(p.gun, {})
 	match g.lesson:
 		"opening":
-			if not b:
-				return info("passGun", p.gun, "gun")
-			return line(buildings, p, "ammo", "passIron", "passAmmo", "loadingAmmo")
-		"supply", "shortage", "forged":
-			return info(g.lesson)
-		"estimate":
-			return info("estimate", p.gun)
-		"alloy":
-			return line(buildings, p, "foundry", "passTitanium", "passFoundry", "loadingMetal")
-		"upgrade":
-			return info("refitting" if b.get("upgrade") else "upgrade", p.gun)
+			return info("passGun", p.gun, "gun")
 		"ready":
 			return info("passReady")
 		"scout":
 			return info("passBeacon", p.beacon, "beacon")
 		"located":
-			return info(["located", "locatedOne", "locatedBoth"][mini(2, g.count("wall"))], g.nests[0].i)
+			return info("located", g.nests[0].i)
 		"gaps":
-			return (
-				info("passWallTwo", p.gapB, "wall")
-				if buildings.has(p.gapA)
-				else info("passWall", p.gapA, "wall")
-			)
+			if buildings.has(p.gapA):
+				return info("passWallTwo", p.gapB, "wall")
+			return info("passWallTwo" if buildings.has(p.gapB) else "passWall", p.gapA, "wall")
 		"detour":
 			return info("passDetour")
-		"elite":
-			var id := "specialize" if b.get("level") == D.data.tiers[0] else "elite"
+		"munitions":
+			return line(buildings, p, "ammo", "passIron", "passAmmo", "loadingAmmo")
+		"alloy":
+			return line(buildings, p, "foundry", "passTitanium", "", "loadingMetal")
+		"upgrade", "elite":
+			var b = buildings[p.gun]
+			var id = "specialize" if b.level == D.data.tiers[0] else g.lesson
 			return info("refitting" if b.get("upgrade") else id, p.gun)
-		"last":
-			return info("passLast")
+		"energy":
+			return line(buildings, p, "power", "passCrystal", "passPower", "loadingPower")
+		"electric":
+			return info("passArc", p.arc, "arc")
+		"battle":
+			return info("passWave" + str(g.wave))
 		"complete":
 			return info("passComplete")
-	return {}
+		_:
+			return info(g.lesson)
 
 
 static func pipe_issue(g, path, erase):
@@ -153,88 +149,88 @@ static func change(g, order):
 	if g.lesson == order:
 		return
 	g.lesson = order
+	g.lesson_since = g.time
 	g.revision += 1
 	g.publish("order", {"lesson": order})
 
 
 static func advance(g):
 	match g.lesson:
-		"armor":
-			change(g, "energy")
-		"types":
-			change(g, "salvo")
-		"supply":
-			change(g, "estimate")
-		"shortage":
-			g.credit("metal", materials())
-			change(g, "alloy")
+		"located":
+			change(g, "gaps")
 		"forged":
 			change(g, "upgrade")
-		"located":
-			change(g, "detour" if g.count("wall") == 2 else "gaps")
-		"ready", "detour", "last":
-			g.start_wave()
+		"armor":
+			change(g, "energy")
+		"front":
+			change(g, "field")
+			# A retry must restore the player's options, including unspent alloy.
+			g.checkpoint = g.save(false)
+		_:
+			if can_start(g):
+				g.start_wave()
 
 
 static func check(g):
-	# A grant can fill the bank before the lesson's first mine exists.
-	if g.gm and g.lesson in ["opening", "munitions", "energy", "alloy"] and goal(g).get("tool"):
+	if not DELIVERIES.has(g.lesson):
 		return
-	if g.mode == "range":
-		if g.lesson == "munitions" and g.stock.ammo >= D.types.ammo.amount:
-			change(g, "ballistics")
-		if g.lesson == "energy" and g.stock.power >= D.types.power.amount:
+	var plant = DELIVERIES[g.lesson]
+	var machine = g.buildings.get(D.posts.academy[plant])
+	if not machine or not machine.fed or not machine.route:
+		return
+	# Raw material sent or a batch still travelling does not count as delivery.
+	if not g.gm and machine.done <= g.transit[machine.output]:
+		return
+	match g.lesson:
+		"munitions":
+			change(g, "supply")
+		"energy":
 			change(g, "electric")
-		return
-	if g.lesson == "opening" and g.stock.ammo >= D.types.ammo.amount:
-		change(g, "supply")
-	if g.lesson == "alloy" and g.smelting and g.stock.metal >= D.cost(g.guns[0]):
-		change(g, "forged")
+		"alloy":
+			var gun = g.buildings[D.posts.academy.gun]
+			if g.stock.metal >= D.cost(gun) + D.cost(gun, 2):
+				change(g, "forged")
 
 
 static func after_build(g):
-	if g.mode == "range":
-		var p = D.posts["range"]
-		if g.lesson == "ballistics" and g.buildings.has(p.gun):
-			change(g, "ready")
-		if g.lesson == "electric" and g.buildings.has(p.arc):
-			change(g, "detour")
-		if g.lesson == "salvo" and g.buildings.has(p.rail):
-			change(g, "last")
-		return
-	if g.lesson == "scout" and g.seen[g.nests[0].i]:
+	g.lesson_since = g.time
+	var p = D.posts.academy
+	if g.lesson == "opening" and g.buildings.has(p.gun):
+		change(g, "ready")
+	elif g.lesson == "scout" and g.seen[g.nests[0].i]:
 		change(g, "located")
-	if g.lesson == "gaps" and g.count("wall") == 2:
+	elif g.lesson == "gaps" and g.buildings.has(p.gapA) and g.buildings.has(p.gapB):
 		change(g, "detour")
+	elif g.lesson == "electric" and g.buildings.has(p.arc):
+		change(g, "types")
 
 
 static func after_wave(g):
-	var orders = (
-		["", "armor", "types", "complete"] if g.mode == "range" else ["", "scout", "elite", "complete"]
-	)
-	change(g, orders[g.wave])
+	if g.wave == 5:
+		g.open_flank()
+		g.update_world(true)
+	if g.wave == READY.size():
+		change(g, "review" if g.checkpoint and g.lost > g.checkpoint.lost else "complete")
+	else:
+		change(g, STEPS[g.wave][0])
 
 
 static func remember(g):
-	if not g.teaching or g.guide_pending:
+	if not g.guided or g.guide_pending:
 		return
 	var key := "%s:%d" % [g.lesson, g.wave]
 	if g.guide_read == key:
 		return
 	if g.lesson == "battle":
-		if g.mode == "academy" or g.sightings.has(["", "crawler", "brute", "swift"][g.wave]):
+		if g.wave != 4 or g.sightings.has("brute"):
 			g.guide_pending = key
-	elif g.guns.size() > 0 and g.guns[0].get("upgrade"):
+	elif g.lesson in ["upgrade", "elite"] and g.buildings[D.posts.academy.gun].get("upgrade"):
 		g.guide_pending = key
-	elif g.lesson in ["opening", "munitions", "energy", "alloy"] and not goal(g).get("tool"):
+	elif g.lesson in DELIVERIES and not goal(g).get("tool"):
 		g.guide_pending = key
 
 
 static func needs_contact(g) -> bool:
-	return (
-		g.mode == "range"
-		and g.wave == 1
-		and g.sightings.has("crawler")
-		and g.guide_read != "battle:1"
-		and (g.lesson == "battle" or g.guide_pending == "battle:1")
+	return g.teaching and g.sightings.has("brute") and (
+		g.guide_pending == "battle:4" or (g.lesson == "battle" and g.wave == 4 and g.guide_read != "battle:4")
 	)

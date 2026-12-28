@@ -1,4 +1,4 @@
-## Play through both tutorials with the optional grant, then exercise a live, paused queue.
+## Play through the merged tutorial with the optional grant, then exercise a live, paused queue.
 extends "res://tests/tutorials.gd"
 const Industry := preload("res://sim/industry.gd")
 const Hull := preload("res://sim/maintenance.gd")
@@ -49,18 +49,17 @@ func run():
 	key(KEY_ENTER)
 	await frames(3)
 	check(mode_gm.is_visible_in_tree() and not app.levels.gm, "setting exposes button only")
-	for stage in ["academy", "range"]:
-		key(KEY_ENTER)
-		await frames(2)
-		key(KEY_ENTER)
-		await frames(3)
-		check(gm.is_visible_in_tree() and not m.game.instant_refits, stage + " fresh")
-		tap(gm)
-		await frames(2)
-		check_grant(m.game)
-		if not await play_lesson(stage):
-			return
-	check(m.profile.cleared == 2, "lessons finish with grant")
+	key(KEY_ENTER)
+	await frames(2)
+	key(KEY_ENTER)
+	await frames(3)
+	check(gm.is_visible_in_tree() and not m.game.instant_refits, "academy fresh")
+	tap(gm)
+	await frames(2)
+	check_grant(m.game)
+	if not await play_lesson():
+		return
+	check(m.profile.cleared == 1, "lessons finish with grant")
 	var g = Battle.new(712)
 	app.replace(g)
 	m.paused = true

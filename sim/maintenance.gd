@@ -2,6 +2,7 @@
 extends RefCounted
 const D := preload("res://sim/catalog.gd")
 const Lesson := preload("res://sim/lesson.gd")
+const Terrain := preload("res://sim/terrain.gd")
 
 
 static func building(i: int, type: String, core_level := 1) -> Dictionary:
@@ -32,7 +33,12 @@ static func sync(b, core_level, restore := false):
 	var hp = b.get("hp", limit)
 	var missing = max(0, b.get("maxHp", limit) - hp)
 	b.maxHp = limit
-	b.hp = 0 if hp <= 0 else min(limit, hp if restore else max(1, limit - missing))
+	if hp <= 0:
+		b.hp = 0
+	elif restore or b.get("wreck", false):
+		b.hp = min(limit, hp)
+	else:
+		b.hp = min(limit, max(1, limit - missing))
 	if b.get("wall"):
 		sync(b.wall, core_level, restore)
 
@@ -65,15 +71,20 @@ static func resume_refits(b):
 
 
 static func reconcile(g, b) -> bool:
-	if (b.hp <= 0) == b.get("wreck", false):
+	if b.get("wreck", false):
+		if b.hp < b.maxHp or not Terrain.can_restore(g, b.i):
+			return false
+		b.wreck = false
+	elif b.hp > 0:
 		return false
-	b.hp = max(0, b.hp)
-	b.wreck = b.hp == 0
-	if b.wreck:
+	else:
+		b.hp = 0
+		b.wreck = true
 		b.laserTarget = null
 		if b.type == "repair":
 			b.drones = []
 			b.repairClock = 0
+	g.closure_cache.clear()
 	g.publish("wreck" if b.wreck else "restored", {"i": b.i, "type": b.type, "x": D.xs[b.i], "z": D.zs[b.i]})
 	return true
 
@@ -101,7 +112,7 @@ static func strongest(g):
 	var best = null
 	var attack := -1.0
 	for b in g.guns:
-		if b.hp > 0:
+		if D.standing(b):
 			var value = g.damage_of(b)
 			if value > attack:
 				best = b
@@ -110,8 +121,16 @@ static func strongest(g):
 
 
 static func sand_attack(g, e, dt):
-	var pulse = D.bugs[e.type].pulse
-	var heavy: bool = e.type == "devourer"
+	var cfg = D.bugs[e.type]
+	var pulse = cfg.pulse
+	var heavy: bool = cfg.has("nearPulse")
+	# The local tremor remains active even when there is no gun to lock.
+	if heavy:
+		var near = cfg.nearPulse
+		e.nearPulseIn = e.get("nearPulseIn", near.interval) - dt
+		if e.nearPulseIn <= D.EPS:
+			e.nearPulseIn = near.interval
+			shock(g, e.x, e.z, near.radius, near.damage)
 	var target = strongest(g) if heavy else null
 	if heavy:
 		e.lock = target.i if target else null
@@ -138,7 +157,7 @@ static func destination(g, key):
 
 
 static func assignments(g, station, sites) -> Array:
-	if station.hp <= 0 or station.off:
+	if not D.standing(station) or station.off:
 		return []
 	var radius2: float = D.reach(station) ** 2
 	var out := []
@@ -167,7 +186,7 @@ static func maintain(g, dt):
 	var refresh := false
 	var vision := false
 	for s in g.stations:
-		if s.hp <= 0:
+		if not D.standing(s):
 			continue
 		s.drones = assignments(g, s, g.damaged)
 		if not s.drones:
@@ -180,7 +199,7 @@ static func maintain(g, dt):
 			var b = destination(g, key)
 			if not b or b.hp >= b.maxHp:
 				continue
-			b.hp = min(b.maxHp, b.hp + D.rules.droneHeal)
+			b.hp = min(b.maxHp, b.hp + D.drone_heal(g.core_level))
 			if reconcile(g, b):
 				refresh = true
 				vision = vision or b.type == "beacon"
@@ -195,7 +214,7 @@ static func complete_refit(g, b, batch := false):
 	promote(b)
 	resume_refits(b)
 	if g.lesson == "upgrade" and b.i == D.posts.academy.gun:
-		Lesson.change(g, "ready")
+		Lesson.change(g, "elite")
 	if b.type in D.towers:
 		if b.level == D.data.tiers[-1]:
 			b.xp = 0
@@ -241,7 +260,7 @@ static func step(g, dt, sites = null):
 		if reconcile(g, b):
 			refresh = true
 			vision = vision or b.type == "beacon"
-		if b.hp <= 0:
+		if not D.standing(b):
 			continue
 		if b.cd > 0:
 			b.cd = 0.0 if b.cd <= dt + D.EPS else b.cd - dt

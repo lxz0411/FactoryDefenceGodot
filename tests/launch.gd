@@ -43,6 +43,23 @@ func run():
 	click(cell(p.gun))
 	await frames(4)
 	check(m.game.count("gun") == 1, "gun placed")
+	# Keep the digit and layer-transition checks at the first supply shortage.
+	app.command("guideAdvance")
+	app.advance_battle(10)
+	app.refresh()
+	if m.game.guide_pending:
+		app.command("guideAdvance")
+	check(m.game.lesson == "scout", "first wave repelled")
+	check(not m.game.build(p.beacon, "beacon"), "scout")
+	Lesson.advance(m.game)
+	check(not m.game.build(p.gapA, "wall") and not m.game.build(p.gapB, "wall"), "line the bend")
+	app.consume()
+	Lesson.advance(m.game)
+	app.advance_battle(18)
+	app.refresh()
+	if m.game.guide_pending:
+		app.command("guideAdvance")
+	check(m.game.lesson == "munitions" and m.game.stock.ammo == 1, "finite reserve")
 	key(KEY_1)
 	await frames(2)
 	check(m.tool == "mine", "digit key")

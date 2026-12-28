@@ -10,6 +10,11 @@ static func number(value, decimals := 2) -> String:
 	return String.num(value, decimals).trim_suffix(".0")
 
 
+static func output_text(amount: float) -> String:
+	# Round only for display. The packets retain fractional core bonuses.
+	return "%.1f" % (floorf(amount * 10.0 + 0.5 + D.EPS) / 10.0)
+
+
 static func thumb(id: String) -> Texture2D:
 	return load("res://assets/hud/thumb/" + id + ".png")
 
@@ -56,13 +61,39 @@ static func supply(g) -> Dictionary:
 	return data
 
 
+## Give one actionable explanation only when the surviving enemy and stock
+## support it. The last shot may have already removed some or all armor.
+static func breach(g, event) -> String:
+	var hits := {}
+	var armed := {}
+	var dry := {}
+	for b in g.guns:
+		var key = D.types[b.type].resource
+		if b.i in event.attackers:
+			hits[key] = true
+		if not D.standing(b) or b.off or b.get("upgrade"):
+			continue
+		if g.stock[key] < D.shot_cost(b):
+			dry[key] = true
+		else:
+			armed[key] = true
+	for item in ["ammo", "power"]:
+		if dry.has(item) and not armed.has(item):
+			return "ammoLow" if item == "ammo" else "powerLow"
+	if event.armor >= 100 and hits.has("ammo") and not hits.has("power"):
+		return "highArmor"
+	if event.magic >= 100 and hits.has("power") and not hits.has("ammo"):
+		return "highMagicResist"
+	return "extendRoute" if armed else "hitCore"
+
+
 static func seconds(g) -> int:
 	return maxi(0, ceili(g.next_in - 0.0000001)) if g.next_in != null else 0
 
 
 static func wave(g) -> Dictionary:
 	var combat = g.phase == "combat"
-	if g.teaching and not combat:
+	if g.guided and not combat:
 		return {}
 	var plan = g.plan
 	var secs := seconds(g)
@@ -99,11 +130,11 @@ static func wave(g) -> Dictionary:
 		"left": left,
 		"wave": plan.wave,
 		"limit": limit,
-		"urgent": not combat and secs <= D.rules.alertTime,
-		"phase": "交战中" if combat else "入侵倒计时",
-		"clock": "%02d:%02d" % [floori(secs / 60.0), secs % 60],
-		"bonus": 0 if combat else minf(D.early(g.next_in), g.free_space("metal")),
-		"fraction": clampf(fraction, 0, 1)
+		"urgent": not combat and not g.teaching and secs <= D.rules.alertTime,
+		"phase": "交战中" if combat else ("自由布防" if g.teaching else "入侵倒计时"),
+		"clock": "不限时" if g.teaching else "%02d:%02d" % [floori(secs / 60.0), secs % 60],
+		"bonus": 0 if combat or g.teaching else minf(D.early(g.next_in), g.free_space("metal")),
+		"fraction": 1.0 if not combat and g.teaching else clampf(fraction, 0, 1)
 	}
 
 
@@ -179,7 +210,7 @@ static func order_cost(m) -> String:
 	var p = m.preview
 	if p.has("filled"):
 		var hint = "预铺 %d 格　·　%d 合金" % [p.filled.size(), p.price]
-		if p.get("detour"):
+		if p.get("detour") and not m.game.teaching:
 			hint += "　·　绕行 +%d 格" % p.detour
 		if p.get("skipped"):
 			hint += "　·　跳过 %d 格" % p.skipped.size()
@@ -202,11 +233,17 @@ static func status(g, b) -> String:
 	var unit = D.types[b.type]
 	var code = g.status(b)
 	match code:
+		"wreck":
+			if b.hp >= b.maxHp:
+				return "已修满 · 待启用"
+			if b.hp > 0:
+				return "修复进度 %d%%" % floori(100.0 * b.hp / b.maxHp)
+			return "已摧毁 · 等待维修"
 		"unlinked":
 			var dest = D.data.processors.get(b.get("output"))
 			return "未接通" + D.types.get(dest, {}).get("name", "工厂")
 		"full":
-			return "核心" + D.data.stock[b.output].name + "仓空间不足" if unit.get("input") else "工厂原料仓已满"
+			return D.data.stock[b.output].name + "仓空间不足" if unit.get("input") else "工厂原料仓已满"
 		"starved":
 			return "等待" + (D.data.stock[unit.input].name if unit.get("input") else "原料")
 		"empty":
@@ -215,7 +252,6 @@ static func status(g, b) -> String:
 		{
 			"unassigned": "未指定物资",
 			"return": "缺少回传管线",
-			"wreck": "已摧毁 · 等待维修",
 			"off": "手动停机",
 			"upgrading": "升级停机",
 			"waiting": "下游工厂升级中",

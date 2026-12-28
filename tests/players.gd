@@ -37,7 +37,7 @@ func _init():
 
 func exercise(directory: String):
 	var legacy = Profile.new(directory)
-	legacy.grant("range")
+	legacy.grant("academy")
 	legacy.prefs.music = 7
 	legacy.save_preferences()
 	var basin = Battle.new(107)
@@ -70,7 +70,7 @@ func exercise(directory: String):
 		p.save_preferences()
 		p.grant("academy")
 		p.encounter("brute", n * 20)
-		var g = Battle.new(130 + n, "range")
+		var g = Battle.new(130 + n, "academy")
 		g.stock.metal = 47 + n
 		check(p.pin(g), "independent manual save")
 		g.stock.metal = 71 + n
@@ -87,7 +87,7 @@ func exercise(directory: String):
 	for n in range(2, 7):
 		var info = slots.overview(n)
 		check(
-			info.callsign == "前哨 " + str(n) and info.cleared == 1 and info.bookmark.mode == "range",
+			info.callsign == "前哨 " + str(n) and info.cleared == 1 and info.bookmark.mode == "academy",
 			"lightweight card"
 		)
 		var result = slots.select_player(n, false, info.callsign)
@@ -132,7 +132,7 @@ func check_loadouts(directory: String):
 	var slots = Players.new(directory)
 	check(not slots.select_player(5, false, "前哨 5").has("error"), "test fifth player")
 	var p = slots.current
-	p.grant("range")
+	p.grant("academy")
 	var g = Battle.new(712)
 	var i := D.cell(-2, 0)
 	check(not g.build(i, "arc"), "deploy for persistent refits")

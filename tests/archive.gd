@@ -31,7 +31,7 @@ func run():
 		m.levels and m.in_menu and not m.modal and app.levels.profile == m.profile,
 		"open levels on new player"
 	)
-	m.profile.grant("range")
+	m.profile.grant("academy")
 	m.profile.encounter("swift", 44)
 	app.replace(Battle.new(102, "campaign"))
 	key(KEY_ENTER)
@@ -87,7 +87,7 @@ func run():
 	tap(archive.cards[1])
 	tap(archive.get_node("Details/Continue"))
 	check(
-		m.profile.number == 2 and m.profile.cleared == 2 and m.game.time == time and m.paused,
+		m.profile.number == 2 and m.profile.cleared == 1 and m.game.time == time and m.paused,
 		"automatic combat resume"
 	)
 	check(

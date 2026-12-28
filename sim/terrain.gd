@@ -6,7 +6,7 @@ const CACHE_COUNT := 14
 
 
 static func generate(mode: String, seed_value: int, options := {}) -> Array:
-	if mode == "academy" or mode == "range":
+	if mode == "academy":
 		return training(mode)
 	return dunes(seed_value, options) if mode == "dunes" else basin(seed_value, options)
 
@@ -41,6 +41,41 @@ static func training(mode: String) -> Array:
 	for p in layout.ridge:
 		terrain[D.cell(p[0], p[1])] = "ridge"
 	return terrain
+
+
+## Grade overlays existing deposits, so adding it never shifts a route, cache
+## or byte of the original random sequence. Pick widely separated approaches.
+static func rich_deposits(terrain: Array, seed_value: int) -> Dictionary:
+	var rng := D.Sequence.new(seed_value ^ 0x47314e)
+	var roads := flow(terrain, {})
+	var result := {}
+	var scores := {}
+	for i in terrain.size():
+		if terrain[i] not in D.ORE or D.dist2(i, D.HOME) < D.rules.richMinDistance ** 2:
+			continue
+		var usable := 0
+		for j in D.near[i]:
+			if j < roads.size() and roads[j] >= 0 and terrain[j] in [null, "cache"] and j not in D.CORE:
+				usable += 1
+		if usable:
+			scores[i] = rng.next() + minf(usable, 2) * 0.4
+	for nth in D.rules.richCount:
+		for kind in D.ORE:
+			var best := -1
+			var score := -INF
+			for i in scores:
+				if terrain[i] != kind or result.has(i):
+					continue
+				var nearest := 16.0
+				for j in result:
+					nearest = minf(nearest, sqrt(D.dist2(i, j)) / (2.0 if terrain[j] == kind else 1.0))
+				var value: float = scores[i] + nearest * 0.17
+				if value > score:
+					best = i
+					score = value
+			if best != -1:
+				result[best] = true
+	return result
 
 
 static func too_close(i: int, nests: Array, limit: int) -> bool:
@@ -275,7 +310,7 @@ static func vision(buildings: Dictionary, radius: int, lesson := false, exclude 
 	seen.resize((2 * radius + 1) * (2 * radius + 1))
 	reveal(seen, D.HOME, D.rules.trainingVision if lesson else D.rules.vision, radius)
 	var pending := buildings.values().filter(
-		func(b): return b.type == "beacon" and b.i != exclude and b.hp > 0
+		func(b): return b.type == "beacon" and b.i != exclude and D.standing(b)
 	)
 	var previous := -1
 	while previous != pending.size():
@@ -296,7 +331,9 @@ static func walkable(kind) -> bool:
 	return not kind or kind == "nest" or kind == "cache"
 
 
-static func flow(terrain: Array, buildings: Dictionary, block := -1) -> PackedInt32Array:
+static func flow(
+	terrain: Array, buildings: Dictionary, block := -1, reserve_wrecks := false
+) -> PackedInt32Array:
 	var n := terrain.size()
 	var field := PackedInt32Array()
 	field.resize(n)
@@ -314,14 +351,67 @@ static func flow(terrain: Array, buildings: Dictionary, block := -1) -> PackedIn
 		head += 1
 		var cost := field[i] + 1
 		for j in D.near[i]:
-			if j >= n or field[j] >= 0 or j == block or buildings.has(j):
+			if j >= n or field[j] >= 0 or j == block:
 				continue
-			if terrain[j] and terrain[j] != "nest" and terrain[j] != "cache":
+			if buildings.has(j):
+				# A wrecked mine leaves a walkable gap over its deposit.
+				if reserve_wrecks or D.blocks_tile(buildings[j]):
+					continue
+			elif terrain[j] and terrain[j] != "nest" and terrain[j] != "cache":
 				continue
 			field[j] = cost
 			q[tail] = j
 			tail += 1
 	return field
+
+
+## Placement and reactivation must leave every nest and both endpoints of
+## each in-flight step connected. A moving enemy commits to its current edge.
+static func block_issue(
+	g, i: int, field: PackedInt32Array, before := PackedInt32Array()
+) -> String:
+	for n in g.nests:
+		if field[n.i] < 0:
+			return "不能封死通路，请为虫群留出缺口"
+	for e in g.enemies:
+		if e.hp <= 0:
+			continue
+		if e.from == i or e.to == i:
+			return "虫群正在经过此处"
+		# An enemy already crossing a temporary gap is absent from the
+		# repaired field. Protect every endpoint which was reachable there.
+		if (
+			(field[e.from] < 0 and (before.is_empty() or before[e.from] >= 0))
+			or (field[e.to] < 0 and (before.is_empty() or before[e.to] >= 0))
+		):
+			return "不能封死通路，请为虫群留出缺口"
+	return ""
+
+
+## A temporary breach may shorten a live route but can never justify
+## closing a permanent one. Check the entire proposed layout, including
+## earlier tiles in the same wall drag. The preview still draws the live path.
+static func placement(g, sites: Dictionary, i: int) -> Dictionary:
+	var live := flow(g.terrain, sites, i)
+	var issue := block_issue(g, i, live)
+	if issue:
+		return {"error": issue}
+	if not g.reserved_field.is_empty():
+		var repaired := flow(g.terrain, sites, i, true)
+		issue = block_issue(g, i, repaired, g.reserved_field)
+		if issue:
+			return {"error": issue}
+	return {"field": live}
+
+
+static func can_restore(g, i: int) -> bool:
+	if D.blocks_tile(g.buildings[i]):
+		return true
+	# Enemies move every tick. Only recompute the alternate field on layout
+	# changes, including another facility finishing repairs in the same tick.
+	if not g.closure_cache.has(i):
+		g.closure_cache[i] = flow(g.terrain, g.buildings, i)
+	return block_issue(g, i, g.closure_cache[i]).is_empty()
 
 
 static func next_tile(i: int, field: PackedInt32Array, prev := -1) -> int:

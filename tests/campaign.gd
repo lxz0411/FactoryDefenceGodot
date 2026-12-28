@@ -1,5 +1,5 @@
 ## Replay timestamped player actions, including mid-boss save & restore.
-## Independent JS replay with shared kill credit and revised refit costs (1.6). The desert run replaces
+## Rebalanced supply routes. The desert run replaces
 ## three walls with cross-path arc links at waves 7, 8 and 9.
 extends SceneTree
 const Battle := preload("res://sim/battle.gd")
@@ -8,6 +8,14 @@ const Build := preload("res://sim/construction.gd")
 const Weapons := preload("res://sim/weapons.gd")
 var failures := 0
 var checks := 0
+
+
+# Decimal quantities can move by one binary ULP when a JSON fixture is
+# parsed. Compare at the same eight decimals used by the simulation.
+func same_value(a, b) -> bool:
+	if a is float or b is float:
+		return D.precise(a) == D.precise(b)
+	return a == b
 
 
 func readout(g) -> Array:
@@ -76,7 +84,7 @@ func run(mode, actions):
 			"check":
 				var actual := readout(g)
 				for j in actual.size():
-					if actual[j] != action[2][j]:
+					if not same_value(actual[j], action[2][j]):
 						issue = str(actual)
 				checks += 1
 			_:

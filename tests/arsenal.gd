@@ -219,7 +219,8 @@ func voltage():
 
 
 func power_cost():
-	for kind in ["arc", "rail", "gun", "mortar"]:
+	var ballistic := {"gun":[1,1,2,3],"mortar":[5,7,10,14],"quake":[5,8,12,16]}
+	for kind in ["arc", "rail", "gun", "mortar", "quake"]:
 		var g = arena()
 		var b = place(g, kind, -2, 0)
 		var e = target(g, "brute", -4, 0)
@@ -227,12 +228,12 @@ func power_cost():
 		for level in range(1, 11):
 			b.level = level
 			var step = int(level >= 3) + int(level >= 6) + int(level >= 10)
-			var units = t.consume + (step * 2 if t.resource == "power" else 0)
-			expect(D.shot_cost(b) == units, "pending skill energy %s Lv.%d" % [kind, level])
+			var units = t.consume + step * 2 if t.resource == "power" else ballistic[kind][step]
+			expect(D.shot_cost(b) == units, "tiered shot cost %s Lv.%d" % [kind, level])
 		for n in 4:
 			b.level = [2, 3, 6, 10][n]
 			Hull.sync(b, 1)
-			var cost = t.consume + (n * 2 if t.resource == "power" else 0)
+			var cost = t.consume + n * 2 if t.resource == "power" else ballistic[kind][n]
 			var label = "%s / %d" % [kind, n]
 			g.stock[t.resource] = cost - 1
 			b.cd = 0

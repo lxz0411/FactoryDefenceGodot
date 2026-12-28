@@ -143,9 +143,10 @@ static func target(g, b, x, z, r, laser := false):
 				if g.enemies.size() >= 64 and index == null:
 					index = buckets(g, radius)
 				value = density(g, index, e, radius)
-		# Auto measures the live enemy position against the centre of the core.
-		# The manual policies retain their original path-length tie break.
-		var score: float = e.x * e.x + e.z * e.z if policy == "auto" else g.field[e.from] - e.progress
+		# Movement completes the current step before consulting the live path
+		# field again, even when a wall just changed the best exit from e.from.
+		# Manual policies keep their existing tie break.
+		var score: float = (g.field[e.to] + 1 if policy == "auto" else g.field[e.from]) - e.progress
 		if value > rank or (value == rank and score < best):
 			choice = e
 			best = score
@@ -169,7 +170,7 @@ static func nearest(g, enemy, r, excluded):
 static func fire(g, b, e, x, z):
 	var t = D.types[b.type]
 	var cost := D.shot_cost(b)
-	if b.hp <= 0 or b.off or b.get("upgrade") or b.cd > 0 or g.stock[t.resource] < cost:
+	if not D.standing(b) or b.off or b.get("upgrade") or b.cd > 0 or g.stock[t.resource] < cost:
 		return
 	var dmg = g.damage_of(b)
 	g.stock[t.resource] -= cost
@@ -353,7 +354,7 @@ static func rail(g, b, e, dmg, shot):
 		# One shock per occupied tile on the centre ray, including support
 		# and production buildings. Side beams never relay an explosion.
 		for site in g.buildings.values():
-			if site.i == b.i or (site.hp <= 0 and (not site.get("wall") or site.wall.hp <= 0)):
+			if site.i == b.i or not D.blocks_tile(site):
 				continue
 			var px = D.xs[site.i] - shot.x
 			var pz = D.zs[site.i] - shot.z
@@ -385,7 +386,7 @@ static func engage(g, dt):
 			detonate(g, shell)
 			g.shells.remove_at(k)
 	for b in g.guns:
-		if b.off or b.hp <= 0 or b.get("upgrade"):
+		if b.off or not D.standing(b) or b.get("upgrade"):
 			continue
 		var t = D.types[b.type]
 		if b.type == "quake" and D.has(b, "tunnel"):

@@ -27,15 +27,21 @@ static func preview(g, i, type, sites = null, available = null) -> Dictionary:
 	if i in D.CORE or (sites.has(i) and not mounted):
 		return {"error": "该地块已有建筑"}
 	var kind = g.terrain[i]
-	if g.teaching:
+	if g.guided:
 		var order := Lesson.goal(g, sites)
 		if type != order.tool or order.at == null:
 			return {"error": order.title}
-		if i != order.at:
+		var gap: bool = type == "wall" and i in [D.posts.academy.gapA, D.posts.academy.gapB]
+		if i != order.at and not gap:
 			return {"error": "请在高亮的地块部署" + t.name}
 	var shortfall := "合金不足，还需要 " + str(ceili(t.cost - available)) if available < t.cost else ""
 	if mounted:
-		return {"error": shortfall, "field": g.field, "mounted": true}
+		if shortfall or D.standing(sites[i]):
+			return {"error": shortfall, "field": g.field, "mounted": true}
+		# Covering a broken wall would close a live route.
+		var check := Terrain.placement(g, sites, i)
+		check.mounted = true
+		return check
 	if type == "charge":
 		if kind not in D.data.clearable:
 			return {"error": "只能清除岩石、废墟或水域"}
@@ -54,17 +60,7 @@ static func preview(g, i, type, sites = null, available = null) -> Dictionary:
 		return {"error": shortfall, "shortage": true}
 	if type == "mine":
 		return {"field": g.field}
-	for e in g.enemies:
-		if e.from == i or e.to == i:
-			return {"error": "虫群正在经过此处"}
-	var field := Terrain.flow(g.terrain, sites, i)
-	for n in g.nests:
-		if field[n.i] < 0:
-			return {"error": "不能封死通路，请为虫群留出缺口"}
-	for e in g.enemies:
-		if field[e.from] < 0 or field[e.to] < 0:
-			return {"error": "不能封死通路，请为虫群留出缺口"}
-	return {"field": field}
+	return Terrain.placement(g, sites, i)
 
 
 static func detour(g, field) -> int:
@@ -118,7 +114,7 @@ static func lay_walls(g, path) -> Dictionary:
 	if plan.filled:
 		g.stock.metal -= plan.price
 		g.update_world()
-		if g.teaching:
+		if g.guided:
 			Lesson.after_build(g)
 	return plan
 
@@ -142,7 +138,7 @@ static func build(g, i, type) -> String:
 	g.stock.metal -= b.spent
 	g.buildings[i] = b
 	g.update_world(type == "beacon")
-	if g.teaching:
+	if g.guided:
 		Lesson.after_build(g)
 	g.publish("build", {"i": i, "type": type})
 	return ""
@@ -161,10 +157,15 @@ static func sell(g, i) -> String:
 	var b = g.buildings.get(i)
 	if not b or g.ended:
 		return "此处没有可拆除的建筑"
-	if g.teaching:
+	if g.guided:
 		return "请先完成副官指引"
+	if b.type == "mine" and not D.standing(b):
+		# Removing the wreck exposes the original impassable ore deposit.
+		var issue := Terrain.block_issue(g, i, Terrain.flow(g.terrain, g.buildings, i))
+		if issue:
+			return issue
 	if b.type == "beacon":
-		var light := Terrain.vision(g.buildings, g.radius, false, i)
+		var light := Terrain.vision(g.buildings, g.radius, g.teaching, i)
 		for j in g.buildings:
 			if j != i and g.seen[j] and not light[j]:
 				return "此塔仍为其他建筑提供视野"
@@ -200,7 +201,7 @@ static func upgrade(g, i) -> String:
 	var b = g.buildings.get(i)
 	if g.ended or (not b and i != D.HOME):
 		return "无法升级"
-	if g.teaching and not Lesson.can_refit(g, i):
+	if g.guided and not Lesson.can_refit(g, i):
 		return "按当前指令完成部署"
 	if i == D.HOME:
 		if g.matrices < 1:
@@ -219,9 +220,9 @@ static func upgrade(g, i) -> String:
 		return ""
 	if D.types[b.type].group == 2:
 		return "战术设施与核心共享装甲等级"
-	if b.hp <= 0:
+	if not D.standing(b):
 		return "设施已被摧毁，请先维修"
-	if g.teaching and b.get("upgrade"):
+	if g.guided and b.get("upgrade"):
 		return "请等待本次升级完成"
 	var planned := D.planned_level(b)
 	if planned >= D.max_level(b, g.core_level):
@@ -229,10 +230,6 @@ static func upgrade(g, i) -> String:
 			return "已排至当前最高等级"
 		return "已达到最高等级" if b.type in D.towers else "已达到当前最高等级，请先升级核心"
 	var cost := D.cost(b, planned)
-	if g.lesson == "estimate":
-		# The lesson demonstrates a quote here, even with a GM balance.
-		Lesson.change(g, "shortage")
-		return ""
 	if g.stock.metal < cost:
 		return "升级需要 %d 合金" % cost
 	g.stock.metal -= cost
@@ -259,11 +256,11 @@ static func upgrade(g, i) -> String:
 
 static func choose(g, i, id) -> String:
 	var b = g.buildings.get(i)
-	if g.ended or not b or b.hp <= 0 or id not in D.choices(b):
+	if g.ended or not b or not D.standing(b) or id not in D.choices(b):
 		return "该特化能力不可用"
 	b.skills.append(id)
 	if g.lesson == "elite" and i == D.posts.academy.gun:
-		Lesson.change(g, "last")
+		Lesson.change(g, "counter")
 	g.revision += 1
 	g.publish("specialize", {"i": i, "id": id})
 	return ""
@@ -282,7 +279,7 @@ static func collect(g, i) -> bool:
 
 
 static func repair(g) -> String:
-	if g.teaching:
+	if g.guided:
 		return "按当前指令完成部署"
 	if g.hp >= D.rules.coreHP or g.ended:
 		return "核心完整，无需修复"

@@ -91,6 +91,8 @@ func _detail(m, id):
 				info.title = "点击追加一级，立即扣费。特化可稍后选择，不影响施工。" if b.type in D.towers else "点击追加一级，立即扣费。各级按顺序施工。"
 			else:
 				info.title = "施工期间停止射击，可跨波次继续" if b.get("type") in D.towers else "施工期间暂停生产，保留加工进度和库存"
+	elif id == "startWave" and g.free_training:
+		info.title = "准备时间不限，点击迎击最后一波"
 	elif id == "repair":
 		info.title = "冷却 %d 秒，每次修复后费用增加 %d 合金" % [D.rules.repairCooldown, D.rules.repairIncrement]
 	elif id == "dismiss":
@@ -245,7 +247,7 @@ func _pointer(m, dashboard, now):
 	):
 		return
 	if (
-		(g.teaching and (not p.get("error") or is_same(i, dashboard.cue.get("target"))))
+		(g.guided and (not p.get("error") or is_same(i, dashboard.cue.get("target"))))
 		or (not t and now - m.last_motion > 1900)
 	):
 		return
@@ -259,7 +261,7 @@ func _pointer(m, dashboard, now):
 			tint = "ff896a"
 		elif t == "wall":
 			hint = "松开铺设 %d 格 · %d 合金" % [p.filled.size(), p.price] if p.has("filled") else "拖动连续布墙"
-			if p.get("detour"):
+			if p.get("detour") and not g.teaching:
 				hint += " · 绕行 +%d 格" % p.detour
 				tint = "6fffd2"
 		elif t == "sell" and b:
@@ -268,7 +270,7 @@ func _pointer(m, dashboard, now):
 			hint = "清理%s　−%d 合金" % [g.terrain_info[ground].name, D.types.charge.cost]
 			tint = "6fffd2"
 		elif t == "mine" and ground in D.ORE:
-			hint = D.data.ores[ground].name + " → " + D.types[D.data.processors[ground]].name
+			hint = g.ore_name(i) + " → " + D.types[D.data.processors[ground]].name
 			tint = "6fffd2"
 		elif D.types.get(t, {}).get("input"):
 			hint = "建成后按 %s 铺管 · 矿机 → 工厂 → 核心" % D.data.controls.pipeLayer.label
@@ -279,13 +281,13 @@ func _pointer(m, dashboard, now):
 			var action_text = (
 				"点击管理" if g.status(b) in ["running", "ready", "cool", "online"] else Read.status(g, b)
 			)
-			if b.get("cargo"):
+			if D.standing(b) and b.get("cargo"):
 				action_text = (
 					D.data.stock[b.cargo].name
 					+ " +"
 					+ str(D.expand(D.data.depotSpace[b.cargo], g.core_level))
 				)
-			elif D.choices(b):
+			elif D.standing(b) and D.choices(b):
 				action_text = "选择特化"
 			hint = (
 				D.types[b.type].name
@@ -294,7 +296,7 @@ func _pointer(m, dashboard, now):
 				+ action_text
 			)
 		elif ground in D.ORE:
-			hint = D.data.ores[ground].name + "　·　点击开采"
+			hint = g.ore_name(i) + ("　+%d%%" % D.rules.richBonus if g.rich.has(i) else "") + "　·　点击开采"
 		elif ground == "cache":
 			hint = "遗落补给箱　·　回收矩阵核心、合金和弹药"
 		elif ground:

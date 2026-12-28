@@ -1,5 +1,5 @@
 ## Six independent players. Slot 1 keeps the original v11 directory intact.
-## Previewing cards reads only the small progress files, never all 24 battles.
+## Previewing cards reads only the small progress files, with a one-time fallback for old accounts.
 extends RefCounted
 const Profile := preload("res://game/profile.gd")
 const D := preload("res://sim/catalog.gd")
@@ -63,7 +63,7 @@ func overview(number: int) -> Dictionary:
 		return _profiles[number].overview()
 	var data := _summary_file(_directory(number).path_join("progress.json"))
 	# A v1 directory may have only independent stage files.
-	if not data.has("last_stage"):
+	if not data.has("last_stage") or data.get("layout") != Profile.LAYOUT:
 		return _open(number).overview()
 	return data
 
@@ -104,7 +104,7 @@ func _set_active(number: int) -> bool:
 
 
 static func _player_keys() -> Array:
-	return ["progress", "preferences", "manual"] + D.STAGES
+	return ["progress", "preferences", "manual", "range"] + D.STAGES
 
 
 func delete_player(number: int) -> String:

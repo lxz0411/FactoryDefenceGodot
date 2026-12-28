@@ -48,9 +48,15 @@ func simulate(sample, targets: Array) -> String:
 	b.level = 10
 	b.skills = sample.skills.duplicate()
 	b.priority = sample.priority
+	# Keep the same number of available shots as the browser trial. The
+	# disconnected plant contributes storage only, with zero production.
+	var cost: int = {"gun": 3, "mortar": 14}.get(sample.type, 1)
+	var previous: int = 5 if sample.type == "mortar" else 1
+	if cost > 1 and g.build(D.cell(2, 0), "ammo"):
+		return "cannot expand trial storage"
 	g.start_wave()
 	g.spawned = g.plan.count
-	g.stock.ammo = g.cap.ammo
+	g.stock.ammo = 36 * cost / float(previous)
 	g.stock.power = g.cap.power
 	for j in targets.size():
 		var marker = targets[j]
@@ -87,9 +93,10 @@ func simulate(sample, targets: Array) -> String:
 		if row.size() != expected.size():
 			return "enemy count at %d, actual %d vs expected %d" % [tick, row.size(), expected.size()]
 		for j in row.size():
-			var delta := absf(row[j] - expected[j])
+			var reference = expected[j] * cost / float(previous) if j == 5 else expected[j]
+			var delta := absf(row[j] - reference)
 			numbers += 1
 			peak_delta = maxf(delta, peak_delta)
 			if delta > 0.000001:
-				return "tick %d index %d observed %.9f expected %.9f" % [tick, j, row[j], expected[j]]
+				return "tick %d index %d observed %.9f expected %.9f" % [tick, j, row[j], reference]
 	return ""

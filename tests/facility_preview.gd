@@ -1,6 +1,7 @@
 ## Exercise real mouse hover, including the second purchasable level in a queue.
 extends "res://tests/driver.gd"
 
+const Read := preload("res://ui/readout.gd")
 const Pipes := preload("res://sim/pipes.gd")
 var panel
 var plant
@@ -106,12 +107,12 @@ func run():
 	await frames(4)
 	check(g.core_level == 2, "upgraded core before previews")
 	g.stock.metal = g.cap.metal
-	var storage_forecasts := {}
+	var forecasts := {}
 	check(g.build(791, "mine") == "" and g.build(792, "ammo") == "", "connected supply line")
 	check(
 		not g.lay_pipe([791, 792]).error and not g.lay_pipe([792, 793, 794, 757, 720]).error, "pipes to core"
 	)
-	check(g.buildings[792].boost, "short line active")
+	check(g.buildings[792].cycle == 1 and not g.buildings[792].has("boost"), "fixed recipe time")
 	w.rig.pan_to(Vector2(-2., 1.67))
 	for kind in ["ammo", "power", "foundry", "mine"]:
 		var b = (
@@ -125,17 +126,30 @@ func run():
 		var bounds = panel.upgrade.get_global_rect()
 		await hover(panel.upgrade)
 		check(panel.preview_level == 2 and panel.upgrade.get_global_rect() == bounds, "button stays still")
-		forecast(panel.body.get_node("Hull/HP"), str(D.max_hp(2, kind, 2)))
-		forecast(plant.get_node("Efficiency"))
-		forecast(plant.get_node("Cycle"), "%.2f 秒" % (b.cycle / D.production(2)))
-		forecast(plant.get_node("Rate"), str(D.js_round(b.amount * 60.0 / b.cycle * D.production(2))))
+		forecast(panel.body.get_node("Hull/HP"), "200")
+		var recipe = plant.get_node("Recipe")
+		var raw = recipe.get_node("Source/Input")
+		var arrow = recipe.get_node("Arrow")
+		var clock = recipe.get_node("Cycle")
+		var current = recipe.get_node("Product/Current/Amount")
+		var gain = recipe.get_node("Product/Gain")
+		check(clock.text == ("1.3 秒" if kind == "mine" else "1.0 秒"), "fixed time in recipe")
+		check(clock.global_position.y < arrow.global_position.y, "cycle above arrow")
+		check(not panel.body.get_node("Status/Facts").visible, "no coordinates")
+		for obsolete in ["Boost", "Efficiency", "Rate", "Usage", "Stored", "Destination", "Cycle"]:
+			check(not plant.has_node(obsolete), "removed " + obsolete)
+		check(current.text.begins_with(Read.output_text(b.amount)), "current shipment value")
+		var base = {"ammo": 6., "power": 10., "foundry": 1.5, "mine": 2.}[kind]
+		var actual = base * 1.01 * (1.55 if kind == "mine" else 1.72)
+		forecasts[b.i] = actual
+		check(gain.is_visible_in_tree() and gain.text.begins_with("→ " + Read.output_text(actual)),
+			"includes core and facility multipliers " + gain.text)
+		check(gain.modulate.g > gain.modulate.r and gain.has_node("Frame"), "positive upgrade frame")
+		check(recipe.get_global_rect().encloses(gain.get_global_rect()), "gain contained by formula")
+		check(not gain.get_global_rect().intersects(current.get_global_rect()), "no gain overlap")
+		check(raw.text == "单次产出" if kind == "mine" else raw.text.begins_with("1 "), "per ore")
 		if kind != "mine":
-			forecast(
-				plant.get_node("Reserve"), str(Pipes.storage(b, 2) + D.expand(D.recipes[kind].buffer, 2))
-			)
-			forecast(plant.get_node("Stored"))
-			storage_forecasts[b.output] = plant.get_node("Stored/Right/Gain").text
-			forecast(plant.get_node("Usage"), "", true)
+			forecast(plant.get_node("Reserve"), str(Pipes.storage(b, 2) + D.expand(D.recipes[kind].buffer, 2)))
 		if kind == "ammo":
 			await shot("factory-hover")
 		await hover(null)
@@ -146,21 +160,22 @@ func run():
 		await frames(4)
 		await hover(panel.enqueue)
 		check(panel.preview_level == 3 and D.planned_level(b) == 2, "preview only queued purchase")
-		forecast(panel.body.get_node("Hull/HP"), str(D.max_hp(3, kind, 2)))
-		forecast(plant.get_node("Cycle"), "%.2f 秒" % (b.cycle / D.production(3)))
+		forecast(panel.body.get_node("Hull/HP"), "300")
+		var future = Read.output_text(base * 1.01 * (2.16 if kind == "mine" else 2.65))
+		check(gain.text.begins_with("→ " + future), "queued yield " + kind)
+		check(current.text.begins_with(Read.output_text(actual)), "preview from last paid level")
 		if kind == "ammo":
 			await shot("factory-queue")
 		await hover(panel.progress)
 		idle()
 	for n in 300:
 		g.step()
-	for key in storage_forecasts:
-		check(storage_forecasts[key] == "→ %d" % g.cap[key], "matches capacity after actual work " + key)
+	for i in forecasts:
+		check(is_equal_approx(g.buildings[i].amount, forecasts[i]), "actual cargo matches preview")
 	g.grant_supply()
 	var shop = g.plants.filter(func(p): return p.type == "power")[0]
 	await select(shop.i)
 	await hover(panel.upgrade)
-	var extra = plant.get_node_or_null("Stored/Right/Gain")
-	check(extra and not extra.visible, "GM floor never shows a false gain")
+	check(plant.get_node("Recipe/Product/Gain").is_visible_in_tree(), "GM yield preview remains")
 	await hover(null)
 	idle()

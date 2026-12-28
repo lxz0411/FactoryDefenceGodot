@@ -16,7 +16,8 @@ func _ready():
 
 
 func _layout():
-	var tall := size.aspect() < 0.95
+	var tall := size.aspect() < 1.1 or size.x < 830
+	$Board/Stages.columns = 1 if tall else D.STAGES.size()
 	var inset := 0.04 if tall else maxf(0.07, (size.x - size.y * 1.51) / (size.x * 2))
 	$Board.anchor_left = inset
 	$Board.anchor_right = 1 - inset
@@ -30,13 +31,13 @@ func _layout():
 	$Board/Rule.offset_right = -211 if tall or size.x <= 840 else -341
 	$Board/Stages.offset_top = 53 + roundf(size.y * 0.028)
 	$Board/Stages.offset_bottom = -46 - roundf(size.y * 0.028)
-	for i in 4:
+	for i in D.STAGES.size():
 		$Board/Progress.get_child(i).visible = not tall and size.x > 840
 	for b in cards:
 		var card = b.get_node("Choose")
-		var base := 0.56
+		var base := 0.68
 		if tall:
-			base = 0.70 if size.aspect() < 0.75 else 0.65
+			base = 0.54
 		for key in ["Title", "Subtitle"]:
 			var label = card.get_node(key)
 			label.anchor_top = base
@@ -80,9 +81,9 @@ func refresh():
 	$Board/Progress/GM/Badge.color = Color("ffc062" if gm else "22394b")
 	$Board/Progress/GM/Badge/State.add_theme_color_override("font_color", Color("261506" if gm else "90adbf"))
 	$Board/Progress/GM/Title.add_theme_color_override("font_color", Color("ffb452" if gm else "90adbf"))
-	$Board/Progress/Count.text = "已完成　%d / 4" % profile.cleared
+	$Board/Progress/Count.text = "已完成　%d / %d" % [profile.cleared, D.STAGES.size()]
 	$Board/Footer/Hint.text = "同时通过前置关卡，保留原存档" if gm else "各关进度独立保存"
-	for j in 4:
+	for j in D.STAGES.size():
 		$Board/Progress.get_child(j).color = Color("70eaff" if j < profile.cleared else "324858")
 		var mode = D.STAGES[j]
 		var slot = profile.unfinished(mode)
@@ -101,7 +102,7 @@ func refresh():
 		)
 		cards[j].get_node("Grant").visible = gm and not passed
 		var progress: Label = card.get_node("Progress")
-		progress.text = "03 波" if j < 2 else "%02d 波" % D.data.waves.size()
+		progress.text = "%02d 波" % (D.data.exercises[mode].size() if mode == "academy" else D.data.waves.size())
 		if not unlocked:
 			progress.text = "需通过" + D.data.stages[D.STAGES[j - 1]].name
 		elif slot:

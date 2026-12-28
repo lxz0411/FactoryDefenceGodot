@@ -44,7 +44,7 @@ var revision := -1
 
 
 static func online(tower: Dictionary) -> bool:
-	return tower.hp > 0 and not tower.off and not tower.get("upgrade")
+	return D.standing(tower) and not tower.off and not tower.get("upgrade")
 
 
 func sync(g):

@@ -17,28 +17,60 @@ func expect(ok: bool, reason: String):
 		failed += 1
 
 
-func _init():
+func targeting():
 	var g = Battle.new(712)
-	for i in [D.cell(-4, 0), D.cell(-2, 2), D.cell(-5, 0)]:
+	g.terrain.fill(null)
+	g.update_world(true)
+	var wall := []
+	for z in range(-2, 3):
+		wall.append(D.cell(-2, z))
+	expect(Build.lay_walls(g, wall).filled.size() == 5, "continuous wall west of the core")
+	for i in [D.cell(-3, 0), D.cell(-2, -3), D.cell(-4, 0)]:
 		g.spawn({"type": "crawler", "source": i, "offset": 0, "v": 1})
-	var close = g.enemies[1]
-	g.enemies[0].hp = 4000
-	g.enemies[2].speed = 9.0
-	g.field[close.from] = 50
+	var blocked = g.enemies[0]
+	var leader = g.enemies[1]
+	var fast = g.enemies[2]
+	blocked.hp = 4000
+	fast.speed = 9.0
+	expect(g.field[blocked.from] == 7 and g.field[leader.from] == 3, "wall forces a real detour")
+	expect(D.dist2(blocked.from, D.HOME) < D.dist2(leader.from, D.HOME), "geometric order inverted")
 	for type in D.towers:
-		var b = Hull.building(D.cell(-2, 0), type)
-		expect(
-			Weapons.target(g, b, -2, 0, 6).id == close.id,
-			type + " uses straight distance, even along a long detour"
-		)
+		if type == "quake":
+			continue
+		var b = Hull.building(D.cell(-4, -2), type)
+		var r = D.reach(b)
+		expect(Weapons.target(g, b, -4, -2, r).id == leader.id, type + " takes shorter route")
 		b.priority = "strong"
-		expect(Weapons.target(g, b, -2, 0, 6).hp == 4000, type + " strength override")
+		expect(Weapons.target(g, b, -4, -2, r).id == blocked.id, type + " strength override")
 		b.priority = "swift"
-		expect(Weapons.target(g, b, -2, 0, 6).speed == 9, type + " speed override")
+		expect(Weapons.target(g, b, -4, -2, r).id == fast.id, type + " speed override")
+		b.priority = "pack"
+		expect(Weapons.target(g, b, -4, -2, r).id == blocked.id, type + " density and tie break")
 		b.priority = "auto"
-		close.hp = 0
-		expect(Weapons.target(g, b, -2, 0, 6).hp == 4000, type + " ignores dead targets")
-		close.hp = 27
+		leader.hp = 0
+		expect(Weapons.target(g, b, -4, -2, r).id == blocked.id, type + " ignores dead targets")
+		leader.hp = 27
+		g.seen[leader.from] = 0
+		expect(Weapons.target(g, b, -4, -2, r).id == blocked.id, type + " ignores hidden targets")
+		g.seen[leader.from] = 1
+		expect(Weapons.target(g, b, -4, -2, r).id == leader.id, type + " back to auto")
+	var gun = Hull.building(D.cell(-4, -2), "gun")
+	expect(Weapons.target(g, gun, -4, -2, 2.1).id == fast.id, "ignores targets beyond firing range")
+	g.spawn({"type": "crawler", "source": leader.from, "offset": 0, "v": 1})
+	var ahead = g.enemies.back()
+	ahead.progress = 0.35
+	leader.progress = 0.2
+	expect(Weapons.target(g, gun, -4, -2, D.reach(gun)).id == ahead.id, "compare fractional progress")
+	# Opening a gap behind an enemy changes its onward path. It still has
+	# to finish the step it has already started before it can turn around.
+	blocked.progress = 0.5
+	expect(not g.sell(D.cell(-2, 0)), "open shortcut during movement")
+	expect(g.field[blocked.from] == 2 and g.field[blocked.to] == 3, "live route reversed")
+	expect(Weapons.target(g, gun, -4, -2, D.reach(gun)).id == ahead.id, "finish committed step first")
+
+
+func _init():
+	targeting()
 	var mortar = Hull.building(D.cell(-2, 0), "mortar")
 	var original = D.fire_rate(mortar)
 	mortar.level = 3
@@ -56,8 +88,7 @@ func _init():
 	)
 	mortar.skills = ["chamber"]
 	expect(is_equal_approx(D.fire_rate(mortar), original), "Lv3 B unchanged")
-	for stage in ["academy", "range"]:
-		expect(Terrain.generate(stage, 712).count("cache") == 0, "tutorial has no random loot")
+	expect(Terrain.generate("academy", 712).count("cache") == 0, "tutorial has no random loot")
 	for stage in ["campaign", "dunes"]:
 		for n in 64:
 			var seed_value := (n * 1318931 + 0x41d62) & 0xffffffff

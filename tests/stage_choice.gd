@@ -67,7 +67,7 @@ func run():
 	for button in buttons:
 		check(not button.has_node("Action") and not button.has_node("Go"), "no redundant card action")
 	await shot("stage-empty")
-	await select_stage(2)
+	await select_stage(1)
 	check(not app.deploying and not m.modal, "locked card is inert")
 	m.profile.grant("campaign")
 	var battle = Battle.restore(D.load_json("res://tests/late_basin.json"))
@@ -80,14 +80,14 @@ func run():
 	app.refresh()
 	await frames(4)
 	await shot("stage-list")
-	check(highlighted() == [3], "default points to recommended card")
-	move(buttons[2].get_global_rect().get_center())
+	check(highlighted() == [2], "default points to recommended card")
+	move(buttons[1].get_global_rect().get_center())
 	await frames(2)
-	check(highlighted() == [2], "hover replaces the recommendation")
+	check(highlighted() == [1], "hover replaces the recommendation")
 	app.refresh()
-	check(highlighted() == [2], "refresh keeps one highlight")
+	check(highlighted() == [1], "refresh keeps one highlight")
 	root.gui_release_focus()
-	check(highlighted() == [2], "hover survives the loss of keyboard focus")
+	check(highlighted() == [1], "hover survives the loss of keyboard focus")
 	key(KEY_ENTER)
 	move(Vector2(1, 1))
 	await frames(15)
@@ -113,14 +113,14 @@ func run():
 		check(box.is_ancestor_of(root.gui_get_focus_owner()), "tab cannot reach the level list")
 	key(KEY_ESCAPE)
 	await frames(2)
-	check(not m.modal and not app.deploying and buttons[2].has_focus(), "escape restores the clicked card")
-	check(highlighted() == [2], "one highlight after escape")
+	check(not m.modal and not app.deploying and buttons[1].has_focus(), "escape restores the clicked card")
+	check(highlighted() == [1], "one highlight after escape")
 	await shot("stage-return")
 	key(KEY_LEFT)
-	check(highlighted() == [1] and buttons[1].has_focus(), "single keyboard focus")
-	move(buttons[2].get_global_rect().get_center())
+	check(highlighted() == [0] and buttons[0].has_focus(), "single keyboard focus")
+	move(buttons[1].get_global_rect().get_center())
 	await frames(2)
-	check(highlighted() == [2] and buttons[2].has_focus(), "selection follows pointer after using arrows")
+	check(highlighted() == [1] and buttons[1].has_focus(), "selection follows pointer after using arrows")
 	move(Vector2(1, 1))
 	key(KEY_ENTER)
 	await frames(14)
@@ -129,12 +129,12 @@ func run():
 	click(Vector2(8, 8))
 	await frames(2)
 	check(not m.modal and m.levels and not app.deploying, "backdrop cancels")
-	await select_stage(3)
+	await select_stage(2)
 	if not choice("dunes"):
 		return
 	await shot("stage-prep")
 	tap(box.get_node("Close"))
-	check(not m.modal and buttons[3].has_focus(), "close restores correct card")
+	check(not m.modal and buttons[2].has_focus(), "close restores correct card")
 	key(KEY_ENTER)
 	await frames(14)
 	if not choice("dunes"):
@@ -146,12 +146,12 @@ func run():
 	)
 	app.open_menu(true)
 	var before = battle.save()
-	await select_stage(2)
+	await select_stage(1)
 	if not choice("campaign"):
 		return
 	tap(start)
 	await frames(4)
-	if not new_kit(2):
+	if not new_kit(1):
 		return
 	check(m.profile.slots.campaign == battle and battle.save() == before, "restart is not committed yet")
 	tap(app.deployment.tablet.get_node("Footer/Towers/Slots").get_child(0))
@@ -160,10 +160,10 @@ func run():
 	key(KEY_ESCAPE)
 	await frames(3)
 	check(m.levels and not m.modal and battle.save() == before, "cancel deployment keeps saved battle")
-	check(buttons[2].has_focus(), "return from new loadout focuses original card")
-	check(highlighted() == [2], "one highlight after cancelling a restart")
+	check(buttons[1].has_focus(), "return from new loadout focuses original card")
+	check(highlighted() == [1], "one highlight after cancelling a restart")
 	check(m.profile.read("campaign") == before and m.profile.latest == "dunes", "no write on cancel")
-	await select_stage(2)
+	await select_stage(1)
 	if not choice("campaign"):
 		return
 	tap(resume)
@@ -174,13 +174,13 @@ func run():
 	check(m.game.save() == before, "resume preserves the whole battle")
 	await shot("stage-resumed")
 	app.open_menu(true)
-	await select_stage(2)
+	await select_stage(1)
 	if not choice("campaign"):
 		return
 	key(KEY_LEFT)
 	key(KEY_ENTER)
 	await frames(2)
-	if not new_kit(2):
+	if not new_kit(1):
 		return
 	m.prefs.reduced = true
 	app.apply_preferences()
@@ -192,7 +192,7 @@ func run():
 		m.profile.read("manual") == pinned and m.profile.read("dunes") == other_stage, "no collateral writes"
 	)
 	check(m.profile.read("campaign") == m.game.save(), "new battle is saved")
-	check(m.profile.cleared == 3, "restart keeps completed stages")
+	check(m.profile.cleared == 2, "restart keeps completed stages")
 	app.open_menu(true)
 	await other_player()
 	await other_states()
@@ -210,17 +210,17 @@ func other_player():
 	tap(archive.get_node("Details/Continue"))
 	await frames(3)
 	check(m.profile.number == 2 and m.levels, "switch to independent player")
-	m.profile.grant("range")
+	m.profile.grant("academy")
 	app.refresh()
-	await select_stage(2)
-	if not new_kit(2):
+	await select_stage(1)
+	if not new_kit(1):
 		return
 	key(KEY_ESCAPE)
 	await frames(2)
 	var second = Battle.new(518, "campaign")
 	m.profile.save(second)
 	app.refresh()
-	await select_stage(2)
+	await select_stage(1)
 	if not choice("campaign"):
 		return
 	tap(resume)
@@ -254,10 +254,10 @@ func other_states():
 			key(KEY_ESCAPE)
 			await frames(2)
 			check(m.levels and m.profile.slots[mode] == previous, "keep " + phase + " until launch")
-		if j < 2:
+		if mode == "academy":
 			previous.phase = "prep"
 			previous.lesson = "complete"
-			previous.guide_pending = "complete:3"
+			previous.guide_pending = "battle:5"
 			app.refresh()
 			await select_stage(j)
 			if not new_kit(j):

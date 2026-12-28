@@ -40,7 +40,7 @@ func run():
 				"retained flash position"
 			)
 			check(is_equal_approx(signals.multimesh.get_instance_color(index).a, 0.25), "retained opacity")
-	m.profile.grant("range")
+	m.profile.grant("academy")
 	var g = Battle.restore(D.load_json("res://tests/late_basin.json"))
 	app.replace(g)
 	key(KEY_ENTER)

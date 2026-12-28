@@ -18,7 +18,7 @@ func run():
 	if not erase or not confirm:
 		return
 	var original = app.profile
-	original.grant("range")
+	original.grant("academy")
 	original.encounter("crawler", 54)
 	original.prefs.music = 34
 	original.pin(Battle.new(113, "campaign"))
@@ -36,7 +36,7 @@ func run():
 	name_field.text = "北辰"
 	tap(enter)
 	await frames(2)
-	m.profile.grant("range")
+	m.profile.grant("academy")
 	m.profile.pin(Battle.new(327, "campaign"))
 	app.show_levels(false)
 	tap(app.title.get_node("Operations/Load"))
@@ -109,7 +109,7 @@ func run():
 		),
 		"new player clean"
 	)
-	m.profile.grant("range")
+	m.profile.grant("academy")
 	app.replace(Battle.new(422, "campaign"))
 	key(KEY_ENTER)
 	app.advance_battle(.42)

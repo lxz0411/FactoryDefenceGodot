@@ -3,7 +3,8 @@
 extends "res://ui/control_panel.gd"
 const REFIT := preload("res://scenes/hud/markers/refit.tscn")
 const PLATE := preload("res://scenes/hud/markers/nameplate.tscn")
-const Kind = preload("res://ui/hud/health.gd").Kind
+const Health := preload("res://ui/hud/health.gd")
+const Kind = Health.Kind
 const GAUGE := preload("res://scenes/hud/markers/health.tscn")
 const SIGNAL_SCENE := preload("res://scenes/hud/markers/status.tscn")
 const HEIGHTS := {
@@ -58,14 +59,16 @@ func _retire(parent, count: int):
 
 static func altitude(b) -> float:
 	var h: float = (
-		0.48 if b.get("hp", 1) <= 0 else HEIGHTS.get(b.type, 1) + b.get("skills", []).size() * 0.066
+		0.48 if not D.standing(b) else HEIGHTS.get(b.type, 1) + b.get("skills", []).size() * 0.066
 	)
-	return h + (0.47 if b.get("wall", {}).get("hp", 0) > 0 else 0.0)
+	return h + (0.47 if D.standing(b.get("wall")) else 0.0)
 
 
 func _signal(b, m):
 	var g = m.game
 	if not g.seen[b.i] or b.type == "wall" or not rig.on_screen(D.xs[b.i], D.zs[b.i], 1):
+		return
+	if g.teaching and g.wave < 3 and b.type == "foundry":
 		return
 	var names := Read.signals_for(g, b)
 	if not names:
@@ -108,10 +111,11 @@ func _signal(b, m):
 func _place_label(point: Vector2, base: float, half: float, priority := false) -> Rect2:
 	var x := clampf(point.x, half + 3, size.x - half - 3)
 	var y: float = base
+	var height := 17.0 if priority else 24.0
 	for j in 7 if priority else 3:
 		var bumped := false
 		for other in occupied:
-			if other.grow(3).intersects(Rect2(x - half, y - 26, half * 2, 26)):
+			if other.grow(3).intersects(Rect2(x - half, y - height - 2, half * 2, height + 2)):
 				# Keep a construction timer near its roof when only the corner
 				# of a larger readout (such as core HP) is in its way.
 				if priority:
@@ -129,7 +133,7 @@ func _place_label(point: Vector2, base: float, half: float, priority := false) -
 			break
 	if y < top or base - y > (135 if priority else 74) or y > size.y:
 		return Rect2()
-	var rect := Rect2(x - half, y - 24, half * 2, 24)
+	var rect := Rect2(x - half, y - height, half * 2, height)
 	occupied.append(rect)
 	return rect
 
@@ -185,14 +189,14 @@ func _pin(i, height: float, title: String, paint: String, warn := false):
 	node.get_node("Lead").size.y = minf(42, base - y + 9)
 
 
-func _bar(p: Vector3, ratio: float, kind: int, paint := Color.WHITE, broken := false):
+func _bar(p: Vector3, ratio: float, kind: int, paint := Color.WHITE, marks := 0):
 	var pt: Vector2 = rig.project(p)
 	pt.y -= 8 if kind == Kind.STRUCTURE else 4
 	if pt.y < 93 or pt.y > size.y or pt.x < 0 or pt.x > size.x:
 		return
 	var node = _pool($Gauges, bar_count, GAUGE)
 	bar_count += 1
-	node.update_health(kind, ratio, pixel, paint, broken)
+	node.update_health(kind, ratio, pixel, paint, marks)
 	node.position = (pt - Vector2(node.size.x * 0.5, node.size.y)).round()
 
 
@@ -226,9 +230,9 @@ func _core(g, m):
 func _ports(g, m, cue):
 	for b in g.plants:
 		if (
-			g.teaching
+			g.guided
 			or not g.seen[b.i]
-			or (b.get("upgrade") and b.hp > 0)
+			or (b.get("upgrade") and D.standing(b))
 			or is_same(cue.get("target"), b.i)
 		):
 			continue
@@ -236,11 +240,11 @@ func _ports(g, m, cue):
 		if not active and rig.zoom < 0.58:
 			continue
 		var mine = b.type == "mine"
-		var title = D.data.ores[g.terrain[b.i]].name + "机" if mine else D.types[b.type].name
+		var title = g.ore_name(b.i) + "机" if mine else D.types[b.type].name
 		var ok = b.linked if mine else (b.route and b.fed)
 		var state = "已接通"
-		if b.hp <= 0:
-			state = "已摧毁"
+		if not D.standing(b):
+			state = "已摧毁" if b.hp <= 0 else ("待启用" if b.hp >= b.maxHp else "待修满")
 		elif b.off:
 			state = "停机"
 		elif not ok:
@@ -250,7 +254,7 @@ func _ports(g, m, cue):
 			b.i,
 			1.27,
 			title + (" · " + state if active else ""),
-			"ff725c" if b.hp <= 0 else ("9cb7c9" if b.off else hue)
+			"ff725c" if not D.standing(b) else ("9cb7c9" if b.off else hue)
 		)
 	if not g.teaching and not is_same(cue.get("target"), D.HOME):
 		_pin(D.HOME, 3.23, "核心基地", "83efff")
@@ -281,10 +285,10 @@ func refresh(m, w, cue, panel := Rect2()):
 			if source.type == "cache":
 				_signal(source, m)
 	var selected = g.buildings.get(m.selected)
-	if selected and selected.hp > 0 and selected.get("upgrade") and g.seen[selected.i]:
+	if selected and D.standing(selected) and selected.get("upgrade") and g.seen[selected.i]:
 		_refit(selected)
 	for b in g.buildings.values():
-		if b.i != m.selected and b.hp > 0 and b.get("upgrade") and g.seen[b.i]:
+		if b.i != m.selected and D.standing(b) and b.get("upgrade") and g.seen[b.i]:
 			_refit(b)
 	if m.underground:
 		_ports(g, m, cue)
@@ -303,7 +307,7 @@ func refresh(m, w, cue, panel := Rect2()):
 					and (m.tool == "mine" or (m.prefs.labels and not m.tool and g.phase != "combat"))
 				):
 					var ore = D.data.ores[src.type]
-					_pin(i, 1.21 if src.type == "iron" else 1.514, ore.name, ore.color)
+					_pin(i, 1.21 if src.type == "iron" else 1.514, g.ore_name(i), ore.color)
 		for b in g.buildings.values():
 			var part = b if b.hp < b.maxHp else b.get("wall")
 			if part and part.hp < part.maxHp and g.seen[b.i] and rig.on_screen(D.xs[b.i], D.zs[b.i]):
@@ -315,15 +319,15 @@ func refresh(m, w, cue, panel := Rect2()):
 			continue
 		var elite := D.elite(e.type)
 		var boss := D.boss(e.type)
-		var broken: bool = e.get("armorBreak", 0) > 0
-		if not g.teaching and e.hp >= e.max and not elite and not boss and not broken:
+		var marks := Health.status_bits(e)
+		if not g.teaching and e.hp >= e.max and not elite and not boss and not marks:
 			if not first_seen.has(e.id):
 				first_seen[e.id] = g.time
 			if g.time - first_seen[e.id] > 1:
 				continue
 		var h: float = (0.79 if boss else 0.536) * D.bugs[e.type].size
 		var kind := Kind.BOSS if boss else (Kind.ELITE if elite else Kind.ORDINARY)
-		_bar(Vector3(e.x, h, e.z), e.hp / float(e.max), kind, Color.WHITE, broken)
+		_bar(Vector3(e.x, h, e.z), e.hp / float(e.max), kind, Color.WHITE, marks)
 	if g.phase != "combat":
 		first_seen.clear()
 	_retire($Names, plate_count)

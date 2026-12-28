@@ -30,7 +30,7 @@ func present(m):
 		var status = entry.get("status")
 		card.get_node("Detail").text = _progress(status) if used else "创建新玩家"
 		card.get_node("Date").text = str(entry.get("updated", ""))
-		for j in 4:
+		for j in D.STAGES.size():
 			var completed: bool = entry.get("cleared") is int and entry.cleared > j
 			card.get_node("Segment" + str(j)).color = Color("60ecca" if completed else "375367")
 	$Count.text = "%02d / 06" % total

@@ -35,7 +35,7 @@ func run():
 	if DisplayServer.get_name() == "headless":
 		root.content_scale_size = Vector2i(588, 1273)
 		await frames(3)
-	m.profile.grant("range")
+	m.profile.grant("academy")
 	g = Battle.new(712, "campaign", null, true)
 	m.profile.save(g)
 	m.prefs.reduced = true
@@ -48,7 +48,7 @@ func run():
 	check(m.levels, "touch opened levels")
 	if not m.levels:
 		return
-	await hit(app.level_buttons()[2])
+	await hit(app.level_buttons()[1])
 	check(m.modal == "resumeBattle" and not app.deploying, "touch opens resume prompt")
 	if m.modal != "resumeBattle":
 		return
@@ -129,7 +129,7 @@ func run():
 	await hit(toggle)
 	await hit(dash.target_control("stock-matrix"))
 	await hit(inspector.upgrade)
-	check(g.core_level == 2 and g.cap.ammo == 168 and g.matrices == 0, "reactor upgrade")
+	check(g.core_level == 2 and g.cap.ammo == 157 and g.matrices == 0, "reactor upgrade")
 	await frames(3)
 	app.refresh()
 	check_feedback()

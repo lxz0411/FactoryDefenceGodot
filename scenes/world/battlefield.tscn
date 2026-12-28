@@ -5,7 +5,6 @@
 [ext_resource type="PackedScene" path="res://scenes/world/atmosphere.tscn" id="3_atmosphere"]
 [ext_resource type="PackedScene" path="res://scenes/world/reactor.tscn" id="4_reactor"]
 [ext_resource type="PackedScene" path="res://scenes/maps/academy.tscn" id="5_academy"]
-[ext_resource type="PackedScene" path="res://scenes/maps/range.tscn" id="6_range"]
 [ext_resource type="PackedScene" path="res://scenes/maps/campaign.tscn" id="7_campaign"]
 [ext_resource type="PackedScene" path="res://scenes/maps/dunes.tscn" id="8_dunes"]
 [ext_resource type="PackedScene" path="res://scenes/world/terrain.tscn" id="9_terrain"]
@@ -39,9 +38,6 @@ script = ExtResource("2_camera_rig")
 
 [node name="Academy" parent="Maps" instance=ExtResource("5_academy")]
 visible = true
-
-[node name="Range" parent="Maps" instance=ExtResource("6_range")]
-visible = false
 
 [node name="Campaign" parent="Maps" instance=ExtResource("7_campaign")]
 visible = false

@@ -199,9 +199,9 @@ func _key(e: InputEventKey) -> bool:
 			id = "pipeBend"
 		elif id == "sell":
 			id = "pipeRemove"
-	if id == "startWave" and m.game.teaching:
+	if id == "startWave" and m.game.guided:
 		return true
-	if id == "recycle" and (m.watch or m.game.teaching or not m.game.buildings.has(m.selected)):
+	if id == "recycle" and (m.watch or m.game.guided or not m.game.buildings.has(m.selected)):
 		return true
 	if id:
 		app.command("tool/" + id if id in ["sell", "pulse"] else id)
@@ -332,7 +332,7 @@ func _up(index: int, point: Vector2, shift: bool, aborted: bool):
 		elif d.button == MOUSE_BUTTON_RIGHT:
 			orders.cancel()
 		elif d.primary and app.hud.cue.get("advance"):
-			if d.get("guide_text") == app.hud.cue.text:
+			if app.hud.cue.id != "review" and d.get("guide_text") == app.hud.cue.text:
 				app.command("guideAdvance")
 		elif d.primary:
 			orders.select_tile(d.i, shift)

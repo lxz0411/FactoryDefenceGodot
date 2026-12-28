@@ -100,6 +100,8 @@ func sites(w, t):
 		if source.type in D.ORE:
 			var c: String = D.data.ores[source.type].color
 			var ink := c.substr(1).hex_to_int()
+			if source.rich:
+				light.ring(D.pos(i, 0.095), 0.49, 0.029, ink, 0.69 + q * 0.2)
 			light.flat(D.pos(i, 0.041), 3.31, 3.31, ink, 0.68 + q * 0.17, 1)
 			light.glow(D.pos(i, 0.484), 2.14, ink, 0.17 + q * 0.15)
 			for k in 5:
@@ -173,14 +175,14 @@ func sites(w, t):
 func facilities(w, g, t, ui):
 	for f in w.flights:
 		var a: Vector3 = f.p - Vector3.UP * 0.036
-		var b := D.pos(f.dest.i, 0.22 if f.dest.hp <= 0 else (0.48 if f.dest.type == "wall" else 0.67))
+		var b := D.pos(f.dest.i, 0.22 if not D.standing(f.dest) else (0.48 if f.dest.type == "wall" else 0.67))
 		light.line(a, b, 0.042, 0x1cfd91, 0.82)
 		light.line(a, b, 0.013, 0xc6ffef, 1.15)
 		light.glow(b, 0.416, 0x22fe94, 0.74)
 		light.glow(a, 0.23, 0x32ffe6, 0.93)
 	for b in g.buildings.values():
 		var p := D.pos(b.i)
-		if b.hp <= 0:
+		if not D.standing(b):
 			if w.rig.on_screen(p.x, p.z, 1) and g.seen[b.i]:
 				var f := fmod(t * 0.43 + b.i * 0.161, 1)
 				light.glow(D.pos(b.i, 0.3), 0.63, 0xff3511, 0.39)
@@ -337,7 +339,11 @@ func orders(g, w, t, ui):
 		brackets(i, c, 0.147, (0.675 if mining else 0.509) + wave(t * 3) * 0.081)
 		light.ring(D.pos(i, 0.083), (0.622 if mining else 0.429) + wave(t * 3) * 0.069, 0.029, c, 0.926, 40)
 		light.flat(D.pos(i, 0.052), 1.004, 1.004, c, 0.164)
-	if tool == "mine" and not g.teaching:
+	if tool == "wall" and g.lesson == "gaps" and g.count("wall") == 0:
+		var next = D.posts.academy.gapB
+		brackets(next, 0xfbc472, 0.135, 0.435)
+		under.flat(D.pos(next, 0.09), 0.84, 0.84, 0xfbc472, 0.19)
+	if tool == "mine" and not g.guided:
 		for src in w.surface.sources:
 			if src.type in D.ORE:
 				brackets(src.i, 0x6df9cf, 0.184, 0.663)
@@ -362,6 +368,8 @@ func orders(g, w, t, ui):
 	if idx == null:
 		return
 	var b = g.buildings.get(idx)
+	if not tool and b and not D.standing(b):
+		return
 	var type = tool if tool else (b.type if b else null)
 	var r: float = (
 		D.data.weapons.pulse.radius

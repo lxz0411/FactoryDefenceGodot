@@ -22,19 +22,19 @@ func sortie():
 	await frames(3)
 	var board = app.levels.get_node("Board")
 	check(m.levels and not m.profile.allowed("campaign"), "new profile locks campaign")
-	tap(app.level_buttons()[2])
+	tap(app.level_buttons()[1])
 	check(not app.deploying, "locked stage cannot launch")
 	tap(board.get_node("Progress/GM"))
 	await frames(2)
 	check(app.levels.gm, "GM switch")
 	await shot("ops-gm")
-	tap(app.levels.cards[1].get_node("Grant"))
+	tap(app.levels.cards[0].get_node("Grant"))
 	check(
-		m.profile.cleared == 2 and m.profile.allowed("campaign") and not m.profile.allowed("dunes"),
+		m.profile.cleared == 1 and m.profile.allowed("campaign") and not m.profile.allowed("dunes"),
 		"grant course chain"
 	)
 	tap(board.get_node("Progress/GM"))
-	tap(app.level_buttons()[2])
+	tap(app.level_buttons()[1])
 	await frames(3)
 	var d = app.deployment
 	check(d.interactive and d.mode == "campaign", "campaign loadout")
@@ -253,7 +253,7 @@ func save_and_resume():
 	check(m.in_menu and m.profile.resume("campaign").time == wave_time, "save on return")
 	key(KEY_ENTER)
 	await frames(2)
-	tap(app.level_buttons()[2])
+	tap(app.level_buttons()[1])
 	await frames(3)
 	check(not app.deploying and m.modal == "resumeBattle", "resume choice")
 	await shot("ops-resume")

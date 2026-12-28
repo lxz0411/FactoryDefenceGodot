@@ -24,11 +24,11 @@ func select_card(id, active: bool):
 func refresh(m, w):
 	var g = m.game
 	var pipe = m.underground
-	$Orbital.visible = not pipe and not g.teaching
+	$Orbital.visible = not pipe and not g.guided
 	$Lower/Routes.visible = not pipe
-	$Lower/Dismantle.visible = not pipe and not g.teaching
+	$Lower/Dismantle.visible = not pipe and not g.guided
 	$Lower/Bend.visible = pipe
-	$Lower/Erase.visible = pipe and not g.teaching
+	$Lower/Erase.visible = pipe and not g.guided
 	$Lower/Top/Label.text = "还原" if w.rig.top_view else "俯视"
 	select_card("Top", w.rig.top_view)
 	select_card("Routes", m.prefs.paths)
@@ -36,7 +36,7 @@ func refresh(m, w):
 	select_card("Bend", m.vertical)
 	select_card("Erase", m.erasing)
 	$Lower/Bend/Icon.flip_v = m.vertical
-	$Lower.offset_left = 70 if g.teaching else 0
+	$Lower.offset_left = 70 if g.guided else 0
 	var ready_to_fire := Weapons.strike_issue(g).is_empty()
 	var charge := 1.0 - clampf(g.strike_cd / float(D.data.weapons.pulse.cooldown), 0, 1)
 	$Orbital/Back.material = charged_material if ready_to_fire else waiting_material

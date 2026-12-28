@@ -9,7 +9,7 @@ func refresh(g, b):
 	var mounted = b.type == "repair" and b.has("wall")
 	$Mount.visible = mounted
 	$Unmount.visible = mounted
-	var depot = b.type == "depot" and b.hp > 0
+	var depot = b.type == "depot" and D.standing(b)
 	$Designation.visible = depot
 	$Cargo.visible = depot
 	$Warning.visible = depot
@@ -34,6 +34,6 @@ func refresh(g, b):
 	elif b.type == "repair":
 		value($Reach, Read.number(D.reach(b)) + " 格")
 		value($Drone, "%d / 3" % b.get("drones", []).size())
-		value($Healing, "%d 生命 / 秒" % D.rules.droneHeal)
+		value($Healing, "%d 生命 / 秒" % D.drone_heal(g.core_level))
 		if mounted:
 			value($Mount, "%d / %d" % [b.wall.hp, b.wall.maxHp])

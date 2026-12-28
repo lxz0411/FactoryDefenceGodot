@@ -100,7 +100,7 @@ func units(w, g, t, ui):
 	for e in g.enemies:
 		if e.type == "devourer" and e.get("lock") != null and g.seen[e.lock] and not ui.get("underground"):
 			var center := D.pos(e.lock)
-			var pct = 1 - e.pulseIn / 20.0
+			var pct = 1 - e.pulseIn / float(D.bugs[e.type].pulse.interval)
 			var c := 0xff4622 if e.pulseIn < 3 else 0xff9a24
 			light.ring(D.pos(e.lock, 0.089), 2, 0.047, c, 0.92, 64, true, 0.0 if w.reduced else t * 0.36)
 			light.ring(D.pos(e.lock, 0.095), 0.35 + pct * 1.65, 0.029, c, 0.8, 64)
@@ -134,8 +134,9 @@ func units(w, g, t, ui):
 		if e.type in ["worm", "devourer"]:
 			var f := fmod(t * 1.4 + e.id * 0.41, 1)
 			haze.sprite(p + polar(e.yaw, -s * 0.28, 0.178), s * 1.04, 0.59 * s, 0xffb561, 0.42, 2, f)
-			if e.type == "worm" and e.get("pulseIn", 99) <= 1.6:
-				light.ring(p + Vector3.UP * 0.064, 1.5, 0.052, 0xffae3d, 0.83, 36, true, t * 0.53)
+			var nearby = D.bugs[e.type].get("nearPulse", D.bugs[e.type].pulse)
+			if e.get("nearPulseIn" if e.type == "devourer" else "pulseIn", 99) <= 1.6:
+				light.ring(p + Vector3.UP * 0.064, nearby.radius, 0.052, 0xffae3d, 0.83, 36, true, t * 0.53)
 		if D.boss(e.type):
 			var beat := 0.5 if w.reduced else (sin(t * 3.7) + 1) * 0.5
 			light.ring(p + Vector3.UP * 0.061, 1.62, 0.04, 0xff3622, 0.68, 64)

@@ -11,7 +11,7 @@ func refresh(g):
 		var held = floori(g.stock[key])
 		row.get_node("Fill").scale.x = clampf(g.stock[key] / float(cap), 0, 1) if cap else 0
 		row.get_node("Held").text = "%d / %d" % [held, cap]
-		row.get_node("Transit").text = str(g.transit[key])
+		row.get_node("Transit").text = Read.number(g.transit[key], 1)
 	$Core.text = "矩阵核心 × %d　核心 Lv.%d" % [g.matrices, g.core_level]
 	$Pipes.text = "管理地下管线　%d 段" % g.pipes.size()
 	var stats := Industry.rates(g)
@@ -20,8 +20,8 @@ func refresh(g):
 		var col = $Balance.get_node(id.capitalize())
 		var short = data.usage - data.output > 0.05
 		var reason = (
-			"优先补充" + D.data.stock[D.types[id].input].name
-			if data.input + 0.001 < data.required
+			"增接" + D.data.stock[D.types[id].input].name + "机"
+			if data.output + 0.001 < data.capacity
 			else "建议扩建" + D.types[id].name
 		)
 		var advice = reason if short else ("持续供应充足" if data.usage else "无火力消耗")

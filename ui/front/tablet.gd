@@ -39,11 +39,12 @@ func _inspect_slot(slot):
 func present(stage: String, metal: int, required: Array, reduced: bool, previews: Texture2D):
 	var j := D.STAGES.find(stage)
 	var info = D.data.stages[stage]
-	var is_lesson := j < 2
+	var is_lesson := stage == "academy"
+	var art_index := 0 if is_lesson else j + 1
 	var side = D.GRID if stage == "dunes" else 37
 	$Header/Intro.text = "初始合金　%d" % metal
-	$Intel/Art.texture = load("res://assets/hud/landscape%d.jpg" % j)
-	$Intel/Relief.texture = load("res://assets/hud/relief%d.png" % j)
+	$Intel/Art.texture = load("res://assets/hud/landscape%d.jpg" % art_index)
+	$Intel/Relief.texture = load("res://assets/hud/relief%d.png" % art_index)
 	$Intel/Tag.text = info.no
 	$Intel/Title.text = info.name
 	$Intel/Code.text = info.code

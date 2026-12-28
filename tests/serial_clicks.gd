@@ -79,6 +79,8 @@ func run():
 	var marker = refits.get_child(0)
 	var fill = marker.get_node("Track/Fill")
 	var countdown = marker.get_node("Time")
+	check(marker.size.y == 17 and fill.color.g > fill.color.r, "slim green refit timer")
+	check(marker.get_node("Pointer").position.y == marker.size.y, "pointer attached to new base")
 	check(marker.visible and fill.scale.x == 1.0 and "2.0" in countdown.text, "full countdown at tower")
 	var from_x = fill.get_global_rect().position.x
 	for j in 30:

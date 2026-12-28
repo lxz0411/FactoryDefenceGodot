@@ -4,19 +4,18 @@ import {index,requireKeys} from './csv.js'
 // these bounds without migrating saves, map textures and the path field.
 export const radius={campaign:18,dunes:21}
 export const pass={left:-4,right:4,top:-14,bottom:2}
-export const gate={x:0,z:-13,dir:'北',code:'N',start:1}
+export const gates=[{x:0,z:-13,dir:'北',code:'N',start:1},{x:4,z:-2,dir:'东',code:'E',start:6}]
 
 function loadPosts(rows,rules,units){
   const names={
-    academy:['gun','iron','ammo','titanium','foundry','crystal','beacon','gapA','gapB'],
-    range:['iron','ammo','crystal','power','gun','arc','mortar','rail']
+    academy:['gun','iron','ammo','titanium','foundry','crystal','power','arc','beacon','gapA','gapB']
   }
-  const posts={academy:{ridge:[]},range:{ridge:[]}},used=new Set()
+  const posts={academy:{ridge:[]}},used=new Set()
   for(const r of rows('posts','关卡,位置,X,Z')){
     const mode=r.choice('关卡',Object.keys(posts)),role=r.choice('位置',[...names[mode],'ridge'])
     const x=r.int('X',pass.left,pass.right),z=r.int('Z',pass.top,pass.bottom)
     const key=mode+':'+x+','+z
-    r.check(!used.has(key)&&Math.max(Math.abs(x),Math.abs(z))>1&&(x!==gate.x||z!==gate.z),'教学位置重复或与核心、虫巢重叠 '+key)
+    r.check(!used.has(key)&&Math.max(Math.abs(x),Math.abs(z))>1&&!gates.some(g=>x===g.x&&z===g.z),'教学位置重复或与核心、虫巢重叠 '+key)
     used.add(key)
     if(role==='ridge')posts[mode].ridge.push([x,z])
     else{
@@ -26,6 +25,7 @@ function loadPosts(rows,rules,units){
     }
   }
   for(const [mode,items] of Object.entries(posts))requireKeys('posts',items,[...names[mode],'ridge'])
+  const gate=gates[0]
   const [x,z]=posts.academy.beacon
   if(rules.trainingVision>=Math.hypot(gate.x,gate.z)||Math.hypot(gate.x-x,gate.z-z)>units.beacon.range)
     throw Error('posts.csv · 教学虫巢须先藏在雾中，再由指定视野塔点亮')
@@ -52,5 +52,5 @@ export function loadMaps(rows,{terrain,ores,nests,rules,units}){
     used.add(key)
     sites[mode].push({type,x,z,keep})
   }
-  return {maps,sites,posts:loadPosts(rows,rules,units),radius,pass,gate}
+  return {maps,sites,posts:loadPosts(rows,rules,units),radius,pass,gates}
 }

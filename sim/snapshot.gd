@@ -1,4 +1,4 @@
-## v11 persistence boundary. Only the save uses historical property spelling.
+## v14 persistence boundary. Only the save uses historical property spelling.
 ## Never serialise routing caches, scene objects, pending input or credentials.
 extends RefCounted
 const Validation := preload("res://sim/save_validation.gd")
@@ -40,7 +40,7 @@ const FIELDS := {
 	"sightings": "sightings",
 	"lesson": "lesson"
 }
-const SKIP := ["route", "routes", "incoming", "boost", "linked", "fed", "cycle", "amount", "output"]
+const SKIP := ["route", "routes", "incoming", "linked", "fed", "cycle", "amount", "output"]
 const OLD_LEVELS := [0, 1, 2, 2, 2, 3, 4, 4, 5, 5, 6, 7, 8, 8, 9, 10]
 
 
@@ -56,7 +56,7 @@ static func capture(g, with_checkpoint: bool) -> Dictionary:
 		if g.terrain[i] == "cache":
 			caches.append(i)
 	var state := {
-		"version": 11,
+		"version": 14,
 		"mode": g.mode,
 		"seed": g.seed_value,
 		"classic": g.classic,
@@ -155,13 +155,24 @@ static func restore_site(b, version: int, level: int) -> int:
 		b.level = clampi(b.level, 1, limit)
 		if b.level == limit:
 			b.erase("upgrade")
+	# Preserve installed bins and in-flight contents of older factories. New
+	# construction and subsequent upgrades use the current per-level capacities.
+	if version < 13 and b.get("loaded") and D.recipes.has(b.type):
+		# The old two-ore batch has been paid for, including its second unit.
+		b.prepaid = true
+	if version < 12 and D.recipes.has(b.type):
+		b.legacyStorage = b.level
 	# Older queues could be parked at a skill tier without an active timer.
 	Hull.resume_refits(b)
-	Hull.sync(b, level, version >= 11)
-	if b.hp <= 0:
-		b.wreck = true
+	# Keep existing damage when migrating the old +10 HP industrial curve.
+	# A ruin at zero HP or under repair must never gain a free restoration.
+	var migrate_hull: bool = version < 14 and D.types[b.type].group == 0
+	Hull.sync(b, level, version >= 11 and not migrate_hull)
+	for part in [b, b.get("wall")]:
+		if part and part.hp <= 0:
+			part.wreck = true
 	if b.type == "repair" and b.get("drones"):
-		b.drones = b.drones.slice(0, 3)
+		b.drones = b.drones.slice(0, 3) if D.standing(b) else []
 	return refund
 
 
@@ -196,6 +207,7 @@ static func apply(g, state: Dictionary) -> bool:
 		s.coreLevel = 1
 	if starter(s):
 		g.terrain = Terrain.generate(g.mode, g.seed_value, {"classic": g.classic, "historical": true})
+		g.rich = Terrain.rich_deposits(g.terrain, g.seed_value)
 		g.update_world(true)
 		return true
 	var retrofit := 0
@@ -209,11 +221,27 @@ static func apply(g, state: Dictionary) -> bool:
 	for key in FIELDS:
 		if s.has(key):
 			g.set(FIELDS[key], s[key])
+	if s.version < 13:
+		# Keep the elapsed fraction of old 10/20 s pulses. The second, local
+		# devourer attack starts with its own full interval on first update.
+		for e in g.enemies:
+			if e.has("pulseIn"):
+				var old_period := 20.0 if e.type == "devourer" else 10.0
+				e.pulseIn = clampf(e.pulseIn / old_period, 0., 1.) * D.bugs[e.type].pulse.interval
+			if e.has("stun"):
+				e.stun = minf(e.stun, D.effects.resonance.stun)
+			if e.has("quantum"):
+				e.tunnelCount = 1
 	g.checkpoint = s.get("checkpoint") if s.get("checkpoint") is Dictionary else null
 	if g.teaching:
+		if s.wave > 5 or (s.wave == 5 and s.phase == "prep"):
+			g.open_flank()
+		g.lesson_since = g.time
 		g.guide_read = s.get("guideRead")
 		g.guide_pending = s.get("guidePending")
-		g.cleared = []
+		g.cleared = unique_ids(g.cleared, g.terrain.size(), g.terrain.size()).filter(
+			func(i): return g.terrain[i] in D.data.clearable
+		)
 	else:
 		var opts := {
 			"classic": g.classic,
@@ -225,6 +253,7 @@ static func apply(g, state: Dictionary) -> bool:
 			opts.seen = Terrain.vision(g.buildings, D.R)
 			opts.historical = true
 		g.terrain = Terrain.generate(g.mode, g.seed_value, opts)
+		g.rich = Terrain.rich_deposits(g.terrain, g.seed_value)
 		g.cleared = unique_ids(g.cleared, g.terrain.size(), g.terrain.size()).filter(
 			func(i): return g.terrain[i] in D.data.clearable
 		)
@@ -232,7 +261,7 @@ static func apply(g, state: Dictionary) -> bool:
 		g.terrain[i] = null
 	for i in unique_ids(s.get("known", []), g.terrain.size(), g.terrain.size()):
 		g.known[i] = true
-	if g.mode == "academy" and not g.buildings.has(D.posts.academy.beacon):
+	if g.teaching and g.wave < 2 and not g.buildings.has(D.posts.academy.beacon):
 		g.known.erase(g.nests[0].i)
 		if g.lesson in ["gaps", "detour", "located"]:
 			g.lesson = "scout"
@@ -260,6 +289,7 @@ static func apply(g, state: Dictionary) -> bool:
 			and not Construction.preview(g, smelter, "foundry", g.buildings, INF).get("error")
 		):
 			g.buildings[smelter] = Hull.building(smelter, "foundry")
+			g.buildings[smelter].legacyStorage = 1
 		retrofit += 60
 	g.update_world(true)
 	for gun in g.guns:

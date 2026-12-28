@@ -127,14 +127,14 @@ static func position_on_path(e):
 	e.yaw = atan2(dx, dz)
 
 
-## A separate combat clock. No shot, target choice or ammo is needed for
-## the passive jump. Retriggering refreshes the mark without multiplying it.
+## Bank one charge while the area is empty or all enemies have used their
+## jumps. The charge belongs to the station, the lifetime limit to the enemy.
 static func tunnel(g, b, dt: float):
 	var fx = D.effects.tunnel
-	b.tunnelCD = b.get("tunnelCD", fx.interval) - dt
+	b.tunnelCD = maxf(0., b.get("tunnelCD", fx.interval) - dt)
 	if b.tunnelCD > D.EPS:
 		return
-	b.tunnelCD += fx.interval
+	b.tunnelCD = 0.
 	var paths := []
 	var r := D.reach(b)
 	var x := D.xs[b.i]
@@ -142,11 +142,15 @@ static func tunnel(g, b, dt: float):
 	for e in g.enemies:
 		if e.hp <= 0 or Damage.distance2(x, z, e) > r * r:
 			continue
+		var jumps: int = e.get("tunnelCount", 0)
+		if jumps >= D.tunnel_limit(e.type):
+			continue
 		var seen: bool = g.visible(e)
 		var heading: float = e.yaw
 		var old_x: float = e.x
 		var old_z: float = e.z
 		rewind(g, e, fx.distance)
+		e.tunnelCount = jumps + 1
 		e.quantum = fx.duration
 		g.arc_links.shocked.erase(e.id)
 		# These coordinates are presentation only. Do not pass hidden positions to the renderer.
@@ -159,4 +163,5 @@ static func tunnel(g, b, dt: float):
 			}
 		)
 	if paths:
+		b.tunnelCD = fx.interval
 		g.publish("tunnel", {"i": b.i, "x": x, "z": z, "r": r, "paths": paths})

@@ -1,5 +1,9 @@
 extends "res://ui/control_panel.gd"
+const GAIN_DURATION := 1.12
 @onready var items := $Inventory.get_children()
+var gains := []
+var gain_time := 0.0
+var gain_game := 0
 
 
 func _ready():
@@ -8,6 +12,71 @@ func _ready():
 	for chip in items:
 		if chip.has_node("Meter/Fill"):
 			chip.set_meta("resource_color", chip.get_node("Meter/Fill").color)
+
+
+func _clear_gains():
+	for label in gains:
+		label.hide()
+	gains.clear()
+
+
+func show_gains(m, amounts: Dictionary):
+	_clear_gains()
+	if amounts.is_empty():
+		return
+	# The counter and its delta reflect the same simulation tick. Animation
+	# then runs on the dashboard clock, independently of the economy refresh.
+	refresh(m)
+	gain_time = 0.
+	gain_game = m.game.get_instance_id()
+	for chip in items:
+		var item = chip.get_meta("item")
+		if not amounts.has(item):
+			continue
+		var label: Label = chip.get_node("Gain")
+		label.text = "+%d" % amounts[item]
+		_position_gain(chip, label)
+		label.show()
+		gains.append(label)
+	advance_gains(m.game, 0.)
+
+
+func _position_gain(chip, label: Label):
+	var title: Label = chip.get_node("Title")
+	var rate: Label = chip.get_node("Rate")
+	var left := title.position.x + title.get_theme_font("font").get_string_size(
+		title.text, HORIZONTAL_ALIGNMENT_LEFT, -1, title.get_theme_font_size("font_size")
+	).x
+	var right: float = chip.size.x - 4
+	if rate.visible and rate.text:
+		right -= rate.get_theme_font("font").get_string_size(
+			rate.text, HORIZONTAL_ALIGNMENT_LEFT, -1, rate.get_theme_font_size("font_size")
+		).x
+	font_size(label, 15 if right - left >= 44 else (12 if right - left >= 26 else 11))
+	label.reset_size()
+	# In a compact strip the labels almost touch. Start just above their gap.
+	var compact := right - left < label.size.x + 2
+	var x := (left + right - label.size.x) * .5
+	label.position.x = roundf(clampf(x, 1, maxf(1., chip.size.x - label.size.x - 1)))
+	label.set_meta("rise_from", 0.0 if compact else title.get_rect().get_center().y - label.size.y * .5)
+	label.set_meta("width", chip.size.x)
+
+
+func advance_gains(g, dt: float):
+	if gains.is_empty():
+		return
+	gain_time += dt
+	if gain_time >= GAIN_DURATION or gain_game != g.get_instance_id():
+		_clear_gains()
+		return
+	var t := gain_time / GAIN_DURATION
+	for label in gains:
+		var chip = label.get_parent()
+		if chip.size.x != label.get_meta("width"):
+			_position_gain(chip, label)
+		var start: float = label.get_meta("rise_from")
+		label.position.y = lerpf(start, -label.size.y * .7, t)
+		label.modulate.a = 1.0 - t * t
 
 
 func _layout():
@@ -24,7 +93,7 @@ func _layout():
 		inventory.offset_right -= 52
 	inventory.offset_top = 65 if mobile else 0
 	inventory.offset_bottom = 130 if mobile else 73
-	var condensed: bool = inventory.size.x < 860
+	var condensed: bool = inventory.size.x < 1060
 	var stacked: bool = mobile or inventory.size.x < 702
 	$Inventory/Matrix/Title.text = "矩阵" if stacked else "矩阵核心"
 	$Inventory/Matrix.size_flags_stretch_ratio = 1 if stacked else 0.85

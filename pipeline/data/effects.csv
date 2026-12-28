@@ -48,16 +48,18 @@ fork,blast,0.3,冲压传导 · 爆震倍率
 impact,radius,2.3,奇点冲击 · 半径（格）
 impact,damage,1.2,奇点冲击 · 伤害倍率
 resonance,damage,1.1,攻击倍率
-resonance,stun,1,眩晕时间（秒）
+resonance,stun,0.5,眩晕时间（秒）
 aftershock,delay,0.2,余震延迟（秒）
 aftershock,damage,0.5,余震伤害倍率
 magma,shots,4,触发所需主震次数
 magma,duration,4,地表灼烧持续时间（秒）
 magma,damage,0.2,地表每秒法术伤害倍率
 acid,shred,0.2,永久降低双抗比例
-reaper,damage,1.4,攻击倍率
+reaper,damage,1.2,攻击倍率
 reaper,threshold,0.12,普通敌人斩杀生命比例
 tunnel,interval,20,传送周期（秒）
-tunnel,distance,15,回退格数
+tunnel,distance,10,回退格数
+tunnel,limit,1,每名普通敌人的传送上限
+tunnel,eliteLimit,3,每名精英和首领的传送上限
 tunnel,duration,5,易伤持续时间（秒）
 tunnel,damage,1.2,减伤后的承伤倍率

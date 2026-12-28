@@ -85,14 +85,10 @@ func copy_test():
 	var tip = feedback.get_node("Tooltip")
 	check(tip.visible and tip.get_node("Title").text == D.data.skills.frost.name, "named ability tooltip")
 	check_copy(tip.get_node("Desc"), tip, "frost")
+	var notices = feedback.queue.duplicate(true)
 	tap(token)
 	await frames(2)
-	var note = feedback.get_node("Notices/Toast0")
-	var copy = note.get_node("Text")
-	check(
-		D.data.skills.frost.desc in copy.text and copy.get_visible_line_count() >= copy.get_line_count(),
-		"touch description"
-	)
+	check(feedback.queue == notices, "tap never duplicates a tooltip at the top")
 	move(Vector2.ZERO)
 
 
@@ -147,22 +143,34 @@ func run():
 	check(labels.bar_count == 4, "four enemies on screen")
 	if labels.bar_count < 4:
 		return
-	var cracked = bars.get_child(0).get_node("Cracked")
+	var cracked = bars.get_child(0).get_node("Debuffs/Armor")
 	check(cracked.is_visible_in_tree() and cracked.texture != null, "visible silver shield")
 	check(
-		cracked.get_global_rect().end.y < cracked.get_parent().get_global_rect().position.y, "badge above bar"
+		cracked.get_global_rect().end.y < bars.get_child(0).get_global_rect().position.y, "badge above bar"
 	)
-	check(bars.get_child(1).get_node("Cracked").visible, "second armored enemy")
-	check(not bars.get_child(2).get_node("Cracked").visible, "unarmored enemy")
+	check(bars.get_child(1).get_node("Debuffs/Armor").is_visible_in_tree(), "second armored enemy")
+	check(not bars.get_child(2).get_node("Debuffs/Armor").is_visible_in_tree(), "unarmored enemy")
 	await shot("rail-relay")
 	await paint(g, 40)
 	await shot("arc-link")
 	brute.armorBreak = 25
 	labels.refresh(m, w, {})
 	check(cracked.is_visible_in_tree(), "broken icon stays at zero armor")
+	var row = bars.get_child(0).get_node("Debuffs")
+	var blue = row.get_node("Resistance")
+	check(not blue.is_visible_in_tree() and cracked.size.x <= 17, "compact single armor break")
+	brute.acid = true
+	await paint(g, 3)
+	check(row.get_child_count() == 2 and blue.is_visible_in_tree() and cracked.is_visible_in_tree(),
+		"acid plus 25 rail hits share one silver and one blue shield")
+	check(blue.self_modulate.b > blue.self_modulate.r and not blue.get_rect().intersects(cracked.get_rect()),
+		"silver and blue marks separated")
+	check(absf(row.get_global_rect().get_center().x - bars.get_child(0).get_global_rect().get_center().x) < 1,
+		"debuff row centered")
+	await shot("dual-debuff")
 	g.enemies = g.enemies.slice(2)
 	labels.refresh(m, w, {})
-	check(not cracked.visible and bars.get_child(0).visible, "no stale shield on reused bar")
+	check(not cracked.is_visible_in_tree() and bars.get_child(0).visible, "no stale shield on reused bar")
 	g.enemies.clear()
 	var boss = contact(g, "boss", -3, 0)
 	boss.armorBreak = 25
@@ -171,5 +179,5 @@ func run():
 	check(cracked.is_visible_in_tree() and not physical.get_child(0).visible, "boss armor cleared")
 	boss.erase("armorBreak")
 	await paint(g, 2)
-	check(not cracked.visible and physical.get_child(2).visible, "full armor restored on reuse")
+	check(not cracked.is_visible_in_tree() and physical.get_child(2).visible, "full armor restored on reuse")
 	await copy_test()

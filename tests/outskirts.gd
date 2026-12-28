@@ -40,7 +40,7 @@ func check_footprint(stage: String):
 
 func run():
 	app.set_process(false)
-	for stage in ["academy", "range", "campaign", "dunes"]:
+	for stage in ["academy", "campaign", "dunes"]:
 		var g = Battle.new(712, stage)
 		app.replace(g)
 		app.hud.hide()

@@ -9,6 +9,7 @@ const SOURCE := "res://tests/browser_saves.json.gz"
 var versions := {}
 var probes := {}
 var earned := 0
+var migrated := 0
 var failed := 0
 var index := 0
 
@@ -72,11 +73,25 @@ func replay(record: Dictionary) -> String:
 	# Browser kits omitted the wall. Normalize just the two locked positions,
 	# keeping the original optional equipment and order.
 	var expected: Dictionary = record.state.duplicate(true)
+	expected.version = 14
+	for e in expected.get("enemies", []):
+		if e.has("pulseIn"):
+			e.pulseIn *= 0.75 if e.type == "devourer" else 0.8
 	var original: Array = expected.loadout.tactics
 	expected.loadout.tactics = ["wall", "beacon"] + original.filter(func(key): return key != "beacon")
 	# Old browser saves used forty per level. Keep historical hit counts and
 	# independently account for a newly earned level under the thirty rule.
 	for b in expected.buildings:
+		if D.types[b.type].group == 0:
+			# Keep damage relative to the saved hull, including synthetic
+			# snapshots whose level was edited without rebuilding their max HP.
+			var source = record.source.buildings.filter(func(site): return site.i == b.i)
+			var old_max = source[0].get("maxHp", b.maxHp) if source and v >= 11 else b.maxHp
+			b.maxHp = 100 * b.level
+			if b.hp > 0:
+				b.hp = b.maxHp - maxi(0, old_max - b.hp)
+		if b.get("loaded") and b.type in D.recipes:
+			b.prepaid = true
 		if not b.has("xp"):
 			continue
 		while b.level < 10 and b.xp >= 30 * b.level:
@@ -88,6 +103,15 @@ func replay(record: Dictionary) -> String:
 			if b.hp > 0:
 				b.hp += 100
 			earned += 1
+	if expected.mode in ["academy", "range"]:
+		migrated += 1
+		if g.mode != "academy" or (expected.lesson == "complete") != (g.lesson == "complete"):
+			return "merged training progress"
+		if not Battle.restore(g.save()) or not g.routes() or not g.routes()[0]:
+			return "migrated lesson cannot resume"
+		if expected.mode == "range" and g.wave < 3:
+			return "second course restarted"
+		return ""
 	var error := compare(g.save(), expected, "slot")
 	if not error:
 		error = compare(g.terrain, record.terrain, "terrain")
@@ -115,7 +139,7 @@ func _init():
 			if failed < 6:
 				push_error("%s #%d v%d %s" % [record.file, index, record.source.version, error])
 			failed += 1
-	if probes.size() != 2 or versions.size() < 7 or index != 589 or earned != 78:
+	if probes.size() != 2 or versions.size() < 7 or index != 589 or migrated != 148 or earned != 78:
 		push_error("Unexpected source fixture coverage")
 		failed += 1
 	print(
@@ -123,6 +147,8 @@ func _init():
 		" ",
 		index,
 		" web save cases, ",
+		migrated,
+		" migrated training records, ",
 		probes.size(),
 		" target probes, ",
 		failed,

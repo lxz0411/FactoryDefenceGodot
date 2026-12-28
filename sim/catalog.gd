@@ -12,7 +12,7 @@ const TOTAL := 1369
 const MAX_TILES := 1849
 const HOME := 684
 const CORE := [646, 647, 648, 683, 684, 685, 720, 721, 722]
-const STAGES := ["academy", "range", "campaign", "dunes"]
+const STAGES := ["academy", "campaign", "dunes"]
 const INGOTS := ["metal", "ammo", "power"]
 const ORE := ["iron", "crystal", "titanium"]
 
@@ -82,17 +82,13 @@ static func _static_init():
 			towers.append(key)
 		elif types[key].group == 2:
 			tactics.append(key)
-	var gate = data.gate.duplicate()
-	gate.i = cell(gate.x, gate.z)
-	for key in ["academy", "range"]:
-		posts[key] = {}
-		for title in data.posts[key]:
-			if title != "ridge":
-				var p = data.posts[key][title]
-				posts[key][title] = cell(p[0], p[1])
-		nests[key] = [gate.duplicate()]
-	for key in ["campaign", "dunes"]:
-		nests[key] = data.nests[key].duplicate(true)
+	posts.academy = {}
+	for title in data.posts.academy:
+		if title != "ridge":
+			var p = data.posts.academy[title]
+			posts.academy[title] = cell(p[0], p[1])
+	for key in STAGES:
+		nests[key] = (data.gates if key == "academy" else data.nests[key]).duplicate(true)
 		for n in nests[key]:
 			n.i = cell(n.x, n.z)
 
@@ -167,8 +163,20 @@ static func expand(amount, level: int) -> int:
 	return js_round(amount * (100 + (level - 1) * rules.coreCapacity) / 100.0)
 
 
-static func production(level: int) -> float:
-	return 1.0 if level == 1 else (rules.factoryOutput + rules.factoryStep * (level - 2)) / 100.0
+static func drone_heal(core_level: int) -> int:
+	return rules.droneHeal + (core_level - 1) * rules.droneGrowth
+
+
+static func tunnel_limit(type: String) -> int:
+	return effects.tunnel.eliteLimit if elite(type) or boss(type) else effects.tunnel.limit
+
+
+## After the last CSV row keep its slope, including cores above level 5.
+static func production(level: int, mining := false) -> float:
+	var values: Array = data.curves.mine if mining else data.curves.plant
+	if level <= values.size():
+		return values[level - 1] / 100.0
+	return (values[-1] + (values[-1] - values[-2]) * (level - values.size())) / 100.0
 
 
 static func max_level(b, core_level: int) -> int:
@@ -232,14 +240,14 @@ static func interval(b) -> float:
 	return effects.charger.interval if has(b, "charger") else 1.0
 
 
-## Energy follows completed levels, including unclaimed specializations.
+## Shot cost follows completed levels, including unclaimed specializations.
 ## A preview supplies its target level without changing the real tower.
 static func shot_cost(b, at_level := 0) -> int:
 	var t = types[b.type]
-	if t.resource != "power":
-		return t.consume
 	var level: int = at_level if at_level > 0 else b.level
 	var tiers: int = data.tiers.bsearch(level, false)
+	if t.resource == "ammo":
+		return data.ammoCost[b.type][tiers]
 	return t.consume + tiers * rules.powerPerTier
 
 
@@ -295,6 +303,17 @@ static func acid_factor(e) -> float:
 
 static func resistance(e, kind: String) -> float:
 	return armor(e) if kind == "physical" else bugs[e.type][kind] * acid_factor(e)
+
+
+## A damaged structure works until destroyed. Once destroyed it stays a
+## wreck throughout repairs, including any wait for a safe path closure.
+static func standing(b) -> bool:
+	return b != null and b.get("hp", 1) > 0 and not b.get("wreck", false)
+
+
+## A workshop and its supporting wall occupy one tile independently.
+static func blocks_tile(b) -> bool:
+	return standing(b) or standing(b.get("wall"))
 
 
 static func max_hp(level, type, core_level) -> int:

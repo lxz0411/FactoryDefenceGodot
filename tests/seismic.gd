@@ -14,6 +14,9 @@ func _init():
 		corrosion()
 		execution()
 		quantum()
+		charges()
+		tremors()
+		repair_rates()
 		tunnel_visibility()
 		loadouts()
 		bad_saves()
@@ -31,11 +34,11 @@ func basics():
 	g.stock.ammo = 10
 	Weapons.engage(g, D.TICK)
 	expect(b.done == 1 and g.stock.ammo == 5, "one payment for entire pulse")
-	expect(g.damage_of(b) == 40 and D.reach(b) == 3.25 and D.types.quake.cost == 85, "base stats")
+	expect(g.damage_of(b) == 30 and D.reach(b) == 3.25 and D.types.quake.cost == 85, "base stats")
 	close(b.cd, 4, "four seconds between waves")
-	close(a.hp, 49960, "east edge")
-	close(c.hp, 49960, "west edge")
-	close(d.hp, 49996, "armored target")
+	close(a.hp, 49970, "east edge")
+	close(c.hp, 49970, "west edge")
+	close(d.hp, 49997, "armored target")
 	close(outside.hp, 50000, "outside unaffected")
 	for k in 119:
 		Hull.step(g, D.TICK)
@@ -69,14 +72,14 @@ func stunning():
 	var e = target(g, "worm", -3, 0, 1.)
 	e.speed = 1.
 	e.pulseIn = .05
-	var expected := D.js_round(40 * (1 + .16 * 4 + .008 * 16) * 1.1)
+	var expected := D.js_round(30 * (1 + .16 * 4 + .008 * 16) * 1.1)
 	shoot(g, b, e)
 	close(g.damage_of(b), expected, "3A base bonus")
 	close(e.max - e.hp, expected, "3A physical")
-	close(e.get("stun", 0), 1, "stun on strike")
-	for j in 30:
+	close(e.get("stun", 0), .5, "stun on strike")
+	for j in 15:
 		g.move(D.TICK)
-	close(e.progress, 0, "full second of stun")
+	close(e.progress, 0, "half second of stun")
 	close(e.pulseIn, .05, "no sand attack while stunned")
 	g.move(D.TICK)
 	close(e.progress, D.bugs.worm.speed * D.TICK, "movement resumes")
@@ -104,13 +107,15 @@ func wavelet():
 	Weapons.engage(g, D.TICK)
 	close(c.max - c.hp, damage * .5, "new arrival hit at 0.2 seconds")
 	close(a.max - a.hp, damage, "escaped original target")
-	expect(g.stock.ammo == 31 and g.guns[0].done == 1, "no secondary ammo or shot")
+	expect(g.stock.ammo == 28 and g.guns[0].done == 1, "no secondary ammo or shot")
 	Weapons.engage(g, D.TICK)
 	close(c.max - c.hp, damage * .5, "single echo")
 
 
 func ground_fire():
 	var g = arena()
+	place(g, "ammo", 0, -3)
+	g.stock.ammo = 48
 	var b = place(g, "quake", -2, 0, 6, ["aftershock", "magma"])
 	var e = target(g, "crawler", -4, 0)
 	var damage = g.damage_of(b)
@@ -147,7 +152,7 @@ func ground_fire():
 	for k in 68:
 		Weapons.engage(g, D.TICK)
 	close(h - e.hp, damage * 1.3, "burn stops after four seconds")
-	expect(g.stock.ammo == 16 and g.guns[0].done == 4, "exactly four primary attacks")
+	expect(g.stock.ammo == 0 and g.guns[0].done == 4, "exactly four primary attacks")
 
 
 func corrosion():
@@ -175,7 +180,7 @@ func execution():
 	var g = arena()
 	var b = place(g, "quake", -2, 0, 10, ["resonance", "magma", "reaper"])
 	var damage = g.damage_of(b)
-	close(damage, D.js_round(40 * (1 + .16 * 14 + .008 * 14 * 14) * 1.1 * 1.4), "3A and 10A damage")
+	close(damage, D.js_round(30 * (1 + .16 * 14 + .008 * 14 * 14) * 1.1 * 1.2), "3A and 10A damage")
 	var c = target(g, "crawler", -3, 0)
 	var safe = target(g, "crawler", -3, 0)
 	var queen = target(g, "queen", -4, 0)
@@ -222,9 +227,10 @@ func quantum():
 	near.trail = [D.cell(-4, 0)]
 	var outside = target(g, "crawler", 3, 0)
 	Weapons.engage(g, D.TICK)
-	expect(e.from == path[1] and e.to == path[2] and e.trail == [path[0]], "fifteen tiles around bend")
+	expect(e.from == path[6] and e.to == path[7] and e.trail == path.slice(0, 6), "ten tiles around bend")
 	close(e.progress, .625, "preserve fractional step")
-	close(e.x, -4.375, "return to exact original segment")
+	close(e.x, lerpf(D.xs[path[6]], D.xs[path[7]], .625), "return to exact original segment")
+	close(e.z, lerpf(D.zs[path[6]], D.zs[path[7]], .625), "return along original route")
 	expect(near.from == D.cell(-4, 0) and near.progress == 0 and near.trail.is_empty(), "clamp to spawn")
 	expect(not outside.has("quantum"), "outside unaffected")
 	close(e.get("quantum", 0.), 5.0, "vulnerability duration")
@@ -249,6 +255,109 @@ func quantum():
 	before = e.hp
 	Weapons.hit(g, e, 100, null)
 	close(before - e.hp, 50., "normal armor restored")
+
+
+func charges():
+	var g = arena()
+	g.stock.ammo = 0
+	for x in [-2, -3, -4, -5]:
+		place(g, "quake", x, 1, 10, ["aftershock", "acid", "tunnel"])
+	for j in 1250:
+		Weapons.engage(g, D.TICK)
+	expect(g.guns.all(func(b): return b.tunnelCD == 0), "idle charges banked beyond two cycles")
+	g = reload_state(g)
+	var unit = target(g, "crawler", -3, 0)
+	var elite = target(g, "queen", -3, 0)
+	var boss = target(g, "boss", -3, 0)
+	Weapons.engage(g, D.TICK)
+	expect(unit.tunnelCount == 1, "normal limit shared across stations")
+	expect(quarter_ready(g) and elite.tunnelCount == 3 and boss.tunnelCount == 3, "elite and boss cap")
+	g = reload_state(g)
+	Weapons.engage(g, D.TICK)
+	expect(quarter_ready(g) and g.enemies[1].tunnelCount == 3, "spent enemies do not consume a charge")
+	var arrival = target(g, "swift", -3, 0)
+	Weapons.engage(g, D.TICK)
+	expect(arrival.tunnelCount == 1 and g.guns[3].tunnelCD == 20, "arrival releases stored charge")
+	expect(not g.events.any(func(ev): return ev.kind == "tunnel" and ev.paths.size() != 1), "eligible only")
+	var old = g.save()
+	old.version = 12
+	old.enemies[0].erase("tunnelCount")
+	old.enemies[0].stun = .89
+	var converted = Battle.restore(old)
+	expect(converted and converted.enemies[0].stun == .5 and converted.enemies[0].tunnelCount == 1,
+		"older active effects migrate safely")
+	for n in [-1, 1.5, 2, "bad"]:
+		var invalid = g.save()
+		invalid.enemies[0].tunnelCount = n
+		expect(not Battle.restore(invalid), "malformed counter")
+
+
+func quarter_ready(g) -> bool:
+	return g.guns.filter(func(b): return b.tunnelCD == 0).size() == 1
+
+
+func tremors():
+	var g = arena()
+	var close_wall = place(g, "wall", -4, 0)
+	var far_wall = place(g, "wall", -7, 0)
+	var gun = place(g, "gun", 2, 0, 4, ["optic"])
+	var rim = place(g, "wall", 4, 0)
+	var outside = place(g, "wall", 4, 1)
+	var worm = target(g, "worm", -5.5, 0)
+	for j in 239:
+		Hull.sand_attack(g, worm, D.TICK)
+	expect(close_wall.hp == 100, "eight seconds required")
+	Hull.sand_attack(g, worm, D.TICK)
+	expect(close_wall.hp == 40 and far_wall.hp == 40, "worm 60 at both 1.5 edges")
+	close_wall.hp = 100
+	far_wall.hp = 100
+	var boss = target(g, "devourer", -5.49, 0)
+	for j in 240:
+		Hull.sand_attack(g, boss, D.TICK)
+	expect(close_wall.hp == 20 and far_wall.hp == 100, "local devourer 80 and radius")
+	expect(boss.lock == gun.i and gun.hp == 400 and rim.hp == 100, "local attack independent of lock")
+	g = reload_state(g)
+	boss = g.enemies.back()
+	close(boss.pulseIn, 7., "saved target attack")
+	close(boss.nearPulseIn, 8., "saved local attack")
+	var legacy = g.save()
+	legacy.version = 12
+	legacy.enemies[0].pulseIn = 5.
+	legacy.enemies[1].pulseIn = 10.
+	legacy.enemies[1].erase("nearPulseIn")
+	var migrated = Battle.restore(legacy)
+	close(migrated.enemies[0].pulseIn, 4., "old worm phase preserved")
+	close(migrated.enemies[1].pulseIn, 7.5, "old lock phase preserved")
+	Hull.sand_attack(migrated, migrated.enemies[1], 1.)
+	close(migrated.enemies[1].nearPulseIn, 7., "old boss receives second clock")
+	for key in ["pulseIn", "nearPulseIn"]:
+		var invalid = g.save()
+		invalid.enemies[1][key] = 99
+		expect(not Battle.restore(invalid), "reject invalid " + key)
+	for j in 210:
+		Hull.sand_attack(g, boss, D.TICK)
+	expect(g.buildings[gun.i].hp == 300 and g.buildings[rim.i].hp == 0 and g.buildings[outside.i].hp == 100,
+		"15 s locked attack at radius 2")
+	for j in 30:
+		Hull.sand_attack(g, boss, D.TICK)
+	expect(g.buildings[close_wall.i].hp == 0, "second local attack at 16 s")
+	var simple = arena()
+	var wall = place(simple, "wall", -3, 0)
+	Hull.sand_attack(simple, target(simple, "devourer", -3, 0), 8.)
+	expect(wall.hp == 20, "no towers needed for local attack")
+
+
+func repair_rates():
+	for lv in [1, 2, 5]:
+		var g = arena()
+		g.core_level = lv
+		place(g, "repair", -3, 0)
+		for j in [-1, 0, 1]:
+			place(g, "wall", -4, j).hp = 10
+		for j in 60:
+			Hull.step(g, D.TICK)
+		for j in [-1, 0, 1]:
+			expect(g.buildings[D.cell(-4, j)].hp == 10 + 2 * (lv + 4), "independent drone rate")
 
 
 func tunnel_visibility():
@@ -303,6 +412,8 @@ func loadouts():
 func bad_saves():
 	var g = arena()
 	var b = place(g, "quake", -2, 0, 10, ["aftershock", "magma", "tunnel"])
+	place(g, "ammo", 0, -3)
+	g.stock.ammo = 64
 	var e = target(g, "crawler", -3, 0)
 	for j in 4:
 		shoot(g, b, e)

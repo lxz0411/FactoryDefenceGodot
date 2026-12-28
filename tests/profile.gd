@@ -32,7 +32,7 @@ func _init():
 func exercise(dir: String):
 	var repo = Profile.new(dir)
 	check(repo.available and repo.cleared == 0, "first run")
-	check(repo.allowed("academy") and not repo.allowed("range"), "lock order")
+	check(repo.allowed("academy") and not repo.allowed("campaign"), "lock order")
 	repo.prefs.music = 7
 	repo.prefs.grid = false
 	repo.prefs.dockHidden = true
@@ -54,19 +54,20 @@ func exercise(dir: String):
 	check(
 		loaded != null and loaded.count("gun") == 1 and loaded.stock.metal == a.stock.metal, "lesson resume"
 	)
+	a.wave = 6
 	a.lesson = "complete"
 	check(repo.save(a) and repo.cleared == 1, "finish first lesson")
 	check(
 		not repo.overview().can_resume and repo.overview().status.phase == "victory",
 		"completed lessons open levels"
 	)
-	repo.grant("range")
+	check(repo.allowed("campaign"), "completed training unlocks campaign")
 	repo.encounter("crawler", 36)
 	repo.encounter("boss", 100)
 	repo.contacts.crawler.read = true
 	check(repo.save_progress(), "remember read flag")
-	var b = Battle.new(712, "range")
-	b.lesson = "ready"
+	var b = Battle.new(712, "academy")
+	b.build(D.posts.academy.gun, "gun")
 	b.start_wave()
 	for j in 145:
 		b.step()
@@ -85,9 +86,9 @@ func exercise(dir: String):
 	check(repo.save(desert), "second campaign slot")
 	p = Profile.new(dir)
 	check(p.invalid.is_empty(), "all saves readable")
-	check(p.cleared == 2 and p.contacts.size() == 1 and p.contacts.crawler.read, "global progress")
+	check(p.cleared == 1 and p.contacts.size() == 1 and p.contacts.crawler.read, "global progress")
 	check(
-		not p.resume("academy") and p.resume("range").guide_pending == "battle:1", "independent lesson slots"
+		p.resume("academy").guide_pending == "battle:1", "replayed lesson keeps the pending briefing"
 	)
 	var other = p.resume("dunes")
 	check(
@@ -124,7 +125,7 @@ func exercise(dir: String):
 		"quarantine only broken stage"
 	)
 	var save = desert.save()
-	for version in range(3, 12):
+	for version in range(3, 14):
 		var old = Battle.new(105, "campaign").save()
 		old.version = version
 		check(Battle.restore(old) != null, "migration v" + str(version))
@@ -161,4 +162,31 @@ func exercise(dir: String):
 	check(Battle.restore(damaged) != null, "in-flight shell outlives dismantled launcher")
 	check(repo.write("progress", {"cleared": 2, "contacts": 123}), "simulate outdated contacts")
 	p = Profile.new(dir)
-	check(p.cleared == 2 and p.contacts.is_empty(), "independent progression survives damaged contacts")
+	check(p.cleared == 1 and p.contacts.is_empty(), "independent progression survives damaged contacts")
+	legacy_progress(dir, repo)
+
+
+func legacy_progress(dir, repo):
+	var old := {
+		"version": 11, "mode": "range", "wave": 1, "phase": "prep",
+		"lesson": "armor", "buildings": [], "stock": {}
+	}
+	var former = old.merged({"mode": "academy", "wave": 0, "lesson": "opening"}, true)
+	check(repo.write("academy", former) and repo.write("range", old), "both former lessons on disk")
+	var info := {"mode": "range", "wave": 2, "phase": "prep", "updated": "2026-01-02 03:04"}
+	check(repo.write("manual", {"snapshot": old, "info": info}), "old pinned second lesson")
+	for completed in 5:
+		var progress := {"cleared": completed, "last_stage": "range", "bookmark": info}
+		check(repo.write("progress", progress), "old progression")
+		var p = Profile.new(dir)
+		check(p.cleared == [0, 1, 1, 2, 3][completed], "legacy chapter mapping %d" % completed)
+		check(p.latest == "academy" and p.last_battle().lesson == "armor", "latest old training slot")
+		check(p.pinned_battle().wave == 4 and p.bookmark.wave == 5, "manual checkpoint description")
+		check(p.bookmark.mode == "academy" and p.bookmark.updated == info.updated, "pin identity")
+		check(p.save_progress() and p.read("progress").layout == Profile.LAYOUT, "save new layout")
+		check(Profile.new(dir).cleared == p.cleared, "load the new chapter index once")
+	check(repo.save(Battle.new(712, "academy")), "new course replaces old autosave")
+	var current = Profile.new(dir)
+	check(current.last_battle().lesson == "opening", "new lesson takes precedence")
+	check(current.pinned_battle().lesson == "armor", "new autosave leaves old pin intact")
+	check(current.resume("dunes").seed_value == 32, "desert progress retained")

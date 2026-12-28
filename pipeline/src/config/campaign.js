@@ -13,7 +13,7 @@ export function loadCombat(rows,rules){
   if(resistance.length!==4||resistance[0]!==0||resistance.some((n,i)=>i&&n<=resistance[i-1]))
     throw Error('resistance.csv · 需要从 0 开始的四个递增抗性值')
   const ranks={}
-  const enemies=index(rows('enemies','ID,名称,类别,生命,速度,撞击,体型,合金,物抗等级,法抗等级,震击间隔秒,震击半径,震击伤害,说明'),r=>r.id(),(r,key)=>{
+  const enemies=index(rows('enemies','ID,名称,类别,生命,速度,撞击,体型,合金,物抗等级,法抗等级,震击间隔秒,震击半径,震击伤害,近身震击间隔秒,近身震击半径,近身震击伤害,说明'),r=>r.id(),(r,key)=>{
     ranks[key]=r.choice('类别',['普通','精英','首领'])
     r.check(ranks[key]!=='首领'||key==='boss'||key==='devourer','常规出怪池中的单位不能标为首领 '+key)
     const stats={name:r.text('名称'),hp:r.positive('生命'),speed:r.positive('速度'),hit:r.num('撞击'),size:r.positive('体型'),
@@ -21,7 +21,11 @@ export function loadCombat(rows,rules){
     if(r.values.震击间隔秒||r.values.震击半径||r.values.震击伤害){
       stats.pulse={interval:r.positive('震击间隔秒'),radius:r.positive('震击半径'),damage:r.positive('震击伤害')}
     }
-    stats.desc=format(r,'说明',{...rules,...stats.pulse})
+    if(key==='devourer'){
+      stats.nearPulse={interval:r.positive('近身震击间隔秒'),radius:r.positive('近身震击半径'),damage:r.positive('近身震击伤害')}
+    }
+    stats.desc=format(r,'说明',{...rules,...stats.pulse,
+      nearInterval:stats.nearPulse?.interval,nearRadius:stats.nearPulse?.radius,nearDamage:stats.nearPulse?.damage})
     return stats
   })
   requireKeys('enemies',enemies,['crawler','swift','brute','swarm','queen','worm','boss','devourer'])
@@ -37,16 +41,16 @@ export function loadCampaign(rows,rules,{units},{enemies,ranks}){
     checkPool(towers,1,rules.towerSlots)
     checkPool(tactics,2,rules.tacticSlots)
     r.check(required.every(key=>towers.includes(key)||tactics.includes(key)),'必选设备必须出现在推荐编队中')
-    const lesson=mode==='academy'||mode==='range'
+    const lesson=mode==='academy'
     if(lesson){
-      const needed=mode==='academy'?['gun','beacon']:['gun','arc','mortar','rail']
+      const needed=['gun','arc','wall','beacon']
       r.check(needed.every(key=>required.includes(key)),'必选设备无法完成教学，请保留 '+needed.join('、'))
     }
     const boss=lesson?null:r.choice('首领',Object.keys(enemies).filter(k=>ranks[k]==='首领'))
     return {id:mode,no:r.text('编号'),name:r.text('名称'),code:r.text('代号'),subtitle:r.text('副标题'),brief:r.text('简报'),
       metal:mode==='academy'?null:r.int('初始合金'),towers,tactics,required,boss}
   })
-  const order=['academy','range','campaign','dunes']
+  const order=['academy','campaign','dunes']
   requireKeys('stages',stages,order)
   if(order.some((key,i)=>Object.keys(stages)[i]!==key))throw Error('stages.csv · 存档使用关卡顺序，请保持 '+order.join(' → '))
   const waveRows=consecutive('waves',rows('waves','波次,敌数,出怪秒,疾行兽占比,重甲虫占比,裂群虫占比,巢母数,赤砂沙虫数,灰烬生命倍率,赤砂生命倍率'),'波次')
@@ -70,23 +74,24 @@ export function loadCampaign(rows,rules,{units},{enemies,ranks}){
   for(const [mode,list] of Object.entries(nests)){
     if(!list.some(n=>n.start===1))throw Error('nests.csv · '+mode+' 第一波没有出怪点')
   }
-  const exercises={academy:[],range:[]}
-  for(const r of rows('exercises','关卡,波次,生命倍率,组数,组间隔秒,种类,组内起始秒,数量,间隔秒,横移,散布')){
+  const exercises={academy:[]}
+  for(const r of rows('exercises','关卡,波次,生命倍率,组数,组间隔秒,种类,组内起始秒,数量,间隔秒,横移,散布,入口')){
     const lesson=exercises[r.choice('关卡',Object.keys(exercises))]
-    const i=r.int('波次',1,3)-1,groups=r.int('组数',1),gap=r.num('组间隔秒'),hpFactor=r.positive('生命倍率')
+    const i=r.int('波次',1,6)-1,groups=r.int('组数',1),gap=r.num('组间隔秒'),hpFactor=r.positive('生命倍率')
     const wave=lesson[i]??={groups,gap,hpFactor,packs:[]}
     r.check(groups===wave.groups&&gap===wave.gap&&hpFactor===wave.hpFactor,'同一波次的组数、组间隔、生命倍率必须一致')
-    wave.packs.push({type:r.choice('种类',Object.keys(enemies)),at:r.num('组内起始秒'),count:r.int('数量',1),
+    const source=r.choice('入口',['N','E'])
+    r.check(source==='N'||i===5,'东侧入口只在第六波启用')
+    wave.packs.push({source,type:r.choice('种类',Object.keys(enemies)),at:r.num('组内起始秒'),count:r.int('数量',1),
       interval:r.num('间隔秒'),offset:r.num('横移',-1,1),spread:r.num('散布')})
   }
-  for(const [mode,list] of Object.entries(exercises)){
-    if(list.filter(Boolean).length!==3)throw Error('exercises.csv · '+mode+' 需要三波教学敌人')
+  const lesson=exercises.academy
+  if(lesson.filter(Boolean).length!==6)throw Error('exercises.csv · 北境隘口需要连续六波敌人')
+  for(const [i,types] of [['crawler'],['crawler'],['crawler'],['brute'],['brute','swift'],['brute','swift','crawler']].entries()){
+    if(!types.every(type=>lesson[i].packs.some(p=>p.type===type)))
+      throw Error('exercises.csv · 第 '+(i+1)+' 波缺少教学目标')
   }
-  // The second lesson waits for contact with these particular units.
-  for(const [i,type] of ['crawler','brute','swift'].entries()){
-    if(!exercises.range[i].packs.some(p=>p.type===type))
-      throw Error('exercises.csv · 双脊峡谷第 '+(i+1)+' 波需要 '+type+' 用于教学')
-  }
+  if(new Set(lesson[5].packs.map(p=>p.source)).size!==2)throw Error('第六波需要同时启用两个入口')
   const ground=rows('terrain','区域,ID,名称,说明,可爆破')
   for(const r of ground)r.choice('区域',['all','dunes'])
   const select=region=>index(ground.filter(r=>r.values.区域===region),r=>r.id(),r=>({name:r.text('名称'),desc:r.text('说明')}))

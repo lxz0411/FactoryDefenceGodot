@@ -4,7 +4,7 @@
     "prep": 40,
     "alertTime": 10,
     "salvageRate": 1,
-    "trainingReserve": 5,
+    "trainingAmmo": 36,
     "earlyPerMinute": 50,
     "waveReward": 65,
     "waveIncrement": 7,
@@ -29,18 +29,18 @@
     "tacticHP": 100,
     "tacticCap": 1000,
     "factoryHP": 100,
-    "factoryGrowth": 10,
-    "droneHeal": 2,
+    "factoryGrowth": 100,
+    "droneHeal": 5,
+    "droneGrowth": 1,
     "towerSlots": 4,
     "tacticSlots": 4,
     "pipePrice": 1,
     "pipeSpeed": 3.6,
-    "shortLength": 3,
-    "boostPercent": 25,
     "factoryLimit": 2,
     "factorySeconds": 3,
-    "factoryOutput": 172,
-    "factoryStep": 93,
+    "richBonus": 50,
+    "richMinDistance": 10,
+    "richCount": 2,
     "factoryPrice": 85,
     "factoryPriceStep": 45,
     "towerPrice": 0.15,
@@ -122,387 +122,303 @@
       "alert": false
     },
     "loadingMetal": {
-      "title": "合金冶炼中",
+      "title": "合金炉点火",
       "caption": "",
-      "text": "合金炉开工了。每批「{required} 份钛金矿」能炼成 {amount} 合金。攒够 {cost} 合金，就能升级机枪塔。",
+      "text": "每批「{required} 份钛金矿」可以炼出 {amount} 合金。等第一批合金抵达核心，我们就能给机枪塔升级。",
       "alert": false
     },
     "loadingPower": {
       "title": "等待电能入库",
       "caption": "",
-      "text": "蓝晶矿送到发电站后，首批「电能」会沿管线回到核心，给电弧塔供电。",
+      "text": "蓝晶矿送到发电站后，电能也要沿管线送回核心。所有耗电塔共用这份储备。",
       "alert": false
     },
     "refitting": {
       "title": "机枪塔施工中",
       "caption": "",
-      "text": "升级期间机枪塔会「暂停射击」，尽量把施工安排在两波敌人之间。",
+      "text": "升级期间机枪塔会「暂停射击」。尽量在两波敌人之间施工。",
       "alert": false
     },
     "passGun": {
       "title": "守住北隘",
       "caption": "选择{unit}",
-      "text": "指挥官，我是工程副官岚。北侧雾区侦测到虫群，正向核心逼近！请先选择「机枪塔」。",
+      "text": "指挥官，我是工程副官岚。北侧出现了两只噬铁虫！核心还有「{ammo} 发备用弹药」，先架设一座机枪塔。",
       "alert": true
     },
     "passGunPlace": {
       "title": "",
       "caption": "部署{unit}",
-      "text": "点击两排岩石之间的「高亮空地」。机枪塔能从这里覆盖中间的直道。",
-      "alert": false
-    },
-    "passIron": {
-      "title": "开采赤铜矿",
-      "caption": "选择{unit}",
-      "text": "机枪塔上亮起了红色叹号，它还没有弹药。选「采矿机」，我们先开采赤铜矿。",
-      "alert": false
-    },
-    "passIronPlace": {
-      "title": "",
-      "caption": "部署{unit}",
-      "text": "点击「橙色的赤铜矿」，放下采矿机。",
-      "alert": false
-    },
-    "passAmmo": {
-      "title": "建造弹药厂",
-      "caption": "选择{unit}",
-      "text": "光有矿石还不能开火。选择「弹药厂」，把赤铜矿加工成子弹。",
-      "alert": false
-    },
-    "passAmmoPlace": {
-      "title": "",
-      "caption": "部署{unit}",
-      "text": "点击矿机和核心之间的「空地」，建一座弹药厂。",
-      "alert": false
-    },
-    "supply": {
-      "title": "全线供弹",
-      "caption": "核心弹药库",
-      "text": "第一批弹药入库了！核心会把「弹药」自动分配给所有使用实弹的防御塔。现在来检查机枪塔的升级费用。",
-      "alert": false
-    },
-    "estimate": {
-      "title": "检查升级费用",
-      "caption": "选中机枪塔",
-      "text": "点一下刚才建好的「机枪塔」，在设备面板里查看升级费用。",
-      "alert": false
-    },
-    "price": {
-      "title": "",
-      "caption": "升级机枪塔",
-      "text": "点一下底部的「升至 Lv.{next}」，看看我们还缺多少材料。",
-      "alert": false
-    },
-    "shortage": {
-      "title": "合金不足",
-      "caption": "合金不足",
-      "text": "升级要「{cost} 合金」，仓库只剩 {stock}。我调来了一批建材，刚好够建矿机和合金炉。我们自己炼合金。",
-      "alert": false
-    },
-    "passTitanium": {
-      "title": "开采钛金矿",
-      "caption": "选择{unit}",
-      "text": "选择「采矿机」。这次要开采炼制合金的钛金矿。",
-      "alert": false
-    },
-    "passTitaniumPlace": {
-      "title": "",
-      "caption": "部署{unit}",
-      "text": "点击金黄色的「钛金矿」，放下第二台采矿机。",
-      "alert": false
-    },
-    "passFoundry": {
-      "title": "建造合金炉",
-      "caption": "选择{unit}",
-      "text": "有钛金矿了。选「合金炉」，用它把矿石炼成合金。",
-      "alert": false
-    },
-    "passFoundryPlace": {
-      "title": "",
-      "caption": "部署{unit}",
-      "text": "点击钛金矿机旁的「空地」，建一座合金炉。",
-      "alert": false
-    },
-    "forged": {
-      "title": "合金到位",
-      "caption": "合金入库",
-      "text": "有合金了！「建造设施和防御塔、升级设备、修复核心」都要用到它。现在可以给机枪塔升级了。",
-      "alert": false
-    },
-    "upgrade": {
-      "title": "升级机枪塔",
-      "caption": "选中机枪塔",
-      "text": "点选「机枪塔」，用刚炼好的合金加强火力。",
-      "alert": false
-    },
-    "upgradeButton": {
-      "title": "",
-      "caption": "升级机枪塔",
-      "text": "点击「升至 Lv.{next}」。升级会占用施工时间，完工后才能开火。",
+      "text": "点击高亮的空地，部署「机枪塔」。敌人进入射程后，它会自动开火。",
       "alert": false
     },
     "passReady": {
       "title": "迎战第一波",
       "caption": "",
-      "text": "机枪塔已升到 2 级。北面岩壁留下了一条「笔直的通道」，虫群会从这里直冲核心。准备好就迎战！",
+      "text": "机枪塔已就位。地上的「红线」标出了虫群通往核心的路线。准备迎敌！",
       "alert": false
     },
     "passWave1": {
-      "title": "扼守直道",
+      "title": "初次接敌",
       "caption": "",
-      "text": "它们沿着「直道」逼近。敌人一旦进入射程，机枪塔就会自动开火。",
+      "text": "机枪塔每次开火都会消耗弹药。留意屏幕顶部的「弹药」储量。",
       "alert": false
     },
     "passBeacon": {
-      "title": "侦察北侧雾区",
+      "title": "找到北侧虫巢",
       "caption": "选择{unit}",
-      "text": "第一波守住了，指挥官！虫群是从北侧的雾里冲出来的。选「视野塔」，我们去找出虫巢的位置。",
+      "text": "又有一批虫子来了。选「视野塔」，沿着红线找出它们的来路。",
       "alert": false
     },
     "passBeaconPlace": {
       "title": "",
-      "caption": "部署{unit}",
-      "text": "点击北侧雾边的「高亮空地」。视野塔能驱散周围的迷雾，让我们看清虫群从哪里来。",
+      "caption": "点亮雾区",
+      "text": "在视野边缘部署视野塔。探索远处的矿脉时，也可以这样逐步向外推进。",
       "alert": false
     },
     "located": {
-      "title": "锁定虫巢",
+      "title": "封住缺口",
       "caption": "北侧虫巢",
-      "text": "找到虫巢了！看，它正对着两排岩石的缺口。下一波有「{count} 只」敌人。我们可以用「防护墙」堵住这两处缺口，逼它们绕路。",
-      "alert": false
-    },
-    "locatedOne": {
-      "title": "锁定虫巢",
-      "caption": "北侧虫巢",
-      "text": "虫巢就在北面。下一波有「{count} 只」敌人。堵住剩下的缺口，让它们绕路。",
-      "alert": false
-    },
-    "locatedBoth": {
-      "title": "锁定虫巢",
-      "caption": "北侧虫巢",
-      "text": "虫巢就在北面。下一波有「{count} 只」敌人，两道防护墙正好挡住了它们的去路。",
-      "alert": false
+      "text": "北侧又来了「{count} 只噬铁虫」。合金不够再建一座塔，但足够在岩壁旁补一段墙。",
+      "alert": true
     },
     "passWall": {
-      "title": "封住岩隙",
+      "title": "引导虫群绕行",
       "caption": "选择{unit}",
-      "text": "选「防护墙」，先堵靠近虫巢的缺口，再堵靠近核心的缺口。留意红色路线的变化。",
+      "text": "虫群会绕开障碍物。选「防护墙」，把它们引到机枪塔旁边。",
       "alert": false
     },
     "passWallPlace": {
       "title": "",
-      "caption": "封住缺口",
-      "text": "先点「靠近虫巢」的那排岩石正中的缺口，筑起第一段墙。留意红线怎么变。",
+      "caption": "沿岩壁拖出两格",
+      "text": "按住高亮的地块，拖到「金色方框」再松开。拖动时可以预览虫群的新路线。",
       "alert": false
     },
     "passWallTwo": {
-      "title": "封住岩隙",
+      "title": "补齐短墙",
       "caption": "选择{unit}",
-      "text": "选「防护墙」，封住靠近核心的最后一处缺口。",
+      "text": "还差一格。继续选择「防护墙」。",
       "alert": false
     },
     "passWallTwoPlace": {
       "title": "",
-      "caption": "封住缺口",
-      "text": "再封住「靠近核心」的缺口。两排岩石的外侧各有一条通道，虫群可以绕行。",
+      "caption": "再铺一格",
+      "text": "在高亮的位置补上最后一格防护墙，封住岩壁旁的缺口。",
       "alert": false
     },
     "passDetour": {
-      "title": "防线成形",
+      "title": "迎战第二波",
       "caption": "",
-      "text": "两处缺口都堵住了！路线从「{direct} 格」延长到「{detour} 格」。虫群要绕过两排岩石，我们有更充足的时间开火了。",
+      "text": "缺口封住了。看「红线」，虫群现在得绕过机枪塔才能接近核心。",
       "alert": false
     },
     "passWave2": {
-      "title": "迂回拦截",
+      "title": "利用地形",
       "caption": "",
-      "text": "虫群被迫穿过整条岩廊。它们绕路的这段时间，机枪塔可以多打好几轮。",
+      "text": "机枪塔在弯道两侧都能开火。以后遇到防线缺口，也可以用「防护墙」把敌人引到已有的炮塔旁。",
+      "alert": false
+    },
+    "passIron": {
+      "title": "弹药告急",
+      "caption": "选择{unit}",
+      "text": "备用弹药快用完了。选「采矿机」，我们要给防线建一条供弹线。",
+      "alert": true
+    },
+    "passIronPlace": {
+      "title": "",
+      "caption": "开采赤铜矿",
+      "text": "在橙色的「赤铜矿」上部署采矿机。",
+      "alert": false
+    },
+    "passAmmo": {
+      "title": "加工弹药",
+      "caption": "选择{unit}",
+      "text": "采矿机只生产矿石。选「弹药厂」，把赤铜矿加工成子弹。",
+      "alert": false
+    },
+    "passAmmoPlace": {
+      "title": "",
+      "caption": "部署弹药厂",
+      "text": "把弹药厂放在矿机旁边。接通管线后，它就能把赤铜矿加工成弹药。",
+      "alert": false
+    },
+    "supply": {
+      "title": "迎战第三波",
+      "caption": "弹药入库",
+      "text": "弹药送到了！接下来让机枪塔持续开火，观察顶部的「弹药库存」。",
+      "alert": false
+    },
+    "passWave3": {
+      "title": "持续供弹",
+      "caption": "",
+      "text": "工厂在交战时也会生产。若库存一直下降，就要考虑提升产量，或接入另一处矿脉。",
+      "alert": false
+    },
+    "passTitanium": {
+      "title": "接通旧合金炉",
+      "caption": "选择{unit}",
+      "text": "前哨有一座闲置的合金炉。开采「钛金矿」给它供料，炼出的合金可以建造和升级。",
+      "alert": false
+    },
+    "passTitaniumPlace": {
+      "title": "",
+      "caption": "开采钛金矿",
+      "text": "把采矿机放到金色矿脉上。这次试着自己接通「矿机、合金炉、核心」。",
+      "alert": false
+    },
+    "forgePipe": {
+      "title": "冶炼合金",
+      "caption": "接通旧合金炉",
+      "text": "用地下管线把「钛金矿机」接到合金炉，再把合金炉接回核心。",
+      "alert": false
+    },
+    "forged": {
+      "title": "合金入库",
+      "caption": "合金储备",
+      "text": "合金已入库！把机枪塔升到「3 级」，就能选择第一项特化。",
+      "alert": false
+    },
+    "upgrade": {
+      "title": "升级机枪塔",
+      "caption": "选中机枪塔",
+      "text": "点击机枪塔，在右侧查看当前属性和升级费用。",
+      "alert": false
+    },
+    "upgradeButton": {
+      "title": "",
+      "caption": "升至 {next} 级",
+      "text": "点击「升级」升至 {next} 级。悬停时，绿框表示提升，红框表示消耗增加。",
       "alert": false
     },
     "elite": {
-      "title": "高威胁目标",
+      "title": "准备特化",
       "caption": "选中机枪塔",
-      "text": "最后一波发现高威胁目标，精英「巢母」！点选机枪塔，升到 {tier} 级，解锁第一次特化。",
-      "alert": true
+      "text": "继续把机枪塔升到「{tier} 级」，解锁特化。参与击杀也能积攒升级进度。",
+      "alert": false
     },
     "reselect": {
-      "title": "选择首次特化",
+      "title": "选择特化",
       "caption": "选中机枪塔",
-      "text": "精英「巢母」正在逼近。点选机枪塔，给它装上特化。",
-      "alert": true
+      "text": "机枪塔已达到特化等级。选中它，挑选一项能力。",
+      "alert": false
     },
     "specialize": {
       "title": "选择首次特化",
       "caption": "选择一项特化",
-      "text": "两种特化都能迎战巢母。「{burst}」增加每轮弹数，「{pierce}」缩短射击间隔。选一项装上吧。",
+      "text": "「{burst}」每轮多打两发，「{pierce}」加快射击。两者都会让弹药消耗得更快。",
       "alert": false
     },
-    "passLast": {
-      "title": "迎战巢母",
+    "counter": {
+      "title": "迎战第四波",
       "caption": "",
-      "text": "特化已就绪！北部虫巢传来一阵强烈的震动。指挥官，准备迎战最后一波！",
+      "text": "下一波是「重甲虫」。它的护甲很厚，能大幅减免机枪塔造成的物理伤害。",
       "alert": true
     },
-    "passWave3": {
-      "title": "迎战巢母",
-      "caption": "",
-      "text": "「巢母」现身了！它的甲壳能抵挡部分子弹。看看新装上的特化能发挥多大作用。",
+    "passWave4": {
+      "title": "查看敌人情报",
+      "caption": "查看重甲虫",
+      "text": "重甲虫出现了！点击高亮的敌人头像，查看它的「护甲」和「法抗」等级。",
       "alert": true
+    },
+    "armor": {
+      "title": "选择伤害类型",
+      "caption": "",
+      "text": "重甲虫的护甲能减免 {reduction}% 的「物理伤害」。它没有法抗，我们可以用电弧塔造成「法术伤害」。",
+      "alert": false
+    },
+    "passCrystal": {
+      "title": "为电弧塔供电",
+      "caption": "选择{unit}",
+      "text": "电弧塔开火需要电能。先选「采矿机」，开采发电用的蓝晶矿。",
+      "alert": false
+    },
+    "passCrystalPlace": {
+      "title": "",
+      "caption": "开采蓝晶矿",
+      "text": "蓝色的就是蓝晶矿。把采矿机架到矿脉上。",
+      "alert": false
+    },
+    "passPower": {
+      "title": "建设发电站",
+      "caption": "选择{unit}",
+      "text": "蓝晶矿需要送到「发电站」。把它布置在矿机旁边。",
+      "alert": false
+    },
+    "passPowerPlace": {
+      "title": "",
+      "caption": "部署发电站",
+      "text": "在亮起的格子部署发电站，再把整条供电线接通。",
+      "alert": false
+    },
+    "powerPipe": {
+      "title": "接通供电线",
+      "caption": "输送电能",
+      "text": "这次由你来接线。把「蓝晶矿机」接到发电站，再把发电站接回核心。",
+      "alert": false
+    },
+    "passArc": {
+      "title": "部署电弧塔",
+      "caption": "选择{unit}",
+      "text": "电能已入库。选择「电弧塔」，准备拦截重甲虫。",
+      "alert": false
+    },
+    "passArcPlace": {
+      "title": "",
+      "caption": "部署电弧塔",
+      "text": "在弯道前部署「电弧塔」，和机枪塔一起守住这个路口。",
+      "alert": false
+    },
+    "types": {
+      "title": "迎战第五波",
+      "caption": "",
+      "text": "重甲虫后面跟着一群「疾行兽」。它们的法抗很高，能减免法术伤害，但没有护甲。",
+      "alert": false
+    },
+    "passWave5": {
+      "title": "交叉火力",
+      "caption": "",
+      "text": "用「电弧塔」的法术伤害对付重甲虫，用「机枪塔」的物理伤害拦截疾行兽。",
+      "alert": false
+    },
+    "front": {
+      "title": "东侧出现缺口",
+      "caption": "",
+      "text": "指挥官，东侧出现了新虫巢！两路敌人同时进攻。这次由你自由布防，准备好后点「立刻出怪」。",
+      "alert": true
+    },
+    "field": {
+      "title": "自由布防",
+      "caption": "",
+      "text": "留意东侧虫群的进攻路线。布置完成后，点「立刻出怪」迎击最后一波。",
+      "alert": false
+    },
+    "fieldHint": {
+      "title": "让两路虫群汇合",
+      "caption": "",
+      "text": "东侧的虫群离核心很近。试试用短墙把它们引到北边的弯道，让已有的两座塔一起开火。",
+      "alert": false
+    },
+    "fieldHelp": {
+      "title": "调整东侧路线",
+      "caption": "",
+      "text": "东侧虫巢向左和向下都能直达核心。封住这两个出口，留出北侧的通路，看看红线的变化。",
+      "alert": false
+    },
+    "passWave6": {
+      "title": "两线防御",
+      "caption": "",
+      "text": "两路虫群都来了！防御塔默认优先攻击「到核心剩余路程最短」的敌人。战斗中也能补建防御塔。",
+      "alert": true
+    },
+    "review": {
+      "title": "复盘防线",
+      "caption": "",
+      "text": "核心守住了，还有虫子穿过了防线。可以再试一次，只重置最后一波的部署。也可以完成训练。",
+      "alert": false
     },
     "passComplete": {
       "title": "北隘守住了",
       "caption": "",
-      "text": "巢母已被击退，北隘安全了！指挥官，今天的基础训练到此结束。",
-      "alert": false
-    },
-    "rangeIron": {
-      "title": "开采赤铜矿",
-      "caption": "选择{unit}",
-      "text": "指挥官，欢迎来到双脊峡谷。先选「采矿机」，让我们给防线备好弹药。",
-      "alert": false
-    },
-    "rangeIronPlace": {
-      "title": "",
-      "caption": "部署{unit}",
-      "text": "点击核心左侧的「赤铜矿」，部署采矿机。",
-      "alert": false
-    },
-    "rangeAmmo": {
-      "title": "建造弹药厂",
-      "caption": "选择{unit}",
-      "text": "选择「弹药厂」，把刚采出的赤铜矿制成弹药。",
-      "alert": false
-    },
-    "rangeAmmoPlace": {
-      "title": "",
-      "caption": "部署{unit}",
-      "text": "把弹药厂放在矿机和核心之间的「高亮空地」。",
-      "alert": false
-    },
-    "rangeGun": {
-      "title": "部署机枪塔",
-      "caption": "选择{unit}",
-      "text": "弹药已入库！选「机枪塔」，它的实弹能对虫群造成物理伤害。",
-      "alert": false
-    },
-    "rangeGunPlace": {
-      "title": "",
-      "caption": "部署{unit}",
-      "text": "在峡谷右侧的「高亮空地」部署机枪塔，守住直道。",
-      "alert": false
-    },
-    "rangeReady": {
-      "title": "迎战先锋",
-      "caption": "",
-      "text": "第一队是没有抗性的「噬铁虫」。观察机枪塔的短点射，看看它们能跑多远。",
-      "alert": false
-    },
-    "rangeWave1": {
-      "title": "迎击先锋",
-      "caption": "查看敌人情报",
-      "text": "点右侧带「红色叹号」的噬铁虫头像，查看它的特性和抗性。",
-      "alert": false
-    },
-    "armor": {
-      "title": "重甲来袭",
-      "caption": "",
-      "text": "接下来是「重甲虫」！三面银盾代表高物抗，子弹很难打穿它的外壳。我们得用电弧绕过这层甲。",
-      "alert": true
-    },
-    "rangeCrystal": {
-      "title": "开采蓝晶矿",
-      "caption": "选择{unit}",
-      "text": "电弧塔需要电能。选「采矿机」，这次去采集发光的蓝晶矿。",
-      "alert": false
-    },
-    "rangeCrystalPlace": {
-      "title": "",
-      "caption": "部署{unit}",
-      "text": "点击核心右侧的「蓝晶矿」，部署第二台采矿机。",
-      "alert": false
-    },
-    "rangePower": {
-      "title": "建造发电站",
-      "caption": "选择{unit}",
-      "text": "选「发电站」，把蓝晶矿转化成电能。",
-      "alert": false
-    },
-    "rangePowerPlace": {
-      "title": "",
-      "caption": "部署{unit}",
-      "text": "点击蓝晶矿机旁的「高亮空地」，建造发电站。",
-      "alert": false
-    },
-    "rangeArc": {
-      "title": "部署电弧塔",
-      "caption": "选择{unit}",
-      "text": "电能已入库。选「电弧塔」，用法术伤害对付这批重甲虫。",
-      "alert": false
-    },
-    "rangeArcPlace": {
-      "title": "",
-      "caption": "部署{unit}",
-      "text": "把电弧塔放在机枪塔对面，两座塔就能同时攻击峡谷中的目标。",
-      "alert": false
-    },
-    "rangeDetour": {
-      "title": "迎战重甲虫",
-      "caption": "",
-      "text": "电弧塔已接入电网。重甲虫的「法抗为零」，这次让它们尝尝放电的滋味！",
-      "alert": false
-    },
-    "rangeWave2": {
-      "title": "击穿重甲",
-      "caption": "",
-      "text": "厚甲能挡住子弹，电弧却能直击甲壳之下。银盾越多，换用「法术火力」就越有效。",
-      "alert": false
-    },
-    "types": {
-      "title": "识别双抗",
-      "caption": "",
-      "text": "记住这两组搭配。「机枪塔、榴弹炮」消耗弹药，造成物理伤害。「电弧塔、磁轨炮」消耗电能，造成法术伤害。",
-      "alert": false
-    },
-    "rangeMortar": {
-      "title": "部署榴弹炮",
-      "caption": "选择{unit}",
-      "text": "大群敌人来了！「疾行兽」有三面蓝盾，法抗很高。选「榴弹炮」，用物理爆炸成片消灭它们。",
-      "alert": false
-    },
-    "rangeMortarPlace": {
-      "title": "",
-      "caption": "部署{unit}",
-      "text": "点击右侧空地部署「榴弹炮」，让爆炸覆盖密集的虫群。",
-      "alert": false
-    },
-    "rangeRail": {
-      "title": "部署磁轨炮",
-      "caption": "选择{unit}",
-      "text": "队伍里还有重甲虫。选「磁轨炮」，一道法术射束就能贯穿一整列敌人。",
-      "alert": false
-    },
-    "rangeRailPlace": {
-      "title": "",
-      "caption": "部署{unit}",
-      "text": "点击核心前的空地部署「磁轨炮」，让它沿着峡谷纵向开火。",
-      "alert": false
-    },
-    "rangeLast": {
-      "title": "混合虫潮",
-      "caption": "",
-      "text": "银盾挡实弹，蓝盾挡法术。让榴弹覆盖成群的疾行兽，再用磁轨炮贯穿重甲虫。指挥官，准备迎敌！",
-      "alert": true
-    },
-    "rangeWave3": {
-      "title": "交叉火力",
-      "caption": "",
-      "text": "疾行兽有「三面蓝盾」。满血时它能扛住一发磁轨炮，榴弹却能一炮打掉一群！",
-      "alert": false
-    },
-    "rangeComplete": {
-      "title": "峡谷已肃清",
-      "caption": "",
-      "text": "峡谷守住了！两次训练都已完成。指挥官，您可以前往「灰烬盆地」接管防线了。",
+      "text": "两路虫群都被挡住了！下一站是「灰烬盆地」。工厂缺原料时，用视野塔找外围的「富矿」，同一台矿机能多采 {richBonus}%。",
       "alert": false
     }
   },
@@ -772,6 +688,31 @@
       "duration": 1800,
       "text": "核心受到攻击，请增援防线"
     },
+    "ammoLow": {
+      "kind": "warn",
+      "duration": 4100,
+      "text": "核心受损 · 弹药不足，点顶部弹药查看供需"
+    },
+    "powerLow": {
+      "kind": "warn",
+      "duration": 4100,
+      "text": "核心受损 · 电能不足，点顶部电能查看供需"
+    },
+    "highArmor": {
+      "kind": "warn",
+      "duration": 4100,
+      "text": "核心受损 · 敌人护甲较高，试试法术攻击"
+    },
+    "highMagicResist": {
+      "kind": "warn",
+      "duration": 4100,
+      "text": "核心受损 · 敌人法抗较高，试试物理攻击"
+    },
+    "extendRoute": {
+      "kind": "warn",
+      "duration": 4100,
+      "text": "核心受损 · 试试用防护墙把虫群引到炮塔旁"
+    },
     "repair": {
       "kind": "success",
       "duration": 2300,
@@ -959,7 +900,7 @@
     "resonance": {
       "name": "高效震荡",
       "color": "#ffd479",
-      "desc": "攻击力提高 10%，命中的敌人眩晕 1 秒。"
+      "desc": "攻击力提高 10%，命中的敌人眩晕 0.5 秒。"
     },
     "aftershock": {
       "name": "横波余震",
@@ -972,19 +913,19 @@
       "desc": "每攻击 3 次，下次攻击点燃范围内地面 4 秒。区域内敌人每秒受到攻击力 20% 的法术伤害。"
     },
     "acid": {
-      "name": "硫酸钻井",
+      "name": "强酸钻井",
       "color": "#bbf66e",
       "desc": "每次攻击向范围内敌人喷射热酸，永久降低 20% 护甲和 20% 法抗，不可叠加。"
     },
     "reaper": {
       "name": "地狱鬼手",
       "color": "#ff796c",
-      "desc": "攻击力提高 40%。震击后斩杀剩余生命低于上限 12% 的普通敌人。精英和首领免疫斩杀。"
+      "desc": "攻击力提高 20%。震击后斩杀剩余生命低于上限 12% 的普通敌人。精英和首领免疫斩杀。"
     },
     "tunnel": {
       "name": "量子隧穿",
       "color": "#85dcff",
-      "desc": "每 20 秒将范围内所有敌人沿原路向后传送 15 格。传送后 5 秒内，双抗结算后受到的伤害提高 20%。"
+      "desc": "每 20 秒将范围内所有敌人沿原路向后传送 10 格，传送后 5 秒内受到的伤害提高 20%。普通敌人至多被传送 1 次，精英和首领至多 3 次。"
     }
   },
   "effects": {
@@ -1086,7 +1027,7 @@
     },
     "resonance": {
       "damage": 1.1,
-      "stun": 1
+      "stun": 0.5
     },
     "aftershock": {
       "delay": 0.2,
@@ -1101,12 +1042,14 @@
       "shred": 0.2
     },
     "reaper": {
-      "damage": 1.4,
+      "damage": 1.2,
       "threshold": 0.12
     },
     "tunnel": {
       "interval": 20,
-      "distance": 15,
+      "distance": 10,
+      "limit": 1,
+      "eliteLimit": 3,
       "duration": 5,
       "damage": 1.2
     }
@@ -1226,7 +1169,7 @@
       "color": "#ff9651",
       "product": "iron",
       "amount": 2,
-      "cycle": 0.8,
+      "cycle": 1.3,
       "use": "供弹药厂制造弹药"
     },
     "crystal": {
@@ -1234,7 +1177,7 @@
       "color": "#5fddff",
       "product": "crystal",
       "amount": 2,
-      "cycle": 0.8,
+      "cycle": 1.3,
       "use": "为发电站提供原料"
     },
     "titanium": {
@@ -1271,28 +1214,28 @@
     "ammo": {
       "input": "iron",
       "output": "ammo",
-      "required": 2,
-      "amount": 12,
-      "cycle": 2,
-      "buffer": 40,
-      "capacity": 84
+      "required": 1,
+      "amount": 6,
+      "cycle": 1,
+      "buffer": 8,
+      "capacity": 76
     },
     "power": {
       "input": "crystal",
       "output": "power",
-      "required": 2,
-      "amount": 20,
-      "cycle": 2,
-      "buffer": 40,
-      "capacity": 140
+      "required": 1,
+      "amount": 10,
+      "cycle": 1,
+      "buffer": 8,
+      "capacity": 120
     },
     "foundry": {
       "input": "titanium",
       "output": "metal",
-      "required": 2,
-      "amount": 3,
-      "cycle": 2,
-      "buffer": 40,
+      "required": 1,
+      "amount": 1.5,
+      "cycle": 1,
+      "buffer": 8,
       "capacity": 30
     }
   },
@@ -1312,9 +1255,9 @@
       "color": "#ff995c",
       "input": "iron",
       "output": "ammo",
-      "amount": 12,
-      "detail": "2 赤铜矿 → 12 弹药",
-      "desc": "为机枪塔、榴弹炮和地震仪制造弹药。缩短原料管线可加快生产。"
+      "amount": 6,
+      "detail": "1 赤铜矿 → 6 弹药",
+      "desc": "为机枪塔、榴弹炮和地震仪制造弹药。"
     },
     "power": {
       "name": "发电站",
@@ -1323,8 +1266,8 @@
       "color": "#69edec",
       "input": "crystal",
       "output": "power",
-      "amount": 20,
-      "detail": "2 蓝晶矿 → 20 电能",
+      "amount": 10,
+      "detail": "1 蓝晶矿 → 10 电能",
       "desc": "将蓝晶矿转化为电能，为电弧塔、磁轨炮和轨道打击供电。"
     },
     "gun": {
@@ -1391,7 +1334,7 @@
       "range": 3.25,
       "maxLevel": 10,
       "cycle": 4,
-      "damage": 40,
+      "damage": 30,
       "resource": "ammo",
       "consume": 5,
       "detail": "全向震波 · 实弹",
@@ -1421,8 +1364,8 @@
       "color": "#ffcc65",
       "input": "titanium",
       "output": "metal",
-      "amount": 3,
-      "detail": "2 钛金矿 → 3 合金",
+      "amount": 1.5,
+      "detail": "1 钛金矿 → 1.5 合金",
       "desc": "熔炼钛金矿。将合金运回核心，供建造与升级使用。"
     },
     "depot": {
@@ -1449,7 +1392,7 @@
       "color": "#68ffbd",
       "range": 4.5,
       "detail": "半径 4.5 格 · 可修复残骸",
-      "desc": "派出 3 架无人机修复周边设施，每架每秒恢复 2 点生命。可架设在防护墙上。"
+      "desc": "可架在防护墙上。核心每升一级，每架无人机每秒多恢复 1 点生命。"
     }
   },
   "keys": {
@@ -1470,8 +1413,8 @@
   },
   "unitHints": {
     "mine": "点击矿脉部署",
-    "ammo": "接通赤铜矿机 · 3 段内加速",
-    "power": "接通蓝晶矿机 · 3 段内加速",
+    "ammo": "接通赤铜矿机与核心",
+    "power": "接通蓝晶矿机与核心",
     "gun": "对准路线转角 · 按住 Shift 连续建造",
     "mortar": "覆盖虫群聚集处 · 按住 Shift 连续建造",
     "arc": "瞄准重甲目标 · 按住 Shift 连续建造",
@@ -1479,10 +1422,50 @@
     "quake": "部署在弯道内侧 · 震击范围内全部目标",
     "wall": "左键拖动布墙 · 中键平移视野",
     "beacon": "在已照亮的边缘接力探索",
-    "foundry": "接通钛金矿机 · 3 段内加速",
+    "foundry": "接通钛金矿机与核心",
     "depot": "建成后选择一种物资扩容",
     "charge": "选一格岩石、水域或废墟",
     "repair": "可架在防护墙上 · 半径 4.5 格"
+  },
+  "curves": {
+    "mine": [
+      100,
+      155,
+      216,
+      239,
+      263,
+      296,
+      344
+    ],
+    "plant": [
+      100,
+      172,
+      265,
+      360,
+      435,
+      520,
+      605
+    ]
+  },
+  "ammoCost": {
+    "gun": [
+      1,
+      1,
+      2,
+      3
+    ],
+    "mortar": [
+      5,
+      7,
+      10,
+      14
+    ],
+    "quake": [
+      5,
+      8,
+      12,
+      16
+    ]
   },
   "weapons": {
     "pulse": {
@@ -1497,7 +1480,7 @@
   "priorities": {
     "auto": [
       "近核心",
-      "优先攻击距离核心最近的敌人"
+      "优先攻击沿当前路线到核心剩余路程最短的敌人"
     ],
     "strong": [
       "高血量",
@@ -1582,7 +1565,7 @@
       "reward": 35,
       "physical": 100,
       "magic": 25,
-      "desc": "带队进攻的精英，物抗高于法抗，可用电弧减速。让能量塔优先锁定高血量目标。"
+      "desc": "带队进攻的精英，护甲高于法抗。可用电弧塔和磁轨炮集中攻击，索敌策略选择高血量。"
     },
     "worm": {
       "name": "沙虫",
@@ -1594,11 +1577,11 @@
       "physical": 0,
       "magic": 100,
       "pulse": {
-        "interval": 10,
+        "interval": 8,
         "radius": 1.5,
-        "damage": 20
+        "damage": 60
       },
-      "desc": "每隔 10 秒震击周围 1.5 格，范围内的设施损失 20 点生命。用实弹拦截它，避免防线遭到连续冲击。"
+      "desc": "每 8 秒震击自身周围半径 1.5 格内的设施，使其损失 60 点生命。用实弹拦截它，避免防线遭到连续冲击。"
     },
     "devourer": {
       "name": "巨噬沙虫",
@@ -1610,11 +1593,16 @@
       "physical": 100,
       "magic": 100,
       "pulse": {
-        "interval": 20,
+        "interval": 15,
         "radius": 2,
-        "damage": 60
+        "damage": 100
       },
-      "desc": "锁定攻击力最高的防御塔，每隔 20 秒震击目标周围 2 格，造成 60 点伤害。它在场时，所有沙虫移动速度提升 15%。"
+      "nearPulse": {
+        "interval": 8,
+        "radius": 1.5,
+        "damage": 80
+      },
+      "desc": "每 8 秒震击自身周围半径 1.5 格内的设施，使其损失 80 点生命。锁定攻击力最高的防御塔，每 15 秒震击目标周围 2 格，造成 100 点伤害。它在场时，所有沙虫移动速度提升 15%。"
     },
     "boss": {
       "name": "蚀星暴君",
@@ -1634,13 +1622,13 @@
       "no": "教学 01",
       "name": "北境隘口",
       "code": "NORTH PASS",
-      "subtitle": "物资生产 · 迷宫布防",
-      "brief": "守住隘口，建立第一条弹药补给线。",
+      "subtitle": "迷宫布防 · 工业补给 · 双抗",
+      "brief": "带领前哨守住六波虫潮。搭建补给线，利用墙体把两路敌军引入交叉火力。",
       "metal": null,
       "towers": [
         "gun",
-        "mortar",
         "arc",
+        "mortar",
         "rail"
       ],
       "tactics": [
@@ -1651,36 +1639,7 @@
       ],
       "required": [
         "gun",
-        "wall",
-        "beacon"
-      ],
-      "boss": null
-    },
-    "range": {
-      "id": "range",
-      "no": "教学 02",
-      "name": "双脊峡谷",
-      "code": "TWIN RIDGE",
-      "subtitle": "双抗识别 · 交叉火力",
-      "brief": "识别虫群抗性，组织交叉火力。",
-      "metal": 9999,
-      "towers": [
-        "gun",
-        "mortar",
         "arc",
-        "rail"
-      ],
-      "tactics": [
-        "wall",
-        "beacon",
-        "depot",
-        "charge"
-      ],
-      "required": [
-        "gun",
-        "mortar",
-        "arc",
-        "rail",
         "wall",
         "beacon"
       ],
@@ -1976,10 +1935,11 @@
         "hpFactor": 1,
         "packs": [
           {
+            "source": "N",
             "type": "crawler",
             "at": 0,
-            "count": 6,
-            "interval": 1.06,
+            "count": 2,
+            "interval": 1.15,
             "offset": 0,
             "spread": 0
           }
@@ -1991,42 +1951,11 @@
         "hpFactor": 1,
         "packs": [
           {
-            "type": "crawler",
-            "at": 0,
-            "count": 16,
-            "interval": 0.62,
-            "offset": 0,
-            "spread": 0.17
-          }
-        ]
-      },
-      {
-        "groups": 1,
-        "gap": 0,
-        "hpFactor": 0.21,
-        "packs": [
-          {
-            "type": "queen",
-            "at": 0,
-            "count": 1,
-            "interval": 0,
-            "offset": 0,
-            "spread": 0
-          }
-        ]
-      }
-    ],
-    "range": [
-      {
-        "groups": 1,
-        "gap": 0,
-        "hpFactor": 1,
-        "packs": [
-          {
+            "source": "N",
             "type": "crawler",
             "at": 0,
             "count": 5,
-            "interval": 1.5,
+            "interval": 0.45,
             "offset": 0,
             "spread": 0
           }
@@ -2035,46 +1964,100 @@
       {
         "groups": 1,
         "gap": 0,
-        "hpFactor": 0.6,
+        "hpFactor": 1,
         "packs": [
           {
+            "source": "N",
+            "type": "crawler",
+            "at": 0,
+            "count": 10,
+            "interval": 1.62,
+            "offset": 0,
+            "spread": 0.06
+          }
+        ]
+      },
+      {
+        "groups": 1,
+        "gap": 0,
+        "hpFactor": 0.2,
+        "packs": [
+          {
+            "source": "N",
             "type": "brute",
             "at": 0,
-            "count": 3,
-            "interval": 3.75,
+            "count": 2,
+            "interval": 6.3,
             "offset": 0,
             "spread": 0
           }
         ]
       },
       {
-        "groups": 5,
-        "gap": 7,
-        "hpFactor": 0.9,
+        "groups": 1,
+        "gap": 0,
+        "hpFactor": 0.84,
         "packs": [
           {
+            "source": "N",
+            "type": "brute",
+            "at": 0,
+            "count": 2,
+            "interval": 7,
+            "offset": 0,
+            "spread": 0
+          },
+          {
+            "source": "N",
+            "type": "swift",
+            "at": 13,
+            "count": 8,
+            "interval": 0.64,
+            "offset": 0,
+            "spread": 0.08
+          }
+        ]
+      },
+      {
+        "groups": 3,
+        "gap": 12,
+        "hpFactor": 0.68,
+        "packs": [
+          {
+            "source": "N",
             "type": "brute",
             "at": 0,
             "count": 1,
             "interval": 0,
-            "offset": -0.12,
+            "offset": 0,
             "spread": 0
           },
           {
+            "source": "N",
+            "type": "crawler",
+            "at": 1,
+            "count": 4,
+            "interval": 0.7,
+            "offset": 0,
+            "spread": 0.06
+          },
+          {
+            "source": "E",
+            "type": "swift",
+            "at": 4,
+            "count": 4,
+            "interval": 0.72,
+            "offset": 0,
+            "spread": 0.04
+          },
+          {
+            "source": "E",
             "type": "brute",
-            "at": 0.45,
+            "at": 5.5,
             "count": 1,
             "interval": 0,
-            "offset": 0.12,
-            "spread": 0
-          },
-          {
-            "type": "swift",
-            "at": 0.6,
-            "count": 6,
-            "interval": 0.18,
             "offset": 0,
-            "spread": 0.22
+            "spread": 0
           }
         ]
       }
@@ -3398,63 +3381,31 @@
       "ridge": [
         [
           -4,
-          -4
+          -5
         ],
         [
           -3,
-          -7
-        ],
-        [
-          -3,
-          -4
+          -5
         ],
         [
           -2,
-          -7
-        ],
-        [
-          -2,
-          -4
+          -5
         ],
         [
           -1,
-          -7
-        ],
-        [
-          -1,
-          -4
-        ],
-        [
-          1,
-          -7
-        ],
-        [
-          1,
-          -4
+          -5
         ],
         [
           2,
-          -7
-        ],
-        [
-          2,
-          -4
+          -3
         ],
         [
           3,
-          -7
-        ],
-        [
-          3,
-          -4
-        ],
-        [
-          4,
-          -7
+          -3
         ]
       ],
       "gun": [
-        1,
+        2,
         -5
       ],
       "iron": [
@@ -3466,128 +3417,36 @@
         -1
       ],
       "titanium": [
-        -2,
+        -3,
         -3
       ],
       "foundry": [
-        -1,
+        -2,
         -3
       ],
       "crystal": [
+        4,
+        0
+      ],
+      "power": [
         3,
-        -2
+        0
+      ],
+      "arc": [
+        1,
+        -6
       ],
       "beacon": [
-        1,
+        -1,
         -8
       ],
       "gapA": [
         0,
-        -7
+        -5
       ],
       "gapB": [
-        0,
-        -4
-      ]
-    },
-    "range": {
-      "ridge": [
-        [
-          -4,
-          -3
-        ],
-        [
-          -4,
-          -4
-        ],
-        [
-          -4,
-          -6
-        ],
-        [
-          -4,
-          -7
-        ],
-        [
-          -3,
-          -4
-        ],
-        [
-          -3,
-          -5
-        ],
-        [
-          -3,
-          -7
-        ],
-        [
-          -2,
-          -7
-        ],
-        [
-          4,
-          -3
-        ],
-        [
-          4,
-          -4
-        ],
-        [
-          4,
-          -6
-        ],
-        [
-          4,
-          -7
-        ],
-        [
-          3,
-          -4
-        ],
-        [
-          3,
-          -5
-        ],
-        [
-          3,
-          -7
-        ],
-        [
-          2,
-          -7
-        ]
-      ],
-      "iron": [
-        -3,
-        -1
-      ],
-      "ammo": [
-        -2,
-        -1
-      ],
-      "crystal": [
-        3,
-        -1
-      ],
-      "power": [
-        2,
-        -1
-      ],
-      "gun": [
         1,
         -5
-      ],
-      "arc": [
-        -1,
-        -5
-      ],
-      "mortar": [
-        2,
-        -3
-      ],
-      "rail": [
-        -1,
-        -2
       ]
     }
   },
@@ -3601,13 +3460,22 @@
     "top": -14,
     "bottom": 2
   },
-  "gate": {
-    "x": 0,
-    "z": -13,
-    "dir": "北",
-    "code": "N",
-    "start": 1
-  },
+  "gates": [
+    {
+      "x": 0,
+      "z": -13,
+      "dir": "北",
+      "code": "N",
+      "start": 1
+    },
+    {
+      "x": 4,
+      "z": -2,
+      "dir": "东",
+      "code": "E",
+      "start": 6
+    }
+  ],
   "manual": {
     "core": {
       "title": "守住核心",
@@ -3627,7 +3495,7 @@
     },
     "ore": {
       "title": "矿石与管线",
-      "body": "矿石储存在对应工厂，成品送回核心后全图共享。原料管线不超过 3 段，生产提速 25%。矿机和工厂的竖井上下两端都能接管。"
+      "body": "外围富矿每次多产 50% 矿石，沿用相同的矿机和工厂。矿石储存在对应工厂，成品送回核心后全图共享。管线越长，送达越晚。矿机和工厂的竖井上下两端都能接管。"
     },
     "pipeline": {
       "title": "地下管线",
@@ -3643,11 +3511,11 @@
     },
     "headquarters": {
       "title": "核心基地",
-      "body": "消耗合金和矩阵核心升级，每级仓容增加 40%，生产和攻击提高 1%。战术设施每级增加 100 生命，上限 1000。"
+      "body": "消耗合金和矩阵核心升级，每级仓容增加 40%，单次产出和攻击提高 1%。战术设施每级增加 100 生命，上限 1000。"
     },
     "refit": {
       "title": "工厂升级",
-      "body": "矿机和工厂最高可比核心高 2 级。可连续点击升级，每次预付一级合金。施工停产，每级耗时为当前等级乘 3 秒，完工后增加 10 生命。三级起每级再增加初始产量的 93%。"
+      "body": "矿机和工厂最高可比核心高 2 级。可连续点击升级，每次预付一级合金。施工停产，每级耗时为当前等级乘 3 秒，完工后增加 100 生命。升级会提高单次产出，缺料时可接入第二台矿机或开采富矿。"
     },
     "signals": {
       "title": "设备指示灯",
@@ -3655,11 +3523,11 @@
     },
     "upgrade": {
       "title": "升级与特化",
-      "body": "击杀数达到当前等级 × 30 时自动升级。参与攻击的塔各记一次，合金只奖励一次。悬停升级可预览变化，绿框表示收益，红框表示消耗增加。点连续升级或按 U 排队。达到 3、6、10 级时解锁特化，耗电塔每击多耗 2 电能。"
+      "body": "击杀数达到当前等级 × 30 时自动升级。参与攻击的塔各记一次，合金只奖励一次。悬停升级可预览变化，绿框表示收益，红框表示消耗增加。点连续升级或按 U 排队。达到 3、6、10 级时解锁特化，耗电塔每击多耗 2 电能，实弹塔按塔型增加耗弹。"
     },
     "wall": {
       "title": "防护墙与迷宫",
-      "body": "按住左键拖动预览，松开铺墙，Esc 取消。封路或占用的格子会自动跳过。按 X 后拖动可连续拆墙，拆墙按空余仓位返还合金。"
+      "body": "沿岩壁布墙，能把不同方向的虫群引到同一个路口。按住左键拖动预览路线，松开铺墙，Esc 取消。封死通路或已被占用的格子会自动跳过。按 X 后拖动可连续拆墙，按空余仓位返还合金。"
     },
     "scout": {
       "title": "探索与补给",
@@ -3671,7 +3539,7 @@
     },
     "service": {
       "title": "维修站",
-      "body": "可架在防护墙上。3 架无人机在 4.5 格内抢修，每架每秒恢复 2 生命。优先分头维修，多余的无人机支援生命最低的设施。残骸恢复生命后可以重新开火。"
+      "body": "可架在防护墙上。3 架无人机在 4.5 格内抢修，每架每秒恢复 5 点生命，核心每升一级再加 1 点。优先分头维修。敌人能穿过残骸，设施修满生命且通路安全后恢复运作。"
     },
     "restore": {
       "title": "核心抢修",

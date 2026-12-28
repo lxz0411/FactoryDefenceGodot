@@ -38,7 +38,7 @@ func cancel():
 
 
 func enter_deck(port = null):
-	if m.game.teaching and Lesson.goal(m.game).get("tool") != "pipe":
+	if m.game.guided and Lesson.goal(m.game).get("tool") != "pipe":
 		return
 	m.watch = false
 	cancel()
@@ -77,7 +77,7 @@ func edit_pipe(a, b):
 	if a == null or b == null or not g.seen[a] or not g.seen[b]:
 		app.warn("请在已探索区域选择管线端点")
 		return
-	if g.teaching:
+	if g.guided:
 		var goal := Lesson.goal(g)
 		if goal.get("tool") != "pipe":
 			return
@@ -106,7 +106,7 @@ func edit_pipe(a, b):
 	m.pipe_anchor = b if not m.erasing and station.get("fed") and not station.route else null
 	if not m.erasing and unserved and (a in D.CORE or b in D.CORE):
 		hud.notice("rawRoute", {"plant": D.types[D.data.processors[unserved.output]].name})
-	elif not g.teaching or m.erasing:
+	elif not g.guided or m.erasing:
 		if m.pipe_anchor != null:
 			hud.notice("feedRoute")
 		else:
@@ -125,12 +125,12 @@ func set_tool(key):
 	if key == "pipe":
 		app.command("pipeLayer")
 		return
-	if key == "sell" and g.teaching:
+	if key == "sell" and g.guided:
 		return
 	if key in D.types and not g.equipped(key):
 		app.warn("本次作战未携带" + D.types[key].name)
 		return
-	if g.teaching:
+	if g.guided:
 		var goal := Lesson.goal(g)
 		if key != goal.get("tool"):
 			app.warn("请按指引操作　·　" + goal.title)
@@ -156,7 +156,7 @@ func activate_wave():
 	if m.paused:
 		app.warn("请先继续游戏")
 		return
-	if m.game.teaching or not m.game.start_wave():
+	if m.game.guided or not m.game.start_wave():
 		return
 	m.paused = false
 	app.accumulator = 0
@@ -170,9 +170,9 @@ func placed(i, type, keep := false):
 	if error:
 		app.warn(error)
 		return false
-	if (not keep or m.game.teaching) and type != "wall":
+	if (not keep or m.game.guided) and type != "wall":
 		cancel()
-	if not m.game.teaching:
+	if not m.game.guided:
 		if type == "beacon":
 			hud.notice("beacon")
 		if type == "depot":
@@ -210,7 +210,7 @@ func select_tile(i, keep := false):
 	elif not g.seen[i]:
 		cancel()
 		hud.notice("fog")
-	elif g.teaching and not Lesson.can_refit(g, i):
+	elif g.guided and not Lesson.can_select(g, i):
 		if m.selected != null:
 			cancel()
 	elif Build.collect(g, i):
@@ -229,7 +229,7 @@ func select_tile(i, keep := false):
 func pick(point: Vector2):
 	var g = m.game
 	var focus = hud.map_focus
-	if g.teaching and not m.watch and focus and focus.box.has_point(point):
+	if g.guided and not m.watch and focus and focus.box.has_point(point):
 		return focus.target
 	if m.underground:
 		return w.rig.pipe_at(point, g)
@@ -316,10 +316,10 @@ func finish_wall(path):
 	var plan := Build.lay_walls(m.game, path)
 	if not plan.filled and plan.reason:
 		app.warn(plan.reason)
-	elif not m.game.teaching:
+	elif not m.game.guided:
 		if plan.skipped:
 			hud.notice("skipped", {"count": plan.skipped.size(), "reason": plan.reason})
-		elif plan.detour:
+		elif plan.detour and not m.game.teaching:
 			hud.notice("detour", {"steps": plan.detour})
 	app.consume()
 	app.save_game()

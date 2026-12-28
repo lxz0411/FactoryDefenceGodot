@@ -5,6 +5,9 @@ const D := preload("res://sim/catalog.gd")
 const Lesson := preload("res://sim/lesson.gd")
 const Read := preload("res://ui/readout.gd")
 var last_hit := -3000
+var last_battle := 0
+var hints := {}
+var hint_wave := -1
 
 
 func consume(app):
@@ -23,12 +26,12 @@ func consume(app):
 		app.sound.play(e)
 		match e.kind:
 			"sighting":
-				if g.mode == "academy":
+				if g.teaching and e.type != "brute":
 					continue
 				if not m.profile.contacts.has(e.type):
 					m.profile.encounter(e.type, e.max)
 					app.save_game()
-				if g.mode == "range":
+				if g.teaching:
 					m.watch = false
 					app.refresh()
 			"sell":
@@ -47,7 +50,7 @@ func consume(app):
 			"construction":
 				hud.notice("construction", {"seconds": Read.number(e.duration)})
 			"upgrade":
-				if not g.teaching and not e.get("batch"):
+				if not g.guided and not e.get("batch"):
 					var unit = (
 						"核心基地"
 						if e.i == D.HOME
@@ -68,6 +71,7 @@ func consume(app):
 				hud.notice("warning", {"wave": g.plan.wave, "seconds": e.seconds})
 			"start":
 				save_orders = true
+				hud.dashboard.get_node("StatusBar").show_gains(m, e.gains)
 				if e.get("reward"):
 					hud.notice("early", {"amount": Read.number(e.reward)})
 				if g.lesson == "battle":
@@ -89,9 +93,20 @@ func consume(app):
 				app.save_game()
 				app.dialog("result")
 			"hitCore":
+				if last_battle != g.get_instance_id():
+					last_battle = g.get_instance_id()
+					hints.clear()
+					hint_wave = -1
+					last_hit = -3000
 				var now := Time.get_ticks_msec()
 				if now - last_hit > 2300:
-					hud.notice("hitCore")
+					var hint := Read.breach(g, e) if not g.teaching else "hitCore"
+					if hint != "hitCore" and g.wave != hint_wave and not hints.has(hint):
+						hint_wave = g.wave
+						hints[hint] = true
+						hud.notice(hint)
+					else:
+						hud.notice("hitCore")
 					last_hit = now
 			"repair":
 				hud.notice("repair")

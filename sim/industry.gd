@@ -18,7 +18,11 @@ static func warehouse(g, plant = null, level := 0, buffers = null) -> Dictionary
 			if buffers != null:
 				buffers[input].append(b)
 			var recipe = D.recipes[b.type]
-			bank[recipe.output] += recipe.capacity * (level if plant != null and b.i == plant.i else b.level)
+			var target = level if plant != null and b.i == plant.i else b.level
+			bank[recipe.output] += recipe.capacity * target
+			if b.has("legacyStorage"):
+				var previous: int = {"ammo": 84, "power": 140, "foundry": 30}[b.type]
+				bank[recipe.output] += maxi(0, previous - recipe.capacity) * b.legacyStorage
 		if b.type == "depot" and D.data.depotSpace.has(b.get("cargo")):
 			bank[b.cargo] += D.data.depotSpace[b.cargo] * b.get("legacyBins", 1)
 	for key in bank:
@@ -40,7 +44,7 @@ static func capacity(g) -> Dictionary:
 	for p in g.packets:
 		if p.key in D.ORE and p.get("path") and p.n > 0:
 			var dest = p.path[-1]
-			incoming[dest] = incoming.get(dest, 0) + p.n
+			incoming[dest] = D.precise(incoming.get(dest, 0) + p.n)
 	for key in D.ORE:
 		var plants = buffers[key]
 		var recipe = D.recipes[D.data.processors[key]]
@@ -49,7 +53,7 @@ static func capacity(g) -> Dictionary:
 		var assigned := 0
 		var valid := true
 		for b in plants:
-			bank[key] += D.expand(recipe.buffer * b.level, g.core_level)
+			bank[key] += Pipes.input_storage(b, g.core_level)
 			if not b.get("extra") is int or b.extra < 0 or b.extra % required != 0:
 				valid = false
 			else:
@@ -58,8 +62,8 @@ static func capacity(g) -> Dictionary:
 			continue
 		# Existing goods stay in their original bin. Redistribute free slots only.
 		for b in plants:
-			var base := D.expand(recipe.buffer * b.level, g.core_level)
-			var used = b.get("buffer", 0) + incoming.get(b.i, 0)
+			var base := Pipes.input_storage(b, g.core_level)
+			var used = D.precise(b.get("buffer", 0) + incoming.get(b.i, 0))
 			b.extra = mini(available, maxi(0, required * ceili(float(used - base) / required)))
 			available -= b.extra
 		for j in plants.size():
@@ -76,7 +80,7 @@ static func set_cargo(g, i, key) -> String:
 	var b = g.buildings.get(i)
 	if g.ended or not b or b.type != "depot" or key not in D.data.depotSpace:
 		return "请选择仓库和储存物资"
-	if b.hp <= 0:
+	if not D.standing(b):
 		return "仓库已被摧毁，请先维修"
 	if b.get("cargo") == key:
 		return ""
@@ -101,7 +105,7 @@ static func rates(g) -> Dictionary:
 	for key in ["ammo", "power"]:
 		result[key] = {"output": 0.0, "capacity": 0.0, "input": 0.0, "required": 0.0, "usage": 0.0}
 	for b in g.plants:
-		if b.off or b.hp <= 0 or b.get("upgrade"):
+		if b.off or not D.standing(b) or b.get("upgrade"):
 			continue
 		if b.type != "mine":
 			var rate = result.get(b.output)
@@ -128,11 +132,13 @@ static func rates(g) -> Dictionary:
 		var rate = result[f.output]
 		rate.input += group.input
 		var output := 0.0
+		var demand := 0.0
 		for b in group.receivers:
 			output += b.amount / b.cycle
-		rate.output += minf(output, group.input * f.amount / D.recipes[f.type].required)
+			demand += D.recipes[b.type].required / b.cycle
+		rate.output += output * minf(1., group.input / demand)
 	for b in g.guns:
-		if b.off or b.hp <= 0 or b.get("upgrade"):
+		if b.off or not D.standing(b) or b.get("upgrade"):
 			continue
 		var t = D.types[b.type]
 		result[t.resource].usage += D.shot_cost(b) * D.burst_size(b) / D.volley_time(b)
@@ -143,7 +149,7 @@ static func salvaging(g) -> bool:
 	if g.teaching or g.smelting or g.stock.metal >= D.types.mine.cost or g.phase != "prep":
 		return false
 	for b in g.plants:
-		if b.get("upgrade") and (b.output == D.recipes.foundry.input or b.type == "foundry"):
+		if D.standing(b) and b.get("upgrade") and (b.output == D.recipes.foundry.input or b.type == "foundry"):
 			return false
 	return true
 
@@ -154,7 +160,7 @@ static func has_input(g, b) -> bool:
 
 
 static func status(g, b) -> String:
-	if b.hp <= 0:
+	if not D.standing(b):
 		return "wreck"
 	if b.get("upgrade"):
 		return "upgrading"
@@ -173,7 +179,7 @@ static func status(g, b) -> String:
 				if not g.buildings[path[-1]].get("upgrade"):
 					return "full"
 			return "waiting"
-		if b.amount > g.free_space(b.output):
+		if b.amount > g.free_space(b.output) + D.EPS:
 			return "full"
 		if not has_input(g, b):
 			return "starved"
@@ -192,11 +198,11 @@ static func step(g, dt: float):
 		var p = g.packets[k]
 		p.d += dt * D.rules.pipeSpeed
 		if p.d >= p.path.size() - 1:
-			g.transit[p.key] -= p.n
+			g.transit[p.key] = D.precise(g.transit[p.key] - p.n)
 			if p.key in D.ORE:
 				var target = g.buildings[p.path[-1]]
-				target.incoming -= p.n
-				target.buffer += p.n
+				target.incoming = D.precise(target.incoming - p.n)
+				target.buffer = D.precise(target.buffer + p.n)
 			g.credit(p.key, p.n)
 			g.packets.remove_at(k)
 	for b in g.plants:
@@ -208,20 +214,41 @@ static func step(g, dt: float):
 				break
 			if input and not b.get("loaded", false):
 				var required = D.recipes[b.type].required
-				var local = mini(b.buffer, required)
-				b.buffer -= local
+				var local = minf(b.buffer, required)
+				b.buffer = D.precise(b.buffer - local)
 				if local < required:
-					g.gm.reserve[input] -= required - local
-				g.stock[input] -= required
+					g.gm.reserve[input] = D.precise(g.gm.reserve[input] - (required - local))
+				g.stock[input] = D.precise(g.stock[input] - required)
 				b.loaded = true
 			b.progress += work / parts
 			if b.progress + 1e-8 < 1:
 				continue
 			b.progress = maxf(0, b.progress - 1)
-			b.loaded = false
-			b.done += b.amount
-			var path := Pipes.shipment(g, b)
-			g.transit[b.output] += b.amount
-			if not input:
-				g.buildings[path[-1]].incoming += b.amount
-			g.packets.append({"key": b.output, "path": path, "d": 0.0, "n": b.amount})
+			# Pre-v13 factories could have charged two units for an unfinished job.
+			b.loaded = b.get("prepaid", false)
+			if b.loaded:
+				b.erase("prepaid")
+			ship(g, b, input != null)
+
+
+static func ship(g, b, processed: bool):
+	var remaining: float = b.amount
+	while remaining > D.EPS:
+		var path := Pipes.shipment(g, b)
+		if not path:
+			return
+		var cargo := remaining
+		# Fill the last fraction of a bin, then try another connected factory.
+		# A high-level rich mine must still serve a small, low-level bin.
+		if not processed:
+			var dest = g.buildings[path[-1]]
+			var space := Pipes.storage(dest, g.core_level)
+			cargo = minf(cargo, D.precise(space - dest.buffer - dest.incoming))
+			cargo = minf(cargo, g.free_space(b.output))
+			if cargo <= D.EPS:
+				return
+			dest.incoming = D.precise(dest.incoming + cargo)
+		b.done = D.precise(b.done + cargo)
+		g.transit[b.output] = D.precise(g.transit[b.output] + cargo)
+		g.packets.append({"key": b.output, "path": path, "d": 0.0, "n": cargo})
+		remaining = D.precise(remaining - cargo)

@@ -74,8 +74,15 @@ func _arrange():
 		$Utilities/Orbital.position = Vector2.ZERO
 		$Utilities/Orbital.scale = Vector2.ONE
 		$Utilities/Lower.offset_top = -55
+	if narrow and m.game.free_training:
+		# The centered radio sits over both ends of the dock in square and
+		# portrait windows. Put the controls side by side below the radio.
+		$Utilities.scale = Vector2.ONE * 0.76
+		$Utilities.position = Vector2(size.x - 164, bottom - 140)
+		$Utilities/Orbital.position = Vector2((12.0 - $Utilities.position.x) / $Utilities.scale.x, 63)
+		$Utilities/Lower.offset_top = -70
 	navigation_height = nav
-	var narrow_strip: bool = size.x < 795 and not m.game.teaching
+	var narrow_strip: bool = size.x < 795 and not m.game.guided
 	_arrange_strip($Tool, $Tool/Title, $Tool/Message, narrow_strip, 100, bottom)
 	_arrange_strip($Pipe, $Pipe/Hint, $Pipe/Price, narrow_strip, 151, bottom)
 	$Guide.arrange(size, m.prefs.dockHidden, bottom)
@@ -93,7 +100,7 @@ func _arrange():
 	inspector.arrange(size, bottom, nav)
 	var opened = inspector.visible
 	$Utilities.visible = not (
-		(m.game.teaching and $Dock.tall)
+		(m.game.guided and $Dock.tall)
 		or (opened and (inspector.choosing or m.game.teaching or short or narrow))
 	)
 	$Contacts.offset_right = -(14 if small else 27) - (inspector.box().size.x + 12 if opened else 0)
@@ -101,6 +108,10 @@ func _arrange():
 	if opened and (short or narrow):
 		$Threat.position.x = 14
 		$Threat.scale = Vector2.ONE * clampf((size.x - inspector.box().size.x - 36) / 280.0, 0.48, 1)
+	elif portrait and m.game.teaching:
+		var fit = minf(1.0, (size.x * 0.5 - 56) / $Threat.size.x)
+		$Threat.scale = Vector2.ONE * fit
+		$Threat.position.x = size.x - $Threat.size.x * fit - 12
 	else:
 		$Threat.scale = Vector2.ONE
 	$Contacts.position.y = (
@@ -264,6 +275,7 @@ func refresh(m, w, dt: float, force: bool):
 		inspector.refresh(m, w, force)
 		var layout = [
 			g.mode,
+			g.guided,
 			m.prefs.dockHidden,
 			$Threat.visible,
 			$Threat.size.y,
@@ -277,6 +289,7 @@ func refresh(m, w, dt: float, force: bool):
 			_arrange()
 	_slide(dt)
 	inspector.advance(m, dt)
+	$StatusBar.advance_gains(g, dt)
 	_order(m)
 	$Boss.animate(dt, m.prefs.reduced)
 	var chain: int = g.streak

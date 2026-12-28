@@ -1,4 +1,5 @@
 extends "res://ui/hud/inspection/panel.gd"
+const Pipes := preload("res://sim/pipes.gd")
 
 
 func refresh(g, i):
@@ -21,7 +22,8 @@ func refresh(g, i):
 	$Charge.visible = g.equipped("charge") and kind in D.data.clearable
 	if ore:
 		$Deposit/Sample.texture = Read.stock(ore.product)
-		$Deposit/Rate.text = "%d %s / %s 秒" % [ore.amount, ore.name, Read.number(ore.cycle)]
+		var amount = Pipes.production_amount(g, {"i": i, "type": "mine"}, 1)
+		$Deposit/Rate.text = "%s %s / %s 秒" % [Read.output_text(amount), ore.name, Read.number(ore.cycle)]
 		ink($Deposit/Rate, ore.color)
 		$Details/Text.text = ore.use + "。矿藏可持续开采。"
 	elif site:

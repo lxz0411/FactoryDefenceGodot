@@ -95,7 +95,7 @@ func _header(title: String, icon: Texture2D, subtitle := "", color := "70eaff", 
 func _core(g):
 	_header("核心基地", Read.icon("shield"), "LV. " + str(g.core_level))
 	body.get_node("Reactor").refresh(g, preview_level, $Panel/Scroll.size.y)
-	if not g.teaching:
+	if not g.guided:
 		_upgrade(g.core_level, g.core_cost, g.stock.metal >= g.core_cost, 0.0, g.matrices)
 	var repair = footer.get_node("Repair")
 	if g.hp < D.rules.coreHP or g.repair_cd > 0:
@@ -138,7 +138,7 @@ func _upgrade(level: int, cost: int, affordable: bool, seconds: float, matrices 
 func _hover_level(m, b) -> int:
 	if m.modal or m.in_menu or m.game.ended or m.touch_input or m.drag:
 		return 0
-	if mode == "unit" and (not b or b.hp <= 0 or D.types[b.type].group == 2):
+	if mode == "unit" and (not b or not D.standing(b) or D.types[b.type].group == 2):
 		return 0
 	var button = enqueue if b and b.get("upgrade") else upgrade
 	# The first click replaces Upgrade with Work and Continue. Godot drops
@@ -209,19 +209,27 @@ func _queue_button(g, b, planned: int):
 func _unit_actions(g, b, t, work, can_work: bool, maxed: bool):
 	var extra = footer.get_node("Actions")
 	var note = footer.get_node("Info")
-	note.anchor_right = 0.5 if work and b.hp > 0 else 1.0
-	note.offset_right = -4 if work and b.hp > 0 else -13
-	note.position.y = 59 if work and b.hp > 0 else 11
+	var standing := D.standing(b)
+	note.anchor_right = 0.5 if work and standing else 1.0
+	note.offset_right = -4 if work and standing else -13
+	note.position.y = 59 if work and standing else 11
 	var planned := D.planned_level(b)
 	# Repeated queue clicks keep the same live button. Temporarily hiding it
 	# would also discard Godot's hover until the mouse moves again.
-	var more: bool = work != null and b.hp > 0 and not g.teaching and planned < D.max_level(b, g.core_level)
-	var can_start: bool = not work and can_work and (not g.teaching or Lesson.can_refit(g, b.i))
+	var more: bool = work != null and standing and not g.guided and planned < D.max_level(b, g.core_level)
+	var can_start: bool = not work and can_work and (not g.guided or Lesson.can_refit(g, b.i))
 	enqueue.visible = more
 	upgrade.visible = can_start
 	var parts := 0
-	if b.hp <= 0:
-		note.text = "在附近部署维修站可恢复运作" if g.equipped("repair") else "可拆除残骸并重新建造"
+	if not standing:
+		if b.hp >= b.maxHp:
+			note.text = "虫群通过后自动恢复运作"
+		elif b.hp > 0:
+			note.text = "生命值修满后恢复运作"
+		elif g.equipped("repair"):
+			note.text = "在附近部署维修站，修满后恢复运作"
+		else:
+			note.text = "可拆除残骸并重新建造"
 		note.show()
 	elif work:
 		progress.show()
@@ -230,23 +238,23 @@ func _unit_actions(g, b, t, work, can_work: bool, maxed: bool):
 		progress.get_node("Title").text = "升至 Lv.%d" % (b.level + 1)
 		if more:
 			_queue_button(g, b, planned)
-		if not g.teaching:
+		if not g.guided:
 			note.show()
 			note.text = (
 				"已排至 Lv.%d" % planned if b.get("upgradeQueue") else ("升级期间停火" if t.group == 1 else "升级期间停产")
 			)
 	elif can_start:
 		_upgrade(b.level, D.cost(b), g.stock.metal >= D.cost(b), 0.0 if g.instant_refits else D.build_time(b))
-	elif maxed and not choosing and (t.group == 1 or (t.group == 0 and not g.teaching)):
+	elif maxed and not choosing and (t.group == 1 or (t.group == 0 and not g.guided)):
 		note.show()
 		note.text = "✓  已满级 · %d 项特化已激活" % D.data.tiers.size() if t.group == 1 else "升级核心可提高设施等级上限"
 	if progress.visible or note.visible or upgrade.visible:
 		parts += 50
-	if not g.teaching:
+	if not g.guided:
 		extra.show()
 		parts += 38
 		var toggle = extra.get_node("Power")
-		var show_both = t.group != 2 and b.hp > 0
+		var show_both = t.group != 2 and standing
 		toggle.visible = show_both and not work
 		toggle.text = "　启用" if b.off else "　停机"
 		toggle.get_node("Icon").texture = Read.icon("play" if b.off else "pause")
@@ -255,7 +263,7 @@ func _unit_actions(g, b, t, work, can_work: bool, maxed: bool):
 		recycle.offset_left = -3 if show_both else 0
 		recycle.text = "　拆除最多 +%d" % Build.refund(g, b)
 	foot_height = parts + 24 if parts else 0
-	if g.teaching and parts:
+	if g.guided and parts:
 		foot_height = 65
 
 
@@ -264,7 +272,7 @@ func _unit(g, b):
 	var work = b.get("upgrade")
 	var limit = D.max_level(b, g.core_level)
 	var maxed = b.level >= limit
-	var available = b.hp > 0 and not maxed and (not g.teaching or not choosing)
+	var available = D.standing(b) and not maxed and (not g.guided or not choosing)
 	var preview = available and preview_level > 0
 	var queued_preview = preview_level > 0 and work != null
 	var time = work.remaining if work else (0.0 if g.instant_refits else D.build_time(b))
@@ -281,7 +289,7 @@ func _unit(g, b):
 	)
 	var machine = b.type if not b.get("skills") else "-".join(b.skills)
 	_header(
-		t.name,
+		g.ore_name(b.i) + "机" if b.type == "mine" else t.name,
 		Read.thumb(machine),
 		"战术设施" if t.group == 2 else "LV. %d / %d" % [b.level, limit],
 		t.color,
@@ -289,7 +297,7 @@ func _unit(g, b):
 	)
 	var code = g.status(b)
 	var status = body.get_node("Status")
-	status.visible = queued_preview or not (choosing and (g.teaching or size.y < 784))
+	status.visible = queued_preview or not (choosing and (g.guided or size.y < 784))
 	status.get_node("Text").text = "● " + Read.status(g, b)
 	ink(status.get_node("Text"), "ffb75d" if code in ALERTS else ("74dfff" if work else "64f0bc"))
 	var facts = status.get_node("Facts")
@@ -301,7 +309,8 @@ func _unit(g, b):
 	elif crossing:
 		facts.text = ("开战后还需施工 " if work else "现在升级将跨波 ") + "%d 秒" % crossing
 	else:
-		facts.text = "击杀 %d　·　开火 %d" % [b.kills, b.done] if t.group == 1 else coordinates(b.i)
+		facts.text = ""
+	facts.visible = not facts.text.is_empty()
 	ink(facts, "93eaff" if queued_preview else ("ff966b" if crossing else "98b3c4"))
 	var hull = body.get_node("Hull")
 	hull.visible = not choosing or preview_level > 0
@@ -319,21 +328,17 @@ func _unit(g, b):
 	match int(t.group):
 		0:
 			body.get_node("Production").show()
-			body.get_node("Production").refresh(g, b, preview_level, $Panel/Scroll.size.y)
+			body.get_node("Production").refresh(g, b, preview_level)
 		1:
 			body.get_node("Battery").show()
 			body.get_node("Battery").refresh(g, b, preview_level, $Panel/Scroll.size.y)
 		2:
 			body.get_node("Utility").show()
 			body.get_node("Utility").refresh(g, b)
-	body.get_node("Description").visible = t.group != 1 and b.type != "depot" and not preview
+	body.get_node("Description").visible = t.group == 2 and b.type != "depot" and not preview
 	if body.get_node("Description").visible:
-		var text = t.desc
-		if b.type == "mine":
-			var ore = D.data.ores[g.terrain[b.i]]
-			text = ore.name + " · " + ore.use
-		body.get_node("Description/Text").text = text
-		body.get_node("Description").custom_minimum_size.y = 28 if text.length() < 22 else 53
+		body.get_node("Description/Text").text = t.desc
+		body.get_node("Description").custom_minimum_size.y = 28 if t.desc.length() < 22 else 53
 	_unit_actions(g, b, t, work, available, maxed)
 
 
@@ -344,7 +349,7 @@ func refresh(m, _world, _force: bool):
 	var terrain = g.terrain[i] if i != null else null
 	var ore = D.data.ores.get(terrain)
 	var ground = g.terrain_info.get(terrain)
-	choosing = not D.choices(b).is_empty()
+	choosing = D.standing(b) and not D.choices(b).is_empty()
 	teaching = g.teaching
 	mode = m.panel
 	if not mode:
@@ -365,7 +370,7 @@ func refresh(m, _world, _force: bool):
 		choosing,
 		g.mode,
 		b.type if b else null,
-		b.hp > 0 if b else true,
+		D.standing(b) if b else true,
 		b.level if b else 0,
 		b.get("skills", []).size() if b else 0,
 		b.has("upgrade") if b else false,
@@ -407,7 +412,7 @@ func refresh(m, _world, _force: bool):
 			body.get_node("Invasion").refresh(g)
 		"survey":
 			_header(
-				ore.name if ore else ground.name,
+				g.ore_name(i) if ore else ground.name,
 				Read.icon("factory" if ore else ("bug" if terrain == "nest" else "info"))
 			)
 			body.get_node("Survey").show()

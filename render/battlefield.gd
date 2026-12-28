@@ -184,7 +184,7 @@ func animate_sites(g, dt: float, real_delta: float):
 func move_medics(g, dt: float):
 	flights.clear()
 	for station in g.stations:
-		if station.hp <= 0:
+		if not D.standing(station):
 			continue
 		if not medics.has(station.i):
 			medics[station.i] = []
@@ -192,7 +192,7 @@ func move_medics(g, dt: float):
 		var orders = station.get("drones", [])
 		for j in 3:
 			var angle := j * TAU / 3
-			var height := 0.473 + (0.474 if station.get("wall", {}).get("hp", 0) > 0 else 0.0)
+			var height := 0.473 + (0.474 if D.standing(station.get("wall")) else 0.0)
 			var dock := D.pos(station.i, height) + Vector3(sin(angle), 0, cos(angle)) * 0.335
 			if j >= flight.size():
 				flight.append(dock)
@@ -280,7 +280,7 @@ func hologram(g, ui):
 		ghost = $Placement.get_node(tool)
 		ghost.visible = true
 		var rise := 0.09
-		if preview.get("mounted") and g.buildings.get(i, {}).get("hp", 0) > 0:
+		if preview.get("mounted") and D.standing(g.buildings.get(i)):
 			rise = 0.51
 		elif tool == "charge" and preview.get("clearing") == i and g.terrain[i] != "pool":
 			rise = 1.14

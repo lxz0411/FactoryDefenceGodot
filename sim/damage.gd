@@ -14,7 +14,7 @@ static func distance2(x: float, z: float, e) -> float:
 static func credit_kill(g, b):
 	b.kills += 1
 	# Repairable wrecks retain their owner's contributions. Hull.sync keeps
-	# a wreck at zero health even if the final assist earns it a level.
+	# a wreck at its current repair progress even if an assist earns a level.
 	if b.level >= D.data.tiers[-1]:
 		return
 	b.xp = b.get("xp", 0) + 1
@@ -81,7 +81,7 @@ static func hit(
 	var resist: float = resistance * (1 - penetration)
 	var voltage := 1.0
 	for tower in g.guns:
-		if "reach" in tower.skills and tower.hp > 0 and not tower.off and not tower.get("upgrade"):
+		if "reach" in tower.skills and D.standing(tower) and not tower.off and not tower.get("upgrade"):
 			if distance2(D.xs[tower.i], D.zs[tower.i], e) <= D.reach(tower) ** 2:
 				voltage = D.effects.reach.damage
 				break

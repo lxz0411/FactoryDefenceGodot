@@ -55,7 +55,7 @@ func refresh(g):
 		if not g.seen[b.i]:
 			continue
 		var c = Color(D.data.ores[g.terrain[b.i]].color if b.type == "mine" else D.types[b.type].color)
-		_port(b.i, Color("405365") if b.hp <= 0 or b.off or b.get("upgrade") else c)
+		_port(b.i, Color("405365") if not D.standing(b) or b.off or b.get("upgrade") else c)
 		placed[b.i] = true
 	for i in placed:
 		batches.add("pipe-bed", D.pos(i, DEPTH))
@@ -67,7 +67,7 @@ static func routes(g) -> Array:
 	var edges := {}
 	var runs := []
 	for b in g.plants:
-		if b.hp <= 0 or b.off or b.get("upgrade"):
+		if not D.standing(b) or b.off or b.get("upgrade"):
 			continue
 		for path in b.routes:
 			if g.buildings.get(path[-1], {}).get("upgrade"):
@@ -213,7 +213,7 @@ func animate(g, ui, t, reduced):
 	if not erasing:
 		if source and source.type == "mine":
 			for b in g.plants:
-				if b.hp > 0 and not b.off and b.type == D.data.processors[source.output]:
+				if D.standing(b) and not b.off and b.type == D.data.processors[source.output]:
 					_highlight(g, b.i, t)
 		elif source and D.types[source.type].get("input"):
 			_highlight(g, D.HOME, t)

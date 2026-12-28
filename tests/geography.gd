@@ -13,12 +13,15 @@ func verify(ok: bool, reason: String):
 
 func _init():
 	var fixtures = D.load_json("res://tests/geography.json")
+	# Preserve the browser reference for both campaigns. The six authored
+	# waves and their route alternatives are covered by lesson_balance.gd.
+	fixtures = fixtures.filter(func(f): return f.mode in ["campaign", "dunes"])
 	var waves := 0
 	for f in fixtures:
 		var label := "%s %d " % [f.mode, f.seed]
 		var terrain := Terrain.generate(f.mode, f.seed)
 		var field := Terrain.flow(terrain, {})
-		var seen := Terrain.vision({}, 21 if f.mode == "dunes" else 18, f.mode in ["academy", "range"])
+		var seen := Terrain.vision({}, 21 if f.mode == "dunes" else 18)
 		var map_codes := ""
 		var seen_codes := ""
 		for i in terrain.size():
@@ -45,7 +48,7 @@ func _init():
 			)
 			for attr in ["t", "offset", "v", "source"]:
 				verify(is_equal_approx(last[attr], expect.tail[attr]), key + attr)
-	verify(fixtures.size() == 30 and waves == 286, "map and schedule coverage")
+	verify(fixtures.size() == 28 and waves == 280, "map and schedule coverage")
 	print(
 		"FAIL " if problems else "PASS ",
 		(

@@ -56,7 +56,7 @@ func _ready():
 	_show_screen()
 	for key in profile.invalid:
 		if key in ["academy", "range"]:
-			hud.notice("courseCorrupt", {"stage": D.data.stages[key].name})
+			hud.notice("courseCorrupt", {"stage": D.data.stages.academy.name})
 		else:
 			hud.notice("saveCorrupt")
 	if not profile.available:
@@ -402,7 +402,7 @@ func deployment_action(id: String):
 	launched = true
 	var mode = deployment.mode
 	save_game()
-	var teaching = mode in ["academy", "range"]
+	var teaching = mode == "academy"
 	if teaching:
 		model.prepare_lesson()
 	else:

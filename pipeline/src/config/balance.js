@@ -3,15 +3,15 @@ import {index,requireKeys,consecutive} from './csv.js'
 // Only field types, references to implemented mechanics and save invariants
 // live here. Costs, coefficients, names and the actual curves live in CSV.
 const positiveIntegers=[
-  'coreHP','towerHP','tacticHP','tacticCap','factoryHP','droneHeal','towerSlots','tacticSlots',
-  'alertTime','pipePrice','shortLength','factoryLimit','baseBurst','towerSurcharge','seismicStep','powerPerTier','endlessLimit'
+  'coreHP','towerHP','tacticHP','tacticCap','factoryHP','droneHeal','droneGrowth','towerSlots','tacticSlots',
+  'alertTime','pipePrice','factoryLimit','baseBurst','towerSurcharge','seismicStep','trainingAmmo','powerPerTier','endlessLimit','richCount'
 ]
 const positive=['firstPrep','prep','chainTime','resistK','vision','trainingVision','pipeSpeed',
-  'repairCooldown','factorySeconds','factoryOutput','towerPrice','burstGap','blastRadius','shellFlight','railWidth']
+  'repairCooldown','factorySeconds','richBonus','richMinDistance','towerPrice','burstGap','blastRadius','shellFlight','railWidth']
 const nonNegative=[
-  'salvageRate','trainingReserve','earlyPerMinute','waveReward','waveIncrement','frenzyPercent','corePrice','coreIncrement','coreCapacity',
+  'salvageRate','earlyPerMinute','waveReward','waveIncrement','frenzyPercent','corePrice','coreIncrement','coreCapacity',
   'coreBonus','repairBase','repairIncrement','repairAmount','cacheMetal','cacheAmmo','refund','factoryGrowth',
-  'boostPercent','factoryStep','factoryPrice','factoryPriceStep','towerPriceStep','towerGrowth',
+  'factoryPrice','factoryPriceStep','towerPriceStep','towerGrowth',
   'towerCurve','singleTargetGrowth','endlessCount','endlessHP'
 ]
 export function loadRules(rows){
@@ -19,7 +19,7 @@ export function loadRules(rows){
     if(positiveIntegers.includes(key))return r.int('数值',1)
     if(positive.includes(key))return r.positive('数值')
     if(key==='refund')return r.num('数值',0,1)
-    return ['trainingReserve','endlessCount','waveReward','waveIncrement','corePrice','coreIncrement','repairBase','repairIncrement'].includes(key)
+    return ['endlessCount','waveReward','waveIncrement','corePrice','coreIncrement','repairBase','repairIncrement'].includes(key)
       ?r.int('数值'):r.num('数值')
   })
   requireKeys('rules',rules,[...positiveIntegers,...positive,...nonNegative])
@@ -50,7 +50,7 @@ const parameters={
   nova:['radius','damage'],twin:['damage','laser'],wide:['width','damage'],optic:['range','bonus'],
   hunter:['damage','shred'],charger:['interval'],fork:['distance','damage','radius','blast'],impact:['radius','damage'],
   resonance:['damage','stun'],aftershock:['delay','damage'],magma:['shots','duration','damage'],
-  acid:['shred'],reaper:['damage','threshold'],tunnel:['interval','distance','duration','damage']
+  acid:['shred'],reaper:['damage','threshold'],tunnel:['interval','distance','duration','damage','limit','eliteLimit']
 }
 export function loadSkills(rows,rules){
   const levels=consecutive('levels',rows('levels','等级,成长进度,下级施工秒,下级击杀数'),'等级')
@@ -60,7 +60,7 @@ export function loadSkills(rows,rules){
     const key=r.choice('特化',Object.keys(parameters)),param=r.choice('参数',parameters[key])
     const values=effects[key]??={}
     r.check(!Object.hasOwn(values,param),'重复的特化参数 '+key+'.'+param)
-    if(['shots','targets'].includes(param)||(key==='tunnel'&&param==='distance'))values[param]=r.int('数值',1)
+    if(['shots','targets'].includes(param)||(key==='tunnel'&&['distance','limit','eliteLimit'].includes(param)))values[param]=r.int('数值',1)
     else if(param==='shred')values[param]=r.num('数值',Number.EPSILON,1)
     else if(['penetration','threshold','speed'].includes(param))values[param]=r.num('数值',0,1)
     else values[param]=r.positive('数值')
@@ -86,9 +86,8 @@ export function loadSkills(rows,rules){
   }
   return {levels,skills,effects,branches,tiers}
 }
-// Both conveyors and factories transfer whole batches. The largest
-// possible remainder after processing is the recipe size minus the GCD
-// of the two batches. Leave space for one more delivery at that point.
+// A new bin should fit a full baseline mine delivery even with leftover ore.
+// Upgraded or rich deposits can split larger loads between receivers.
 function smallestBuffer(batch,required){
   let x=batch,y=required
   while(y){const rest=x%y;x=y;y=rest}
@@ -115,9 +114,9 @@ export function loadIndustry(rows,rules,trees,controls){
     r.check(!processors[input],input+' 的接收设施重复')
     const minSpace=smallestBuffer(ores[input].amount,r.int('消耗',1))
     r.check(r.int('每级原料仓',1)>=minSpace,'原料仓需要至少 '+minSpace+' 格，确保能持续接收整批矿石')
-    r.check(r.int('每级成品仓')+capacity[output]>=r.int('产量',1),'初始仓位不足以接收一批成品')
+    r.check(r.int('每级成品仓')+capacity[output]>=r.positive('产量'),'初始仓位不足以接收一批成品')
     processors[input]=key
-    return {input,output,required:r.int('消耗',1),amount:r.int('产量',1),cycle:r.positive('生产秒'),
+    return {input,output,required:r.int('消耗',1),amount:r.positive('产量'),cycle:r.positive('生产秒'),
       buffer:r.int('每级原料仓',1),capacity:r.int('每级成品仓')}
   })
   requireKeys('recipes',recipes,['ammo','power','foundry'])
@@ -154,5 +153,20 @@ export function loadIndustry(rows,rules,trees,controls){
     return unit
   })
   requireKeys('units',units,['mine','ammo','power','foundry',...Object.keys(trees.branches),'wall','beacon','depot','charge','repair'])
-  return {stock,ores,depotSpace,capacity,processors,recipes,units,keys,unitHints}
+  const growth=consecutive('industry',rows('industry','等级,矿机效率百分比,工厂效率百分比'),'等级')
+  if(growth.length<2)throw Error('industry.csv · 至少需要两档效率，末两档的差值用于后续成长')
+  const curves={}
+  for(const [key,name] of [['mine','矿机效率百分比'],['plant','工厂效率百分比']]){
+    const values=growth.map(r=>r.positive(name))
+    growth.forEach((r,i)=>r.check(i===0?values[i]===100:values[i]>values[i-1],name+' 须从 100 开始递增'))
+    curves[key]=values
+  }
+  const ammoTowers=Object.keys(units).filter(key=>units[key].resource==='ammo')
+  const ammoCost=index(rows('consumption','防御塔,首档弹药,二档弹药,三档弹药'),r=>r.choice('防御塔',ammoTowers),(r,key)=>{
+    const values=[units[key].consume,...['首档弹药','二档弹药','三档弹药'].map(name=>r.int(name,1))]
+    r.check(values.every((v,i)=>!i||v>=values[i-1]),'高级塔的单次耗弹须不小于前一级')
+    return values
+  })
+  requireKeys('consumption',ammoCost,ammoTowers)
+  return {stock,ores,depotSpace,capacity,processors,recipes,units,keys,unitHints,curves,ammoCost}
 }

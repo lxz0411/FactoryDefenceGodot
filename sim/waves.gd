@@ -91,6 +91,10 @@ static func elite_slots(count: int, queens: int, worms: int, boss) -> Dictionary
 
 static func lesson(mode, wave) -> Dictionary:
 	var ex = D.data.exercises[mode][wave - 1]
+	var sources = D.nests[mode].filter(func(s): return wave >= s.start)
+	var gates := {}
+	for nest in sources:
+		gates[nest.code] = nest.i
 	var entries := []
 	var mix := {}
 	for j in ex.groups:
@@ -99,7 +103,7 @@ static func lesson(mode, wave) -> Dictionary:
 			for k in pack.count:
 				var item = {
 					"type": pack.type,
-					"source": D.nests[mode][0].i,
+					"source": gates[pack.source],
 					"t": j * ex.gap + pack.at + k * pack.interval,
 					"v": 1,
 					"offset": pack.offset + pack.spread * (k % 3 - 1)
@@ -110,7 +114,7 @@ static func lesson(mode, wave) -> Dictionary:
 				entries.insert(pos, item)
 	return {
 		"wave": wave,
-		"sources": D.nests[mode],
+		"sources": sources,
 		"list": entries,
 		"count": entries.size(),
 		"span": entries.back().t,

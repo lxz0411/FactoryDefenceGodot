@@ -50,7 +50,7 @@ func run():
 	key(KEY_T)
 	check(g.phase == "combat" and g.wave == 15 and m.speed == 3, "engage the devourer")
 	await advance_until(611)
-	check(g.kills == 2139 and g.spawned == 455 and g.enemies.size() == 375, "wave 15 observation at 48902")
+	check(g.kills == 2136 and g.spawned == 455 and g.enemies.size() == 378, "wave 15 observation at 48902")
 	var charge = app.hud.dashboard.get_node("Utilities/Orbital/Charge")
 	check(
 		(
@@ -69,7 +69,8 @@ func run():
 	await shot("dunes-boss")
 	await advance_until(986)
 	var boss = g.enemies.filter(func(e): return e.type == "devourer")
-	check(boss.size() == 1 and is_equal_approx(boss[0].pulseIn, 20), "first shock resets devourer cooldown")
+	check(boss.size() == 1 and is_equal_approx(boss[0].pulseIn, 10.), "15 s lock has 10 s left")
+	check(boss.size() == 1 and is_equal_approx(boss[0].nearPulseIn, 4.), "independent 8 s local shock")
 	check(locked, "desert boss target and countdown")
 	await shot("dunes-pulse")
 	var replay := JSON.stringify(g.save(), "", false, true)
@@ -114,15 +115,17 @@ func run():
 	check(is_zero_approx(charge.material.get_shader_parameter("charge")), "orbital cooldown reset")
 	await shot("dunes-strike")
 	await advance_until(2109)
-	check(g.kills == 2664 and g.enemies.size() == 35 and g.hp == 1000, "wave 15 observation at 50400")
+	check(g.kills == 2647 and g.enemies.size() == 52 and g.hp == 1000, "wave 15 observation at 50400")
 	await advance_until(4181)
 	check(repairs, "active repair drones")
+	print("Delivered ", g.stock, " in transit ", g.packets.size())
 	check(g.phase == "victory" and m.modal == "result", "victory modal")
 	check(
-		g.hp == 250 and g.kills == 2698 and g.lost == 1 and g.packets.size() == 4 and g.stock.power == 1012,
+		g.hp == 250 and g.kills == 2698 and g.lost == 1 and g.packets.size() == 5
+		and is_equal_approx(g.stock.power, 316.32) and is_equal_approx(g.stock.ammo, 319.072),
 		"historical loadout with a single breach at 52472"
 	)
-	check(m.profile.cleared == 4 and m.profile.slots.dunes == g, "victory saved")
+	check(m.profile.cleared == D.STAGES.size() and m.profile.slots.dunes == g, "victory saved")
 	await frames(15)
 	await shot("dunes-victory")
 	tap(app.dialogs.get_node("Report/Footer/Endless"))

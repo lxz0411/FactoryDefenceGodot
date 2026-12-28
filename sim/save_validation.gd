@@ -2,8 +2,9 @@
 ## Missing optional fields are handled by the corresponding version migration.
 extends RefCounted
 const D := preload("res://sim/catalog.gd")
+const Lesson := preload("res://sim/lesson.gd")
 const PHASES := ["tutorial", "prep", "combat", "victory", "defeat"]
-const PASS := [
+const LEGACY_PASS := [
 	"opening",
 	"supply",
 	"estimate",
@@ -21,7 +22,7 @@ const PASS := [
 	"battle",
 	"complete"
 ]
-const RANGE := [
+const LEGACY_RANGE := [
 	"munitions",
 	"ballistics",
 	"ready",
@@ -128,6 +129,10 @@ static func structure(b, limit: int, core: int) -> bool:
 		return false
 	if not numbers(b, HULL, true) or not b.get("skills", []) is Array or not b.get("drones", []) is Array:
 		return false
+	if b.has("wreck") and not b.wreck is bool:
+		return false
+	if b.has("prepaid") and (b.type not in D.recipes or not b.prepaid is bool or not b.get("loaded")):
+		return false
 	if b.get("wall") != null:
 		var wall = b.wall
 		if (
@@ -135,6 +140,7 @@ static func structure(b, limit: int, core: int) -> bool:
 			or wall.get("type") != "wall"
 			or wall.get("i") != b.i
 			or wall.get("wall")
+			or (wall.has("wreck") and not wall.wreck is bool)
 			or not numbers(wall, HULL, true)
 		):
 			return false
@@ -171,14 +177,14 @@ static func structure(b, limit: int, core: int) -> bool:
 	return true
 
 
-static func teaching(s: Dictionary, sites: Dictionary) -> bool:
+static func legacy_teaching(s: Dictionary, sites: Dictionary) -> bool:
 	var first = s.mode == "academy"
-	var orders = PASS if first else RANGE
+	var orders = LEGACY_PASS if first else LEGACY_RANGE
 	if s.wave > 3 or s.get("lesson") not in orders:
 		return false
 	if s.lesson == "battle" and s.wave == 0:
 		return false
-	if first and s.lesson != "opening" and sites.get(D.posts.academy.gun) != "gun":
+	if first and s.lesson != "opening" and sites.get(D.cell(1, -5)) != "gun":
 		return false
 	var key = s.get("guidePending")
 	if not key:
@@ -194,6 +200,34 @@ static func teaching(s: Dictionary, sites: Dictionary) -> bool:
 	)
 
 
+static func teaching(s: Dictionary, sites: Dictionary) -> bool:
+	if s.version < Lesson.MERGED_SINCE:
+		return legacy_teaching(s, sites)
+	if s.mode != "academy" or s.wave >= Lesson.STEPS.size():
+		return false
+	if s.get("lesson") == "battle":
+		if s.wave < 1 or s.phase not in ["combat", "defeat"]:
+			return false
+	elif s.phase != "prep" or s.get("lesson") not in Lesson.STEPS[s.wave]:
+		return false
+	var guided = s.wave < 5 or s.lesson == "front" or (s.wave == 5 and s.lesson == "battle")
+	if guided:
+		var p = D.posts.academy
+		if sites.get(p.foundry) != "foundry" or (s.lesson != "opening" and sites.get(p.gun) != "gun"):
+			return false
+		if s.wave >= 2 and sites.get(p.beacon) != "beacon":
+			return false
+	var pending = s.get("guidePending")
+	if pending == null:
+		return true
+	if pending == "battle:4" and not s.get("sightings", {}).has("brute"):
+		return false
+	return pending in [
+		"battle:1", "battle:2", "battle:3", "battle:4", "battle:5",
+		"munitions:2", "alloy:3", "upgrade:3", "elite:3", "energy:4"
+	]
+
+
 static func valid_grant(grant, level) -> bool:
 	if not grant is Dictionary or not grant.get("instant") is bool or not grant.get("reserve") is Dictionary:
 		return false
@@ -204,7 +238,7 @@ static func valid_grant(grant, level) -> bool:
 		return false
 	for key in D.ORE:
 		var n = grant.reserve.get(key)
-		if not n is int or n < 0 or n > D.GM_STOCK:
+		if not number(n) or n < 0 or n > D.GM_STOCK:
 			return false
 	return true
 
@@ -212,11 +246,11 @@ static func valid_grant(grant, level) -> bool:
 static func valid(s) -> bool:
 	if (
 		not s is Dictionary
-		or s.get("version") not in [3, 4, 5, 6, 7, 8, 9, 10, 11]
+		or s.get("version") not in [3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]
 		or not s.get("buildings") is Array
 	):
 		return false
-	if s.has("gm") and (s.version != 11 or not valid_grant(s.gm, s.get("coreLevel"))):
+	if s.has("gm") and (s.version < 11 or not valid_grant(s.gm, s.get("coreLevel"))):
 		return false
 	if not s.get("stock") is Dictionary or s.get("phase") not in PHASES:
 		return false
@@ -237,7 +271,14 @@ static func valid(s) -> bool:
 	for b in s.buildings:
 		if not structure(b, limit, core) or sites.has(b.i):
 			return false
-		if b.has("upgradeQueue") and (mode in ["academy", "range"] or s.version < 11):
+		if b.has("upgradeQueue") and (
+			s.version < 11 or (mode in ["academy", "range"] and (s.version < Lesson.MERGED_SINCE or s.wave < 5))
+		):
+			return false
+		if b.has("legacyStorage") and (
+			not D.recipes.has(b.type) or not b.legacyStorage is int
+			or b.legacyStorage < 0 or b.legacyStorage > b.level
+		):
 			return false
 		sites[b.i] = b.type
 	if mode in ["academy", "range"] and not teaching(s, sites):
@@ -269,10 +310,24 @@ static func valid(s) -> bool:
 			return false
 		if e.has("acid") and not e.acid is bool:
 			return false
+		if e.has("tunnelCount") and (
+			not e.tunnelCount is int or e.tunnelCount < 0 or e.tunnelCount > D.tunnel_limit(e.type)
+		):
+			return false
+		for timer in ["pulseIn", "nearPulseIn"]:
+			if not e.has(timer):
+				continue
+			var effect = D.bugs[e.type].get("pulse" if timer == "pulseIn" else "nearPulse")
+			if not effect or not number(e[timer]) or e[timer] < 0:
+				return false
+			if s.version >= 13 and e[timer] > effect.interval + D.EPS:
+				return false
 		for mark in ["stun", "quantum"]:
 			if not e.has(mark):
 				continue
 			var duration: float = D.effects.resonance.stun if mark == "stun" else D.effects.tunnel.duration
+			if s.version < 13 and mark == "stun":
+				duration = 1.0
 			if not number(e[mark]) or e[mark] < 0 or e[mark] > duration + D.EPS:
 				return false
 		if e.has("trail"):

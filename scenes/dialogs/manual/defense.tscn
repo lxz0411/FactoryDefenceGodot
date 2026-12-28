@@ -135,7 +135,7 @@ metadata/catalog_text = "{manual.upgrade.title}"
 [node name="Text" type="Label" parent="Padding/Rows/Upgrade/Words"]
 layout_mode = 2
 mouse_filter = 2
-text = "击杀数达到当前等级 × 30 时自动升级。参与攻击的塔各记一次，合金只奖励一次。悬停升级可预览变化，绿框表示收益，红框表示消耗增加。点连续升级或按 U 排队。达到 3、6、10 级时解锁特化，耗电塔每击多耗 2 电能。"
+text = "击杀数达到当前等级 × 30 时自动升级。参与攻击的塔各记一次，合金只奖励一次。悬停升级可预览变化，绿框表示收益，红框表示消耗增加。点连续升级或按 U 排队。达到 3、6、10 级时解锁特化，耗电塔每击多耗 2 电能，实弹塔按塔型增加耗弹。"
 horizontal_alignment = 0
 vertical_alignment = 1
 theme_override_fonts/font = ExtResource("5_sans")
@@ -3209,7 +3209,7 @@ metadata/catalog_text = "{skills.resonance.name}"
 [node name="Text" type="Label" parent="Padding/Rows/QuakeTier0/ResonanceEntry/Words"]
 layout_mode = 2
 mouse_filter = 2
-text = "攻击力提高 10%，命中的敌人眩晕 1 秒。"
+text = "攻击力提高 10%，命中的敌人眩晕 0.5 秒。"
 horizontal_alignment = 0
 vertical_alignment = 1
 theme_override_fonts/font = ExtResource("5_sans")
@@ -3446,7 +3446,7 @@ layout_mode = 0
 offset_right = 267
 offset_bottom = 25
 mouse_filter = 2
-text = "硫酸钻井"
+text = "强酸钻井"
 horizontal_alignment = 0
 vertical_alignment = 1
 theme_override_fonts/font = ExtResource("4_bold")
@@ -3553,7 +3553,7 @@ metadata/catalog_text = "{skills.reaper.name}"
 [node name="Text" type="Label" parent="Padding/Rows/QuakeTier2/ReaperEntry/Words"]
 layout_mode = 2
 mouse_filter = 2
-text = "攻击力提高 40%。震击后斩杀剩余生命低于上限 12% 的普通敌人。精英和首领免疫斩杀。"
+text = "攻击力提高 20%。震击后斩杀剩余生命低于上限 12% 的普通敌人。精英和首领免疫斩杀。"
 horizontal_alignment = 0
 vertical_alignment = 1
 theme_override_fonts/font = ExtResource("5_sans")
@@ -3630,7 +3630,7 @@ metadata/catalog_text = "{skills.tunnel.name}"
 [node name="Text" type="Label" parent="Padding/Rows/QuakeTier2/TunnelEntry/Words"]
 layout_mode = 2
 mouse_filter = 2
-text = "每 20 秒将范围内所有敌人沿原路向后传送 15 格。传送后 5 秒内，双抗结算后受到的伤害提高 20%。"
+text = "每 20 秒将范围内所有敌人沿原路向后传送 10 格，传送后 5 秒内受到的伤害提高 20%。普通敌人至多被传送 1 次，精英和首领至多 3 次。"
 horizontal_alignment = 0
 vertical_alignment = 1
 theme_override_fonts/font = ExtResource("5_sans")
@@ -3739,7 +3739,7 @@ metadata/catalog_text = "{units.wall.cost}"
 [node name="Text" type="Label" parent="Padding/Rows/Wall/Words"]
 layout_mode = 2
 mouse_filter = 2
-text = "按住左键拖动预览，松开铺墙，Esc 取消。封路或占用的格子会自动跳过。按 X 后拖动可连续拆墙，拆墙按空余仓位返还合金。"
+text = "沿岩壁布墙，能把不同方向的虫群引到同一个路口。按住左键拖动预览路线，松开铺墙，Esc 取消。封死通路或已被占用的格子会自动跳过。按 X 后拖动可连续拆墙，按空余仓位返还合金。"
 horizontal_alignment = 0
 vertical_alignment = 1
 theme_override_fonts/font = ExtResource("5_sans")
@@ -4066,7 +4066,7 @@ metadata/catalog_text = "{units.repair.cost}"
 [node name="Text" type="Label" parent="Padding/Rows/Service/Words"]
 layout_mode = 2
 mouse_filter = 2
-text = "可架在防护墙上。3 架无人机在 4.5 格内抢修，每架每秒恢复 2 生命。优先分头维修，多余的无人机支援生命最低的设施。残骸恢复生命后可以重新开火。"
+text = "可架在防护墙上。3 架无人机在 4.5 格内抢修，每架每秒恢复 5 点生命，核心每升一级再加 1 点。优先分头维修。敌人能穿过残骸，设施修满生命且通路安全后恢复运作。"
 horizontal_alignment = 0
 vertical_alignment = 1
 theme_override_fonts/font = ExtResource("5_sans")

@@ -3,6 +3,7 @@
 extends Control
 
 enum Kind { ORDINARY, ELITE, BOSS, STRUCTURE }
+enum Debuff { ARMOR_DOWN = 1, RESISTANCE_DOWN = 2 }
 @export var dimensions: Array[Vector2]
 @export var minimum_heights: PackedFloat32Array
 @export var boss_ramp: Texture2D
@@ -12,17 +13,31 @@ enum Kind { ORDINARY, ELITE, BOSS, STRUCTURE }
 @onready var fill: TextureRect = $Fill
 @onready var edge: ColorRect = $Edge
 @onready var track: ColorRect = $Body
-@onready var cracked: TextureRect = $Cracked
+@onready var debuffs: HBoxContainer = $Debuffs
 var kind := -1
+var effects := -1
+var badge_size := 0.
 
 
-func update_health(style: int, ratio: float, pixel: float, paint: Color, broken := false):
-	cracked.visible = broken
-	if broken:
-		var side := maxf(22, 18 * pixel)
-		cracked.offset_left = -side * 0.5
-		cracked.offset_right = side * 0.5
-		cracked.offset_top = -3 - side
+## One bit per status, independently of how many weapons have applied it.
+## Add future icons to the same row using a matching debuff metadata bit.
+static func status_bits(enemy) -> int:
+	var flags := Debuff.ARMOR_DOWN if enemy.get("armorBreak", 0) > 0 else 0
+	if enemy.get("acid"):
+		flags |= Debuff.ARMOR_DOWN | Debuff.RESISTANCE_DOWN
+	return flags
+
+
+func update_health(style: int, ratio: float, pixel: float, paint: Color, marks := 0):
+	var side := maxf(15., 13. * pixel)
+	if effects != marks or (marks and badge_size != side):
+		effects = marks
+		debuffs.visible = marks != 0
+		if marks:
+			badge_size = side
+			for badge in debuffs.get_children():
+				badge.visible = (marks & int(badge.get_meta("debuff"))) != 0
+				badge.custom_minimum_size = Vector2.ONE * side
 	if kind != style:
 		kind = style
 		track.color = Color("290e14ea") if kind == Kind.STRUCTURE else Color("230f16")

@@ -26,6 +26,6 @@ impact,rail,10,2,奇点冲击,#f699ff,锁定位置发生半径 {radius} 格的�
 resonance,quake,3,1,高效震荡,#ffd479,攻击力提高 {damage:more}%，命中的敌人眩晕 {stun} 秒。
 aftershock,quake,3,2,横波余震,#85eaff,主震 {delay} 秒后追加一次余震，对范围内所有敌人造成攻击力 {damage:pct}% 的物理伤害。
 magma,quake,6,1,灼热地脉,#ff8350,每攻击 {shots:before} 次，下次攻击点燃范围内地面 {duration} 秒。区域内敌人每秒受到攻击力 {damage:pct}% 的法术伤害。
-acid,quake,6,2,硫酸钻井,#bbf66e,每次攻击向范围内敌人喷射热酸，永久降低 {shred:pct}% 护甲和 {shred:pct}% 法抗，不可叠加。
+acid,quake,6,2,强酸钻井,#bbf66e,每次攻击向范围内敌人喷射热酸，永久降低 {shred:pct}% 护甲和 {shred:pct}% 法抗，不可叠加。
 reaper,quake,10,1,地狱鬼手,#ff796c,攻击力提高 {damage:more}%。震击后斩杀剩余生命低于上限 {threshold:pct}% 的普通敌人。精英和首领免疫斩杀。
-tunnel,quake,10,2,量子隧穿,#85dcff,每 {interval} 秒将范围内所有敌人沿原路向后传送 {distance} 格。传送后 {duration} 秒内，双抗结算后受到的伤害提高 {damage:more}%。
+tunnel,quake,10,2,量子隧穿,#85dcff,每 {interval} 秒将范围内所有敌人沿原路向后传送 {distance} 格，传送后 {duration} 秒内受到的伤害提高 {damage:more}%。普通敌人至多被传送 {limit} 次，精英和首领至多 {eliteLimit} 次。

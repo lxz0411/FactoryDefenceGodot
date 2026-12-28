@@ -54,8 +54,13 @@ static func execute(app, id: String):
 			app.sortie(m.restart_mode, true)
 		"returnLevels":
 			app.open_menu(true)
-		"returnTitle", "guideSkip":
+		"returnTitle":
 			app.open_menu(false)
+		"guideFinish":
+			if g.teaching and g.lesson == "review":
+				Lesson.change(g, "complete")
+				app.save_game()
+				app.open_menu(true)
 		"gmGrant":
 			if m.prefs.gm and not m.in_menu and not m.modal and not g.ended:
 				g.grant_supply()
@@ -106,7 +111,7 @@ static func execute(app, id: String):
 		"pipeCancel":
 			o.cancel_pipe()
 		"pipeRemove":
-			if not g.teaching:
+			if not g.guided:
 				m.erasing = not m.erasing
 				m.vertical = false
 				m.pipe_anchor = null
@@ -114,14 +119,14 @@ static func execute(app, id: String):
 		"startWave":
 			o.activate_wave()
 		"guideAdvance":
-			if not g.teaching or not hud.cue.get("advance"):
+			if not g.teaching or g.lesson == "review" or not hud.cue.get("advance"):
 				return
 			if hud.cue.get("read_key"):
 				m.acknowledge(hud.cue.read_key)
 			elif g.lesson == "complete":
 				app.open_menu(true)
 				return
-			elif m.paused and g.lesson in ["ready", "detour", "last"]:
+			elif m.paused and g.lesson in Lesson.READY:
 				app.warn("请先继续游戏")
 				return
 			else:
@@ -129,10 +134,10 @@ static func execute(app, id: String):
 				Lesson.advance(g)
 			app.save_game()
 		"coreAccess", "openCore", "reactorTag":
-			if not g.teaching:
+			if not g.guided:
 				o.select(D.HOME)
 		"stock", "foe":
-			if not g.teaching:
+			if not g.guided:
 				var panel := "wave" if id == "foe" else "inventory"
 				var opened: bool = m.panel == panel
 				o.cancel()
@@ -166,16 +171,13 @@ static func execute(app, id: String):
 			if m.profile.contacts.has(key):
 				m.profile.contacts[key].read = true
 				m.profile.save_progress()
-			if key == "crawler" and Lesson.needs_contact(g):
-				m.acknowledge("battle:1")
+			if key == "brute" and Lesson.needs_contact(g):
+				m.acknowledge("battle:4")
 				app.save_game()
 			app.dialog("enemy", key)
 		"choice":
 			if D.choices(g.buildings.get(int(key))):
 				o.select(int(key))
-		"info":
-			var skill = D.data.skills[key]
-			hud.notify(skill.name + "　·　" + skill.desc, "info", 4000)
 		"skill":
 			if not g.guide_pending:
 				o.complete(g.choose(i, key))
@@ -200,7 +202,10 @@ static func execute(app, id: String):
 			if g.checkpoint:
 				var retry = Battle.restore(g.checkpoint)
 				if retry:
+					if retry.free_training:
+						retry.checkpoint = retry.save(false)
 					app.replace(retry)
+					app.save_game()
 					hud.notice("retry", {"wave": retry.wave + 1})
 		"endless":
 			g.continue_endless()

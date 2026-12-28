@@ -62,9 +62,9 @@ func compare(b, target, extra):
 	var forecast = m.game.damage_of(b.merged({"level": target}, true))
 	check(float(damage.text.trim_prefix("→ ")) == forecast, "precise attack gain at the indicated level")
 	check(frame_fits(health) and frame_fits(damage), "green outline clear of current values")
-	check(cost.is_visible_in_tree() == extra, "only show increased power at tier " + str(target))
+	check(cost.is_visible_in_tree() == extra, "only show increased consumption at tier " + str(target))
 	if extra:
-		check(cost.text == "→ %d 电能" % D.shot_cost(b, target), "power at ordered level")
+		check(cost.text == "→ %d %s" % [D.shot_cost(b, target), D.data.stock[D.types[b.type].resource].name], "cost at ordered level")
 		check(cost.modulate.r > cost.modulate.g, "red warning")
 		check(clip.encloses(cost.get_global_rect()), "power comparison readable")
 		var container = cost.get_parent()
@@ -194,7 +194,7 @@ func run():
 	b.skills = ["burst", "rotor"]
 	await present(b)
 	await point(panel.upgrade.get_global_rect().get_center())
-	compare(b, 10, false)
+	compare(b, 10, true)
 	key(KEY_U)
 	await frames(3)
 	app.advance_battle(.016)

@@ -11,7 +11,7 @@ var hits: Array = []
 func _init(maps: Node):
 	for map in maps.get_children():
 		var mode = map.get_meta("mode")
-		var training = mode in ["academy", "range"]
+		var training = mode == "academy"
 		var anchors: Dictionary = {}
 		var relics: Dictionary = {}
 		var sites = []

@@ -72,11 +72,11 @@ func run():
 	check(inspector.upgrade.get_node("Cost").text == "10", "first alloy cost")
 	check(panel.get_node("Promotion/XP").text == "0 / 30", "level one participation goal")
 	check(
-		not panel.get_node("Priorities").visible and panel.get_node("Weapon/Pattern").is_visible_in_tree(),
+		not panel.get_node("Priorities").visible and not panel.get_node("PriorityTitle").visible,
 		"no single-target priorities"
 	)
-	check(panel.get_node("Weapon/Range/Right/Value").text == "3.25", "exact radius")
-	check(panel.get_node("Weapon/Damage/Right/Value").text == "40", "base damage")
+	check(not panel.has_node("Weapon/Range") and not panel.has_node("Weapon/Pattern"), "no target rows")
+	check(panel.get_node("Weapon/Damage/Right/Value").text == "30", "base damage")
 	await shot("seismic-base")
 	g.grant_supply()
 	for lv in range(2, 11):
@@ -115,8 +115,8 @@ func run():
 			await frames(5)
 			check(not D.choices(b), "new module fitted")
 	check(b.skills == ["resonance", "magma", "tunnel"], "three skill slots")
-	check(panel.get_node("Weapon/Tunnel").is_visible_in_tree(), "clock")
-	check(panel.get_node("Weapon/Fault").is_visible_in_tree(), "countdown")
+	check(not panel.has_node("Weapon/Tunnel"), "no jump countdown")
+	check(not panel.has_node("Weapon/Fault"), "no attack counter")
 	await shot("seismic-loadout")
 	var restored = Battle.restore(D.numbers(JSON.parse_string(JSON.stringify(g.save()))))
 	check(

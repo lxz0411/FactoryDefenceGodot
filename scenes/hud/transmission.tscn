@@ -168,8 +168,8 @@ anchors_preset = -1
 anchor_top = 1
 anchor_bottom = 1
 offset_left = 26
-offset_top = -445
-offset_right = 506
+offset_top = -436
+offset_right = 546
 offset_bottom = -256
 mouse_filter = 2
 
@@ -334,7 +334,7 @@ anchor_right = 1
 offset_left = -83
 offset_bottom = 42
 mouse_filter = 2
-text = "第 1 / 3 波"
+text = "第 1 / 6 波"
 horizontal_alignment = 2
 vertical_alignment = 1
 theme_override_fonts/font = ExtResource("11_tiny")
@@ -343,19 +343,34 @@ theme_override_colors/font_color = Color(0.733333, 0.796078, 0.847059, 1)
 clip_text = true
 
 [node name="Step0" type="Polygon2D" parent="Radio/Text"]
-polygon = PackedVector2Array(2,0,15,0,13,6,0,6)
-color = Color(1, 0.705882, 0.356863, 1)
-position = Vector2(-120, 19)
+polygon = PackedVector2Array(2,0,10,0,8,6,0,6)
+color = Color(0.168627, 0.25098, 0.313725, 1)
+position = Vector2(-147, 19)
 
 [node name="Step1" type="Polygon2D" parent="Radio/Text"]
-polygon = PackedVector2Array(2,0,15,0,13,6,0,6)
+polygon = PackedVector2Array(2,0,10,0,8,6,0,6)
 color = Color(0.168627, 0.25098, 0.313725, 1)
-position = Vector2(-104, 19)
+position = Vector2(-135, 19)
 
 [node name="Step2" type="Polygon2D" parent="Radio/Text"]
-polygon = PackedVector2Array(2,0,15,0,13,6,0,6)
+polygon = PackedVector2Array(2,0,10,0,8,6,0,6)
 color = Color(0.168627, 0.25098, 0.313725, 1)
-position = Vector2(-88, 19)
+position = Vector2(-123, 19)
+
+[node name="Step3" type="Polygon2D" parent="Radio/Text"]
+polygon = PackedVector2Array(2,0,10,0,8,6,0,6)
+color = Color(0.168627, 0.25098, 0.313725, 1)
+position = Vector2(-111, 19)
+
+[node name="Step4" type="Polygon2D" parent="Radio/Text"]
+polygon = PackedVector2Array(2,0,10,0,8,6,0,6)
+color = Color(0.168627, 0.25098, 0.313725, 1)
+position = Vector2(-99, 19)
+
+[node name="Step5" type="Polygon2D" parent="Radio/Text"]
+polygon = PackedVector2Array(2,0,10,0,8,6,0,6)
+color = Color(0.168627, 0.25098, 0.313725, 1)
+position = Vector2(-87, 19)
 
 [node name="Edge" type="ColorRect" parent="Radio/Text"]
 layout_mode = 1
@@ -374,12 +389,12 @@ anchor_right = 1
 anchor_bottom = 1
 grow_horizontal = 2
 grow_vertical = 2
-offset_top = 52
-offset_bottom = -39
+offset_top = 49
+offset_bottom = -37
 mouse_filter = 2
 bbcode_enabled = true
 scroll_active = false
-text = "指挥官，我是工程副官岚。北侧雾区侦测到虫群，正向核心逼近！请先选择[color=#ffda77][b]机枪塔[/b][/color]。"
+text = "指挥官，我是工程副官岚。北侧出现了两只噬铁虫！核心还有[color=#ffdb7d][b]36 发备用弹药[/b][/color]，先架设一座机枪塔。"
 theme_override_fonts/normal_font = ExtResource("12_sans")
 theme_override_fonts/bold_font = ExtResource("8_bold")
 theme_override_font_sizes/normal_font_size = 16
@@ -395,7 +410,6 @@ anchor_right = 1
 anchor_bottom = 1
 grow_horizontal = 2
 offset_top = -40
-offset_right = -80
 offset_bottom = -3
 mouse_filter = 2
 text = "◇ 守住北隘"
@@ -409,36 +423,58 @@ clip_text = true
 [node name="Advance" type="Button" parent="Radio/Text"]
 layout_mode = 1
 anchors_preset = -1
+anchor_left = 1
 anchor_top = 1
+anchor_right = 1
 anchor_bottom = 1
+offset_left = -146
 offset_top = -40
-offset_right = 174
 offset_bottom = -3
 mouse_filter = 0
 text = "▼ 点击空白处继续"
+alignment = 2
 mouse_default_cursor_shape = 2
 theme_override_font_sizes/font_size = 14
 theme_type_variation = &"Flat"
 visible = false
 theme_override_colors/font_color = Color(1, 0.74902, 0.47451, 1)
 
-[node name="Return" type="Button" parent="Radio/Text"]
+[node name="Retry" type="Button" parent="Radio/Text"]
+visible = false
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 1
+anchor_bottom = 1
+offset_top = -40
+offset_right = 105
+offset_bottom = -3
+mouse_filter = 0
+text = "↻  重试本波"
+alignment = 0
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 14
+theme_type_variation = &"Flat"
+theme_override_colors/font_color = Color(1, 0.74902, 0.47451, 1)
+
+[node name="Finish" type="Button" parent="Radio/Text"]
+visible = false
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 1
 anchor_top = 1
 anchor_right = 1
 anchor_bottom = 1
-offset_left = -78
+offset_left = -105
 offset_top = -40
-offset_right = 5
 offset_bottom = -3
 mouse_filter = 0
-text = "←  主界面"
+text = "完成教学  →"
+alignment = 2
 mouse_default_cursor_shape = 2
-theme_override_font_sizes/font_size = 13
+theme_override_font_sizes/font_size = 14
 theme_type_variation = &"Flat"
 theme_override_colors/font_color = Color(0.662745, 0.752941, 0.819608, 1)
 
 [connection signal="pressed" from="Radio/Text/Advance" to="." method="_on_action" binds=["guideAdvance"]]
-[connection signal="pressed" from="Radio/Text/Return" to="." method="_on_action" binds=["guideSkip"]]
+[connection signal="pressed" from="Radio/Text/Retry" to="." method="_on_action" binds=["retry"]]
+[connection signal="pressed" from="Radio/Text/Finish" to="." method="_on_action" binds=["guideFinish"]]

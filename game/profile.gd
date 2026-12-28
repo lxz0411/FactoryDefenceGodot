@@ -1,8 +1,9 @@
-## Local profile with an independent, atomically replaced v11 save for each stage.
+## Local profile with an independent, atomically replaced v14 save for each stage.
 extends RefCounted
 const D := preload("res://sim/catalog.gd")
 const Battle := preload("res://sim/battle.gd")
 const Lesson := preload("res://sim/lesson.gd")
+const LAYOUT := 2
 const DEFAULTS := {
 	"quality": "auto",
 	"labels": true,
@@ -54,12 +55,17 @@ func _init(path := "user://defense", player_number := 1):
 			callsign = clean_name(progress.callsign)
 		if progress.get("last_stage") in D.STAGES:
 			latest = progress.last_stage
+		elif progress.get("last_stage") == "range":
+			latest = "academy"
 		if progress.get("updated") is String:
 			updated = progress.updated.left(16)
 		if progress.get("bookmark") is Dictionary:
 			bookmark = progress.bookmark
 		if progress.get("cleared") is int and progress.cleared >= 0 and progress.cleared <= 4:
 			cleared = progress.cleared
+			if progress.get("layout", 1) == 1 and cleared > 1:
+				cleared -= 1
+			cleared = mini(cleared, D.STAGES.size())
 		var records = progress.get("contacts")
 		for key in records if records is Dictionary else {}:
 			var entry = progress.contacts[key]
@@ -75,12 +81,24 @@ func _init(path := "user://defense", player_number := 1):
 	var fallback := ""
 	for mode in D.STAGES:
 		var state = read(mode)
+		var source = mode
+		var modern = state and state.get("version") is int and state.version >= Lesson.MERGED_SINCE
+		if mode == "academy" and not modern:
+			var other = read("range")
+			var recent = progress.get("last_stage", "") if progress else ""
+			var newer = recent != "academy" and _modified("range") > _modified(mode)
+			if other and (not state or recent == "range" or newer):
+				if Battle.Save.valid(other) and other.get("mode") == "range":
+					state = other
+					source = "range"
+				else:
+					invalid.append("range")
 		if state == null:
 			continue
 		var g = Battle.restore(state)
 		if g and g.mode == mode:
 			slots[mode] = g
-			var modified := FileAccess.get_modified_time(directory.path_join(mode + ".json"))
+			var modified := _modified(source)
 			if modified >= newest:
 				fallback = mode
 				newest = modified
@@ -95,6 +113,14 @@ func _init(path := "user://defense", player_number := 1):
 		var record = read("manual")
 		if record and record.get("info") is Dictionary:
 			bookmark = record.info
+	if bookmark.get("mode") in ["academy", "range"]:
+		var pinned = pinned_battle()
+		if pinned:
+			bookmark = _info(pinned, bookmark.get("updated", updated))
+
+
+func _modified(key: String) -> int:
+	return FileAccess.get_modified_time(directory.path_join(key + ".json"))
 
 
 static func clean_name(value: String) -> String:
@@ -149,6 +175,7 @@ func _info(g, timestamp: String) -> Dictionary:
 func overview() -> Dictionary:
 	var g = slots.get(latest)
 	return {
+		"layout": LAYOUT,
 		"callsign": callsign,
 		"cleared": cleared,
 		"last_stage": latest,
@@ -182,10 +209,10 @@ func grant(mode):
 
 
 func finish(g):
-	if cleared >= 4 or D.STAGES[cleared] != g.mode:
+	if cleared >= D.STAGES.size() or D.STAGES[cleared] != g.mode:
 		return
 	if (g.teaching and g.lesson == "complete") or (not g.teaching and (g.phase == "victory" or g.endless)):
-		grant(g.mode)
+		cleared += 1
 
 
 func save(g) -> bool:
@@ -241,7 +268,7 @@ func unfinished(mode):
 
 
 func recommended():
-	return D.STAGES[mini(cleared, 3)]
+	return D.STAGES[mini(cleared, D.STAGES.size() - 1)]
 
 
 func encounter(key, hp):
@@ -252,8 +279,6 @@ func encounter(key, hp):
 
 
 func pending(g) -> Array:
-	if g.mode == "academy":
-		return []
-	if Lesson.needs_contact(g):
-		return ["crawler"]
+	if g.teaching:
+		return ["brute"] if Lesson.needs_contact(g) else []
 	return g.sightings.keys().filter(func(key): return contacts.has(key) and not contacts[key].read)

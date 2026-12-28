@@ -69,15 +69,15 @@ func _init():
 		assists += b.kills
 	var full = g.guns.filter(func(b): return b.type == "quake" and b.level == 10 and b.skills.size() == 3)
 	var ok = (
-		orders.size() == 391
+		orders.size() == 399
 		and restores == 8
 		and moments == 7
 		and full.size() == 4
 		and not g.gm
 		and g.phase == "victory"
-		and g.hp == 905
+		and g.hp == 930
 		and g.wave == 15
-		and g.kills == 2697
+		and g.kills == 2698
 		and assists > g.kills
 	)
 	for key in signals:

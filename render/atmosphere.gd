@@ -125,7 +125,7 @@ static func survey_cells(g) -> Image:
 		elif kind == "ruins" and not g.desert:
 			pixels[j + 3] = 128
 	for b in g.buildings.values():
-		if b.type != "beacon" or b.hp <= 0 or not g.seen[b.i]:
+		if b.type != "beacon" or not D.standing(b) or not g.seen[b.i]:
 			continue
 		var r := D.reach(b)
 		var n := mini(pad - 3, floori(r))

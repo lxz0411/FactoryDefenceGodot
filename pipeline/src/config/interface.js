@@ -19,7 +19,8 @@ const fields={
   cargo:['item','amount'],demolish:[],construction:['seconds'],promoted:['unit','level'],
   upgraded:['unit','level'],specialize:['skill'],discover:['dir','code','wave'],collect:['metal','ammo'],
   warning:['wave','seconds'],early:['amount'],undefended:['wave'],incoming:['wave'],perfect:['wave','amount'],
-  clear:['wave','amount'],hitCore:[],repair:[],sell:['amount']
+  clear:['wave','amount'],hitCore:[],ammoLow:[],powerLow:[],highArmor:[],
+  highMagicResist:[],extendRoute:[],repair:[],sell:['amount']
 }
 export function loadNotices(rows){
   const kinds={提示:'info',警报:'warn',完成:'success'}
@@ -34,28 +35,26 @@ export function loadNotices(rows){
 // Line IDs are part of the tutorial state machine. Only commands carry a
 // target in the game. The sheet holds copy and presentation, never JS or HTML.
 const placements=[
-  'passGun','passIron','passAmmo','passTitanium','passFoundry','passBeacon','passWall','passWallTwo',
-  'rangeIron','rangeAmmo','rangeGun','rangeCrystal','rangePower','rangeArc','rangeMortar','rangeRail'
+  'passGun','passIron','passAmmo','passTitanium','passBeacon','passWall','passWallTwo','passCrystal','passPower','passArc'
 ]
 const headlines=[
   ...placements,'feed','return','loadingAmmo','loadingMetal','loadingPower','refitting',
-  'supply','estimate','shortage','forged','upgrade','passReady','passWave1','located','locatedOne','locatedBoth',
-  'passDetour','passWave2','elite','reselect','specialize','passLast','passWave3','passComplete',
-  'rangeReady','rangeWave1','armor','rangeDetour','rangeWave2','types','rangeLast','rangeWave3','rangeComplete'
+  'passReady','passWave1','located','passDetour','passWave2','supply','passWave3','forgePipe','forged','upgrade',
+  'elite','reselect','specialize','counter','passWave4','armor','powerPipe','types','passWave5','front','field',
+  'fieldHint','fieldHelp','passWave6','review','passComplete'
 ]
 const prompts=[
-  'surface','resume','expand','pipe','feedEnd','returnEnd','reverse','price','upgradeButton',
+  'surface','resume','expand','pipe','feedEnd','returnEnd','reverse','upgradeButton',
   ...placements.map(key=>key+'Place')
 ]
 const slots={
   pipe:['ore','plant'],feed:['ore'],feedEnd:['plant'],return:['plant','item'],returnEnd:['item'],
-  loadingMetal:['required','amount','cost'],price:['next'],upgradeButton:['next'],shortage:['cost','stock'],
-  located:['count'],locatedOne:['count'],locatedBoth:['count'],passDetour:['direct','detour'],
-  elite:['tier'],specialize:['burst','pierce']
+  loadingMetal:['required','amount'],upgradeButton:['next'],located:['count'],armor:['reduction'],
+  elite:['tier'],specialize:['burst','pierce'],passComplete:['richBonus']
 }
 export function loadTutorial(rows){
   const tutorial=index(rows('tutorial','ID,标题,高亮提示,语气,对白'),r=>r.id(),(r,key)=>{
-    const allowed=placements.includes(key.replace(/Place$/,''))?['unit']:slots[key]||[]
+    const allowed=placements.includes(key.replace(/Place$/,''))?['unit','ammo']:slots[key]||[]
     const read=(field,required)=>{
       if(!required&&!r.values[field])return ''
       const text=template(r,field,allowed)
