@@ -1,0 +1,6 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://ui/shaders/modal_backdrop.gdshader" id="1_modal_backdrop"]
+
+[resource]
+shader = ExtResource("1_modal_backdrop")

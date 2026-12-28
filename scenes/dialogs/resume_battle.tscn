@@ -1,0 +1,151 @@
+[gd_scene format=3]
+
+[ext_resource type="Theme" path="res://ui/theme/mission.tres" id="mission"]
+[ext_resource type="Font" path="res://ui/theme/bold.tres" id="bold"]
+[ext_resource type="Texture2D" path="res://assets/hud/icons/save.png" id="save"]
+[ext_resource type="Texture2D" path="res://assets/hud/icons/close.png" id="close"]
+[ext_resource type="Script" path="res://ui/dialogs/resume_battle.gd" id="script"]
+[ext_resource type="Shader" path="res://ui/shaders/console.gdshader" id="console"]
+
+[sub_resource type="ShaderMaterial" id="Body"]
+shader = ExtResource("console")
+shader_parameter/top_color = Color(0.062, 0.147, 0.211, 1)
+shader_parameter/bottom_color = Color(0.033, 0.076, 0.114, 1)
+shader_parameter/bevel = Vector4(18, 0, 18, 0)
+shader_parameter/edge = 1.3
+shader_parameter/trim = Color(0.25, 0.47, 0.55, 1)
+shader_parameter/sheen = 0.11
+
+[sub_resource type="StyleBoxFlat" id="ContinueHover"]
+bg_color = Color(0.63, 0.96, 1, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[node name="ResumeBattle" type="Control"]
+offset_right = 536
+offset_bottom = 222
+mouse_filter = 0
+theme = ExtResource("mission")
+script = ExtResource("script")
+
+[node name="Body" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+material = SubResource("Body")
+
+[node name="Accent" type="ColorRect" parent="."]
+offset_left = 18
+offset_right = 156
+offset_bottom = 3
+mouse_filter = 2
+color = Color(0.41, 0.925, 1, 1)
+
+[node name="Save" type="TextureRect" parent="."]
+offset_left = 29
+offset_top = 22
+offset_right = 53
+offset_bottom = 46
+texture = ExtResource("save")
+expand_mode = 1
+stretch_mode = 5
+self_modulate = Color(0.49, 0.921, 1, 1)
+mouse_filter = 2
+
+[node name="Stage" type="Label" parent="."]
+offset_left = 65
+offset_top = 12
+offset_right = 197
+offset_bottom = 56
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("bold")
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(0.56, 0.941, 1, 1)
+text = "灰烬盆地"
+vertical_alignment = 1
+
+[node name="Status" type="Label" parent="."]
+offset_left = 204
+offset_top = 12
+offset_right = 460
+offset_bottom = 56
+mouse_filter = 2
+theme_override_font_sizes/font_size = 16
+theme_override_colors/font_color = Color(0.698, 0.81, 0.88, 1)
+text = "第 15 波　·　战斗中"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="Close" type="Button" parent="."]
+offset_left = 474
+offset_top = 12
+offset_right = 518
+offset_bottom = 56
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_type_variation = &"Flat"
+
+[node name="Symbol" type="TextureRect" parent="Close"]
+offset_left = 13
+offset_top = 13
+offset_right = 31
+offset_bottom = 31
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+texture = ExtResource("close")
+self_modulate = Color(0.69, 0.8, 0.87, 1)
+
+[node name="Rule" type="ColorRect" parent="."]
+offset_left = 28
+offset_top = 65
+offset_right = 508
+offset_bottom = 66
+mouse_filter = 2
+color = Color(0.29, 0.48, 0.57, 0.48)
+
+[node name="Question" type="Label" parent="."]
+offset_left = 28
+offset_top = 66
+offset_right = 508
+offset_bottom = 144
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("bold")
+theme_override_font_sizes/font_size = 23
+text = "当前有上次未结束的战斗，是否继续？"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Footer" type="HBoxContainer" parent="."]
+offset_left = 28
+offset_top = 144
+offset_right = 508
+offset_bottom = 196
+mouse_filter = 2
+theme_override_constants/separation = 14
+
+[node name="Restart" type="Button" parent="Footer"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 18
+text = "重新开始"
+
+[node name="Continue" type="Button" parent="Footer"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_default_cursor_shape = 2
+theme_type_variation = &"Primary"
+theme_override_styles/hover = SubResource("ContinueHover")
+theme_override_font_sizes/font_size = 18
+text = "继续游戏"
+
+[connection signal="pressed" from="Close" to="." method="_on_action" binds=["dismissModal"]]
+[connection signal="pressed" from="Footer/Restart" to="." method="_on_action" binds=["restartStage"]]
+[connection signal="pressed" from="Footer/Continue" to="." method="_on_action" binds=["continueStage"]]

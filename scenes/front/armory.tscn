@@ -1,0 +1,190 @@
+[gd_scene format=3]
+
+[ext_resource type="Shader" path="res://render/shaders/solid.gdshader" id="solid"]
+[ext_resource type="Texture2D" path="res://assets/data/geology.res" id="geology"]
+[ext_resource type="Script" path="res://ui/front/armory.gd" id="drive"]
+[ext_resource type="ArrayMesh" path="res://assets/models/gun.res" id="gun"]
+[ext_resource type="ArrayMesh" path="res://assets/models/gun-top.res" id="gun-top"]
+[ext_resource type="ArrayMesh" path="res://assets/models/mortar.res" id="mortar"]
+[ext_resource type="ArrayMesh" path="res://assets/models/mortar-top.res" id="mortar-top"]
+[ext_resource type="ArrayMesh" path="res://assets/models/arc.res" id="arc"]
+[ext_resource type="ArrayMesh" path="res://assets/models/arc-top.res" id="arc-top"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rail.res" id="rail"]
+[ext_resource type="ArrayMesh" path="res://assets/models/quake.res" id="quake"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rail-top.res" id="rail-top"]
+[ext_resource type="ArrayMesh" path="res://assets/models/quake-top.res" id="quake-top"]
+[ext_resource type="ArrayMesh" path="res://assets/models/beacon.res" id="beacon"]
+[ext_resource type="ArrayMesh" path="res://assets/models/beacon-top.res" id="beacon-top"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wall.res" id="wall"]
+[ext_resource type="ArrayMesh" path="res://assets/models/depot.res" id="depot"]
+[ext_resource type="ArrayMesh" path="res://assets/models/charge.res" id="charge"]
+[ext_resource type="ArrayMesh" path="res://assets/models/repair.res" id="repair"]
+
+[sub_resource type="ShaderMaterial" id="Lit"]
+shader = ExtResource("solid")
+shader_parameter/eye = Vector3(-0.4745039, 0.4745039, 0.7414123)
+shader_parameter/thumb = 1.0
+shader_parameter/display_preview = true
+shader_parameter/geology = ExtResource("geology")
+
+[node name="Armory" type="SubViewport"]
+own_world_3d = true
+transparent_bg = true
+handle_input_locally = false
+gui_disable_input = true
+msaa_3d = 2
+size = Vector2i(1920, 576)
+render_target_update_mode = 0
+script = ExtResource("drive")
+
+[node name="Lens" type="Camera3D" parent="."]
+position = Vector3(-4.7450386, 4.7450386, 7.4141228)
+rotation = Vector3(-0.49440036, -0.56931322, 0)
+projection = 1
+current = true
+size = 4.0
+near = 0.1
+far = 24.0
+
+[node name="Models" type="Node3D" parent="."]
+
+[node name="Gun" type="Node3D" parent="Models"]
+position = Vector3(-4.3764725, 0.3979698, -3.0556431)
+scale = Vector3(1.525538, 1.525538, 1.525538)
+metadata/unit = "gun"
+
+[node name="Base" type="MeshInstance3D" parent="Models/Gun"]
+mesh = ExtResource("gun")
+material_override = SubResource("Lit")
+cast_shadow = 0
+
+[node name="Head" type="MeshInstance3D" parent="Models/Gun"]
+position = Vector3(0, 0.526, 0)
+rotation = Vector3(0, 0.34, 0)
+mesh = ExtResource("gun-top")
+material_override = SubResource("Lit")
+cast_shadow = 0
+
+[node name="Mortar" type="Node3D" parent="Models"]
+position = Vector3(-2.1531621, 0.3196891, -1.5826249)
+scale = Vector3(1.2079003, 1.2079003, 1.2079003)
+metadata/unit = "mortar"
+
+[node name="Base" type="MeshInstance3D" parent="Models/Mortar"]
+mesh = ExtResource("mortar")
+material_override = SubResource("Lit")
+cast_shadow = 0
+
+[node name="Head" type="MeshInstance3D" parent="Models/Mortar"]
+position = Vector3(0, 0.524, 0)
+rotation = Vector3(0, 0.34, 0)
+mesh = ExtResource("mortar-top")
+material_override = SubResource("Lit")
+cast_shadow = 0
+
+[node name="Arc" type="Node3D" parent="Models"]
+position = Vector3(0.1049043, 0.3610180, -0.1639129)
+scale = Vector3(1.3755996, 1.3755996, 1.3755996)
+metadata/unit = "arc"
+
+[node name="Base" type="MeshInstance3D" parent="Models/Arc"]
+mesh = ExtResource("arc")
+material_override = SubResource("Lit")
+cast_shadow = 0
+
+[node name="Head" type="MeshInstance3D" parent="Models/Arc"]
+position = Vector3(0, 0.518, 0)
+rotation = Vector3(0, 0.34, 0)
+mesh = ExtResource("arc-top")
+material_override = SubResource("Lit")
+cast_shadow = 0
+
+[node name="Rail" type="Node3D" parent="Models"]
+position = Vector3(2.3472760, 0.3483355, 1.2793219)
+scale = Vector3(1.3241379, 1.3241379, 1.3241379)
+metadata/unit = "rail"
+
+[node name="Base" type="MeshInstance3D" parent="Models/Rail"]
+mesh = ExtResource("rail")
+material_override = SubResource("Lit")
+cast_shadow = 0
+
+[node name="Head" type="MeshInstance3D" parent="Models/Rail"]
+position = Vector3(0, 0.517, 0)
+rotation = Vector3(0, 0.34, 0)
+mesh = ExtResource("rail-top")
+material_override = SubResource("Lit")
+cast_shadow = 0
+
+[node name="Quake" type="Node3D" parent="Models"]
+position = Vector3(4.6106, 0.4503, 2.6899)
+scale = Vector3(1.29, 1.29, 1.29)
+metadata/unit = "quake"
+
+[node name="Base" type="MeshInstance3D" parent="Models/Quake"]
+mesh = ExtResource("quake")
+material_override = SubResource("Lit")
+cast_shadow = 0
+
+[node name="Head" type="MeshInstance3D" parent="Models/Quake"]
+position = Vector3(0, 0.75, 0)
+mesh = ExtResource("quake-top")
+material_override = SubResource("Lit")
+cast_shadow = 0
+
+[node name="Wall" type="Node3D" parent="Models"]
+position = Vector3(-4.7780285, -1.2030000, -2.3887383)
+scale = Vector3(1.62, 1.62, 1.62)
+metadata/unit = "wall"
+
+[node name="Base" type="MeshInstance3D" parent="Models/Wall"]
+mesh = ExtResource("wall")
+material_override = SubResource("Lit")
+cast_shadow = 0
+
+[node name="Beacon" type="Node3D" parent="Models"]
+position = Vector3(-2.6661182, -1.4456010, -0.7811310)
+scale = Vector3(1.1884911, 1.1884911, 1.1884911)
+metadata/unit = "beacon"
+
+[node name="Base" type="MeshInstance3D" parent="Models/Beacon"]
+mesh = ExtResource("beacon")
+material_override = SubResource("Lit")
+cast_shadow = 0
+
+[node name="Head" type="MeshInstance3D" parent="Models/Beacon"]
+position = Vector3(0, 1.001, 0)
+rotation = Vector3(0, 0.15, 0)
+mesh = ExtResource("beacon-top")
+material_override = SubResource("Lit")
+cast_shadow = 0
+
+[node name="Depot" type="Node3D" parent="Models"]
+position = Vector3(-0.3917828, -1.3482836, 0.6121606)
+scale = Vector3(1.5833736, 1.5833736, 1.5833736)
+metadata/unit = "depot"
+
+[node name="Base" type="MeshInstance3D" parent="Models/Depot"]
+mesh = ExtResource("depot")
+material_override = SubResource("Lit")
+cast_shadow = 0
+
+[node name="Charge" type="Node3D" parent="Models"]
+position = Vector3(1.8304542, -1.4302582, 2.0868560)
+scale = Vector3(1.9015173, 1.9015173, 1.9015173)
+metadata/unit = "charge"
+
+[node name="Base" type="MeshInstance3D" parent="Models/Charge"]
+mesh = ExtResource("charge")
+material_override = SubResource("Lit")
+cast_shadow = 0
+
+[node name="Repair" type="Node3D" parent="Models"]
+position = Vector3(4.1361018, -1.2251831, 3.4312224)
+scale = Vector3(2.0953451, 2.0953451, 2.0953451)
+metadata/unit = "repair"
+
+[node name="Base" type="MeshInstance3D" parent="Models/Repair"]
+mesh = ExtResource("repair")
+material_override = SubResource("Lit")
+cast_shadow = 0

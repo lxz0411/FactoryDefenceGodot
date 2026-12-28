@@ -1,0 +1,223 @@
+[gd_scene format=3]
+
+[ext_resource type="Theme" path="res://ui/theme/mission.tres" id="1_mission"]
+[ext_resource type="Script" path="res://ui/hud/radar.gd" id="2_radar"]
+[ext_resource type="Shader" path="res://ui/shaders/radar.gdshader" id="3_radar"]
+[ext_resource type="Script" path="res://ui/hud/scope.gd" id="4_scope"]
+[ext_resource type="Texture2D" path="res://assets/hud/icons/watch.png" id="5_watch"]
+[ext_resource type="StyleBox" path="res://ui/theme/tag.tres" id="6_tag"]
+[ext_resource type="Font" path="res://ui/theme/digits.tres" id="7_digits"]
+[ext_resource type="Texture2D" path="res://assets/hud/icons/focus.png" id="8_focus"]
+[ext_resource type="Texture2D" path="res://assets/hud/icons/locator.png" id="9_locator"]
+[ext_resource type="Font" path="res://ui/theme/tiny.tres" id="10_tiny"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_1"]
+shader = ExtResource("3_radar")
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2"]
+bg_color = Color(0.027451, 0.0980392, 0.152941, 1)
+border_color = Color(0.419608, 0.654902, 0.776471, 1)
+anti_aliasing = true
+border_width_left = 1
+border_width_right = 1
+border_width_top = 1
+border_width_bottom = 1
+corner_radius_top_left = 19
+corner_radius_top_right = 19
+corner_radius_bottom_left = 19
+corner_radius_bottom_right = 19
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3"]
+bg_color = Color(0.027451, 0.0980392, 0.152941, 1)
+border_color = Color(0.419608, 0.654902, 0.776471, 1)
+anti_aliasing = true
+border_width_left = 1
+border_width_right = 1
+border_width_top = 1
+border_width_bottom = 1
+corner_radius_top_left = 19
+corner_radius_top_right = 19
+corner_radius_bottom_left = 19
+corner_radius_bottom_right = 19
+
+[node name="Radar" type="Control"]
+offset_right = 208
+offset_bottom = 229
+mouse_filter = 2
+theme = ExtResource("1_mission")
+script = ExtResource("2_radar")
+
+[node name="Bezel" type="ColorRect" parent="."]
+layout_mode = 0
+offset_right = 208
+offset_bottom = 208
+mouse_filter = 2
+color = Color(1, 1, 1, 1)
+material = SubResource("ShaderMaterial_1")
+
+[node name="Map" type="Control" parent="."]
+layout_mode = 0
+offset_right = 208
+offset_bottom = 208
+mouse_filter = 0
+mouse_default_cursor_shape = 2
+script = ExtResource("4_scope")
+
+[node name="Watch" type="Button" parent="."]
+layout_mode = 0
+offset_left = 2
+offset_top = 168
+offset_right = 40
+offset_bottom = 206
+mouse_filter = 0
+text = ""
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 16
+theme_type_variation = &"Flat"
+metadata/hint = "cinema"
+
+[node name="Circle" type="Panel" parent="Watch"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_2")
+
+[node name="Icon" type="TextureRect" parent="Watch"]
+layout_mode = 0
+offset_left = 7
+offset_top = 7
+offset_right = 31
+offset_bottom = 31
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("5_watch")
+stretch_mode = 5
+self_modulate = Color(0.647059, 0.901961, 1, 1)
+
+[node name="Key" type="Panel" parent="Watch"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1
+anchor_right = 1
+offset_left = -17
+offset_top = -8
+offset_right = 3
+offset_bottom = 8
+mouse_filter = 2
+theme_override_styles/panel = ExtResource("6_tag")
+
+[node name="Text" type="Label" parent="Watch/Key"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+text = "C"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("7_digits")
+theme_override_font_sizes/font_size = 11
+theme_override_colors/font_color = Color(0.768627, 0.85098, 0.909804, 1)
+clip_text = true
+metadata/catalog_text = "{controls.cinema.label}"
+
+[node name="Home" type="Button" parent="."]
+layout_mode = 0
+offset_left = 168
+offset_top = 168
+offset_right = 206
+offset_bottom = 206
+mouse_filter = 0
+text = ""
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 16
+theme_type_variation = &"Flat"
+metadata/hint = "home"
+
+[node name="Circle" type="Panel" parent="Home"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_3")
+
+[node name="Icon" type="TextureRect" parent="Home"]
+layout_mode = 0
+offset_left = 7
+offset_top = 7
+offset_right = 31
+offset_bottom = 31
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("8_focus")
+stretch_mode = 5
+self_modulate = Color(0.647059, 0.901961, 1, 1)
+
+[node name="Key" type="Panel" parent="Home"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1
+anchor_right = 1
+offset_left = -17
+offset_top = -8
+offset_right = 3
+offset_bottom = 8
+mouse_filter = 2
+theme_override_styles/panel = ExtResource("6_tag")
+
+[node name="Text" type="Label" parent="Home/Key"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+text = "F"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("7_digits")
+theme_override_font_sizes/font_size = 11
+theme_override_colors/font_color = Color(0.768627, 0.85098, 0.909804, 1)
+clip_text = true
+metadata/catalog_text = "{controls.home.label}"
+
+[node name="Locator" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 62
+offset_top = 211
+offset_right = 76
+offset_bottom = 226
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("9_locator")
+stretch_mode = 5
+self_modulate = Color(0.439216, 0.917647, 1, 1)
+
+[node name="Coordinates" type="Label" parent="."]
+layout_mode = 0
+offset_left = 83
+offset_top = 208
+offset_right = 203
+offset_bottom = 230
+mouse_filter = 2
+text = "X  0　Z  0"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("10_tiny")
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(0.741176, 0.847059, 0.905882, 1)
+clip_text = true
+
+[connection signal="gui_input" from="Map" to="." method="_map_input"]
+[connection signal="pressed" from="Watch" to="." method="_on_action" binds=["cinema"]]
+[connection signal="pressed" from="Home" to="." method="_on_action" binds=["home"]]

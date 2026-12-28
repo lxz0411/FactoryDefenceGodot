@@ -1,0 +1,21 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/models/wall.res" id="1_wall"]
+[ext_resource type="Material" path="res://render/materials/hologram.tres" id="2_hologram"]
+
+[sub_resource type="MultiMesh" id="MultiMesh_1"]
+resource_local_to_scene = true
+transform_format = 1
+use_colors = false
+mesh = ExtResource("1_wall")
+custom_aabb = AABB(-25,-4,-25,50,12,50)
+
+[node name="Walls" type="Node3D"]
+
+[node name="Models" type="Node3D" parent="."]
+
+[node name="wall" type="MultiMeshInstance3D" parent="Models"]
+multimesh = SubResource("MultiMesh_1")
+material_override = ExtResource("2_hologram")
+layers = 1
+cast_shadow = 0

@@ -1,0 +1,115 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://render/atmosphere.gd" id="1_atmosphere"]
+[ext_resource type="Material" path="res://render/materials/ground.tres" id="2_ground"]
+[ext_resource type="Material" path="res://render/materials/wind.tres" id="3_wind"]
+[ext_resource type="Material" path="res://render/materials/low_mist.tres" id="4_low_mist"]
+[ext_resource type="Material" path="res://render/materials/high_mist.tres" id="5_high_mist"]
+[ext_resource type="Material" path="res://render/materials/survey.tres" id="6_survey"]
+[ext_resource type="Material" path="res://render/materials/density.tres" id="7_density"]
+
+[ext_resource type="PackedScene" path="res://scenes/world/outskirts.tscn" id="border"]
+[ext_resource type="Material" path="res://render/materials/contact.tres" id="8_contact"]
+
+[sub_resource type="QuadMesh" id="ContactScreen"]
+size = Vector2(2, 2)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_1"]
+size = Vector2(200, 200)
+
+[sub_resource type="PlaneMesh" id="Relief"]
+size = Vector2(260, 260)
+subdivide_width = 255
+subdivide_depth = 255
+
+[node name="Atmosphere" type="Node3D"]
+script = ExtResource("1_atmosphere")
+
+[node name="Outskirts" parent="." instance=ExtResource("border")]
+
+[node name="Ground" type="MeshInstance3D" parent="."]
+extra_cull_margin = 6.0
+mesh = SubResource("Relief")
+material_override = ExtResource("2_ground")
+cast_shadow = 0
+
+[node name="ContactShadows" type="MeshInstance3D" parent="."]
+layers = 5
+cast_shadow = 0
+extra_cull_margin = 250.0
+mesh = SubResource("ContactScreen")
+material_override = ExtResource("8_contact")
+
+[node name="Wind" type="MeshInstance3D" parent="."]
+mesh = SubResource("PlaneMesh_1")
+material_override = ExtResource("3_wind")
+cast_shadow = 0
+position = Vector3(0, 0.124, 0)
+visible = false
+
+[node name="LowMist" type="MeshInstance3D" parent="."]
+mesh = SubResource("PlaneMesh_1")
+material_override = ExtResource("4_low_mist")
+cast_shadow = 0
+position = Vector3(0, 0.62, 0)
+
+[node name="HighMist" type="MeshInstance3D" parent="."]
+mesh = SubResource("PlaneMesh_1")
+material_override = ExtResource("5_high_mist")
+cast_shadow = 0
+position = Vector3(0, 1.964, 0)
+
+[node name="Survey" type="SubViewport" parent="."]
+size = Vector2i(670, 670)
+disable_3d = true
+transparent_bg = true
+render_target_update_mode = 0
+gui_disable_input = true
+
+[node name="Field" type="ColorRect" parent="Survey"]
+anchor_right = 1
+anchor_bottom = 1
+mouse_filter = 2
+material = ExtResource("6_survey")
+
+[node name="Volume" type="SubViewport" parent="."]
+size = Vector2i(540, 540)
+disable_3d = true
+transparent_bg = true
+render_target_update_mode = 0
+gui_disable_input = true
+
+[node name="Field" type="ColorRect" parent="Volume"]
+anchor_right = 1
+anchor_bottom = 1
+mouse_filter = 2
+material = ExtResource("7_density")
+
+[node name="Shadow" type="SubViewport" parent="."]
+size = Vector2i(3072,3072)
+transparent_bg = true
+render_target_update_mode = 0
+gui_disable_input = true
+
+[node name="Sun" type="Camera3D" parent="Shadow"]
+current = true
+projection = 1
+size = 44
+near = 0.1
+far = 95
+cull_mask = 2
+position = Vector3(-27.76, 36.57, 3.39)
+
+[node name="Surface" type="SubViewport" parent="."]
+size = Vector2i(1440,900)
+render_target_update_mode = 0
+gui_disable_input = true
+msaa_3d = 2
+
+[node name="Capture" type="Camera3D" parent="Surface"]
+current = true
+projection = 1
+size = 12.72
+near = 0.1
+far = 150
+cull_mask = 1

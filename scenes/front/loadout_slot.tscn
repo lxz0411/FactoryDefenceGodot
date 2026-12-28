@@ -1,0 +1,87 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://ui/front/loadout_slot.gd" id="driver"]
+[ext_resource type="Font" path="res://ui/theme/bold.tres" id="type"]
+[ext_resource type="Texture2D" path="res://assets/hud/icons/lock.png" id="lock"]
+[ext_resource type="Shader" path="res://ui/shaders/loadout_slot.gdshader" id="face"]
+
+[sub_resource type="ShaderMaterial" id="Well"]
+resource_local_to_scene = true
+shader = ExtResource("face")
+
+[node name="Slot" type="Button"]
+offset_right = 100.0
+offset_bottom = 88.0
+size_flags_horizontal = 3
+theme_type_variation = &"Bare"
+script = ExtResource("driver")
+
+[node name="Plate" type="ColorRect" parent="."]
+material = SubResource("Well")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="Model" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 4.0
+offset_right = -4.0
+offset_top = 3.0
+offset_bottom = -24.0
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+texture_filter = 2
+
+[node name="Title" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -29.0
+offset_bottom = -4.0
+mouse_filter = 2
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("type")
+theme_override_font_sizes/font_size = 15
+theme_override_colors/font_color = Color(0.835, 0.948, 1, 1)
+clip_text = true
+
+[node name="Lock" type="TextureRect" parent="."]
+visible = false
+layout_mode = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -21.0
+offset_top = 4.0
+offset_right = -5.0
+offset_bottom = 20.0
+mouse_filter = 2
+texture = ExtResource("lock")
+expand_mode = 1
+stretch_mode = 5
+self_modulate = Color(1, 0.825, 0.464, 1)
+
+[node name="Vacancy" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -2.0
+mouse_filter = 2
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("type")
+theme_override_font_sizes/font_size = 26
+theme_override_colors/font_color = Color(0.448, 0.741, 0.851, 0.72)
+text = "＋"
+
+[connection signal="mouse_entered" from="." to="." method="_hover" binds=[true]]
+[connection signal="mouse_exited" from="." to="." method="_hover" binds=[false]]

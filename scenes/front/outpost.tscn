@@ -1,0 +1,684 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://render/outpost.gd" id="1_outpost"]
+[ext_resource type="Material" path="res://render/materials/orbital_sky.tres" id="2_orbital_sky"]
+[ext_resource type="Material" path="res://render/materials/deck.tres" id="3_deck"]
+[ext_resource type="ArrayMesh" path="res://assets/models/apron.res" id="4_apron"]
+[ext_resource type="Material" path="res://render/materials/hangar.tres" id="5_hangar"]
+[ext_resource type="ArrayMesh" path="res://assets/models/skyline.res" id="6_skyline"]
+[ext_resource type="ArrayMesh" path="res://assets/models/reactor.res" id="7_reactor"]
+[ext_resource type="ArrayMesh" path="res://assets/models/plasma.res" id="8_plasma"]
+[ext_resource type="ArrayMesh" path="res://assets/models/gyro.res" id="9_gyro"]
+[ext_resource type="ArrayMesh" path="res://assets/models/drone.res" id="10_drone"]
+[ext_resource type="ArrayMesh" path="res://assets/models/beacon.res" id="11_beacon"]
+[ext_resource type="ArrayMesh" path="res://assets/models/beacon-top.res" id="12_beacon_top"]
+[ext_resource type="ArrayMesh" path="res://assets/models/ammo.res" id="13_ammo"]
+[ext_resource type="ArrayMesh" path="res://assets/models/ammo-top.res" id="14_ammo_top"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rail.res" id="15_rail"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rail-top.res" id="16_rail_top"]
+[ext_resource type="ArrayMesh" path="res://assets/models/gun.res" id="17_gun"]
+[ext_resource type="ArrayMesh" path="res://assets/models/gun-top.res" id="18_gun_top"]
+[ext_resource type="ArrayMesh" path="res://assets/models/power.res" id="19_power"]
+[ext_resource type="ArrayMesh" path="res://assets/models/power-top.res" id="20_power_top"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wall.res" id="21_wall"]
+[ext_resource type="Shader" path="res://render/shaders/lens.gdshader" id="22_lens"]
+
+[sub_resource type="QuadMesh" id="QuadMesh_1"]
+size = Vector2(2, 2)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_2"]
+size = Vector2(65, 55)
+
+[sub_resource type="QuadMesh" id="QuadMesh_3"]
+size = Vector2(1, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_4"]
+shader = ExtResource("22_lens")
+shader_parameter/tint = Color(0.227451, 0.858824, 1, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_5"]
+shader = ExtResource("22_lens")
+shader_parameter/tint = Color(0.462745, 0.964706, 1, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_6"]
+shader = ExtResource("22_lens")
+shader_parameter/tint = Color(0.215686, 0.917647, 1, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_7"]
+shader = ExtResource("22_lens")
+shader_parameter/tint = Color(1, 0.588235, 0.203922, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_8"]
+shader = ExtResource("22_lens")
+shader_parameter/tint = Color(1, 0.694118, 0.286275, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_9"]
+shader = ExtResource("22_lens")
+shader_parameter/tint = Color(0.113725, 0.733333, 1, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_10"]
+shader = ExtResource("22_lens")
+shader_parameter/tint = Color(1, 0.564706, 0.2, 1)
+
+[node name="Outpost" type="Node3D"]
+script = ExtResource("1_outpost")
+
+[node name="Camera" type="Camera3D" parent="."]
+position = Vector3(0, 2.47, 7.674)
+rotation = Vector3(-0.1678, 0, 0)
+projection = 2
+size = 0.100895
+frustum_offset = Vector2(-0.03277, 0.005146)
+near = 0.16
+far = 52
+current = true
+
+[node name="Sky" type="MeshInstance3D" parent="."]
+mesh = SubResource("QuadMesh_1")
+material_override = ExtResource("2_orbital_sky")
+cast_shadow = 0
+extra_cull_margin = 200
+
+[node name="LandingDeck" type="MeshInstance3D" parent="."]
+mesh = SubResource("PlaneMesh_2")
+material_override = ExtResource("3_deck")
+cast_shadow = 0
+position = Vector3(0, -0.098, 0)
+
+[node name="Apron" type="MeshInstance3D" parent="."]
+mesh = ExtResource("4_apron")
+material_override = ExtResource("5_hangar")
+cast_shadow = 0
+
+[node name="Skyline" type="MeshInstance3D" parent="."]
+mesh = ExtResource("6_skyline")
+material_override = ExtResource("5_hangar")
+cast_shadow = 0
+
+[node name="Reactor" type="Node3D" parent="."]
+
+[node name="Hull" type="MeshInstance3D" parent="Reactor"]
+mesh = ExtResource("7_reactor")
+material_override = ExtResource("5_hangar")
+cast_shadow = 0
+rotation = Vector3(0, -0.462, 0)
+
+[node name="Orb" type="MeshInstance3D" parent="Reactor"]
+mesh = ExtResource("8_plasma")
+material_override = ExtResource("5_hangar")
+cast_shadow = 0
+position = Vector3(0, 1.86, 0)
+rotation = Vector3(0, -0.41, 0)
+
+[node name="Rotor" type="MeshInstance3D" parent="Reactor"]
+mesh = ExtResource("9_gyro")
+material_override = ExtResource("5_hangar")
+cast_shadow = 0
+position = Vector3(0, 1.386, 0)
+
+[node name="TenderA" type="MeshInstance3D" parent="Reactor"]
+mesh = ExtResource("10_drone")
+material_override = ExtResource("5_hangar")
+cast_shadow = 0
+position = Vector3(-1.85, 1.46, 0.43)
+rotation = Vector3(0, 0.25, 0)
+scale = Vector3(0.672, 0.672, 0.672)
+
+[node name="TenderB" type="MeshInstance3D" parent="Reactor"]
+mesh = ExtResource("10_drone")
+material_override = ExtResource("5_hangar")
+cast_shadow = 0
+position = Vector3(1.85, 1.27, -0.43)
+rotation = Vector3(0, 3.39, 0)
+scale = Vector3(0.672, 0.672, 0.672)
+
+[node name="Garrison" type="Node3D" parent="."]
+
+[node name="Beacon" type="MeshInstance3D" parent="Garrison"]
+mesh = ExtResource("11_beacon")
+material_override = ExtResource("5_hangar")
+cast_shadow = 0
+position = Vector3(-2.48, -0.081, -2.87)
+scale = Vector3(1.15, 1.15, 1.15)
+
+[node name="Turret" type="MeshInstance3D" parent="Garrison/Beacon"]
+mesh = ExtResource("12_beacon_top")
+material_override = ExtResource("5_hangar")
+cast_shadow = 0
+position = Vector3(0, 1.001, 0)
+rotation = Vector3(0, -0.77, 0)
+
+[node name="Ammo" type="MeshInstance3D" parent="Garrison"]
+mesh = ExtResource("13_ammo")
+material_override = ExtResource("5_hangar")
+cast_shadow = 0
+position = Vector3(-4.83, -0.081, -2)
+scale = Vector3(1.45, 1.45, 1.45)
+
+[node name="Turret" type="MeshInstance3D" parent="Garrison/Ammo"]
+mesh = ExtResource("14_ammo_top")
+material_override = ExtResource("5_hangar")
+cast_shadow = 0
+position = Vector3(-0.124, 0.72, 0.068)
+
+[node name="Rail" type="MeshInstance3D" parent="Garrison"]
+mesh = ExtResource("15_rail")
+material_override = ExtResource("5_hangar")
+cast_shadow = 0
+position = Vector3(-3.83, -0.081, -0.96)
+scale = Vector3(1.13, 1.13, 1.13)
+
+[node name="Turret" type="MeshInstance3D" parent="Garrison/Rail"]
+mesh = ExtResource("16_rail_top")
+material_override = ExtResource("5_hangar")
+cast_shadow = 0
+position = Vector3(0, 0.517, 0)
+rotation = Vector3(0, -1.03, 0)
+
+[node name="Gun" type="MeshInstance3D" parent="Garrison"]
+mesh = ExtResource("17_gun")
+material_override = ExtResource("5_hangar")
+cast_shadow = 0
+position = Vector3(2.625, -0.081, -0.31)
+scale = Vector3(1.45, 1.45, 1.45)
+
+[node name="Turret" type="MeshInstance3D" parent="Garrison/Gun"]
+mesh = ExtResource("18_gun_top")
+material_override = ExtResource("5_hangar")
+cast_shadow = 0
+position = Vector3(0, 0.526, 0)
+rotation = Vector3(0, 1.41, 0)
+
+[node name="Power" type="MeshInstance3D" parent="Garrison"]
+mesh = ExtResource("19_power")
+material_override = ExtResource("5_hangar")
+cast_shadow = 0
+position = Vector3(3.51, -0.081, -2.81)
+scale = Vector3(1.7, 1.7, 1.7)
+
+[node name="Turret" type="MeshInstance3D" parent="Garrison/Power"]
+mesh = ExtResource("20_power_top")
+material_override = ExtResource("5_hangar")
+cast_shadow = 0
+position = Vector3(0, 0.619, 0)
+
+[node name="Barrier1" type="MeshInstance3D" parent="Garrison"]
+mesh = ExtResource("21_wall")
+material_override = ExtResource("5_hangar")
+cast_shadow = 0
+position = Vector3(-3.03, -0.081, 1.03)
+
+[node name="Barrier2" type="MeshInstance3D" parent="Garrison"]
+mesh = ExtResource("21_wall")
+material_override = ExtResource("5_hangar")
+cast_shadow = 0
+position = Vector3(-4.03, -0.081, 1.03)
+
+[node name="Barrier3" type="MeshInstance3D" parent="Garrison"]
+mesh = ExtResource("21_wall")
+material_override = ExtResource("5_hangar")
+cast_shadow = 0
+position = Vector3(-5.03, -0.081, 1.03)
+
+[node name="Barrier4" type="MeshInstance3D" parent="Garrison"]
+mesh = ExtResource("21_wall")
+material_override = ExtResource("5_hangar")
+cast_shadow = 0
+position = Vector3(-6.03, -0.081, 1.03)
+
+[node name="Barrier5" type="MeshInstance3D" parent="Garrison"]
+mesh = ExtResource("21_wall")
+material_override = ExtResource("5_hangar")
+cast_shadow = 0
+position = Vector3(-7.03, -0.081, 1.03)
+
+[node name="Barrier6" type="MeshInstance3D" parent="Garrison"]
+mesh = ExtResource("21_wall")
+material_override = ExtResource("5_hangar")
+cast_shadow = 0
+position = Vector3(-8.03, -0.081, 1.03)
+
+[node name="Barrier7" type="MeshInstance3D" parent="Garrison"]
+mesh = ExtResource("21_wall")
+material_override = ExtResource("5_hangar")
+cast_shadow = 0
+position = Vector3(-9.03, -0.081, 1.03)
+
+[node name="Lights" type="Node3D" parent="."]
+
+[node name="Halo" type="MeshInstance3D" parent="Lights"]
+mesh = SubResource("QuadMesh_3")
+material_override = SubResource("ShaderMaterial_4")
+cast_shadow = 0
+position = Vector3(0, 1.82, 0.476)
+scale = Vector3(2.03, 2.03, 1)
+instance_shader_parameters/intensity = 0.67
+
+[node name="Streak" type="MeshInstance3D" parent="Lights"]
+mesh = SubResource("QuadMesh_3")
+material_override = SubResource("ShaderMaterial_5")
+cast_shadow = 0
+position = Vector3(0, 1.835, 0.498)
+scale = Vector3(4.6, 0.077, 1)
+instance_shader_parameters/intensity = 0.44
+
+[node name="LightColumn" type="MeshInstance3D" parent="Lights"]
+mesh = SubResource("QuadMesh_3")
+material_override = SubResource("ShaderMaterial_6")
+cast_shadow = 0
+position = Vector3(0, 1.138, 0.615)
+scale = Vector3(1.717, 0.33, 1)
+instance_shader_parameters/intensity = 0.84
+
+[node name="SunCorona" type="MeshInstance3D" parent="Lights"]
+mesh = SubResource("QuadMesh_3")
+material_override = SubResource("ShaderMaterial_7")
+cast_shadow = 0
+position = Vector3(-3.14, 1.745, -3)
+scale = Vector3(3.44, 1.14, 1)
+instance_shader_parameters/intensity = 0.74
+
+[node name="SunFlare" type="MeshInstance3D" parent="Lights"]
+mesh = SubResource("QuadMesh_3")
+material_override = SubResource("ShaderMaterial_8")
+cast_shadow = 0
+position = Vector3(-3.14, 1.741, -3)
+scale = Vector3(7.614, 0.052, 1)
+instance_shader_parameters/intensity = 0.523
+
+[node name="Reflection" type="MeshInstance3D" parent="Lights"]
+mesh = SubResource("QuadMesh_3")
+material_override = SubResource("ShaderMaterial_9")
+cast_shadow = 0
+position = Vector3(-0.5, 0.33, 1.47)
+scale = Vector3(2.41, 0.37, 1)
+instance_shader_parameters/intensity = 0.28
+
+[node name="Sparks" type="Node3D" parent="."]
+
+[node name="Ember00" type="MeshInstance3D" parent="Sparks"]
+mesh = SubResource("QuadMesh_3")
+material_override = SubResource("ShaderMaterial_10")
+cast_shadow = 0
+position = Vector3(-1.0462091, 0.60872917, 1.4651734)
+scale = Vector3(0.07880854, 0.07880854, 1)
+instance_shader_parameters/intensity = 0.78
+metadata/drift = Vector4(-1.0462091, 1.4651734, 0.17319178, 0.28055809)
+
+[node name="Ember01" type="MeshInstance3D" parent="Sparks"]
+mesh = SubResource("QuadMesh_3")
+material_override = SubResource("ShaderMaterial_10")
+cast_shadow = 0
+position = Vector3(-3.4193317, 1.0291497, 0.4999541)
+scale = Vector3(0.025708336, 0.025708336, 1)
+instance_shader_parameters/intensity = 0.78
+metadata/drift = Vector4(-3.4193317, 0.4999541, 0.95211679, 0.43399624)
+
+[node name="Ember02" type="MeshInstance3D" parent="Sparks"]
+mesh = SubResource("QuadMesh_3")
+material_override = SubResource("ShaderMaterial_10")
+cast_shadow = 0
+position = Vector3(2.3535344, 2.3912287, 0.475625)
+scale = Vector3(0.081372805, 0.081372805, 1)
+instance_shader_parameters/intensity = 0.78
+metadata/drift = Vector4(2.3535344, 0.475625, 0.17546369, 0.93110537)
+
+[node name="Ember03" type="MeshInstance3D" parent="Sparks"]
+mesh = SubResource("QuadMesh_3")
+material_override = SubResource("ShaderMaterial_10")
+cast_shadow = 0
+position = Vector3(-0.88929108, 0.068003858, 2.5582748)
+scale = Vector3(0.031190788, 0.031190788, 1)
+instance_shader_parameters/intensity = 0.78
+metadata/drift = Vector4(-0.88929108, 2.5582748, 0.73990529, 0.083213087)
+
+[node name="Ember04" type="MeshInstance3D" parent="Sparks"]
+mesh = SubResource("QuadMesh_3")
+material_override = SubResource("ShaderMaterial_10")
+cast_shadow = 0
+position = Vector3(-3.9253435, 0.06075111, 1.9184523)
+scale = Vector3(0.037345639, 0.037345639, 1)
+instance_shader_parameters/intensity = 0.78
+metadata/drift = Vector4(-3.9253435, 1.9184523, 0.82195512, 0.080566098)
+
+[node name="Ember05" type="MeshInstance3D" parent="Sparks"]
+mesh = SubResource("QuadMesh_3")
+material_override = SubResource("ShaderMaterial_10")
+cast_shadow = 0
+position = Vector3(-0.12870385, 2.0549074, 2.8074549)
+scale = Vector3(0.039007666, 0.039007666, 1)
+instance_shader_parameters/intensity = 0.78
+metadata/drift = Vector4(-0.12870385, 2.8074549, 0.78936007, 0.80836038)
+
+[node name="Ember06" type="MeshInstance3D" parent="Sparks"]
+mesh = SubResource("QuadMesh_3")
+material_override = SubResource("ShaderMaterial_10")
+cast_shadow = 0
+position = Vector3(-1.8001897, 1.0832386, -0.38149063)
+scale = Vector3(0.027749262, 0.027749262, 1)
+instance_shader_parameters/intensity = 0.78
+metadata/drift = Vector4(-1.8001897, -0.38149063, 0.29936001, 0.45373673)
+
+[node name="Ember07" type="MeshInstance3D" parent="Sparks"]
+mesh = SubResource("QuadMesh_3")
+material_override = SubResource("ShaderMaterial_10")
+cast_shadow = 0
+position = Vector3(-1.5909513, 0.69408828, 0.97553413)
+scale = Vector3(0.029871205, 0.029871205, 1)
+instance_shader_parameters/intensity = 0.78
+metadata/drift = Vector4(-1.5909513, 0.97553413, 0.69012906, 0.31171105)
+
+[node name="Ember08" type="MeshInstance3D" parent="Sparks"]
+mesh = SubResource("QuadMesh_3")
+material_override = SubResource("ShaderMaterial_10")
+cast_shadow = 0
+position = Vector3(0.5318202, 1.302982, 0.022217983)
+scale = Vector3(0.0250396, 0.0250396, 1)
+instance_shader_parameters/intensity = 0.78
+metadata/drift = Vector4(0.5318202, 0.022217983, 0.69133374, 0.53393502)
+
+[node name="Ember09" type="MeshInstance3D" parent="Sparks"]
+mesh = SubResource("QuadMesh_3")
+material_override = SubResource("ShaderMaterial_10")
+cast_shadow = 0
+position = Vector3(-3.6558578, 1.6398191, 0.69552444)
+scale = Vector3(0.032969753, 0.032969753, 1)
+instance_shader_parameters/intensity = 0.78
+metadata/drift = Vector4(-3.6558578, 0.69552444, 0.76226336, 0.65686828)
+
+[node name="Ember10" type="MeshInstance3D" parent="Sparks"]
+mesh = SubResource("QuadMesh_3")
+material_override = SubResource("ShaderMaterial_10")
+cast_shadow = 0
+position = Vector3(2.7963333, 1.3772111, 1.4839258)
+scale = Vector3(0.1011578, 0.1011578, 1)
+instance_shader_parameters/intensity = 0.78
+metadata/drift = Vector4(2.7963333, 1.4839258, 0.11693806, 0.56102596)
+
+[node name="Ember11" type="MeshInstance3D" parent="Sparks"]
+mesh = SubResource("QuadMesh_3")
+material_override = SubResource("ShaderMaterial_10")
+cast_shadow = 0
+position = Vector3(-1.251807, 1.1543916, 2.1316001)
+scale = Vector3(0.11396549, 0.11396549, 1)
+instance_shader_parameters/intensity = 0.78
+metadata/drift = Vector4(-1.251807, 2.1316001, 0.65424926, 0.47970495)
+
+[node name="Ember12" type="MeshInstance3D" parent="Sparks"]
+mesh = SubResource("QuadMesh_3")
+material_override = SubResource("ShaderMaterial_10")
+cast_shadow = 0
+position = Vector3(2.1912736, 2.1421284, 0.94208368)
+scale = Vector3(0.02517403, 0.02517403, 1)
+instance_shader_parameters/intensity = 0.78
+metadata/drift = Vector4(2.1912736, 0.94208368, 0.55464809, 0.84019285)
+
+[node name="Ember13" type="MeshInstance3D" parent="Sparks"]
+mesh = SubResource("QuadMesh_3")
+material_override = SubResource("ShaderMaterial_10")
+cast_shadow = 0
+position = Vector3(1.0247058, -0.14668288, 2.3471797)
+scale = Vector3(0.026266344, 0.026266344, 1)
+instance_shader_parameters/intensity = 0.78
+metadata/drift = Vector4(1.0247058, 2.3471797, 0.22956866, 0.0048602617)
+
+[node name="Ember14" type="MeshInstance3D" parent="Sparks"]
+mesh = SubResource("QuadMesh_3")
+material_override = SubResource("ShaderMaterial_10")
+cast_shadow = 0
+position = Vector3(3.9246987, 0.52166498, 1.6850809)
+scale = Vector3(0.026804123, 0.026804123, 1)
+instance_shader_parameters/intensity = 0.78
+metadata/drift = Vector4(3.9246987, 1.6850809, 0.9057545, 0.24878284)
+
+[node name="Ember15" type="MeshInstance3D" parent="Sparks"]
+mesh = SubResource("QuadMesh_3")
+material_override = SubResource("ShaderMaterial_10")
+cast_shadow = 0
+position = Vector3(3.9610295, 1.5919563, 2.4499143)
+scale = Vector3(0.036582916, 0.036582916, 1)
+instance_shader_parameters/intensity = 0.78
+metadata/drift = Vector4(3.9610295, 2.4499143, 0.4982577, 0.63940011)
+
+[node name="Ember16" type="MeshInstance3D" parent="Sparks"]
+mesh = SubResource("QuadMesh_3")
+material_override = SubResource("ShaderMaterial_10")
+cast_shadow = 0
+position = Vector3(-1.0470256, 2.4447156, 2.0130996)
+scale = Vector3(0.060111386, 0.060111386, 1)
+instance_shader_parameters/intensity = 0.78
+metadata/drift = Vector4(-1.0470256, 2.0130996, 0.89884545, 0.95062612)
+
+[node name="Ember17" type="MeshInstance3D" parent="Sparks"]
+mesh = SubResource("QuadMesh_3")
+material_override = SubResource("ShaderMaterial_10")
+cast_shadow = 0
+position = Vector3(0.65983022, 0.57373542, 2.0952756)
+scale = Vector3(0.025569592, 0.025569592, 1)
+instance_shader_parameters/intensity = 0.78
+metadata/drift = Vector4(0.65983022, 2.0952756, 0.80012858, 0.26778665)
+
+[node name="Ember18" type="MeshInstance3D" parent="Sparks"]
+mesh = SubResource("QuadMesh_3")
+material_override = SubResource("ShaderMaterial_10")
+cast_shadow = 0
+position = Vector3(3.7639931, 0.15060954, 0.36356276)
+scale = Vector3(0.077920264, 0.077920264, 1)
+instance_shader_parameters/intensity = 0.78
+metadata/drift = Vector4(3.7639931, 0.36356276, 0.30521673, 0.11336115)
+
+[node name="Ember19" type="MeshInstance3D" parent="Sparks"]
+mesh = SubResource("QuadMesh_3")
+material_override = SubResource("ShaderMaterial_10")
+cast_shadow = 0
+position = Vector3(-2.090349, 1.1624723, 3.163057)
+scale = Vector3(0.05845948, 0.05845948, 1)
+instance_shader_parameters/intensity = 0.78
+metadata/drift = Vector4(-2.090349, 3.163057, 0.18557741, 0.48265411)
+
+[node name="Ember20" type="MeshInstance3D" parent="Sparks"]
+mesh = SubResource("QuadMesh_3")
+material_override = SubResource("ShaderMaterial_10")
+cast_shadow = 0
+position = Vector3(-1.7545248, 1.7223618, 0.86114708)
+scale = Vector3(0.02503039, 0.02503039, 1)
+instance_shader_parameters/intensity = 0.78
+metadata/drift = Vector4(-1.7545248, 0.86114708, 0.68603563, 0.68699335)
+
+[node name="Ember21" type="MeshInstance3D" parent="Sparks"]
+mesh = SubResource("QuadMesh_3")
+material_override = SubResource("ShaderMaterial_10")
+cast_shadow = 0
+position = Vector3(1.7181912, 0.98135259, 0.087151356)
+scale = Vector3(0.085671898, 0.085671898, 1)
+instance_shader_parameters/intensity = 0.78
+metadata/drift = Vector4(1.7181912, 0.087151356, 0.78072134, 0.41655204)
+
+[node name="Ember22" type="MeshInstance3D" parent="Sparks"]
+mesh = SubResource("QuadMesh_3")
+material_override = SubResource("ShaderMaterial_10")
+cast_shadow = 0
+position = Vector3(3.9362049, 0.80906343, 1.8364181)
+scale = Vector3(0.039085061, 0.039085061, 1)
+instance_shader_parameters/intensity = 0.78
+metadata/drift = Vector4(3.9362049, 1.8364181, 0.088372429, 0.35367278)
+
+[node name="Ember23" type="MeshInstance3D" parent="Sparks"]
+mesh = SubResource("QuadMesh_3")
+material_override = SubResource("ShaderMaterial_10")
+cast_shadow = 0
+position = Vector3(-1.2914994, 1.6300246, -0.57403276)
+scale = Vector3(0.032683737, 0.032683737, 1)
+instance_shader_parameters/intensity = 0.78
+metadata/drift = Vector4(-1.2914994, -0.57403276, 0.17849081, 0.65329367)
+
+[node name="Ember24" type="MeshInstance3D" parent="Sparks"]
+mesh = SubResource("QuadMesh_3")
+material_override = SubResource("ShaderMaterial_10")
+cast_shadow = 0
+position = Vector3(-3.221635, 0.9688696, -0.032581342)
+scale = Vector3(0.091503094, 0.091503094, 1)
+instance_shader_parameters/intensity = 0.78
+metadata/drift = Vector4(-3.221635, -0.032581342, 0.81131565, 0.4119962)
+
+[node name="Ember25" type="MeshInstance3D" parent="Sparks"]
+mesh = SubResource("QuadMesh_3")
+material_override = SubResource("ShaderMaterial_10")
+cast_shadow = 0
+position = Vector3(0.36734726, 1.0903608, -0.6837318)
+scale = Vector3(0.025996052, 0.025996052, 1)
+instance_shader_parameters/intensity = 0.78
+metadata/drift = Vector4(0.36734726, -0.6837318, 0.37874842, 0.45633607)
+
+[node name="Ember26" type="MeshInstance3D" parent="Sparks"]
+mesh = SubResource("QuadMesh_3")
+material_override = SubResource("ShaderMaterial_10")
+cast_shadow = 0
+position = Vector3(-1.6280535, 2.378671, 2.2935035)
+scale = Vector3(0.025006762, 0.025006762, 1)
+instance_shader_parameters/intensity = 0.78
+metadata/drift = Vector4(-1.6280535, 2.2935035, 0.13780069, 0.92652227)
+
+[node name="Ember27" type="MeshInstance3D" parent="Sparks"]
+mesh = SubResource("QuadMesh_3")
+material_override = SubResource("ShaderMaterial_10")
+cast_shadow = 0
+position = Vector3(0.23657776, 0.71192447, 0.86459298)
+scale = Vector3(0.060828574, 0.060828574, 1)
+instance_shader_parameters/intensity = 0.78
+metadata/drift = Vector4(0.23657776, 0.86459298, 0.82101325, 0.31822061)
+
+[node name="Ember28" type="MeshInstance3D" parent="Sparks"]
+mesh = SubResource("QuadMesh_3")
+material_override = SubResource("ShaderMaterial_10")
+cast_shadow = 0
+position = Vector3(-1.822477, 1.9419457, 2.9278589)
+scale = Vector3(0.031157421, 0.031157421, 1)
+instance_shader_parameters/intensity = 0.78
+metadata/drift = Vector4(-1.822477, 2.9278589, 0.8350085, 0.76713347)
+
+[node name="Ember29" type="MeshInstance3D" parent="Sparks"]
+mesh = SubResource("QuadMesh_3")
+material_override = SubResource("ShaderMaterial_10")
+cast_shadow = 0
+position = Vector3(3.5523535, 0.31132333, 0.68521521)
+scale = Vector3(0.02504258, 0.02504258, 1)
+instance_shader_parameters/intensity = 0.78
+metadata/drift = Vector4(3.5523535, 0.68521521, 0.42544025, 0.17201581)
+
+[node name="Ember30" type="MeshInstance3D" parent="Sparks"]
+mesh = SubResource("QuadMesh_3")
+material_override = SubResource("ShaderMaterial_10")
+cast_shadow = 0
+position = Vector3(-1.37851, 1.198729, -0.14801485)
+scale = Vector3(0.087846182, 0.087846182, 1)
+instance_shader_parameters/intensity = 0.78
+metadata/drift = Vector4(-1.37851, -0.14801485, 0.82872967, 0.4958865)
+
+[node name="Ember31" type="MeshInstance3D" parent="Sparks"]
+mesh = SubResource("QuadMesh_3")
+material_override = SubResource("ShaderMaterial_10")
+cast_shadow = 0
+position = Vector3(3.0637087, 1.4166834, -0.10065461)
+scale = Vector3(0.061509949, 0.061509949, 1)
+instance_shader_parameters/intensity = 0.78
+metadata/drift = Vector4(3.0637087, -0.10065461, 0.59383688, 0.57543189)
+
+[node name="Ember32" type="MeshInstance3D" parent="Sparks"]
+mesh = SubResource("QuadMesh_3")
+material_override = SubResource("ShaderMaterial_10")
+cast_shadow = 0
+position = Vector3(2.1281853, 0.50736242, 3.0094412)
+scale = Vector3(0.025000001, 0.025000001, 1)
+instance_shader_parameters/intensity = 0.78
+metadata/drift = Vector4(2.1281853, 3.0094412, 0.81744102, 0.24356293)
+
+[node name="Ember33" type="MeshInstance3D" parent="Sparks"]
+mesh = SubResource("QuadMesh_3")
+material_override = SubResource("ShaderMaterial_10")
+cast_shadow = 0
+position = Vector3(0.30093709, 0.78068218, 0.71445662)
+scale = Vector3(0.078709276, 0.078709276, 1)
+instance_shader_parameters/intensity = 0.78
+metadata/drift = Vector4(0.30093709, 0.71445662, 0.63519449, 0.34331467)
+
+[node name="Ember34" type="MeshInstance3D" parent="Sparks"]
+mesh = SubResource("QuadMesh_3")
+material_override = SubResource("ShaderMaterial_10")
+cast_shadow = 0
+position = Vector3(-1.7638855, 0.022935799, 2.4248615)
+scale = Vector3(0.025050366, 0.025050366, 1)
+instance_shader_parameters/intensity = 0.78
+metadata/drift = Vector4(-1.7638855, 2.4248615, 0.27250587, 0.06676489)
+
+[node name="Ember35" type="MeshInstance3D" parent="Sparks"]
+mesh = SubResource("QuadMesh_3")
+material_override = SubResource("ShaderMaterial_10")
+cast_shadow = 0
+position = Vector3(2.9158781, 1.2841955, 2.1327333)
+scale = Vector3(0.025027132, 0.025027132, 1)
+instance_shader_parameters/intensity = 0.78
+metadata/drift = Vector4(2.9158781, 2.1327333, 0.38196981, 0.52707866)
+
+[node name="Ember36" type="MeshInstance3D" parent="Sparks"]
+mesh = SubResource("QuadMesh_3")
+material_override = SubResource("ShaderMaterial_10")
+cast_shadow = 0
+position = Vector3(-3.3491766, 1.4883729, -0.084844324)
+scale = Vector3(0.084871532, 0.084871532, 1)
+instance_shader_parameters/intensity = 0.78
+metadata/drift = Vector4(-3.3491766, -0.084844324, 0.3343857, 0.60159594)
+
+[node name="Ember37" type="MeshInstance3D" parent="Sparks"]
+mesh = SubResource("QuadMesh_3")
+material_override = SubResource("ShaderMaterial_10")
+cast_shadow = 0
+position = Vector3(0.38023548, 2.2588799, 1.8611966)
+scale = Vector3(0.06061831, 0.06061831, 1)
+instance_shader_parameters/intensity = 0.78
+metadata/drift = Vector4(0.38023548, 1.8611966, 0.66667226, 0.88280287)
+
+[node name="Ember38" type="MeshInstance3D" parent="Sparks"]
+mesh = SubResource("QuadMesh_3")
+material_override = SubResource("ShaderMaterial_10")
+cast_shadow = 0
+position = Vector3(0.84476625, 1.0571758, 1.3703847)
+scale = Vector3(0.055806986, 0.055806986, 1)
+instance_shader_parameters/intensity = 0.78
+metadata/drift = Vector4(0.84476625, 1.3703847, 0.12353987, 0.44422473)
+
+[node name="Ember39" type="MeshInstance3D" parent="Sparks"]
+mesh = SubResource("QuadMesh_3")
+material_override = SubResource("ShaderMaterial_10")
+cast_shadow = 0
+position = Vector3(-1.1953767, 0.10218904, 3.0405522)
+scale = Vector3(0.031576304, 0.031576304, 1)
+instance_shader_parameters/intensity = 0.78
+metadata/drift = Vector4(-1.1953767, 3.0405522, 0.14569553, 0.095689432)
+
+[node name="Ember40" type="MeshInstance3D" parent="Sparks"]
+mesh = SubResource("QuadMesh_3")
+material_override = SubResource("ShaderMaterial_10")
+cast_shadow = 0
+position = Vector3(3.1348359, 0.94819273, 0.41958298)
+scale = Vector3(0.057112323, 0.057112323, 1)
+instance_shader_parameters/intensity = 0.78
+metadata/drift = Vector4(3.1348359, 0.41958298, 0.0012917609, 0.4044499)
+
+[node name="Ember41" type="MeshInstance3D" parent="Sparks"]
+mesh = SubResource("QuadMesh_3")
+material_override = SubResource("ShaderMaterial_10")
+cast_shadow = 0
+position = Vector3(3.4300974, 1.4836562, -0.59726367)
+scale = Vector3(0.025886526, 0.025886526, 1)
+instance_shader_parameters/intensity = 0.78
+metadata/drift = Vector4(3.4300974, -0.59726367, 0.50127716, 0.59987454)
+
+[node name="Ember42" type="MeshInstance3D" parent="Sparks"]
+mesh = SubResource("QuadMesh_3")
+material_override = SubResource("ShaderMaterial_10")
+cast_shadow = 0
+position = Vector3(-1.4489686, 2.3286514, -0.2007444)
+scale = Vector3(0.031452416, 0.031452416, 1)
+instance_shader_parameters/intensity = 0.78
+metadata/drift = Vector4(-1.4489686, -0.2007444, 0.90285377, 0.90826695)

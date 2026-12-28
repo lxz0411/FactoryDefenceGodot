@@ -1,0 +1,19 @@
+{
+  "name": "ashen-orbit-authoring",
+  "private": true,
+  "type": "module",
+  "description": "Offline authoring recipes for Blender and Godot. Not required by the game.",
+  "dependencies": {
+    "three": "0.180.0"
+  },
+  "scripts": {
+    "catalog": "node compile_catalog.mjs --write",
+    "check": "node compile_catalog.mjs",
+    "blueprints": "node blueprints.mjs",
+    "art": "node art.mjs"
+  },
+  "version": "1.0.0",
+  "devDependencies": {
+    "esbuild": "0.25.11"
+  }
+}

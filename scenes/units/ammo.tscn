@@ -1,0 +1,19 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/models/ammo.res" id="1_ammo"]
+[ext_resource type="Material" path="res://render/materials/solid.tres" id="2_solid"]
+[ext_resource type="ArrayMesh" path="res://assets/models/ammo-top.res" id="3_ammo_top"]
+
+[node name="Ammo" type="Node3D"]
+metadata/art = "ammo"
+
+[node name="Foundation" type="MeshInstance3D" parent="."]
+mesh = ExtResource("1_ammo")
+material_override = ExtResource("2_solid")
+cast_shadow = 0
+
+[node name="Head" type="MeshInstance3D" parent="."]
+mesh = ExtResource("3_ammo_top")
+material_override = ExtResource("2_solid")
+cast_shadow = 0
+position = Vector3(-0.124, 0.72, 0.068)

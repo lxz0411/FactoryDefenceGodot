@@ -1,0 +1,935 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/hud/inspection/upgrade_gain.tscn" id="gain"]
+[ext_resource type="Theme" path="res://ui/theme/mission.tres" id="1_mission"]
+[ext_resource type="Script" path="res://ui/hud/inspection/battery.gd" id="2_battery"]
+[ext_resource type="Font" path="res://ui/theme/sans.tres" id="3_sans"]
+[ext_resource type="Font" path="res://ui/theme/digits.tres" id="4_digits"]
+[ext_resource type="Font" path="res://ui/theme/bold.tres" id="5_bold"]
+[ext_resource type="Shader" path="res://ui/shaders/console.gdshader" id="6_console"]
+[ext_resource type="Texture2D" path="res://assets/hud/thumb/burst.png" id="7_burst"]
+[ext_resource type="Texture2D" path="res://assets/hud/icons/chevron.png" id="8_chevron"]
+[ext_resource type="Texture2D" path="res://assets/hud/thumb/pierce.png" id="9_pierce"]
+[ext_resource type="Texture2D" path="res://assets/hud/stock/ammo.png" id="10_ammo"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_1"]
+shader = ExtResource("6_console")
+shader_parameter/top_color = Color(0.0784314, 0.188235, 0.254902, 0.658824)
+shader_parameter/bottom_color = Color(0.0705882, 0.137255, 0.196078, 0.513725)
+shader_parameter/bevel = Vector4(0, 0, 0, 0)
+shader_parameter/edge = 1.0
+shader_parameter/sheen = 0.0
+shader_parameter/trim = Color(0.270588, 0.376471, 0.443137, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_2"]
+shader = ExtResource("6_console")
+shader_parameter/top_color = Color(0.0784314, 0.188235, 0.254902, 0.658824)
+shader_parameter/bottom_color = Color(0.0705882, 0.137255, 0.196078, 0.513725)
+shader_parameter/bevel = Vector4(0, 0, 0, 0)
+shader_parameter/edge = 1.0
+shader_parameter/sheen = 0.0
+shader_parameter/trim = Color(0.270588, 0.376471, 0.443137, 1)
+
+[node name="Battery" type="VBoxContainer"]
+offset_right = 290
+offset_bottom = 35
+mouse_filter = 2
+theme = ExtResource("1_mission")
+script = ExtResource("2_battery")
+custom_minimum_size = Vector2(0, 0)
+theme_override_constants/separation = 0
+
+[node name="Promotion" type="Control" parent="."]
+layout_mode = 2
+mouse_filter = 2
+custom_minimum_size = Vector2(0, 26)
+
+[node name="Label" type="Label" parent="Promotion"]
+layout_mode = 0
+offset_right = 60
+offset_bottom = 22
+mouse_filter = 2
+text = "击杀升级"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("3_sans")
+theme_override_font_sizes/font_size = 12
+theme_override_colors/font_color = Color(0.678431, 0.796078, 0.854902, 1)
+clip_text = true
+
+[node name="Track" type="ColorRect" parent="Promotion"]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1
+grow_horizontal = 2
+offset_left = 59
+offset_top = 10
+offset_right = -47
+offset_bottom = 13
+mouse_filter = 2
+color = Color(0.160784, 0.266667, 0.341176, 1)
+
+[node name="Fill" type="ColorRect" parent="Promotion/Track"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.392157, 0.941176, 0.737255, 1)
+
+[node name="XP" type="Label" parent="Promotion"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1
+anchor_right = 1
+offset_left = -87
+offset_bottom = 22
+mouse_filter = 2
+text = "0 / 40"
+horizontal_alignment = 2
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("4_digits")
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(0.392157, 0.941176, 0.737255, 1)
+theme_override_colors/font_shadow_color = Color(0.00392157, 0.0313725, 0.0705882, 0.411765)
+theme_override_constants/shadow_offset_x = 0
+theme_override_constants/shadow_offset_y = 1
+theme_override_constants/shadow_outline_size = 2
+clip_text = true
+
+[node name="Tokens" type="Control" parent="."]
+layout_mode = 2
+mouse_filter = 2
+custom_minimum_size = Vector2(0, 34)
+
+[node name="Slot0" type="Button" parent="Tokens"]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 0.33333333
+grow_horizontal = 2
+offset_right = -5
+offset_bottom = 27
+mouse_filter = 0
+text = "Lv.3 特化"
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 11
+theme_type_variation = &"Flat"
+
+[node name="Bg" type="ColorRect" parent="Tokens/Slot0"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.188235, 0.27451, 0.345098, 0.25098)
+show_behind_parent = true
+
+[node name="Line" type="ColorRect" parent="Tokens/Slot0"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 1
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+offset_top = -2
+mouse_filter = 2
+color = Color(0.439216, 0.917647, 1, 1)
+
+[node name="Slot1" type="Button" parent="Tokens"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.33333333
+anchor_right = 0.66666667
+grow_horizontal = 2
+offset_right = -5
+offset_bottom = 27
+mouse_filter = 0
+text = "Lv.6 特化"
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 11
+theme_type_variation = &"Flat"
+
+[node name="Bg" type="ColorRect" parent="Tokens/Slot1"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.188235, 0.27451, 0.345098, 0.25098)
+show_behind_parent = true
+
+[node name="Line" type="ColorRect" parent="Tokens/Slot1"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 1
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+offset_top = -2
+mouse_filter = 2
+color = Color(0.439216, 0.917647, 1, 1)
+
+[node name="Slot2" type="Button" parent="Tokens"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.66666667
+anchor_right = 1
+grow_horizontal = 2
+offset_bottom = 27
+mouse_filter = 0
+text = "Lv.10 特化"
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 11
+theme_type_variation = &"Flat"
+
+[node name="Bg" type="ColorRect" parent="Tokens/Slot2"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.188235, 0.27451, 0.345098, 0.25098)
+show_behind_parent = true
+
+[node name="Line" type="ColorRect" parent="Tokens/Slot2"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 1
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+offset_top = -2
+mouse_filter = 2
+color = Color(0.439216, 0.917647, 1, 1)
+
+[node name="Weapon" type="VBoxContainer" parent="."]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 0
+
+[node name="Damage" type="Control" parent="Weapon"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 24)
+mouse_filter = 2
+
+[node name="Title" type="Label" parent="Weapon/Damage"]
+layout_mode = 1
+anchors_preset = -1
+anchor_bottom = 1
+grow_vertical = 2
+offset_right = 143
+mouse_filter = 2
+text = "物理伤害 × 3"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("3_sans")
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(0.662745, 0.756863, 0.823529, 1)
+clip_text = true
+
+[node name="Right" type="HBoxContainer" parent="Weapon/Damage"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+alignment = 2
+theme_override_constants/separation = 5
+
+[node name="Value" type="Label" parent="Weapon/Damage/Right"]
+layout_mode = 2
+mouse_filter = 2
+text = "8.089"
+horizontal_alignment = 2
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("4_digits")
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.929412, 0.964706, 1, 1)
+clip_text = false
+
+[node name="Gain" parent="Weapon/Damage/Right" instance=ExtResource("gain")]
+layout_mode = 2
+
+[node name="Range" type="Control" parent="Weapon"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 24)
+mouse_filter = 2
+
+[node name="Title" type="Label" parent="Weapon/Range"]
+layout_mode = 1
+anchors_preset = -1
+anchor_bottom = 1
+grow_vertical = 2
+offset_right = 143
+mouse_filter = 2
+text = "射程 / 格"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("3_sans")
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(0.662745, 0.756863, 0.823529, 1)
+clip_text = true
+
+[node name="Right" type="HBoxContainer" parent="Weapon/Range"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+alignment = 2
+theme_override_constants/separation = 5
+
+[node name="Value" type="Label" parent="Weapon/Range/Right"]
+layout_mode = 2
+mouse_filter = 2
+text = "3.65"
+horizontal_alignment = 2
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("4_digits")
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.929412, 0.964706, 1, 1)
+clip_text = false
+
+[node name="Interval" type="Control" parent="Weapon"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 24)
+mouse_filter = 2
+
+[node name="Title" type="Label" parent="Weapon/Interval"]
+layout_mode = 1
+anchors_preset = -1
+anchor_bottom = 1
+grow_vertical = 2
+offset_right = 143
+mouse_filter = 2
+text = "每轮间隔 / 秒"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("3_sans")
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(0.662745, 0.756863, 0.823529, 1)
+clip_text = true
+
+[node name="Right" type="HBoxContainer" parent="Weapon/Interval"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+alignment = 2
+theme_override_constants/separation = 5
+
+[node name="Value" type="Label" parent="Weapon/Interval/Right"]
+layout_mode = 2
+mouse_filter = 2
+text = "1.07"
+horizontal_alignment = 2
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("4_digits")
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.929412, 0.964706, 1, 1)
+clip_text = false
+
+[node name="Cost" type="Control" parent="Weapon"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 24)
+mouse_filter = 2
+
+[node name="Title" type="Label" parent="Weapon/Cost"]
+layout_mode = 1
+anchors_preset = -1
+anchor_bottom = 1
+grow_vertical = 2
+offset_right = 143
+mouse_filter = 2
+text = "每次消耗"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("3_sans")
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(0.662745, 0.756863, 0.823529, 1)
+clip_text = true
+
+[node name="Right" type="HBoxContainer" parent="Weapon/Cost"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+alignment = 2
+theme_override_constants/separation = 5
+
+[node name="Icon" type="TextureRect" parent="Weapon/Cost/Right"]
+custom_minimum_size = Vector2(18, 18)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("10_ammo")
+stretch_mode = 5
+
+[node name="Value" type="Label" parent="Weapon/Cost/Right"]
+layout_mode = 2
+mouse_filter = 2
+text = "1 弹药"
+horizontal_alignment = 2
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("4_digits")
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.929412, 0.964706, 1, 1)
+clip_text = false
+
+[node name="Gain" parent="Weapon/Cost/Right" instance=ExtResource("gain")]
+layout_mode = 2
+modulate = Color(1, 0.36, 0.32, 1)
+
+[node name="Pattern" type="Control" parent="Weapon"]
+visible = false
+layout_mode = 2
+custom_minimum_size = Vector2(0, 24)
+mouse_filter = 2
+
+[node name="Title" type="Label" parent="Weapon/Pattern"]
+layout_mode = 1
+anchors_preset = -1
+anchor_bottom = 1
+grow_vertical = 2
+offset_right = 143
+mouse_filter = 2
+text = "攻击目标"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("3_sans")
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(0.662745, 0.756863, 0.823529, 1)
+clip_text = true
+
+[node name="Right" type="HBoxContainer" parent="Weapon/Pattern"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+alignment = 2
+theme_override_constants/separation = 5
+
+[node name="Value" type="Label" parent="Weapon/Pattern/Right"]
+layout_mode = 2
+mouse_filter = 2
+text = "范围内所有敌人"
+horizontal_alignment = 2
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("4_digits")
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(1, 0.792, 0.451, 1)
+clip_text = false
+
+[node name="Fault" type="Control" parent="Weapon"]
+visible = false
+layout_mode = 2
+custom_minimum_size = Vector2(0, 24)
+mouse_filter = 2
+
+[node name="Title" type="Label" parent="Weapon/Fault"]
+layout_mode = 1
+anchors_preset = -1
+anchor_bottom = 1
+grow_vertical = 2
+offset_right = 143
+mouse_filter = 2
+text = "灼热地脉"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("3_sans")
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(0.662745, 0.756863, 0.823529, 1)
+clip_text = true
+
+[node name="Right" type="HBoxContainer" parent="Weapon/Fault"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+alignment = 2
+theme_override_constants/separation = 5
+
+[node name="Value" type="Label" parent="Weapon/Fault/Right"]
+layout_mode = 2
+mouse_filter = 2
+text = "还需 4 次攻击"
+horizontal_alignment = 2
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("4_digits")
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(1, 0.578, 0.356, 1)
+clip_text = false
+
+[node name="Tunnel" type="Control" parent="Weapon"]
+visible = false
+layout_mode = 2
+custom_minimum_size = Vector2(0, 24)
+mouse_filter = 2
+
+[node name="Title" type="Label" parent="Weapon/Tunnel"]
+layout_mode = 1
+anchors_preset = -1
+anchor_bottom = 1
+grow_vertical = 2
+offset_right = 143
+mouse_filter = 2
+text = "量子隧穿"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("3_sans")
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(0.662745, 0.756863, 0.823529, 1)
+clip_text = true
+
+[node name="Right" type="HBoxContainer" parent="Weapon/Tunnel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+alignment = 2
+theme_override_constants/separation = 5
+
+[node name="Value" type="Label" parent="Weapon/Tunnel/Right"]
+layout_mode = 2
+mouse_filter = 2
+text = "20.0 秒"
+horizontal_alignment = 2
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("4_digits")
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.512, 0.87, 1, 1)
+clip_text = false
+
+[node name="Decision" type="Control" parent="."]
+layout_mode = 2
+mouse_filter = 2
+custom_minimum_size = Vector2(0, 25)
+
+[node name="Caption" type="Label" parent="Decision"]
+layout_mode = 0
+offset_top = -3
+offset_right = 202
+offset_bottom = 20
+mouse_filter = 2
+text = "Lv.3 选择特化"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("5_bold")
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(1, 0.705882, 0.356863, 1)
+clip_text = true
+
+[node name="Hint" type="Label" parent="Decision"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1
+anchor_right = 1
+offset_left = -119
+offset_top = -3
+offset_bottom = 20
+mouse_filter = 2
+text = "二选一 · 永久"
+horizontal_alignment = 2
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("3_sans")
+theme_override_font_sizes/font_size = 12
+theme_override_colors/font_color = Color(0.607843, 0.709804, 0.784314, 1)
+clip_text = true
+
+[node name="Options" type="VBoxContainer" parent="."]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="Choice0" type="Button" parent="Options"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 83)
+mouse_filter = 0
+text = ""
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 16
+theme_type_variation = &"Flat"
+
+[node name="Cell" type="ColorRect" parent="Options/Choice0"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(1, 1, 1, 1)
+show_behind_parent = true
+material = SubResource("ShaderMaterial_1")
+
+[node name="Bar" type="ColorRect" parent="Options/Choice0"]
+layout_mode = 1
+anchor_bottom = 1
+offset_right = 3
+mouse_filter = 2
+color = Color(1, 0.705882, 0.356863, 1)
+
+[node name="Model" type="TextureRect" parent="Options/Choice0"]
+layout_mode = 1
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 1
+offset_top = -36
+offset_right = 90
+offset_bottom = 37
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("7_burst")
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="Options/Choice0"]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1
+grow_horizontal = 2
+offset_left = 91
+offset_top = 6
+offset_right = -19
+offset_bottom = 32
+mouse_filter = 2
+text = "五连速射"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("5_bold")
+theme_override_font_sizes/font_size = 15
+theme_override_colors/font_color = Color(1, 0.705882, 0.356863, 1)
+clip_text = true
+
+[node name="Details" type="Label" parent="Options/Choice0"]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1
+grow_horizontal = 2
+offset_left = 91
+offset_top = 30
+offset_right = -24
+anchor_bottom = 1
+offset_bottom = -6
+mouse_filter = 2
+text = "每轮连射从 3 发增至 5 发。"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("3_sans")
+theme_override_font_sizes/font_size = 12
+theme_override_colors/font_color = Color(0.737255, 0.819608, 0.862745, 1)
+autowrap_mode = 3
+
+[node name="Arrow" type="TextureRect" parent="Options/Choice0"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1
+anchor_right = 1
+offset_left = -21
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_top = -7
+offset_right = -7
+offset_bottom = 7
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("8_chevron")
+stretch_mode = 5
+self_modulate = Color(0.439216, 0.917647, 1, 1)
+
+[node name="Choice1" type="Button" parent="Options"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 83)
+mouse_filter = 0
+text = ""
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 16
+theme_type_variation = &"Flat"
+
+[node name="Cell" type="ColorRect" parent="Options/Choice1"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(1, 1, 1, 1)
+show_behind_parent = true
+material = SubResource("ShaderMaterial_2")
+
+[node name="Bar" type="ColorRect" parent="Options/Choice1"]
+layout_mode = 1
+anchor_bottom = 1
+offset_right = 3
+mouse_filter = 2
+color = Color(1, 0.705882, 0.356863, 1)
+
+[node name="Model" type="TextureRect" parent="Options/Choice1"]
+layout_mode = 1
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 1
+offset_top = -36
+offset_right = 90
+offset_bottom = 37
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("9_pierce")
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="Options/Choice1"]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1
+grow_horizontal = 2
+offset_left = 91
+offset_top = 6
+offset_right = -19
+offset_bottom = 32
+mouse_filter = 2
+text = "五连速射"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("5_bold")
+theme_override_font_sizes/font_size = 15
+theme_override_colors/font_color = Color(1, 0.705882, 0.356863, 1)
+clip_text = true
+
+[node name="Details" type="Label" parent="Options/Choice1"]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1
+grow_horizontal = 2
+offset_left = 91
+offset_top = 30
+offset_right = -24
+anchor_bottom = 1
+offset_bottom = -6
+mouse_filter = 2
+text = "每轮连射从 3 发增至 5 发。"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("3_sans")
+theme_override_font_sizes/font_size = 12
+theme_override_colors/font_color = Color(0.737255, 0.819608, 0.862745, 1)
+autowrap_mode = 3
+
+[node name="Arrow" type="TextureRect" parent="Options/Choice1"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1
+anchor_right = 1
+offset_left = -21
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_top = -7
+offset_right = -7
+offset_bottom = 7
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("8_chevron")
+stretch_mode = 5
+self_modulate = Color(0.439216, 0.917647, 1, 1)
+
+[node name="Priorities" type="Control" parent="."]
+layout_mode = 2
+mouse_filter = 2
+custom_minimum_size = Vector2(0, 35)
+
+[node name="Auto" type="Button" parent="Priorities"]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 0.25
+grow_horizontal = 2
+offset_top = 5
+offset_right = -2
+offset_bottom = 35
+mouse_filter = 0
+text = "近核心"
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 12
+theme_type_variation = &"Flat"
+metadata/catalog_text = "{priorities.auto.0}"
+metadata/priority = "auto"
+metadata/hint = "priority/auto"
+
+[node name="Plate" type="ColorRect" parent="Priorities/Auto"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.129412, 0.235294, 0.313725, 0.505882)
+show_behind_parent = true
+
+[node name="Bar" type="ColorRect" parent="Priorities/Auto"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 1
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+offset_top = -2
+mouse_filter = 2
+color = Color(0.439216, 0.917647, 1, 1)
+
+[node name="Strong" type="Button" parent="Priorities"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.25
+anchor_right = 0.5
+grow_horizontal = 2
+offset_top = 5
+offset_right = -2
+offset_bottom = 35
+mouse_filter = 0
+text = "高血量"
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 12
+theme_type_variation = &"Flat"
+metadata/catalog_text = "{priorities.strong.0}"
+metadata/priority = "strong"
+metadata/hint = "priority/strong"
+
+[node name="Plate" type="ColorRect" parent="Priorities/Strong"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.129412, 0.235294, 0.313725, 0.505882)
+show_behind_parent = true
+
+[node name="Bar" type="ColorRect" parent="Priorities/Strong"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 1
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+offset_top = -2
+mouse_filter = 2
+color = Color(0.439216, 0.917647, 1, 1)
+
+[node name="Swift" type="Button" parent="Priorities"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_right = 0.75
+grow_horizontal = 2
+offset_top = 5
+offset_right = -2
+offset_bottom = 35
+mouse_filter = 0
+text = "高速"
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 12
+theme_type_variation = &"Flat"
+metadata/catalog_text = "{priorities.swift.0}"
+metadata/priority = "swift"
+metadata/hint = "priority/swift"
+
+[node name="Plate" type="ColorRect" parent="Priorities/Swift"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.129412, 0.235294, 0.313725, 0.505882)
+show_behind_parent = true
+
+[node name="Bar" type="ColorRect" parent="Priorities/Swift"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 1
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+offset_top = -2
+mouse_filter = 2
+color = Color(0.439216, 0.917647, 1, 1)
+
+[node name="Pack" type="Button" parent="Priorities"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.75
+anchor_right = 1
+grow_horizontal = 2
+offset_top = 5
+offset_bottom = 35
+mouse_filter = 0
+text = "密集"
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 12
+theme_type_variation = &"Flat"
+metadata/catalog_text = "{priorities.pack.0}"
+metadata/priority = "pack"
+metadata/hint = "priority/pack"
+
+[node name="Plate" type="ColorRect" parent="Priorities/Pack"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.129412, 0.235294, 0.313725, 0.505882)
+show_behind_parent = true
+
+[node name="Bar" type="ColorRect" parent="Priorities/Pack"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 1
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+offset_top = -2
+mouse_filter = 2
+color = Color(0.439216, 0.917647, 1, 1)
+
+[connection signal="pressed" from="Tokens/Slot0" to="." method="_skill_info" binds=[0]]
+[connection signal="pressed" from="Tokens/Slot1" to="." method="_skill_info" binds=[1]]
+[connection signal="pressed" from="Tokens/Slot2" to="." method="_skill_info" binds=[2]]
+[connection signal="pressed" from="Options/Choice0" to="." method="_specialize" binds=[0]]
+[connection signal="pressed" from="Options/Choice1" to="." method="_specialize" binds=[1]]
+[connection signal="pressed" from="Priorities/Auto" to="." method="_on_action" binds=["priority/auto"]]
+[connection signal="pressed" from="Priorities/Strong" to="." method="_on_action" binds=["priority/strong"]]
+[connection signal="pressed" from="Priorities/Swift" to="." method="_on_action" binds=["priority/swift"]]
+[connection signal="pressed" from="Priorities/Pack" to="." method="_on_action" binds=["priority/pack"]]
+[connection signal="minimum_size_changed" from="Options/Choice0/Details" to="." method="_fit_option" binds=[0]]
+[connection signal="minimum_size_changed" from="Options/Choice1/Details" to="." method="_fit_option" binds=[1]]

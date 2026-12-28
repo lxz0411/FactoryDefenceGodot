@@ -1,0 +1,708 @@
+[gd_scene format=3]
+
+[ext_resource type="Theme" path="res://ui/theme/mission.tres" id="1_mission"]
+[ext_resource type="Script" path="res://ui/dialogs/manual.gd" id="2_manual"]
+[ext_resource type="Shader" path="res://ui/shaders/console.gdshader" id="3_console"]
+[ext_resource type="Texture2D" path="res://assets/hud/icons/help.png" id="4_help"]
+[ext_resource type="Font" path="res://ui/theme/heading.tres" id="5_heading"]
+[ext_resource type="Texture2D" path="res://assets/hud/icons/close.png" id="6_close"]
+[ext_resource type="StyleBox" path="res://ui/theme/tag.tres" id="7_tag"]
+[ext_resource type="Font" path="res://ui/theme/digits.tres" id="8_digits"]
+[ext_resource type="Texture2D" path="res://assets/hud/icons/map.png" id="9_map"]
+[ext_resource type="Font" path="res://ui/theme/sans.tres" id="10_sans"]
+[ext_resource type="Texture2D" path="res://assets/hud/icons/factory.png" id="11_factory"]
+[ext_resource type="Texture2D" path="res://assets/hud/icons/defense.png" id="12_defense"]
+[ext_resource type="Texture2D" path="res://assets/hud/icons/bug.png" id="13_bug"]
+[ext_resource type="Texture2D" path="res://assets/hud/icons/mouse.png" id="14_mouse"]
+[ext_resource type="PackedScene" path="res://scenes/dialogs/manual/quick.tscn" id="15_quick"]
+[ext_resource type="PackedScene" path="res://scenes/dialogs/manual/logistics.tscn" id="16_logistics"]
+[ext_resource type="PackedScene" path="res://scenes/dialogs/manual/defense.tscn" id="17_defense"]
+[ext_resource type="PackedScene" path="res://scenes/dialogs/manual/atlas.tscn" id="18_atlas"]
+[ext_resource type="PackedScene" path="res://scenes/dialogs/manual/shortcuts.tscn" id="19_shortcuts"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
+bg_color = Color(0.0352941, 0.0941176, 0.152941, 0.988235)
+border_color = Color(0.278431, 0.376471, 0.454902, 0.466667)
+anti_aliasing = true
+border_width_left = 1
+border_width_right = 1
+border_width_top = 1
+border_width_bottom = 1
+corner_radius_top_left = 0
+corner_radius_top_right = 0
+corner_radius_bottom_left = 0
+corner_radius_bottom_right = 0
+shadow_color = Color(0, 0.0196078, 0.0509804, 0.521569)
+shadow_size = 23
+shadow_offset = Vector2(0, 3)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_2"]
+shader = ExtResource("3_console")
+shader_parameter/top_color = Color(0.0509804, 0.12549, 0.184314, 0.984314)
+shader_parameter/bottom_color = Color(0.0352941, 0.0941176, 0.152941, 0.984314)
+shader_parameter/bevel = Vector4(0, 0, 0, 0)
+shader_parameter/edge = 0.0
+shader_parameter/sheen = 0.12
+shader_parameter/trim = Color(0.258824, 0.4, 0.478431, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_3"]
+shader = ExtResource("3_console")
+shader_parameter/top_color = Color(0.0666667, 0.145098, 0.207843, 0.466667)
+shader_parameter/bottom_color = Color(0.0627451, 0.145098, 0.215686, 0.313725)
+shader_parameter/bevel = Vector4(0, 0, 0, 0)
+shader_parameter/edge = 0.0
+shader_parameter/sheen = 0.26
+shader_parameter/trim = Color(0.258824, 0.4, 0.478431, 1)
+
+[node name="Manual" type="Control"]
+offset_right = 908
+offset_bottom = 716
+mouse_filter = 0
+theme = ExtResource("1_mission")
+script = ExtResource("2_manual")
+
+[node name="Surface" type="Panel" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_1")
+
+[node name="Body" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+offset_left = 1
+offset_top = 1
+offset_right = -1
+offset_bottom = -1
+mouse_filter = 2
+color = Color(1, 1, 1, 1)
+material = SubResource("ShaderMaterial_2")
+
+[node name="Header" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1
+grow_horizontal = 2
+offset_top = 2
+offset_bottom = 60
+mouse_filter = 2
+
+[node name="Surface" type="ColorRect" parent="Header"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(1, 1, 1, 1)
+material = SubResource("ShaderMaterial_3")
+
+[node name="Glyph" type="TextureRect" parent="Header"]
+layout_mode = 0
+offset_left = 25
+offset_top = 18
+offset_right = 47
+offset_bottom = 40
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("4_help")
+stretch_mode = 5
+self_modulate = Color(0.439216, 0.917647, 1, 1)
+
+[node name="Name" type="Label" parent="Header"]
+layout_mode = 0
+offset_left = 59
+offset_right = 224
+offset_bottom = 58
+mouse_filter = 2
+text = "指挥手册"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("5_heading")
+theme_override_font_sizes/font_size = 21
+theme_override_colors/font_color = Color(0.929412, 0.964706, 1, 1)
+clip_text = true
+
+[node name="Stripe0" type="Polygon2D" parent="Header"]
+position = Vector2(176, 23)
+color = Color(0.439216, 0.917647, 1, 0.247059)
+polygon = PackedVector2Array(0,12, 8,0, 11,0, 3,12)
+
+[node name="Stripe1" type="Polygon2D" parent="Header"]
+position = Vector2(183, 23)
+color = Color(0.439216, 0.917647, 1, 0.247059)
+polygon = PackedVector2Array(0,12, 8,0, 11,0, 3,12)
+
+[node name="Stripe2" type="Polygon2D" parent="Header"]
+position = Vector2(190, 23)
+color = Color(0.439216, 0.917647, 1, 0.247059)
+polygon = PackedVector2Array(0,12, 8,0, 11,0, 3,12)
+
+[node name="Stripe3" type="Polygon2D" parent="Header"]
+position = Vector2(197, 23)
+color = Color(0.439216, 0.917647, 1, 0.247059)
+polygon = PackedVector2Array(0,12, 8,0, 11,0, 3,12)
+
+[node name="Stripe4" type="Polygon2D" parent="Header"]
+position = Vector2(204, 23)
+color = Color(0.439216, 0.917647, 1, 0.247059)
+polygon = PackedVector2Array(0,12, 8,0, 11,0, 3,12)
+
+[node name="Stripe5" type="Polygon2D" parent="Header"]
+position = Vector2(211, 23)
+color = Color(0.439216, 0.917647, 1, 0.247059)
+polygon = PackedVector2Array(0,12, 8,0, 11,0, 3,12)
+
+[node name="Stripe6" type="Polygon2D" parent="Header"]
+position = Vector2(218, 23)
+color = Color(0.439216, 0.917647, 1, 0.247059)
+polygon = PackedVector2Array(0,12, 8,0, 11,0, 3,12)
+
+[node name="Edge" type="ColorRect" parent="Header"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 1
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+offset_top = -1
+mouse_filter = 2
+color = Color(0.54902, 0.8, 0.898039, 0.164706)
+
+[node name="Dismiss" type="Button" parent="Header"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1
+anchor_right = 1
+offset_left = -52
+offset_top = 12
+offset_right = -16
+offset_bottom = 45
+mouse_filter = 0
+text = ""
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 16
+theme_type_variation = &"Flat"
+metadata/hint = "dismiss"
+
+[node name="Icon" type="TextureRect" parent="Header/Dismiss"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -9
+offset_top = -9
+offset_right = 9
+offset_bottom = 9
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("6_close")
+stretch_mode = 5
+self_modulate = Color(0.772549, 0.866667, 0.92549, 1)
+
+[node name="Key" type="Panel" parent="Header/Dismiss"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1
+anchor_right = 1
+offset_left = -26
+offset_top = -8
+offset_right = -1
+offset_bottom = 8
+mouse_filter = 2
+theme_override_styles/panel = ExtResource("7_tag")
+
+[node name="Text" type="Label" parent="Header/Dismiss/Key"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+text = "Esc"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("8_digits")
+theme_override_font_sizes/font_size = 11
+theme_override_colors/font_color = Color(0.768627, 0.85098, 0.909804, 1)
+clip_text = true
+
+[node name="Edge" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1
+grow_horizontal = 2
+offset_bottom = 2
+mouse_filter = 2
+color = Color(0.439216, 0.917647, 1, 1)
+
+[node name="Nav" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1
+grow_horizontal = 2
+offset_top = 60
+offset_bottom = 111
+mouse_filter = 2
+color = Color(0.0313725, 0.0862745, 0.137255, 0.666667)
+
+[node name="Rule" type="ColorRect" parent="Nav"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 1
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+offset_top = -1
+mouse_filter = 2
+color = Color(0.45098, 0.588235, 0.682353, 0.196078)
+
+[node name="Tabs" type="HBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1
+grow_horizontal = 2
+offset_top = 60
+offset_bottom = 111
+mouse_filter = 2
+theme_override_constants/separation = 2
+
+[node name="Map" type="Button" parent="Tabs"]
+layout_mode = 2
+mouse_filter = 0
+text = ""
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 16
+theme_type_variation = &"Tab"
+size_flags_horizontal = 3
+
+[node name="Active" type="ColorRect" parent="Tabs/Map"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.282353, 0.807843, 1, 0.0980392)
+visible = true
+
+[node name="Bar" type="ColorRect" parent="Tabs/Map"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 1
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+offset_top = -2
+mouse_filter = 2
+color = Color(0.439216, 0.917647, 1, 1)
+visible = true
+
+[node name="Symbol" type="TextureRect" parent="Tabs/Map"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -46
+offset_top = -9
+offset_right = -28
+offset_bottom = 9
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("9_map")
+stretch_mode = 5
+self_modulate = Color(0.439216, 0.917647, 1, 1)
+
+[node name="Text" type="Label" parent="Tabs/Map"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -19
+offset_top = -17
+offset_right = 73
+offset_bottom = 17
+mouse_filter = 2
+text = "快速上手"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("10_sans")
+theme_override_font_sizes/font_size = 15
+theme_override_colors/font_color = Color(0.439216, 0.917647, 1, 1)
+clip_text = true
+
+[node name="Factory" type="Button" parent="Tabs"]
+layout_mode = 2
+mouse_filter = 0
+text = ""
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 16
+theme_type_variation = &"Tab"
+size_flags_horizontal = 3
+
+[node name="Active" type="ColorRect" parent="Tabs/Factory"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.282353, 0.807843, 1, 0.0980392)
+visible = false
+
+[node name="Bar" type="ColorRect" parent="Tabs/Factory"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 1
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+offset_top = -2
+mouse_filter = 2
+color = Color(0.439216, 0.917647, 1, 1)
+visible = false
+
+[node name="Symbol" type="TextureRect" parent="Tabs/Factory"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -46
+offset_top = -9
+offset_right = -28
+offset_bottom = 9
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("11_factory")
+stretch_mode = 5
+self_modulate = Color(0.580392, 0.690196, 0.772549, 1)
+
+[node name="Text" type="Label" parent="Tabs/Factory"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -19
+offset_top = -17
+offset_right = 73
+offset_bottom = 17
+mouse_filter = 2
+text = "工厂物流"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("10_sans")
+theme_override_font_sizes/font_size = 15
+theme_override_colors/font_color = Color(0.580392, 0.690196, 0.772549, 1)
+clip_text = true
+
+[node name="Defense" type="Button" parent="Tabs"]
+layout_mode = 2
+mouse_filter = 0
+text = ""
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 16
+theme_type_variation = &"Tab"
+size_flags_horizontal = 3
+
+[node name="Active" type="ColorRect" parent="Tabs/Defense"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.282353, 0.807843, 1, 0.0980392)
+visible = false
+
+[node name="Bar" type="ColorRect" parent="Tabs/Defense"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 1
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+offset_top = -2
+mouse_filter = 2
+color = Color(0.439216, 0.917647, 1, 1)
+visible = false
+
+[node name="Symbol" type="TextureRect" parent="Tabs/Defense"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -46
+offset_top = -9
+offset_right = -28
+offset_bottom = 9
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("12_defense")
+stretch_mode = 5
+self_modulate = Color(0.580392, 0.690196, 0.772549, 1)
+
+[node name="Text" type="Label" parent="Tabs/Defense"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -19
+offset_top = -17
+offset_right = 73
+offset_bottom = 17
+mouse_filter = 2
+text = "防御部署"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("10_sans")
+theme_override_font_sizes/font_size = 15
+theme_override_colors/font_color = Color(0.580392, 0.690196, 0.772549, 1)
+clip_text = true
+
+[node name="Bug" type="Button" parent="Tabs"]
+layout_mode = 2
+mouse_filter = 0
+text = ""
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 16
+theme_type_variation = &"Tab"
+size_flags_horizontal = 3
+
+[node name="Active" type="ColorRect" parent="Tabs/Bug"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.282353, 0.807843, 1, 0.0980392)
+visible = false
+
+[node name="Bar" type="ColorRect" parent="Tabs/Bug"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 1
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+offset_top = -2
+mouse_filter = 2
+color = Color(0.439216, 0.917647, 1, 1)
+visible = false
+
+[node name="Symbol" type="TextureRect" parent="Tabs/Bug"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -46
+offset_top = -9
+offset_right = -28
+offset_bottom = 9
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("13_bug")
+stretch_mode = 5
+self_modulate = Color(0.580392, 0.690196, 0.772549, 1)
+
+[node name="Text" type="Label" parent="Tabs/Bug"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -19
+offset_top = -17
+offset_right = 73
+offset_bottom = 17
+mouse_filter = 2
+text = "敌人图鉴"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("10_sans")
+theme_override_font_sizes/font_size = 15
+theme_override_colors/font_color = Color(0.580392, 0.690196, 0.772549, 1)
+clip_text = true
+
+[node name="Mouse" type="Button" parent="Tabs"]
+layout_mode = 2
+mouse_filter = 0
+text = ""
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 16
+theme_type_variation = &"Tab"
+size_flags_horizontal = 3
+
+[node name="Active" type="ColorRect" parent="Tabs/Mouse"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.282353, 0.807843, 1, 0.0980392)
+visible = false
+
+[node name="Bar" type="ColorRect" parent="Tabs/Mouse"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 1
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+offset_top = -2
+mouse_filter = 2
+color = Color(0.439216, 0.917647, 1, 1)
+visible = false
+
+[node name="Symbol" type="TextureRect" parent="Tabs/Mouse"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -30
+offset_top = -9
+offset_right = -12
+offset_bottom = 9
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("14_mouse")
+stretch_mode = 5
+self_modulate = Color(0.580392, 0.690196, 0.772549, 1)
+
+[node name="Text" type="Label" parent="Tabs/Mouse"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -3
+offset_top = -17
+offset_right = 89
+offset_bottom = 17
+mouse_filter = 2
+text = "操作"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("10_sans")
+theme_override_font_sizes/font_size = 15
+theme_override_colors/font_color = Color(0.580392, 0.690196, 0.772549, 1)
+clip_text = true
+
+[node name="Pages" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+offset_top = 111
+mouse_filter = 2
+
+[node name="Quick" parent="Pages" instance=ExtResource("15_quick")]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+visible = true
+offset_left = 0
+offset_right = 0
+offset_top = 0
+offset_bottom = 0
+
+[node name="Logistics" parent="Pages" instance=ExtResource("16_logistics")]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+visible = false
+offset_left = 0
+offset_right = 0
+offset_top = 0
+offset_bottom = 0
+
+[node name="Defense" parent="Pages" instance=ExtResource("17_defense")]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+visible = false
+offset_left = 0
+offset_right = 0
+offset_top = 0
+offset_bottom = 0
+
+[node name="Atlas" parent="Pages" instance=ExtResource("18_atlas")]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+visible = false
+offset_left = 0
+offset_right = 0
+offset_top = 0
+offset_bottom = 0
+
+[node name="Shortcuts" parent="Pages" instance=ExtResource("19_shortcuts")]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+visible = false
+offset_left = 0
+offset_right = 0
+offset_top = 0
+offset_bottom = 0
+
+[connection signal="pressed" from="Header/Dismiss" to="." method="_on_action" binds=["dismiss"]]
+[connection signal="pressed" from="Tabs/Map" to="." method="_on_action" binds=["manual/0"]]
+[connection signal="pressed" from="Tabs/Factory" to="." method="_on_action" binds=["manual/1"]]
+[connection signal="pressed" from="Tabs/Defense" to="." method="_on_action" binds=["manual/2"]]
+[connection signal="pressed" from="Tabs/Bug" to="." method="_on_action" binds=["manual/3"]]
+[connection signal="pressed" from="Tabs/Mouse" to="." method="_on_action" binds=["manual/4"]]
+[connection signal="action" from="Pages/Atlas" to="." method="_on_action"]

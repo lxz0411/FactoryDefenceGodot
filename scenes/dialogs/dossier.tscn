@@ -1,0 +1,597 @@
+[gd_scene format=3]
+
+[ext_resource type="Theme" path="res://ui/theme/mission.tres" id="1_mission"]
+[ext_resource type="Script" path="res://ui/dialogs/dossier.gd" id="2_dossier"]
+[ext_resource type="Material" path="res://ui/materials/scan_bay.tres" id="3_scan_bay"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/crawler.tscn" id="4_crawler"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/swift.tscn" id="5_swift"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/brute.tscn" id="6_brute"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/swarm.tscn" id="7_swarm"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/queen.tscn" id="8_queen"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/worm.tscn" id="9_worm"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/devourer.tscn" id="10_devourer"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/boss.tscn" id="11_boss"]
+[ext_resource type="Texture2D" path="res://assets/hud/icons/bug.png" id="12_bug"]
+[ext_resource type="Font" path="res://ui/theme/heading.tres" id="13_heading"]
+[ext_resource type="Font" path="res://ui/theme/tiny.tres" id="14_tiny"]
+[ext_resource type="Texture2D" path="res://assets/hud/icons/repeat.png" id="15_repeat"]
+[ext_resource type="Font" path="res://ui/theme/sans.tres" id="16_sans"]
+[ext_resource type="Shader" path="res://ui/shaders/console.gdshader" id="17_console"]
+[ext_resource type="Font" path="res://ui/theme/digits.tres" id="18_digits"]
+[ext_resource type="Font" path="res://ui/theme/bold.tres" id="19_bold"]
+[ext_resource type="Texture2D" path="res://assets/hud/badges/guard.svg" id="20_guard"]
+[ext_resource type="Font" path="res://ui/theme/din.tres" id="21_din"]
+[ext_resource type="Texture2D" path="res://assets/hud/icons/next.png" id="22_next"]
+[ext_resource type="Texture2D" path="res://assets/hud/icons/target.png" id="23_target"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_1"]
+shader = ExtResource("17_console")
+shader_parameter/top_color = Color(0.0509804, 0.145098, 0.211765, 1)
+shader_parameter/bottom_color = Color(0.0313725, 0.0941176, 0.14902, 1)
+shader_parameter/bevel = Vector4(0, 0, 0, 0)
+shader_parameter/edge = 0.0
+shader_parameter/sheen = 0.09
+shader_parameter/trim = Color(0.258824, 0.4, 0.478431, 1)
+
+[node name="Dossier" type="Control"]
+offset_right = 599
+offset_bottom = 559
+mouse_filter = 0
+theme = ExtResource("1_mission")
+script = ExtResource("2_dossier")
+
+[node name="Bay" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+offset_bottom = -226
+mouse_filter = 0
+mouse_default_cursor_shape = 6
+clip_contents = true
+
+[node name="Grid" type="ColorRect" parent="Bay"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(1, 1, 1, 1)
+material = ExtResource("3_scan_bay")
+
+[node name="Display" type="SubViewportContainer" parent="Bay"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+stretch = true
+
+[node name="Stage" type="SubViewport" parent="Bay/Display"]
+own_world_3d = true
+transparent_bg = true
+msaa_3d = 2
+size = Vector2i(599, 333)
+render_target_update_mode = 1
+
+[node name="Eye" type="Camera3D" parent="Bay/Display/Stage"]
+current = true
+projection = 1
+size = 2
+near = 0.01
+far = 60
+position = Vector3(-3.238, 3.28, 5.052)
+rotation = Vector3(-0.500279, -0.57, 0)
+
+[node name="Models" type="Node3D" parent="Bay/Display/Stage"]
+
+[node name="Crawler" parent="Bay/Display/Stage/Models" instance=ExtResource("4_crawler")]
+position = Vector3(-0, -0.43397139, -0.029011455)
+scale = Vector3(2.6829762, 2.6829762, 2.6829762)
+visible = true
+
+[node name="Swift" parent="Bay/Display/Stage/Models" instance=ExtResource("5_swift")]
+position = Vector3(-0, -0.42737014, 0.08851252)
+scale = Vector3(2.6421647, 2.6421647, 2.6421647)
+visible = false
+
+[node name="Brute" parent="Bay/Display/Stage/Models" instance=ExtResource("6_brute")]
+position = Vector3(-0, -0.50654659, -0.014811289)
+scale = Vector3(1.9748404, 1.9748404, 1.9748404)
+visible = false
+
+[node name="Swarm" parent="Bay/Display/Stage/Models" instance=ExtResource("7_swarm")]
+position = Vector3(-0, -0.43397139, -0.029011455)
+scale = Vector3(2.6829762, 2.6829762, 2.6829762)
+visible = false
+
+[node name="Queen" parent="Bay/Display/Stage/Models" instance=ExtResource("8_queen")]
+position = Vector3(-0, -0.53027017, 0.0075568086)
+scale = Vector3(1.6570943, 1.6570943, 1.6570943)
+visible = false
+
+[node name="Worm" parent="Bay/Display/Stage/Models" instance=ExtResource("9_worm")]
+position = Vector3(-0, -0.48131403, 0.13300271)
+scale = Vector3(1.7493108, 1.7493108, 1.7493108)
+visible = false
+
+[node name="Devourer" parent="Bay/Display/Stage/Models" instance=ExtResource("10_devourer")]
+position = Vector3(-0, -0.47663961, -0.010804263)
+scale = Vector3(1.5101553, 1.5101553, 1.5101553)
+visible = false
+
+[node name="Boss" parent="Bay/Display/Stage/Models" instance=ExtResource("11_boss")]
+position = Vector3(-0, -0.50217118, 0.05564781)
+scale = Vector3(1.340911, 1.340911, 1.340911)
+visible = false
+
+[node name="Bug" type="TextureRect" parent="Bay"]
+layout_mode = 0
+offset_left = 21
+offset_top = 17
+offset_right = 38
+offset_bottom = 34
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("12_bug")
+stretch_mode = 5
+self_modulate = Color(0.960784, 0.678431, 0.513725, 1)
+
+[node name="Type" type="Label" parent="Bay"]
+layout_mode = 0
+offset_left = 44
+offset_top = 10
+offset_right = 194
+offset_bottom = 40
+mouse_filter = 2
+text = "普通"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("13_heading")
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(0.972549, 0.729412, 0.584314, 1)
+clip_text = true
+
+[node name="Index" type="Label" parent="Bay"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1
+anchor_right = 1
+offset_left = -128
+offset_top = 10
+offset_right = -22
+offset_bottom = 40
+mouse_filter = 2
+text = "01 / 08"
+horizontal_alignment = 2
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("14_tiny")
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.905882, 0.717647, 0.631373, 1)
+clip_text = true
+
+[node name="Orbit" type="TextureRect" parent="Bay"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1
+anchor_top = 1
+anchor_right = 1
+anchor_bottom = 1
+offset_left = -94
+offset_top = -31
+offset_right = -79
+offset_bottom = -16
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("15_repeat")
+stretch_mode = 5
+self_modulate = Color(0.760784, 0.65098, 0.611765, 1)
+
+[node name="Hint" type="Label" parent="Bay"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1
+anchor_top = 1
+anchor_right = 1
+anchor_bottom = 1
+offset_left = -74
+offset_top = -36
+offset_right = -18
+offset_bottom = -13
+mouse_filter = 2
+text = "拖动旋转"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("16_sans")
+theme_override_font_sizes/font_size = 12
+theme_override_colors/font_color = Color(0.760784, 0.65098, 0.611765, 1)
+clip_text = true
+
+[node name="Rule" type="ColorRect" parent="Bay"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 1
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+offset_top = -1
+mouse_filter = 2
+color = Color(0.898039, 0.6, 0.431373, 0.333333)
+
+[node name="Facts" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 1
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+offset_top = -226
+mouse_filter = 2
+
+[node name="Shade" type="ColorRect" parent="Facts"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(1, 1, 1, 1)
+material = SubResource("ShaderMaterial_1")
+
+[node name="Name" type="Label" parent="Facts"]
+layout_mode = 0
+offset_left = 29
+offset_top = 11
+offset_right = 267
+offset_bottom = 55
+mouse_filter = 2
+text = "噬铁虫"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("13_heading")
+theme_override_font_sizes/font_size = 26
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+clip_text = true
+
+[node name="Base" type="Label" parent="Facts"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1
+anchor_right = 1
+offset_left = -210
+offset_top = 14
+offset_right = -98
+offset_bottom = 52
+mouse_filter = 2
+text = "基础生命"
+horizontal_alignment = 2
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("16_sans")
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.611765, 0.733333, 0.815686, 1)
+clip_text = true
+
+[node name="HP" type="Label" parent="Facts"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1
+anchor_right = 1
+offset_left = -92
+offset_top = 12
+offset_right = -29
+offset_bottom = 54
+mouse_filter = 2
+text = "36"
+horizontal_alignment = 2
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("18_digits")
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+clip_text = true
+
+[node name="Notes" type="Label" parent="Facts"]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1
+grow_horizontal = 2
+offset_left = 29
+offset_top = 56
+offset_right = -29
+offset_bottom = 119
+mouse_filter = 2
+text = "前锋工虫，沿着最短通道扑向核心。外壳尚未硬化，机枪塔的短点射就能击穿它。"
+horizontal_alignment = 0
+vertical_alignment = 0
+theme_override_fonts/font = ExtResource("16_sans")
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.729412, 0.811765, 0.866667, 1)
+autowrap_mode = 3
+theme_override_constants/line_spacing = 3
+
+[node name="Physical" type="Control" parent="Facts"]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 0.5
+grow_horizontal = 2
+offset_left = 29
+offset_top = 122
+offset_right = -4
+offset_bottom = 166
+mouse_filter = 2
+
+[node name="Shade" type="ColorRect" parent="Facts/Physical"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.129412, 0.25098, 0.337255, 0.466667)
+
+[node name="Side" type="ColorRect" parent="Facts/Physical"]
+layout_mode = 0
+offset_right = 2
+offset_bottom = 44
+mouse_filter = 2
+color = Color(0.870588, 0.929412, 0.964706, 1)
+
+[node name="Label" type="Label" parent="Facts/Physical"]
+layout_mode = 0
+offset_left = 16
+offset_right = 60
+offset_bottom = 44
+mouse_filter = 2
+text = "物抗"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("19_bold")
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.870588, 0.929412, 0.964706, 1)
+clip_text = true
+
+[node name="Empty" type="Label" parent="Facts/Physical"]
+layout_mode = 0
+offset_left = 56
+offset_right = 92
+offset_bottom = 44
+mouse_filter = 2
+text = "无"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("16_sans")
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.607843, 0.709804, 0.784314, 1)
+clip_text = true
+
+[node name="Guard0" type="TextureRect" parent="Facts/Physical"]
+layout_mode = 0
+offset_left = 56
+offset_top = 12
+offset_right = 73
+offset_bottom = 32
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("20_guard")
+stretch_mode = 5
+self_modulate = Color(0.870588, 0.929412, 0.964706, 1)
+
+[node name="Guard1" type="TextureRect" parent="Facts/Physical"]
+layout_mode = 0
+offset_left = 75
+offset_top = 12
+offset_right = 92
+offset_bottom = 32
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("20_guard")
+stretch_mode = 5
+self_modulate = Color(0.870588, 0.929412, 0.964706, 1)
+
+[node name="Guard2" type="TextureRect" parent="Facts/Physical"]
+layout_mode = 0
+offset_left = 94
+offset_top = 12
+offset_right = 111
+offset_bottom = 32
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("20_guard")
+stretch_mode = 5
+self_modulate = Color(0.870588, 0.929412, 0.964706, 1)
+
+[node name="Value" type="Label" parent="Facts/Physical"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1
+anchor_right = 1
+offset_left = -76
+offset_right = -16
+offset_bottom = 44
+mouse_filter = 2
+text = "0 级"
+horizontal_alignment = 2
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("21_din")
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.870588, 0.929412, 0.964706, 1)
+clip_text = true
+
+[node name="Magic" type="Control" parent="Facts"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_right = 1
+grow_horizontal = 2
+offset_left = 4
+offset_top = 122
+offset_right = -29
+offset_bottom = 166
+mouse_filter = 2
+
+[node name="Shade" type="ColorRect" parent="Facts/Magic"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.0941176, 0.239216, 0.396078, 0.439216)
+
+[node name="Side" type="ColorRect" parent="Facts/Magic"]
+layout_mode = 0
+offset_right = 2
+offset_bottom = 44
+mouse_filter = 2
+color = Color(0.313725, 0.729412, 1, 1)
+
+[node name="Label" type="Label" parent="Facts/Magic"]
+layout_mode = 0
+offset_left = 16
+offset_right = 60
+offset_bottom = 44
+mouse_filter = 2
+text = "法抗"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("19_bold")
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.313725, 0.729412, 1, 1)
+clip_text = true
+
+[node name="Empty" type="Label" parent="Facts/Magic"]
+layout_mode = 0
+offset_left = 56
+offset_right = 92
+offset_bottom = 44
+mouse_filter = 2
+text = "无"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("16_sans")
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.607843, 0.709804, 0.784314, 1)
+clip_text = true
+
+[node name="Guard0" type="TextureRect" parent="Facts/Magic"]
+layout_mode = 0
+offset_left = 56
+offset_top = 12
+offset_right = 73
+offset_bottom = 32
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("20_guard")
+stretch_mode = 5
+self_modulate = Color(0.313725, 0.729412, 1, 1)
+
+[node name="Guard1" type="TextureRect" parent="Facts/Magic"]
+layout_mode = 0
+offset_left = 75
+offset_top = 12
+offset_right = 92
+offset_bottom = 32
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("20_guard")
+stretch_mode = 5
+self_modulate = Color(0.313725, 0.729412, 1, 1)
+
+[node name="Guard2" type="TextureRect" parent="Facts/Magic"]
+layout_mode = 0
+offset_left = 94
+offset_top = 12
+offset_right = 111
+offset_bottom = 32
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("20_guard")
+stretch_mode = 5
+self_modulate = Color(0.313725, 0.729412, 1, 1)
+
+[node name="Value" type="Label" parent="Facts/Magic"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1
+anchor_right = 1
+offset_left = -76
+offset_right = -16
+offset_bottom = 44
+mouse_filter = 2
+text = "0 级"
+horizontal_alignment = 2
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("21_din")
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.313725, 0.729412, 1, 1)
+clip_text = true
+
+[node name="Move" type="TextureRect" parent="Facts"]
+layout_mode = 0
+offset_left = 29
+offset_top = 183
+offset_right = 47
+offset_bottom = 201
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("22_next")
+stretch_mode = 5
+self_modulate = Color(0.462745, 0.784314, 0.913725, 1)
+
+[node name="Speed" type="Label" parent="Facts"]
+layout_mode = 0
+offset_left = 54
+offset_top = 172
+offset_right = 269
+offset_bottom = 212
+mouse_filter = 2
+text = "移速  1.25  格/秒"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("21_din")
+theme_override_font_sizes/font_size = 15
+theme_override_colors/font_color = Color(0.737255, 0.843137, 0.901961, 1)
+clip_text = true
+
+[node name="Aim" type="TextureRect" parent="Facts"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1
+anchor_right = 1
+offset_left = -170
+offset_top = 183
+offset_right = -152
+offset_bottom = 201
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("23_target")
+stretch_mode = 5
+self_modulate = Color(0.462745, 0.784314, 0.913725, 1)
+
+[node name="Damage" type="Label" parent="Facts"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1
+anchor_right = 1
+offset_left = -146
+offset_top = 172
+offset_right = -29
+offset_bottom = 212
+mouse_filter = 2
+text = "突破伤害  35"
+horizontal_alignment = 2
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("21_din")
+theme_override_font_sizes/font_size = 15
+theme_override_colors/font_color = Color(0.737255, 0.843137, 0.901961, 1)
+clip_text = true
+
+[connection signal="gui_input" from="Bay" to="." method="_orbit"]

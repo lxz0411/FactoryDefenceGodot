@@ -1,0 +1,19 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/models/mine.res" id="1_mine"]
+[ext_resource type="Material" path="res://render/materials/solid.tres" id="2_solid"]
+[ext_resource type="ArrayMesh" path="res://assets/models/mine-top.res" id="3_mine_top"]
+
+[node name="Mine" type="Node3D"]
+metadata/art = "mine"
+
+[node name="Foundation" type="MeshInstance3D" parent="."]
+mesh = ExtResource("1_mine")
+material_override = ExtResource("2_solid")
+cast_shadow = 0
+
+[node name="Head" type="MeshInstance3D" parent="."]
+mesh = ExtResource("3_mine_top")
+material_override = ExtResource("2_solid")
+cast_shadow = 0
+position = Vector3(0, 0.65, 0.15)

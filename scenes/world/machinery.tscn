@@ -1,0 +1,886 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/models/ammo-top.res" id="1_ammo_top"]
+[ext_resource type="Material" path="res://render/materials/solid.tres" id="2_solid"]
+[ext_resource type="Material" path="res://render/materials/sun_depth.tres" id="3_sun_depth"]
+[ext_resource type="ArrayMesh" path="res://assets/models/arc-top.res" id="4_arc_top"]
+[ext_resource type="ArrayMesh" path="res://assets/models/beacon-top.res" id="5_beacon_top"]
+[ext_resource type="ArrayMesh" path="res://assets/models/foundry-top.res" id="6_foundry_top"]
+[ext_resource type="ArrayMesh" path="res://assets/models/gun-top.res" id="7_gun_top"]
+[ext_resource type="ArrayMesh" path="res://assets/models/matrixSocket.res" id="8_matrixSocket"]
+[ext_resource type="ArrayMesh" path="res://assets/models/medic.res" id="9_medic"]
+[ext_resource type="ArrayMesh" path="res://assets/models/mine-crystal-top.res" id="10_mine_crystal_top"]
+[ext_resource type="ArrayMesh" path="res://assets/models/mine-iron-top.res" id="11_mine_iron_top"]
+[ext_resource type="ArrayMesh" path="res://assets/models/mine-top.res" id="12_mine_top"]
+[ext_resource type="ArrayMesh" path="res://assets/models/mod-burst.res" id="13_mod_burst"]
+[ext_resource type="ArrayMesh" path="res://assets/models/mod-chain.res" id="14_mod_chain"]
+[ext_resource type="ArrayMesh" path="res://assets/models/mod-chamber.res" id="15_mod_chamber"]
+[ext_resource type="ArrayMesh" path="res://assets/models/mod-charger.res" id="16_mod_charger"]
+[ext_resource type="ArrayMesh" path="res://assets/models/mod-cluster.res" id="17_mod_cluster"]
+[ext_resource type="ArrayMesh" path="res://assets/models/mod-echo.res" id="18_mod_echo"]
+[ext_resource type="ArrayMesh" path="res://assets/models/mod-execute.res" id="19_mod_execute"]
+[ext_resource type="ArrayMesh" path="res://assets/models/mod-fork.res" id="20_mod_fork"]
+[ext_resource type="ArrayMesh" path="res://assets/models/mod-frost.res" id="21_mod_frost"]
+[ext_resource type="ArrayMesh" path="res://assets/models/mod-fuse.res" id="22_mod_fuse"]
+[ext_resource type="ArrayMesh" path="res://assets/models/mod-grenade.res" id="23_mod_grenade"]
+[ext_resource type="ArrayMesh" path="res://assets/models/mod-hunter.res" id="24_mod_hunter"]
+[ext_resource type="ArrayMesh" path="res://assets/models/mod-impact.res" id="25_mod_impact"]
+[ext_resource type="ArrayMesh" path="res://assets/models/mod-nova.res" id="26_mod_nova"]
+[ext_resource type="ArrayMesh" path="res://assets/models/mod-optic.res" id="27_mod_optic"]
+[ext_resource type="ArrayMesh" path="res://assets/models/mod-pierce.res" id="28_mod_pierce"]
+[ext_resource type="ArrayMesh" path="res://assets/models/mod-reach.res" id="29_mod_reach"]
+[ext_resource type="ArrayMesh" path="res://assets/models/mod-ricochet.res" id="30_mod_ricochet"]
+[ext_resource type="ArrayMesh" path="res://assets/models/mod-rotor.res" id="31_mod_rotor"]
+[ext_resource type="ArrayMesh" path="res://assets/models/mod-siege.res" id="32_mod_siege"]
+[ext_resource type="ArrayMesh" path="res://assets/models/mod-stasis.res" id="33_mod_stasis"]
+[ext_resource type="ArrayMesh" path="res://assets/models/mod-surge.res" id="34_mod_surge"]
+[ext_resource type="ArrayMesh" path="res://assets/models/mod-twin.res" id="35_mod_twin"]
+[ext_resource type="ArrayMesh" path="res://assets/models/mod-wide.res" id="36_mod_wide"]
+[ext_resource type="ArrayMesh" path="res://assets/models/mortar-top.res" id="37_mortar_top"]
+[ext_resource type="ArrayMesh" path="res://assets/models/power-top.res" id="38_power_top"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rail-top.res" id="39_rail_top"]
+
+[ext_resource type="ArrayMesh" path="res://assets/models/quake-top.res" id="mesh_quake_top"]
+
+[ext_resource type="ArrayMesh" path="res://assets/models/mod-resonance.res" id="mesh_mod_resonance"]
+
+[ext_resource type="ArrayMesh" path="res://assets/models/mod-aftershock.res" id="mesh_mod_aftershock"]
+
+[ext_resource type="ArrayMesh" path="res://assets/models/mod-magma.res" id="mesh_mod_magma"]
+
+[ext_resource type="ArrayMesh" path="res://assets/models/mod-acid.res" id="mesh_mod_acid"]
+
+[ext_resource type="ArrayMesh" path="res://assets/models/mod-reaper.res" id="mesh_mod_reaper"]
+
+[ext_resource type="ArrayMesh" path="res://assets/models/mod-tunnel.res" id="mesh_mod_tunnel"]
+
+[sub_resource type="MultiMesh" id="MultiMesh_1"]
+resource_local_to_scene = true
+transform_format = 1
+use_colors = false
+mesh = ExtResource("1_ammo_top")
+custom_aabb = AABB(-25,-4,-25,50,12,50)
+
+[sub_resource type="MultiMesh" id="MultiMesh_2"]
+resource_local_to_scene = true
+transform_format = 1
+use_colors = false
+mesh = ExtResource("4_arc_top")
+custom_aabb = AABB(-25,-4,-25,50,12,50)
+
+[sub_resource type="MultiMesh" id="MultiMesh_3"]
+resource_local_to_scene = true
+transform_format = 1
+use_colors = false
+mesh = ExtResource("5_beacon_top")
+custom_aabb = AABB(-25,-4,-25,50,12,50)
+
+[sub_resource type="MultiMesh" id="MultiMesh_4"]
+resource_local_to_scene = true
+transform_format = 1
+use_colors = false
+mesh = ExtResource("6_foundry_top")
+custom_aabb = AABB(-25,-4,-25,50,12,50)
+
+[sub_resource type="MultiMesh" id="MultiMesh_5"]
+resource_local_to_scene = true
+transform_format = 1
+use_colors = false
+mesh = ExtResource("7_gun_top")
+custom_aabb = AABB(-25,-4,-25,50,12,50)
+
+[sub_resource type="MultiMesh" id="MultiMesh_6"]
+resource_local_to_scene = true
+transform_format = 1
+use_colors = false
+mesh = ExtResource("8_matrixSocket")
+custom_aabb = AABB(-25,-4,-25,50,12,50)
+
+[sub_resource type="MultiMesh" id="MultiMesh_7"]
+resource_local_to_scene = true
+transform_format = 1
+use_colors = false
+mesh = ExtResource("9_medic")
+custom_aabb = AABB(-25,-4,-25,50,12,50)
+
+[sub_resource type="MultiMesh" id="MultiMesh_8"]
+resource_local_to_scene = true
+transform_format = 1
+use_colors = false
+mesh = ExtResource("10_mine_crystal_top")
+custom_aabb = AABB(-25,-4,-25,50,12,50)
+
+[sub_resource type="MultiMesh" id="MultiMesh_9"]
+resource_local_to_scene = true
+transform_format = 1
+use_colors = false
+mesh = ExtResource("11_mine_iron_top")
+custom_aabb = AABB(-25,-4,-25,50,12,50)
+
+[sub_resource type="MultiMesh" id="MultiMesh_10"]
+resource_local_to_scene = true
+transform_format = 1
+use_colors = false
+mesh = ExtResource("12_mine_top")
+custom_aabb = AABB(-25,-4,-25,50,12,50)
+
+[sub_resource type="MultiMesh" id="MultiMesh_11"]
+resource_local_to_scene = true
+transform_format = 1
+use_colors = false
+mesh = ExtResource("13_mod_burst")
+custom_aabb = AABB(-25,-4,-25,50,12,50)
+
+[sub_resource type="MultiMesh" id="MultiMesh_12"]
+resource_local_to_scene = true
+transform_format = 1
+use_colors = false
+mesh = ExtResource("14_mod_chain")
+custom_aabb = AABB(-25,-4,-25,50,12,50)
+
+[sub_resource type="MultiMesh" id="MultiMesh_13"]
+resource_local_to_scene = true
+transform_format = 1
+use_colors = false
+mesh = ExtResource("15_mod_chamber")
+custom_aabb = AABB(-25,-4,-25,50,12,50)
+
+[sub_resource type="MultiMesh" id="MultiMesh_14"]
+resource_local_to_scene = true
+transform_format = 1
+use_colors = false
+mesh = ExtResource("16_mod_charger")
+custom_aabb = AABB(-25,-4,-25,50,12,50)
+
+[sub_resource type="MultiMesh" id="MultiMesh_15"]
+resource_local_to_scene = true
+transform_format = 1
+use_colors = false
+mesh = ExtResource("17_mod_cluster")
+custom_aabb = AABB(-25,-4,-25,50,12,50)
+
+[sub_resource type="MultiMesh" id="MultiMesh_16"]
+resource_local_to_scene = true
+transform_format = 1
+use_colors = false
+mesh = ExtResource("18_mod_echo")
+custom_aabb = AABB(-25,-4,-25,50,12,50)
+
+[sub_resource type="MultiMesh" id="MultiMesh_17"]
+resource_local_to_scene = true
+transform_format = 1
+use_colors = false
+mesh = ExtResource("19_mod_execute")
+custom_aabb = AABB(-25,-4,-25,50,12,50)
+
+[sub_resource type="MultiMesh" id="MultiMesh_18"]
+resource_local_to_scene = true
+transform_format = 1
+use_colors = false
+mesh = ExtResource("20_mod_fork")
+custom_aabb = AABB(-25,-4,-25,50,12,50)
+
+[sub_resource type="MultiMesh" id="MultiMesh_19"]
+resource_local_to_scene = true
+transform_format = 1
+use_colors = false
+mesh = ExtResource("21_mod_frost")
+custom_aabb = AABB(-25,-4,-25,50,12,50)
+
+[sub_resource type="MultiMesh" id="MultiMesh_20"]
+resource_local_to_scene = true
+transform_format = 1
+use_colors = false
+mesh = ExtResource("22_mod_fuse")
+custom_aabb = AABB(-25,-4,-25,50,12,50)
+
+[sub_resource type="MultiMesh" id="MultiMesh_21"]
+resource_local_to_scene = true
+transform_format = 1
+use_colors = false
+mesh = ExtResource("23_mod_grenade")
+custom_aabb = AABB(-25,-4,-25,50,12,50)
+
+[sub_resource type="MultiMesh" id="MultiMesh_22"]
+resource_local_to_scene = true
+transform_format = 1
+use_colors = false
+mesh = ExtResource("24_mod_hunter")
+custom_aabb = AABB(-25,-4,-25,50,12,50)
+
+[sub_resource type="MultiMesh" id="MultiMesh_23"]
+resource_local_to_scene = true
+transform_format = 1
+use_colors = false
+mesh = ExtResource("25_mod_impact")
+custom_aabb = AABB(-25,-4,-25,50,12,50)
+
+[sub_resource type="MultiMesh" id="MultiMesh_mod_tunnel"]
+resource_local_to_scene = true
+transform_format = 1
+use_colors = false
+mesh = ExtResource("mesh_mod_tunnel")
+custom_aabb = AABB(-25,-4,-25,50,12,50)
+
+[sub_resource type="MultiMesh" id="MultiMesh_mod_reaper"]
+resource_local_to_scene = true
+transform_format = 1
+use_colors = false
+mesh = ExtResource("mesh_mod_reaper")
+custom_aabb = AABB(-25,-4,-25,50,12,50)
+
+[sub_resource type="MultiMesh" id="MultiMesh_mod_acid"]
+resource_local_to_scene = true
+transform_format = 1
+use_colors = false
+mesh = ExtResource("mesh_mod_acid")
+custom_aabb = AABB(-25,-4,-25,50,12,50)
+
+[sub_resource type="MultiMesh" id="MultiMesh_mod_magma"]
+resource_local_to_scene = true
+transform_format = 1
+use_colors = false
+mesh = ExtResource("mesh_mod_magma")
+custom_aabb = AABB(-25,-4,-25,50,12,50)
+
+[sub_resource type="MultiMesh" id="MultiMesh_mod_aftershock"]
+resource_local_to_scene = true
+transform_format = 1
+use_colors = false
+mesh = ExtResource("mesh_mod_aftershock")
+custom_aabb = AABB(-25,-4,-25,50,12,50)
+
+[sub_resource type="MultiMesh" id="MultiMesh_mod_resonance"]
+resource_local_to_scene = true
+transform_format = 1
+use_colors = false
+mesh = ExtResource("mesh_mod_resonance")
+custom_aabb = AABB(-25,-4,-25,50,12,50)
+
+[sub_resource type="MultiMesh" id="MultiMesh_24"]
+resource_local_to_scene = true
+transform_format = 1
+use_colors = false
+mesh = ExtResource("26_mod_nova")
+custom_aabb = AABB(-25,-4,-25,50,12,50)
+
+[sub_resource type="MultiMesh" id="MultiMesh_25"]
+resource_local_to_scene = true
+transform_format = 1
+use_colors = false
+mesh = ExtResource("27_mod_optic")
+custom_aabb = AABB(-25,-4,-25,50,12,50)
+
+[sub_resource type="MultiMesh" id="MultiMesh_26"]
+resource_local_to_scene = true
+transform_format = 1
+use_colors = false
+mesh = ExtResource("28_mod_pierce")
+custom_aabb = AABB(-25,-4,-25,50,12,50)
+
+[sub_resource type="MultiMesh" id="MultiMesh_27"]
+resource_local_to_scene = true
+transform_format = 1
+use_colors = false
+mesh = ExtResource("29_mod_reach")
+custom_aabb = AABB(-25,-4,-25,50,12,50)
+
+[sub_resource type="MultiMesh" id="MultiMesh_28"]
+resource_local_to_scene = true
+transform_format = 1
+use_colors = false
+mesh = ExtResource("30_mod_ricochet")
+custom_aabb = AABB(-25,-4,-25,50,12,50)
+
+[sub_resource type="MultiMesh" id="MultiMesh_29"]
+resource_local_to_scene = true
+transform_format = 1
+use_colors = false
+mesh = ExtResource("31_mod_rotor")
+custom_aabb = AABB(-25,-4,-25,50,12,50)
+
+[sub_resource type="MultiMesh" id="MultiMesh_30"]
+resource_local_to_scene = true
+transform_format = 1
+use_colors = false
+mesh = ExtResource("32_mod_siege")
+custom_aabb = AABB(-25,-4,-25,50,12,50)
+
+[sub_resource type="MultiMesh" id="MultiMesh_31"]
+resource_local_to_scene = true
+transform_format = 1
+use_colors = false
+mesh = ExtResource("33_mod_stasis")
+custom_aabb = AABB(-25,-4,-25,50,12,50)
+
+[sub_resource type="MultiMesh" id="MultiMesh_32"]
+resource_local_to_scene = true
+transform_format = 1
+use_colors = false
+mesh = ExtResource("34_mod_surge")
+custom_aabb = AABB(-25,-4,-25,50,12,50)
+
+[sub_resource type="MultiMesh" id="MultiMesh_33"]
+resource_local_to_scene = true
+transform_format = 1
+use_colors = false
+mesh = ExtResource("35_mod_twin")
+custom_aabb = AABB(-25,-4,-25,50,12,50)
+
+[sub_resource type="MultiMesh" id="MultiMesh_34"]
+resource_local_to_scene = true
+transform_format = 1
+use_colors = false
+mesh = ExtResource("36_mod_wide")
+custom_aabb = AABB(-25,-4,-25,50,12,50)
+
+[sub_resource type="MultiMesh" id="MultiMesh_35"]
+resource_local_to_scene = true
+transform_format = 1
+use_colors = false
+mesh = ExtResource("37_mortar_top")
+custom_aabb = AABB(-25,-4,-25,50,12,50)
+
+[sub_resource type="MultiMesh" id="MultiMesh_36"]
+resource_local_to_scene = true
+transform_format = 1
+use_colors = false
+mesh = ExtResource("38_power_top")
+custom_aabb = AABB(-25,-4,-25,50,12,50)
+
+[sub_resource type="MultiMesh" id="MultiMesh_37"]
+resource_local_to_scene = true
+transform_format = 1
+use_colors = false
+mesh = ExtResource("39_rail_top")
+custom_aabb = AABB(-25,-4,-25,50,12,50)
+
+[sub_resource type="MultiMesh" id="MultiMesh_quake_top"]
+resource_local_to_scene = true
+transform_format = 1
+use_colors = false
+mesh = ExtResource("mesh_quake_top")
+custom_aabb = AABB(-25,-4,-25,50,12,50)
+
+[node name="Machinery" type="Node3D"]
+
+[node name="Models" type="Node3D" parent="."]
+
+[node name="Occluders" type="Node3D" parent="."]
+visible = false
+
+[node name="ammo-top" type="MultiMeshInstance3D" parent="Models"]
+multimesh = SubResource("MultiMesh_1")
+material_override = ExtResource("2_solid")
+layers = 1
+cast_shadow = 0
+
+[node name="ammo-top" type="MultiMeshInstance3D" parent="Occluders"]
+multimesh = SubResource("MultiMesh_1")
+material_override = ExtResource("3_sun_depth")
+layers = 2
+cast_shadow = 0
+
+[node name="arc-top" type="MultiMeshInstance3D" parent="Models"]
+multimesh = SubResource("MultiMesh_2")
+material_override = ExtResource("2_solid")
+layers = 1
+cast_shadow = 0
+
+[node name="arc-top" type="MultiMeshInstance3D" parent="Occluders"]
+multimesh = SubResource("MultiMesh_2")
+material_override = ExtResource("3_sun_depth")
+layers = 2
+cast_shadow = 0
+
+[node name="beacon-top" type="MultiMeshInstance3D" parent="Models"]
+multimesh = SubResource("MultiMesh_3")
+material_override = ExtResource("2_solid")
+layers = 1
+cast_shadow = 0
+
+[node name="beacon-top" type="MultiMeshInstance3D" parent="Occluders"]
+multimesh = SubResource("MultiMesh_3")
+material_override = ExtResource("3_sun_depth")
+layers = 2
+cast_shadow = 0
+
+[node name="foundry-top" type="MultiMeshInstance3D" parent="Models"]
+multimesh = SubResource("MultiMesh_4")
+material_override = ExtResource("2_solid")
+layers = 1
+cast_shadow = 0
+
+[node name="foundry-top" type="MultiMeshInstance3D" parent="Occluders"]
+multimesh = SubResource("MultiMesh_4")
+material_override = ExtResource("3_sun_depth")
+layers = 2
+cast_shadow = 0
+
+[node name="gun-top" type="MultiMeshInstance3D" parent="Models"]
+multimesh = SubResource("MultiMesh_5")
+material_override = ExtResource("2_solid")
+layers = 1
+cast_shadow = 0
+
+[node name="gun-top" type="MultiMeshInstance3D" parent="Occluders"]
+multimesh = SubResource("MultiMesh_5")
+material_override = ExtResource("3_sun_depth")
+layers = 2
+cast_shadow = 0
+
+[node name="matrixSocket" type="MultiMeshInstance3D" parent="Models"]
+multimesh = SubResource("MultiMesh_6")
+material_override = ExtResource("2_solid")
+layers = 1
+cast_shadow = 0
+
+[node name="medic" type="MultiMeshInstance3D" parent="Models"]
+multimesh = SubResource("MultiMesh_7")
+material_override = ExtResource("2_solid")
+layers = 1
+cast_shadow = 0
+
+[node name="mine-crystal-top" type="MultiMeshInstance3D" parent="Models"]
+multimesh = SubResource("MultiMesh_8")
+material_override = ExtResource("2_solid")
+layers = 1
+cast_shadow = 0
+
+[node name="mine-crystal-top" type="MultiMeshInstance3D" parent="Occluders"]
+multimesh = SubResource("MultiMesh_8")
+material_override = ExtResource("3_sun_depth")
+layers = 2
+cast_shadow = 0
+
+[node name="mine-iron-top" type="MultiMeshInstance3D" parent="Models"]
+multimesh = SubResource("MultiMesh_9")
+material_override = ExtResource("2_solid")
+layers = 1
+cast_shadow = 0
+
+[node name="mine-iron-top" type="MultiMeshInstance3D" parent="Occluders"]
+multimesh = SubResource("MultiMesh_9")
+material_override = ExtResource("3_sun_depth")
+layers = 2
+cast_shadow = 0
+
+[node name="mine-top" type="MultiMeshInstance3D" parent="Models"]
+multimesh = SubResource("MultiMesh_10")
+material_override = ExtResource("2_solid")
+layers = 1
+cast_shadow = 0
+
+[node name="mine-top" type="MultiMeshInstance3D" parent="Occluders"]
+multimesh = SubResource("MultiMesh_10")
+material_override = ExtResource("3_sun_depth")
+layers = 2
+cast_shadow = 0
+
+[node name="mod-burst" type="MultiMeshInstance3D" parent="Models"]
+multimesh = SubResource("MultiMesh_11")
+material_override = ExtResource("2_solid")
+layers = 1
+cast_shadow = 0
+
+[node name="mod-burst" type="MultiMeshInstance3D" parent="Occluders"]
+multimesh = SubResource("MultiMesh_11")
+material_override = ExtResource("3_sun_depth")
+layers = 2
+cast_shadow = 0
+
+[node name="mod-chain" type="MultiMeshInstance3D" parent="Models"]
+multimesh = SubResource("MultiMesh_12")
+material_override = ExtResource("2_solid")
+layers = 1
+cast_shadow = 0
+
+[node name="mod-chain" type="MultiMeshInstance3D" parent="Occluders"]
+multimesh = SubResource("MultiMesh_12")
+material_override = ExtResource("3_sun_depth")
+layers = 2
+cast_shadow = 0
+
+[node name="mod-chamber" type="MultiMeshInstance3D" parent="Models"]
+multimesh = SubResource("MultiMesh_13")
+material_override = ExtResource("2_solid")
+layers = 1
+cast_shadow = 0
+
+[node name="mod-chamber" type="MultiMeshInstance3D" parent="Occluders"]
+multimesh = SubResource("MultiMesh_13")
+material_override = ExtResource("3_sun_depth")
+layers = 2
+cast_shadow = 0
+
+[node name="mod-charger" type="MultiMeshInstance3D" parent="Models"]
+multimesh = SubResource("MultiMesh_14")
+material_override = ExtResource("2_solid")
+layers = 1
+cast_shadow = 0
+
+[node name="mod-charger" type="MultiMeshInstance3D" parent="Occluders"]
+multimesh = SubResource("MultiMesh_14")
+material_override = ExtResource("3_sun_depth")
+layers = 2
+cast_shadow = 0
+
+[node name="mod-cluster" type="MultiMeshInstance3D" parent="Models"]
+multimesh = SubResource("MultiMesh_15")
+material_override = ExtResource("2_solid")
+layers = 1
+cast_shadow = 0
+
+[node name="mod-cluster" type="MultiMeshInstance3D" parent="Occluders"]
+multimesh = SubResource("MultiMesh_15")
+material_override = ExtResource("3_sun_depth")
+layers = 2
+cast_shadow = 0
+
+[node name="mod-echo" type="MultiMeshInstance3D" parent="Models"]
+multimesh = SubResource("MultiMesh_16")
+material_override = ExtResource("2_solid")
+layers = 1
+cast_shadow = 0
+
+[node name="mod-echo" type="MultiMeshInstance3D" parent="Occluders"]
+multimesh = SubResource("MultiMesh_16")
+material_override = ExtResource("3_sun_depth")
+layers = 2
+cast_shadow = 0
+
+[node name="mod-execute" type="MultiMeshInstance3D" parent="Models"]
+multimesh = SubResource("MultiMesh_17")
+material_override = ExtResource("2_solid")
+layers = 1
+cast_shadow = 0
+
+[node name="mod-execute" type="MultiMeshInstance3D" parent="Occluders"]
+multimesh = SubResource("MultiMesh_17")
+material_override = ExtResource("3_sun_depth")
+layers = 2
+cast_shadow = 0
+
+[node name="mod-fork" type="MultiMeshInstance3D" parent="Models"]
+multimesh = SubResource("MultiMesh_18")
+material_override = ExtResource("2_solid")
+layers = 1
+cast_shadow = 0
+
+[node name="mod-fork" type="MultiMeshInstance3D" parent="Occluders"]
+multimesh = SubResource("MultiMesh_18")
+material_override = ExtResource("3_sun_depth")
+layers = 2
+cast_shadow = 0
+
+[node name="mod-frost" type="MultiMeshInstance3D" parent="Models"]
+multimesh = SubResource("MultiMesh_19")
+material_override = ExtResource("2_solid")
+layers = 1
+cast_shadow = 0
+
+[node name="mod-frost" type="MultiMeshInstance3D" parent="Occluders"]
+multimesh = SubResource("MultiMesh_19")
+material_override = ExtResource("3_sun_depth")
+layers = 2
+cast_shadow = 0
+
+[node name="mod-fuse" type="MultiMeshInstance3D" parent="Models"]
+multimesh = SubResource("MultiMesh_20")
+material_override = ExtResource("2_solid")
+layers = 1
+cast_shadow = 0
+
+[node name="mod-fuse" type="MultiMeshInstance3D" parent="Occluders"]
+multimesh = SubResource("MultiMesh_20")
+material_override = ExtResource("3_sun_depth")
+layers = 2
+cast_shadow = 0
+
+[node name="mod-grenade" type="MultiMeshInstance3D" parent="Models"]
+multimesh = SubResource("MultiMesh_21")
+material_override = ExtResource("2_solid")
+layers = 1
+cast_shadow = 0
+
+[node name="mod-grenade" type="MultiMeshInstance3D" parent="Occluders"]
+multimesh = SubResource("MultiMesh_21")
+material_override = ExtResource("3_sun_depth")
+layers = 2
+cast_shadow = 0
+
+[node name="mod-hunter" type="MultiMeshInstance3D" parent="Models"]
+multimesh = SubResource("MultiMesh_22")
+material_override = ExtResource("2_solid")
+layers = 1
+cast_shadow = 0
+
+[node name="mod-hunter" type="MultiMeshInstance3D" parent="Occluders"]
+multimesh = SubResource("MultiMesh_22")
+material_override = ExtResource("3_sun_depth")
+layers = 2
+cast_shadow = 0
+
+[node name="mod-impact" type="MultiMeshInstance3D" parent="Models"]
+multimesh = SubResource("MultiMesh_23")
+material_override = ExtResource("2_solid")
+layers = 1
+cast_shadow = 0
+
+[node name="mod-tunnel" type="MultiMeshInstance3D" parent="Models"]
+multimesh = SubResource("MultiMesh_mod_tunnel")
+material_override = ExtResource("2_solid")
+layers = 1
+cast_shadow = 0
+
+[node name="mod-reaper" type="MultiMeshInstance3D" parent="Models"]
+multimesh = SubResource("MultiMesh_mod_reaper")
+material_override = ExtResource("2_solid")
+layers = 1
+cast_shadow = 0
+
+[node name="mod-acid" type="MultiMeshInstance3D" parent="Models"]
+multimesh = SubResource("MultiMesh_mod_acid")
+material_override = ExtResource("2_solid")
+layers = 1
+cast_shadow = 0
+
+[node name="mod-magma" type="MultiMeshInstance3D" parent="Models"]
+multimesh = SubResource("MultiMesh_mod_magma")
+material_override = ExtResource("2_solid")
+layers = 1
+cast_shadow = 0
+
+[node name="mod-aftershock" type="MultiMeshInstance3D" parent="Models"]
+multimesh = SubResource("MultiMesh_mod_aftershock")
+material_override = ExtResource("2_solid")
+layers = 1
+cast_shadow = 0
+
+[node name="mod-resonance" type="MultiMeshInstance3D" parent="Models"]
+multimesh = SubResource("MultiMesh_mod_resonance")
+material_override = ExtResource("2_solid")
+layers = 1
+cast_shadow = 0
+
+[node name="mod-impact" type="MultiMeshInstance3D" parent="Occluders"]
+multimesh = SubResource("MultiMesh_23")
+material_override = ExtResource("3_sun_depth")
+layers = 2
+cast_shadow = 0
+
+[node name="mod-tunnel" type="MultiMeshInstance3D" parent="Occluders"]
+multimesh = SubResource("MultiMesh_mod_tunnel")
+material_override = ExtResource("3_sun_depth")
+layers = 2
+cast_shadow = 0
+
+[node name="mod-reaper" type="MultiMeshInstance3D" parent="Occluders"]
+multimesh = SubResource("MultiMesh_mod_reaper")
+material_override = ExtResource("3_sun_depth")
+layers = 2
+cast_shadow = 0
+
+[node name="mod-acid" type="MultiMeshInstance3D" parent="Occluders"]
+multimesh = SubResource("MultiMesh_mod_acid")
+material_override = ExtResource("3_sun_depth")
+layers = 2
+cast_shadow = 0
+
+[node name="mod-magma" type="MultiMeshInstance3D" parent="Occluders"]
+multimesh = SubResource("MultiMesh_mod_magma")
+material_override = ExtResource("3_sun_depth")
+layers = 2
+cast_shadow = 0
+
+[node name="mod-aftershock" type="MultiMeshInstance3D" parent="Occluders"]
+multimesh = SubResource("MultiMesh_mod_aftershock")
+material_override = ExtResource("3_sun_depth")
+layers = 2
+cast_shadow = 0
+
+[node name="mod-resonance" type="MultiMeshInstance3D" parent="Occluders"]
+multimesh = SubResource("MultiMesh_mod_resonance")
+material_override = ExtResource("3_sun_depth")
+layers = 2
+cast_shadow = 0
+
+[node name="mod-nova" type="MultiMeshInstance3D" parent="Models"]
+multimesh = SubResource("MultiMesh_24")
+material_override = ExtResource("2_solid")
+layers = 1
+cast_shadow = 0
+
+[node name="mod-nova" type="MultiMeshInstance3D" parent="Occluders"]
+multimesh = SubResource("MultiMesh_24")
+material_override = ExtResource("3_sun_depth")
+layers = 2
+cast_shadow = 0
+
+[node name="mod-optic" type="MultiMeshInstance3D" parent="Models"]
+multimesh = SubResource("MultiMesh_25")
+material_override = ExtResource("2_solid")
+layers = 1
+cast_shadow = 0
+
+[node name="mod-optic" type="MultiMeshInstance3D" parent="Occluders"]
+multimesh = SubResource("MultiMesh_25")
+material_override = ExtResource("3_sun_depth")
+layers = 2
+cast_shadow = 0
+
+[node name="mod-pierce" type="MultiMeshInstance3D" parent="Models"]
+multimesh = SubResource("MultiMesh_26")
+material_override = ExtResource("2_solid")
+layers = 1
+cast_shadow = 0
+
+[node name="mod-pierce" type="MultiMeshInstance3D" parent="Occluders"]
+multimesh = SubResource("MultiMesh_26")
+material_override = ExtResource("3_sun_depth")
+layers = 2
+cast_shadow = 0
+
+[node name="mod-reach" type="MultiMeshInstance3D" parent="Models"]
+multimesh = SubResource("MultiMesh_27")
+material_override = ExtResource("2_solid")
+layers = 1
+cast_shadow = 0
+
+[node name="mod-reach" type="MultiMeshInstance3D" parent="Occluders"]
+multimesh = SubResource("MultiMesh_27")
+material_override = ExtResource("3_sun_depth")
+layers = 2
+cast_shadow = 0
+
+[node name="mod-ricochet" type="MultiMeshInstance3D" parent="Models"]
+multimesh = SubResource("MultiMesh_28")
+material_override = ExtResource("2_solid")
+layers = 1
+cast_shadow = 0
+
+[node name="mod-ricochet" type="MultiMeshInstance3D" parent="Occluders"]
+multimesh = SubResource("MultiMesh_28")
+material_override = ExtResource("3_sun_depth")
+layers = 2
+cast_shadow = 0
+
+[node name="mod-rotor" type="MultiMeshInstance3D" parent="Models"]
+multimesh = SubResource("MultiMesh_29")
+material_override = ExtResource("2_solid")
+layers = 1
+cast_shadow = 0
+
+[node name="mod-rotor" type="MultiMeshInstance3D" parent="Occluders"]
+multimesh = SubResource("MultiMesh_29")
+material_override = ExtResource("3_sun_depth")
+layers = 2
+cast_shadow = 0
+
+[node name="mod-siege" type="MultiMeshInstance3D" parent="Models"]
+multimesh = SubResource("MultiMesh_30")
+material_override = ExtResource("2_solid")
+layers = 1
+cast_shadow = 0
+
+[node name="mod-siege" type="MultiMeshInstance3D" parent="Occluders"]
+multimesh = SubResource("MultiMesh_30")
+material_override = ExtResource("3_sun_depth")
+layers = 2
+cast_shadow = 0
+
+[node name="mod-stasis" type="MultiMeshInstance3D" parent="Models"]
+multimesh = SubResource("MultiMesh_31")
+material_override = ExtResource("2_solid")
+layers = 1
+cast_shadow = 0
+
+[node name="mod-stasis" type="MultiMeshInstance3D" parent="Occluders"]
+multimesh = SubResource("MultiMesh_31")
+material_override = ExtResource("3_sun_depth")
+layers = 2
+cast_shadow = 0
+
+[node name="mod-surge" type="MultiMeshInstance3D" parent="Models"]
+multimesh = SubResource("MultiMesh_32")
+material_override = ExtResource("2_solid")
+layers = 1
+cast_shadow = 0
+
+[node name="mod-surge" type="MultiMeshInstance3D" parent="Occluders"]
+multimesh = SubResource("MultiMesh_32")
+material_override = ExtResource("3_sun_depth")
+layers = 2
+cast_shadow = 0
+
+[node name="mod-twin" type="MultiMeshInstance3D" parent="Models"]
+multimesh = SubResource("MultiMesh_33")
+material_override = ExtResource("2_solid")
+layers = 1
+cast_shadow = 0
+
+[node name="mod-twin" type="MultiMeshInstance3D" parent="Occluders"]
+multimesh = SubResource("MultiMesh_33")
+material_override = ExtResource("3_sun_depth")
+layers = 2
+cast_shadow = 0
+
+[node name="mod-wide" type="MultiMeshInstance3D" parent="Models"]
+multimesh = SubResource("MultiMesh_34")
+material_override = ExtResource("2_solid")
+layers = 1
+cast_shadow = 0
+
+[node name="mod-wide" type="MultiMeshInstance3D" parent="Occluders"]
+multimesh = SubResource("MultiMesh_34")
+material_override = ExtResource("3_sun_depth")
+layers = 2
+cast_shadow = 0
+
+[node name="mortar-top" type="MultiMeshInstance3D" parent="Models"]
+multimesh = SubResource("MultiMesh_35")
+material_override = ExtResource("2_solid")
+layers = 1
+cast_shadow = 0
+
+[node name="mortar-top" type="MultiMeshInstance3D" parent="Occluders"]
+multimesh = SubResource("MultiMesh_35")
+material_override = ExtResource("3_sun_depth")
+layers = 2
+cast_shadow = 0
+
+[node name="power-top" type="MultiMeshInstance3D" parent="Models"]
+multimesh = SubResource("MultiMesh_36")
+material_override = ExtResource("2_solid")
+layers = 1
+cast_shadow = 0
+
+[node name="power-top" type="MultiMeshInstance3D" parent="Occluders"]
+multimesh = SubResource("MultiMesh_36")
+material_override = ExtResource("3_sun_depth")
+layers = 2
+cast_shadow = 0
+
+[node name="rail-top" type="MultiMeshInstance3D" parent="Models"]
+multimesh = SubResource("MultiMesh_37")
+material_override = ExtResource("2_solid")
+layers = 1
+cast_shadow = 0
+
+[node name="quake-top" type="MultiMeshInstance3D" parent="Models"]
+multimesh = SubResource("MultiMesh_quake_top")
+material_override = ExtResource("2_solid")
+layers = 1
+cast_shadow = 0
+
+[node name="rail-top" type="MultiMeshInstance3D" parent="Occluders"]
+multimesh = SubResource("MultiMesh_37")
+material_override = ExtResource("3_sun_depth")
+layers = 2
+cast_shadow = 0
+
+[node name="quake-top" type="MultiMeshInstance3D" parent="Occluders"]
+multimesh = SubResource("MultiMesh_quake_top")
+material_override = ExtResource("3_sun_depth")
+layers = 2
+cast_shadow = 0

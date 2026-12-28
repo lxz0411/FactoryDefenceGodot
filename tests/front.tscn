@@ -1,0 +1,34 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/front/outpost.tscn" id="1_outpost"]
+[ext_resource type="Material" path="res://render/materials/colour_grade.tres" id="2_colour_grade"]
+[ext_resource type="PackedScene" path="res://scenes/front/title.tscn" id="3_title"]
+[ext_resource type="PackedScene" path="res://scenes/front/level_select.tscn" id="4_level_select"]
+[ext_resource type="PackedScene" path="res://scenes/front/deployment.tscn" id="5_deployment"]
+
+[node name="Preview" type="Node"]
+
+[node name="Outpost" parent="." instance=ExtResource("1_outpost")]
+
+[node name="Overlay" type="CanvasLayer" parent="."]
+layer = -1
+
+[node name="Grade" type="ColorRect" parent="Overlay"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(1, 1, 1, 1)
+material = ExtResource("2_colour_grade")
+
+[node name="Title" parent="." instance=ExtResource("3_title")]
+visible = true
+
+[node name="LevelSelect" parent="." instance=ExtResource("4_level_select")]
+visible = false
+
+[node name="Deployment" parent="." instance=ExtResource("5_deployment")]
+visible = false

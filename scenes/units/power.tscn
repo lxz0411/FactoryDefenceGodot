@@ -1,0 +1,19 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/models/power.res" id="1_power"]
+[ext_resource type="Material" path="res://render/materials/solid.tres" id="2_solid"]
+[ext_resource type="ArrayMesh" path="res://assets/models/power-top.res" id="3_power_top"]
+
+[node name="Power" type="Node3D"]
+metadata/art = "power"
+
+[node name="Foundation" type="MeshInstance3D" parent="."]
+mesh = ExtResource("1_power")
+material_override = ExtResource("2_solid")
+cast_shadow = 0
+
+[node name="Head" type="MeshInstance3D" parent="."]
+mesh = ExtResource("3_power_top")
+material_override = ExtResource("2_solid")
+cast_shadow = 0
+position = Vector3(0, 0.619, 0)

@@ -1,0 +1,64 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/main.gd" id="1_main"]
+[ext_resource type="PackedScene" path="res://scenes/front/outpost.tscn" id="2_outpost"]
+[ext_resource type="PackedScene" path="res://scenes/world/battlefield.tscn" id="3_battlefield"]
+[ext_resource type="Material" path="res://render/materials/colour_grade.tres" id="4_colour_grade"]
+[ext_resource type="PackedScene" path="res://scenes/front/title.tscn" id="5_title"]
+[ext_resource type="PackedScene" path="res://scenes/front/level_select.tscn" id="6_level_select"]
+[ext_resource type="PackedScene" path="res://scenes/hud/hud.tscn" id="7_hud"]
+[ext_resource type="PackedScene" path="res://scenes/dialogs/dialogs.tscn" id="8_dialogs"]
+[ext_resource type="PackedScene" path="res://scenes/front/deployment.tscn" id="9_deployment"]
+[ext_resource type="PackedScene" path="res://scenes/sound.tscn" id="10_sound"]
+[ext_resource type="Script" path="res://game/controls.gd" id="11_controls"]
+
+[node name="AshenOrbit" type="Node"]
+script = ExtResource("1_main")
+
+[node name="Outpost" parent="." instance=ExtResource("2_outpost")]
+
+[node name="Battlefield" parent="." instance=ExtResource("3_battlefield")]
+visible = false
+
+[node name="PostProcessing" type="CanvasLayer" parent="."]
+layer = -1
+
+[node name="ColourGrade" type="ColorRect" parent="PostProcessing"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(1, 1, 1, 1)
+material = ExtResource("4_colour_grade")
+
+[node name="Title" parent="." instance=ExtResource("5_title")]
+visible = true
+
+[node name="LevelSelect" parent="." instance=ExtResource("6_level_select")]
+visible = false
+
+[node name="HUD" parent="." instance=ExtResource("7_hud")]
+visible = false
+
+[node name="Dialogs" parent="." instance=ExtResource("8_dialogs")]
+visible = false
+
+[node name="Deployment" parent="." instance=ExtResource("9_deployment")]
+visible = false
+
+[node name="Sound" parent="." instance=ExtResource("10_sound")]
+
+[node name="Controls" type="Node" parent="."]
+script = ExtResource("11_controls")
+
+[connection signal="action" from="Title" to="." method="command"]
+[connection signal="action" from="LevelSelect" to="." method="command"]
+[connection signal="action" from="HUD" to="." method="command"]
+[connection signal="action" from="Dialogs" to="." method="command"]
+[connection signal="setting" from="Dialogs" to="." method="preference"]
+[connection signal="action" from="Deployment" to="." method="deployment_action"]
+[connection signal="selected" from="LevelSelect" to="." method="sortie"]
+[connection signal="navigate" from="HUD" to="." method="navigate"]

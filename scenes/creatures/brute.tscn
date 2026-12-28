@@ -1,0 +1,24 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/models/bug-brute.res" id="1_bug_brute"]
+[ext_resource type="Material" path="res://render/materials/specimen.tres" id="2_specimen"]
+[ext_resource type="ArrayMesh" path="res://assets/models/leg1brute.res" id="3_leg1brute"]
+[ext_resource type="ArrayMesh" path="res://assets/models/leg-1brute.res" id="4_leg_1brute"]
+
+[node name="Brute" type="Node3D"]
+metadata/species = "brute"
+
+[node name="Body" type="MeshInstance3D" parent="."]
+mesh = ExtResource("1_bug_brute")
+material_override = ExtResource("2_specimen")
+cast_shadow = 0
+
+[node name="Left" type="MeshInstance3D" parent="."]
+mesh = ExtResource("3_leg1brute")
+material_override = ExtResource("2_specimen")
+cast_shadow = 0
+
+[node name="Right" type="MeshInstance3D" parent="."]
+mesh = ExtResource("4_leg_1brute")
+material_override = ExtResource("2_specimen")
+cast_shadow = 0

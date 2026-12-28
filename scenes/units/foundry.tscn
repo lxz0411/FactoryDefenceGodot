@@ -1,0 +1,19 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/models/foundry.res" id="1_foundry"]
+[ext_resource type="Material" path="res://render/materials/solid.tres" id="2_solid"]
+[ext_resource type="ArrayMesh" path="res://assets/models/foundry-top.res" id="3_foundry_top"]
+
+[node name="Foundry" type="Node3D"]
+metadata/art = "foundry"
+
+[node name="Foundation" type="MeshInstance3D" parent="."]
+mesh = ExtResource("1_foundry")
+material_override = ExtResource("2_solid")
+cast_shadow = 0
+
+[node name="Head" type="MeshInstance3D" parent="."]
+mesh = ExtResource("3_foundry_top")
+material_override = ExtResource("2_solid")
+cast_shadow = 0
+position = Vector3(0, 0.775, 0.057)

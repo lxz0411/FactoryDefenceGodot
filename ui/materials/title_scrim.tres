@@ -1,0 +1,6 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://ui/shaders/title_scrim.gdshader" id="1_title_scrim"]
+
+[resource]
+shader = ExtResource("1_title_scrim")

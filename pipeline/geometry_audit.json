@@ -1,0 +1,2102 @@
+{
+  "reactor": {
+    "group": "01_Core",
+    "triangles": 15268,
+    "vertices": 25243,
+    "max_delta": {
+      "positions": 0.0,
+      "normals": 1.0493828317806973e-16,
+      "paint": 0.0,
+      "emission": 0.0
+    },
+    "mesh_sha256": "a8edd99bbe4e0214a27e29e69758de86f206cb2551b526b729fbb53df3f864ab"
+  },
+  "plasma": {
+    "group": "01_Core",
+    "triangles": 3480,
+    "vertices": 3675,
+    "max_delta": {
+      "positions": 0.0,
+      "normals": 4.7612400253266516e-17,
+      "paint": 0.0,
+      "emission": 0.0
+    },
+    "mesh_sha256": "3c179add3da7d36f3d661f01399df344d5077796f90ab36f5be1405a3905aacb"
+  },
+  "gyro": {
+    "group": "01_Core",
+    "triangles": 1068,
+    "vertices": 1716,
+    "max_delta": {
+      "positions": 0.0,
+      "normals": 0.0,
+      "paint": 0.0,
+      "emission": 0.0
+    },
+    "mesh_sha256": "4b6daf6ef89352e70c71d2bbe3f9c7d4f30a00052d6bbe4d415142b78a5932ef"
+  },
+  "drone": {
+    "group": "01_Core",
+    "triangles": 528,
+    "vertices": 840,
+    "max_delta": {
+      "positions": 0.0,
+      "normals": 0.0,
+      "paint": 0.0,
+      "emission": 0.0
+    },
+    "mesh_sha256": "d407f5dffe3272e41cb6ded92f1443c0aa2111cd04a0d53c22b69092f6e96932"
+  },
+  "matrixRail": {
+    "group": "01_Core",
+    "triangles": 1688,
+    "vertices": 2648,
+    "max_delta": {
+      "positions": 0.0,
+      "normals": 0.0,
+      "paint": 0.0,
+      "emission": 0.0
+    },
+    "mesh_sha256": "a053a5dfb9dd1591e128b354904959691325980721d91c253afb26abfd5f61e9"
+  },
+  "matrixSocket": {
+    "group": "01_Core",
+    "triangles": 508,
+    "vertices": 928,
+    "max_delta": {
+      "positions": 0.0,
+      "normals": 0.0,
+      "paint": 0.0,
+      "emission": 0.0
+    },
+    "mesh_sha256": "c8b1ced2e42ce60a4fa3aa740a40f699e7ba5e57f86b40a4162f291b172a6a35"
+  },
+  "medic": {
+    "group": "01_Core",
+    "triangles": 352,
+    "vertices": 632,
+    "max_delta": {
+      "positions": 0.0,
+      "normals": 0.0,
+      "paint": 0.0,
+      "emission": 0.0
+    },
+    "mesh_sha256": "917443c9ca937275ee5f89e9d0e0f8d9dbc8ff69264d8262a61fc87dc9e65436"
+  },
+  "mine": {
+    "group": "02_Units",
+    "triangles": 2164,
+    "vertices": 3589,
+    "max_delta": {
+      "positions": 0.0,
+      "normals": 0.0,
+      "paint": 0.0,
+      "emission": 0.0
+    },
+    "mesh_sha256": "248885215ccaf6113a61baeda666033d87fb8088f53d24d60d27e146498d5172"
+  },
+  "mine-top": {
+    "group": "02_Units",
+    "triangles": 1280,
+    "vertices": 2586,
+    "max_delta": {
+      "positions": 0.0,
+      "normals": 0.0,
+      "paint": 0.0,
+      "emission": 0.0
+    },
+    "mesh_sha256": "744c63a90fcf0b4480f782c61361e7b9643064169e3758918f0e3211f37554ee"
+  },
+  "ammo": {
+    "group": "02_Units",
+    "triangles": 2224,
+    "vertices": 3509,
+    "max_delta": {
+      "positions": 0.0,
+      "normals": 0.0,
+      "paint": 0.0,
+      "emission": 0.0
+    },
+    "mesh_sha256": "9dbdb30b4f8f8fa042198e1645eb36af800d641b37e8a8fd3ae47d2523c25d84"
+  },
+  "ammo-top": {
+    "group": "02_Units",
+    "triangles": 412,
+    "vertices": 678,
+    "max_delta": {
+      "positions": 0.0,
+      "normals": 0.0,
+      "paint": 0.0,
+      "emission": 0.0
+    },
+    "mesh_sha256": "5169dc68aa240790454ab2ab4725203fdad45872b8fdd8bf44d3bc1a98a6f73f"
+  },
+  "power": {
+    "group": "02_Units",
+    "triangles": 2916,
+    "vertices": 4204,
+    "max_delta": {
+      "positions": 0.0,
+      "normals": 1.3500311545337518e-16,
+      "paint": 0.0,
+      "emission": 0.0
+    },
+    "mesh_sha256": "517b9349658112a418721104bdd71dda279e3a62684a0aa14a4401fa4667d1a5"
+  },
+  "power-top": {
+    "group": "02_Units",
+    "triangles": 700,
+    "vertices": 1096,
+    "max_delta": {
+      "positions": 0.0,
+      "normals": 0.0,
+      "paint": 0.0,
+      "emission": 0.0
+    },
+    "mesh_sha256": "7468a8dc2d52329dcac6b1c0deed8d0d258b29afa7004b5f3121ef91c23ab945"
+  },
+  "foundry": {
+    "group": "02_Units",
+    "triangles": 2424,
+    "vertices": 3636,
+    "max_delta": {
+      "positions": 0.0,
+      "normals": 2.4677775522662006e-19,
+      "paint": 0.0,
+      "emission": 0.0
+    },
+    "mesh_sha256": "174ed523fde586b00ae60bcf41a7da702b66d5b628a4793105dd8b14e85b9d0c"
+  },
+  "foundry-top": {
+    "group": "02_Units",
+    "triangles": 640,
+    "vertices": 1146,
+    "max_delta": {
+      "positions": 0.0,
+      "normals": 0.0,
+      "paint": 0.0,
+      "emission": 0.0
+    },
+    "mesh_sha256": "92fa5efa9e25e262441b7930732fc9ded00fb8f677136942652a3d53da801957"
+  },
+  "gun": {
+    "group": "02_Units",
+    "triangles": 1156,
+    "vertices": 1990,
+    "max_delta": {
+      "positions": 0.0,
+      "normals": 7.850462159063936e-17,
+      "paint": 0.0,
+      "emission": 0.0
+    },
+    "mesh_sha256": "0d64eb3fe44e88c6e3960d54a40fd0a98522c662c7a55f5643e7ce89d8ad1207"
+  },
+  "gun-top": {
+    "group": "02_Units",
+    "triangles": 1068,
+    "vertices": 1587,
+    "max_delta": {
+      "positions": 0.0,
+      "normals": 0.0,
+      "paint": 0.0,
+      "emission": 0.0
+    },
+    "mesh_sha256": "73ba374d1a5ffe4bf2e9af9134975f4b4ca9128e4b5ed90c504aa56592c0da5a"
+  },
+  "mortar": {
+    "group": "02_Units",
+    "triangles": 1156,
+    "vertices": 1990,
+    "max_delta": {
+      "positions": 0.0,
+      "normals": 7.850462159063936e-17,
+      "paint": 0.0,
+      "emission": 0.0
+    },
+    "mesh_sha256": "21c0484b4e68cfcaf24cd1011134c2342ce6ed6f553a199945ad545d1e32a4fc"
+  },
+  "mortar-top": {
+    "group": "02_Units",
+    "triangles": 972,
+    "vertices": 1572,
+    "max_delta": {
+      "positions": 0.0,
+      "normals": 3.091428058994841e-17,
+      "paint": 0.0,
+      "emission": 0.0
+    },
+    "mesh_sha256": "2272e7f06906b7fffe965acce507fb0c4cc2261e81f59d53ce7975a5a9b41790"
+  },
+  "arc": {
+    "group": "02_Units",
+    "triangles": 1156,
+    "vertices": 1990,
+    "max_delta": {
+      "positions": 0.0,
+      "normals": 7.850462159063936e-17,
+      "paint": 0.0,
+      "emission": 0.0
+    },
+    "mesh_sha256": "867a9668fafb637b236ed6e014ea48465811f8540a4fc170d9473e3e50f02127"
+  },
+  "arc-top": {
+    "group": "02_Units",
+    "triangles": 1684,
+    "vertices": 1679,
+    "max_delta": {
+      "positions": 0.0,
+      "normals": 6.409876167977105e-17,
+      "paint": 0.0,
+      "emission": 0.0
+    },
+    "mesh_sha256": "3ef91f6d41a75ed98cd9a384e22ce76f70440761f0b6c43db8554bfe43fce64e"
+  },
+  "quake": {
+    "group": "02_Units",
+    "triangles": 4084,
+    "vertices": 6388,
+    "max_delta": {
+      "positions": 0.0,
+      "normals": 0.0,
+      "paint": 0.0,
+      "emission": 0.0
+    },
+    "mesh_sha256": "ac10b437a553c2c5e3f6bb9a5d8257dcc5f341fff003e6282b16bc514ffb3b9a"
+  },
+  "quake-top": {
+    "group": "02_Units",
+    "triangles": 2700,
+    "vertices": 4178,
+    "max_delta": {
+      "positions": 0.0,
+      "normals": 1.8482722130231863e-17,
+      "paint": 0.0,
+      "emission": 0.0
+    },
+    "mesh_sha256": "618078891a510d12c7d142556597b626df34260b4e3d870945b6b93bc2190373"
+  },
+  "rail": {
+    "group": "02_Units",
+    "triangles": 1156,
+    "vertices": 1990,
+    "max_delta": {
+      "positions": 0.0,
+      "normals": 7.850462159063936e-17,
+      "paint": 0.0,
+      "emission": 0.0
+    },
+    "mesh_sha256": "3f614d45a6f72bb554e51b52a34df835b8e464f075e721c1dd3a7b75678531ab"
+  },
+  "rail-top": {
+    "group": "02_Units",
+    "triangles": 712,
+    "vertices": 1464,
+    "max_delta": {
+      "positions": 0.0,
+      "normals": 0.0,
+      "paint": 0.0,
+      "emission": 0.0
+    },
+    "mesh_sha256": "992f57e873e162de856f75aab3804a792d7fd092a463211ad0744b945ac83847"
+  },
+  "wall": {
+    "group": "02_Units",
+    "triangles": 732,
+    "vertices": 1402,
+    "max_delta": {
+      "positions": 0.0,
+      "normals": 0.0,
+      "paint": 0.0,
+      "emission": 0.0
+    },
+    "mesh_sha256": "265bd662b46770e9a6ff3e32d73b3aa8b795bf564d753df59c18ada1a074a431"
+  },
+  "repair": {
+    "group": "02_Units",
+    "triangles": 1332,
+    "vertices": 2332,
+    "max_delta": {
+      "positions": 0.0,
+      "normals": 0.0,
+      "paint": 0.0,
+      "emission": 0.0
+    },
+    "mesh_sha256": "9075bb2601aafc073fbe5ea2480e14bb656d60fb6931e40d16aa555f215b228b"
+  },
+  "depot": {
+    "group": "02_Units",
+    "triangles": 2792,
+    "vertices": 5154,
+    "max_delta": {
+      "positions": 0.0,
+      "normals": 0.0,
+      "paint": 0.0,
+      "emission": 0.0
+    },
+    "mesh_sha256": "7f6a51181ea18b7171414317484eef29fe91c06d75857059e84baa63a1728287"
+  },
+  "charge": {
+    "group": "02_Units",
+    "triangles": 1764,
+    "vertices": 2626,
+    "max_delta": {
+      "positions": 0.0,
+      "normals": 0.0,
+      "paint": 0.0,
+      "emission": 0.0
+    },
+    "mesh_sha256": "fdf957d3dabbcf9bfdcd051cd97c886f50148cfcfc76e4e4894196880c67a69e"
+  },
+  "beacon": {
+    "group": "02_Units",
+    "triangles": 1260,
+    "vertices": 2233,
+    "max_delta": {
+      "positions": 0.0,
+      "normals": 6.162975822039155e-33,
+      "paint": 0.0,
+      "emission": 0.0
+    },
+    "mesh_sha256": "1956e8ba767769f939856a47ea30e450d7e957c878be4b12cb837fea16fd9c14"
+  },
+  "beacon-top": {
+    "group": "02_Units",
+    "triangles": 912,
+    "vertices": 789,
+    "max_delta": {
+      "positions": 0.0,
+      "normals": 0.0,
+      "paint": 0.0,
+      "emission": 0.0
+    },
+    "mesh_sha256": "89e1aea5fdadf92982a357bbd1f06f561c85f72a3e4c56473cf8903087b27d1b"
+  },
+  "mine-iron": {
+    "group": "02_Units",
+    "triangles": 2164,
+    "vertices": 3589,
+    "max_delta": {
+      "positions": 0.0,
+      "normals": 0.0,
+      "paint": 0.0,
+      "emission": 0.0
+    },
+    "mesh_sha256": "d46b306e5fc65a56279ed2cd490a4a9d04e0747b2ce71bbcddc2104f8bc4c7d2"
+  },
+  "mine-iron-top": {
+    "group": "02_Units",
+    "triangles": 1280,
+    "vertices": 2586,
+    "max_delta": {
+      "positions": 0.0,
+      "normals": 0.0,
+      "paint": 0.0,
+      "emission": 0.0
+    },
+    "mesh_sha256": "435c154a096a0e8647c53249b2fb230413bcf55fc7ec3666c76473524b627365"
+  },
+  "deposit-iron": {
+    "group": "06_Basin",
+    "triangles": 4302,
+    "vertices": 8696,
+    "max_delta": {
+      "positions": 0.0,
+      "normals": 0.0,
+      "paint": 0.0,
+      "emission": 0.0
+    },
+    "mesh_sha256": "31862660d9798df8eb69dd0093e27658528a70b7237cf0e366b38505d26fed19"
+  },
+  "mine-crystal": {
+    "group": "02_Units",
+    "triangles": 2164,
+    "vertices": 3589,
+    "max_delta": {
+      "positions": 0.0,
+      "normals": 0.0,
+      "paint": 0.0,
+      "emission": 0.0
+    },
+    "mesh_sha256": "019b1b403f9ba1f37678137528dbfb10f322388280d019cb78f6006e6c0c1542"
+  },
+  "mine-crystal-top": {
+    "group": "02_Units",
+    "triangles": 1280,
+    "vertices": 2586,
+    "max_delta": {
+      "positions": 0.0,
+      "normals": 0.0,
+      "paint": 0.0,
+      "emission": 0.0
+    },
+    "mesh_sha256": "118fda6cbe8dda5c6b19797ba329a49e4c9745e0ceb9b97739be32bdb566d95e"
+  },
+  "deposit-crystal": {
+    "group": "06_Basin",
+    "triangles": 2618,
+    "vertices": 4958,
+    "max_delta": {
+      "positions": 0.0,
+      "normals": 8.043578391848526e-17,
+      "paint": 0.0,
+      "emission": 0.0
+    },
+    "mesh_sha256": "a5eba2d962fee2af66f2bc070f1a525480c6ca989fac49f6a47bbb835bc7d63d"
+  },
+  "deposit-titanium": {
+    "group": "06_Basin",
+    "triangles": 2024,
+    "vertices": 4306,
+    "max_delta": {
+      "positions": 0.0,
+      "normals": 0.0,
+      "paint": 0.0,
+      "emission": 0.0
+    },
+    "mesh_sha256": "28d3dcbf8bacf47dcddfcf574aa0819ef440daba2cda460bc0246c836597fda8"
+  },
+  "cargo-metal": {
+    "group": "02_Units",
+    "triangles": 352,
+    "vertices": 640,
+    "max_delta": {
+      "positions": 0.0,
+      "normals": 0.0,
+      "paint": 0.0,
+      "emission": 0.0
+    },
+    "mesh_sha256": "aa5988e2d88e32d25132d0648f2c723d1e17019d8e908f267c4ecf78346532dd"
+  },
+  "cargo-iron": {
+    "group": "02_Units",
+    "triangles": 328,
+    "vertices": 682,
+    "max_delta": {
+      "positions": 0.0,
+      "normals": 0.0,
+      "paint": 0.0,
+      "emission": 0.0
+    },
+    "mesh_sha256": "dcfc6519bb8cc1602e7a6d3232186e4779f604029288836c449debb2b93abab9"
+  },
+  "cargo-crystal": {
+    "group": "02_Units",
+    "triangles": 316,
+    "vertices": 584,
+    "max_delta": {
+      "positions": 0.0,
+      "normals": 0.0,
+      "paint": 0.0,
+      "emission": 0.0
+    },
+    "mesh_sha256": "e5265f0e63f19176c268e7b8afd8ed4684b61725c65fb00d4b771411a8f9ee69"
+  },
+  "cargo-titanium": {
+    "group": "02_Units",
+    "triangles": 328,
+    "vertices": 682,
+    "max_delta": {
+      "positions": 0.0,
+      "normals": 0.0,
+      "paint": 0.0,
+      "emission": 0.0
+    },
+    "mesh_sha256": "2c89e57c41af5a392351199a66591a229979acad5437f35a258fed9584b6a2eb"
+  },
+  "cargo-ammo": {
+    "group": "02_Units",
+    "triangles": 556,
+    "vertices": 1201,
+    "max_delta": {
+      "positions": 0.0,
+      "normals": 0.0,
+      "paint": 0.0,
+      "emission": 0.0
+    },
+    "mesh_sha256": "e723fafea51482a83c42302514a3a061fbc6d5541e03367cbd72375e3b2aa838"
+  },
+  "cargo-power": {
+    "group": "02_Units",
+    "triangles": 540,
+    "vertices": 752,
+    "max_delta": {
+      "positions": 0.0,
+      "normals": 0.0,
+      "paint": 0.0,
+      "emission": 0.0
+    },
+    "mesh_sha256": "5b5f36267b21110287e912b95e977ddb67d5019ab99eaa671477f7d137b98f52"
+  },
+  "wreck-plant": {
+    "group": "02_Units",
+    "triangles": 548,
+    "vertices": 1022,
+    "max_delta": {
+      "positions": 0.0,
+      "normals": 0.0,
+      "paint": 0.0,
+      "emission": 0.0
+    },
+    "mesh_sha256": "2c17a61df11068bb0dd0d43132e9f822a14a3165320c910cef41972f646b4246"
+  },
+  "wreck-gun": {
+    "group": "02_Units",
+    "triangles": 680,
+    "vertices": 1214,
+    "max_delta": {
+      "positions": 0.0,
+      "normals": 0.0,
+      "paint": 0.0,
+      "emission": 0.0
+    },
+    "mesh_sha256": "f724f1bbb7121d0e615075e38a64cd39f9f17be1b974652ede552683bf9e9e49"
+  },
+  "wreck-mortar": {
+    "group": "02_Units",
+    "triangles": 604,
+    "vertices": 1050,
+    "max_delta": {
+      "positions": 0.0,
+      "normals": 0.0,
+      "paint": 0.0,
+      "emission": 0.0
+    },
+    "mesh_sha256": "6d36644cda7d27ef1495d40488c24547905fa4b22b6f0f7c53f2bf9aad6716df"
+  },
+  "wreck-arc": {
+    "group": "02_Units",
+    "triangles": 652,
+    "vertices": 1156,
+    "max_delta": {
+      "positions": 0.0,
+      "normals": 0.0,
+      "paint": 0.0,
+      "emission": 0.0
+    },
+    "mesh_sha256": "245c95c24a261813a6b474f15b96d5b478421a993fecd428aa82d63ea46f8f36"
+  },
+  "wreck-rail": {
+    "group": "02_Units",
+    "triangles": 616,
+    "vertices": 1146,
+    "max_delta": {
+      "positions": 0.0,
+      "normals": 0.0,
+      "paint": 0.0,
+      "emission": 0.0
+    },
+    "mesh_sha256": "552411da60f335fdebcb0e84e527d2e856d0da0947cab63d3a2c314f411a92a9"
+  },
+  "wreck-quake": {
+    "group": "02_Units",
+    "triangles": 824,
+    "vertices": 1348,
+    "max_delta": {
+      "positions": 0.0,
+      "normals": 0.0,
+      "paint": 0.0,
+      "emission": 0.0
+    },
+    "mesh_sha256": "4655bd92c8a3045769e8334d725c07484e52c92d00bd359561d95128c42bb3a3"
+  },
+  "mod-burst": {
+    "group": "03_Modules",
+    "triangles": 688,
+    "vertices": 784,
+    "max_delta": {
+      "positions": 0.0,
+      "normals": 0.0,
+      "paint": 0.0,
+      "emission": 0.0
+    },
+    "mesh_sha256": "bb2453cb572f16ef477547cbd02e72ff7ee7bcbc17f63f2381aee24eb141b973"
+  },
+  "mod-pierce": {
+    "group": "03_Modules",
+    "triangles": 2096,
+    "vertices": 2720,
+    "max_delta": {
+      "positions": 0.0,
+      "normals": 0.0,
+      "paint": 0.0,
+      "emission": 0.0
+    },
+    "mesh_sha256": "39e76e269e7cd1b721db5dcaab226aa1e0c64f15afa9c7b39704736eccebf8ad"
+  },
+  "mod-ricochet": {
+    "group": "03_Modules",
+    "triangles": 432,
+    "vertices": 492,
+    "max_delta": {
+      "positions": 0.0,
+      "normals": 0.0,
+      "paint": 0.0,
+      "emission": 0.0
+    },
+    "mesh_sha256": "ae76bd8c801f829b1b9e4c34b81cd3ebed867ffd4972ebbbce9cafad191adf3e"
+  },
+  "mod-rotor": {
+    "group": "03_Modules",
+    "triangles": 448,
+    "vertices": 504,
+    "max_delta": {
+      "positions": 0.0,
+      "normals": 0.0,
+      "paint": 0.0,
+      "emission": 0.0
+    },
+    "mesh_sha256": "f3d37df4085ba448b544e15d2ebde5bcbfd07021bae56937d074814da011ff64"
+  },
+  "mod-grenade": {
+    "group": "03_Modules",
+    "triangles": 284,
+    "vertices": 344,
+    "max_delta": {
+      "positions": 0.0,
+      "normals": 0.0,
+      "paint": 0.0,
+      "emission": 0.0
+    },
+    "mesh_sha256": "1028147df7154e853b3cddd2ba348113f4ffed78237651e36aad1b93f2275cb8"
+  },
+  "mod-execute": {
+    "group": "03_Modules",
+    "triangles": 332,
+    "vertices": 461,
+    "max_delta": {
+      "positions": 0.0,
+      "normals": 0.0,
+      "paint": 0.0,
+      "emission": 0.0
+    },
+    "mesh_sha256": "3fe0aa69c18c051d87f07d18645329c52f152a9e0614cb7152bcbab0d0b78fd0"
+  },
+  "mod-fuse": {
+    "group": "03_Modules",
+    "triangles": 608,
+    "vertices": 1411,
+    "max_delta": {
+      "positions": 0.0,
+      "normals": 0.0,
+      "paint": 0.0,
+      "emission": 0.0
+    },
+    "mesh_sha256": "6daf481dc31a2dbd4583c54cb2008a5f12379d5c5169b014b01416b3ddc18ab3"
+  },
+  "mod-chamber": {
+    "group": "03_Modules",
+    "triangles": 480,
+    "vertices": 1154,
+    "max_delta": {
+      "positions": 0.0,
+      "normals": 0.0,
+      "paint": 0.0,
+      "emission": 0.0
+    },
+    "mesh_sha256": "2300e30aa460438a9f3dfecc271242a8dea47beb9b04f4f45edf0d32e92c1a45"
+  },
+  "mod-stasis": {
+    "group": "03_Modules",
+    "triangles": 792,
+    "vertices": 1032,
+    "max_delta": {
+      "positions": 0.0,
+      "normals": 0.0,
+      "paint": 0.0,
+      "emission": 0.0
+    },
+    "mesh_sha256": "042c9eec88afebbc0fc4b5d994871327e58a66bb317288e637488fdb9c2ecb2d"
+  },
+  "mod-echo": {
+    "group": "03_Modules",
+    "triangles": 284,
+    "vertices": 478,
+    "max_delta": {
+      "positions": 0.0,
+      "normals": 0.0,
+      "paint": 0.0,
+      "emission": 0.0
+    },
+    "mesh_sha256": "844d05dba5f7c8db27cfa6a97bced93b6693dd5db3d333c067f90e410aa2551a"
+  },
+  "mod-cluster": {
+    "group": "03_Modules",
+    "triangles": 480,
+    "vertices": 592,
+    "max_delta": {
+      "positions": 0.0,
+      "normals": 1.5261813173848382e-17,
+      "paint": 0.0,
+      "emission": 0.0
+    },
+    "mesh_sha256": "e98088069b229df7f6b8fc778a0e59a0491f88b756ff12179d91347f37bc33ec"
+  },
+  "mod-siege": {
+    "group": "03_Modules",
+    "triangles": 384,
+    "vertices": 742,
+    "max_delta": {
+      "positions": 0.0,
+      "normals": 1.245977110886889e-17,
+      "paint": 0.0,
+      "emission": 0.0
+    },
+    "mesh_sha256": "bcab5c8cbe95ae20eb7df0f5f5f0b3503b6efc0c983a2f834b45f88ea932d47c"
+  },
+  "mod-frost": {
+    "group": "03_Modules",
+    "triangles": 936,
+    "vertices": 1438,
+    "max_delta": {
+      "positions": 0.0,
+      "normals": 0.0,
+      "paint": 0.0,
+      "emission": 0.0
+    },
+    "mesh_sha256": "f6e446f5f5bbeb284813e74f6db87894bbcaca5250287908d253975c97d946d2"
+  },
+  "mod-chain": {
+    "group": "03_Modules",
+    "triangles": 1332,
+    "vertices": 1113,
+    "max_delta": {
+      "positions": 0.0,
+      "normals": 6.409875506232615e-17,
+      "paint": 0.0,
+      "emission": 0.0
+    },
+    "mesh_sha256": "51e9e3172af2b3db3081577862e7de6e67601e6d16dbd8431819fe2dcce988d5"
+  },
+  "mod-reach": {
+    "group": "03_Modules",
+    "triangles": 688,
+    "vertices": 1072,
+    "max_delta": {
+      "positions": 0.0,
+      "normals": 2.1223231056624148e-17,
+      "paint": 0.0,
+      "emission": 0.0
+    },
+    "mesh_sha256": "cc12f62bd8e8dd1c07bd6b3e0a8a5e940245ff8d5bd79909734383dc48318a74"
+  },
+  "mod-surge": {
+    "group": "03_Modules",
+    "triangles": 1104,
+    "vertices": 1368,
+    "max_delta": {
+      "positions": 0.0,
+      "normals": 0.0,
+      "paint": 0.0,
+      "emission": 0.0
+    },
+    "mesh_sha256": "99b52db26a8fc08bf4b33c32f9df4f41bb25ce210af4e31d44e6bcaa9342416b"
+  },
+  "mod-nova": {
+    "group": "03_Modules",
+    "triangles": 2140,
+    "vertices": 1739,
+    "max_delta": {
+      "positions": 0.0,
+      "normals": 0.0,
+      "paint": 0.0,
+      "emission": 0.0
+    },
+    "mesh_sha256": "99e827285b3da971aea27515ba32d02823494bfc8025dbd753b81824c886414e"
+  },
+  "mod-twin": {
+    "group": "03_Modules",
+    "triangles": 632,
+    "vertices": 690,
+    "max_delta": {
+      "positions": 0.0,
+      "normals": 0.0,
+      "paint": 0.0,
+      "emission": 0.0
+    },
+    "mesh_sha256": "289198abeb957c0820776b9a474c6291933b1959bd84f10af06c881d48f4393c"
+  },
+  "mod-wide": {
+    "group": "03_Modules",
+    "triangles": 224,
+    "vertices": 488,
+    "max_delta": {
+      "positions": 0.0,
+      "normals": 0.0,
+      "paint": 0.0,
+      "emission": 0.0
+    },
+    "mesh_sha256": "dea51102c310415f22a9e3836d9bdfada36a905cca3945edefad741acc35b06b"
+  },
+  "mod-optic": {
+    "group": "03_Modules",
+    "triangles": 208,
+    "vertices": 298,
+    "max_delta": {
+      "positions": 0.0,
+      "normals": 0.0,
+      "paint": 0.0,
+      "emission": 0.0
+    },
+    "mesh_sha256": "3134f4ce2cddbe93d856f27bcb0a565191899e879009cc942608af605ef06ddb"
+  },
+  "mod-hunter": {
+    "group": "03_Modules",
+    "triangles": 412,
+    "vertices": 460,
+    "max_delta": {
+      "positions": 0.0,
+      "normals": 0.0,
+      "paint": 0.0,
+      "emission": 0.0
+    },
+    "mesh_sha256": "d036e5a6a5181a4bc25dd57c5247ae515563503c756f203f860a6c8c8102e4a6"
+  },
+  "mod-charger": {
+    "group": "03_Modules",
+    "triangles": 656,
+    "vertices": 912,
+    "max_delta": {
+      "positions": 0.0,
+      "normals": 0.0,
+      "paint": 0.0,
+      "emission": 0.0
+    },
+    "mesh_sha256": "11e6a9699d92fca61b13b1b104182faeab47447ebc353fff04bb219b86310e23"
+  },
+  "mod-fork": {
+    "group": "03_Modules",
+    "triangles": 576,
+    "vertices": 1272,
+    "max_delta": {
+      "positions": 0.0,
+      "normals": 0.0,
+      "paint": 0.0,
+      "emission": 0.0
+    },
+    "mesh_sha256": "014cb72b4883b0346308a982f70cc7e4316a55d003693a35961910131501e99d"
+  },
+  "mod-impact": {
+    "group": "03_Modules",
+    "triangles": 672,
+    "vertices": 1587,
+    "max_delta": {
+      "positions": 0.0,
+      "normals": 0.0,
+      "paint": 0.0,
+      "emission": 0.0
+    },
+    "mesh_sha256": "f3632a005ab43c260b0b35766b9ad69826adb830a07ce2ed3dca12a1ff9ce93e"
+  },
+  "mod-resonance": {
+    "group": "03_Modules",
+    "triangles": 656,
+    "vertices": 872,
+    "max_delta": {
+      "positions": 0.0,
+      "normals": 2.484912185286583e-32,
+      "paint": 0.0,
+      "emission": 0.0
+    },
+    "mesh_sha256": "4c875e49ae9b9786d3afa2fb6885d3eb5dc7b124586495919b0531edec35cbf5"
+  },
+  "mod-aftershock": {
+    "group": "03_Modules",
+    "triangles": 1016,
+    "vertices": 1184,
+    "max_delta": {
+      "positions": 0.0,
+      "normals": 2.6469779601696886e-23,
+      "paint": 0.0,
+      "emission": 0.0
+    },
+    "mesh_sha256": "c5ca94208482de5aef681b76b9039a739706573924ddbd636ea4c95f7dca732a"
+  },
+  "mod-magma": {
+    "group": "03_Modules",
+    "triangles": 1600,
+    "vertices": 2644,
+    "max_delta": {
+      "positions": 0.0,
+      "normals": 1.0189320949461902e-33,
+      "paint": 0.0,
+      "emission": 0.0
+    },
+    "mesh_sha256": "d4eb4863afe7b4028d9da77f96c73b883dc362e7ec469ebf3c08818f2496ff1d"
+  },
+  "mod-acid": {
+    "group": "03_Modules",
+    "triangles": 1120,
+    "vertices": 1356,
+    "max_delta": {
+      "positions": 0.0,
+      "normals": 0.0,
+      "paint": 0.0,
+      "emission": 0.0
+    },
+    "mesh_sha256": "cbf150a75c94fc8e2cf80b29af71a4f21ef1609776e5d7389dd14e4263dc0302"
+  },
+  "mod-reaper": {
+    "group": "03_Modules",
+    "triangles": 816,
+    "vertices": 1354,
+    "max_delta": {
+      "positions": 0.0,
+      "normals": 3.430777912677985e-17,
+      "paint": 0.0,
+      "emission": 0.0
+    },
+    "mesh_sha256": "0ef9d728c78dde411c422bc8f9528c7fdbb6c5adf642e244938e04d87e9647ae"
+  },
+  "mod-tunnel": {
+    "group": "03_Modules",
+    "triangles": 1956,
+    "vertices": 2472,
+    "max_delta": {
+      "positions": 0.0,
+      "normals": 0.0,
+      "paint": 0.0,
+      "emission": 0.0
+    },
+    "mesh_sha256": "8c5ab3f05760e1ba22d2ca094da8a6be58b950826f517798b13571ee9965652c"
+  },
+  "scaffold": {
+    "group": "03_Modules",
+    "triangles": 560,
+    "vertices": 1028,
+    "max_delta": {
+      "positions": 0.0,
+      "normals": 0.0,
+      "paint": 0.0,
+      "emission": 0.0
+    },
+    "mesh_sha256": "6c45be48b10762878929e39b7f2c3af24daf5dbd18dabe73c69aaa61c071b189"
+  },
+  "grade2": {
+    "group": "03_Modules",
+    "triangles": 744,
+    "vertices": 1272,
+    "max_delta": {
+      "positions": 0.0,
+      "normals": 0.0,
+      "paint": 0.0,
+      "emission": 0.0
+    },
+    "mesh_sha256": "da8469959032d1946f1bfaf19cc0c3134c73798e728f0597263b068ea3a53680"
+  },
+  "grade3": {
+    "group": "03_Modules",
+    "triangles": 792,
+    "vertices": 1368,
+    "max_delta": {
+      "positions": 0.0,
+      "normals": 0.0,
+      "paint": 0.0,
+      "emission": 0.0
+    },
+    "mesh_sha256": "547a6e31391afa24a146644e621e2333e766583226740170d56776070a402d86"
+  },
+  "grade4": {
+    "group": "03_Modules",
+    "triangles": 792,
+    "vertices": 1368,
+    "max_delta": {
+      "positions": 0.0,
+      "normals": 0.0,
+      "paint": 0.0,
+      "emission": 0.0
+    },
+    "mesh_sha256": "56a47f94ab99c310d53b619388cd411674fd88873e6c65e685a24ba4a175764a"
+  },
+  "grade5": {
+    "group": "03_Modules",
+    "triangles": 792,
+    "vertices": 1368,
+    "max_delta": {
+      "positions": 0.0,
+      "normals": 0.0,
+      "paint": 0.0,
+      "emission": 0.0
+    },
+    "mesh_sha256": "34fbd4a3401a06750176d80cd54230312735574a1de40158e875f8dfebe0c583"
+  },
+  "grade6": {
+    "group": "03_Modules",
+    "triangles": 840,
+    "vertices": 1464,
+    "max_delta": {
+      "positions": 0.0,
+      "normals": 0.0,
+      "paint": 0.0,
+      "emission": 0.0
+    },
+    "mesh_sha256": "6011c4312dcc6913a52d68cf3d7076c3000aad77901013197ff406270d914eea"
+  },
+  "grade7": {
+    "group": "03_Modules",
+    "triangles": 840,
+    "vertices": 1464,
+    "max_delta": {
+      "positions": 0.0,
+      "normals": 0.0,
+      "paint": 0.0,
+      "emission": 0.0
+    },
+    "mesh_sha256": "5734166d3e78d4a3c6cb177ceaf2de37f14e593e45eb4da9cb35c4104e3cff4c"
+  },
+  "grade8": {
+    "group": "03_Modules",
+    "triangles": 840,
+    "vertices": 1464,
+    "max_delta": {
+      "positions": 0.0,
+      "normals": 0.0,
+      "paint": 0.0,
+      "emission": 0.0
+    },
+    "mesh_sha256": "0c0bcfeee635944a2564d80a46e2648712c73629d44aa5241753c7f828bf9ddf"
+  },
+  "grade9": {
+    "group": "03_Modules",
+    "triangles": 840,
+    "vertices": 1464,
+    "max_delta": {
+      "positions": 0.0,
+      "normals": 0.0,
+      "paint": 0.0,
+      "emission": 0.0
+    },
+    "mesh_sha256": "f291de0d7f8e88fa0ec44034a6a457bf819ec248189f1d8308705810781eacc5"
+  },
+  "grade10": {
+    "group": "03_Modules",
+    "triangles": 888,
+    "vertices": 1560,
+    "max_delta": {
+      "positions": 0.0,
+      "normals": 0.0,
+      "paint": 0.0,
+      "emission": 0.0
+    },
+    "mesh_sha256": "16721a36f76168096be84a7dc9a60ab3a6074884baa7b6ecadb317d2a9743063"
+  },
+  "level2": {
+    "group": "03_Modules",
+    "triangles": 272,
+    "vertices": 512,
+    "max_delta": {
+      "positions": 0.0,
+      "normals": 0.0,
+      "paint": 0.0,
+      "emission": 0.0
+    },
+    "mesh_sha256": "e9148f2ccdc33020e76dfba5745c48de56ccf7befaca8fa9a5f8c090b5e4a7f9"
+  },
+  "level3": {
+    "group": "03_Modules",
+    "triangles": 320,
+    "vertices": 608,
+    "max_delta": {
+      "positions": 0.0,
+      "normals": 0.0,
+      "paint": 0.0,
+      "emission": 0.0
+    },
+    "mesh_sha256": "86269a17611e9748d6898082ebe9b1b6cdd52f156161fed3b5640d0ed805923b"
+  },
+  "bug-crawler": {
+    "group": "04_Swarm",
+    "triangles": 280,
+    "vertices": 716,
+    "max_delta": {
+      "positions": 0.0,
+      "normals": 0.0,
+      "paint": 0.0,
+      "emission": 0.0
+    },
+    "mesh_sha256": "ee8df48471755fa1616400cbe90be1815cd75ef8f50cc4f28c0098c5fc773668"
+  },
+  "leg-1crawler": {
+    "group": "04_Swarm",
+    "triangles": 96,
+    "vertices": 252,
+    "max_delta": {
+      "positions": 0.0,
+      "normals": 0.0,
+      "paint": 0.0,
+      "emission": 0.0
+    },
+    "mesh_sha256": "f5239e75edec86d3e2c59f7a0fc1ba863c917810ebfac6d184b72cce15680f41"
+  },
+  "leg1crawler": {
+    "group": "04_Swarm",
+    "triangles": 96,
+    "vertices": 252,
+    "max_delta": {
+      "positions": 0.0,
+      "normals": 0.0,
+      "paint": 0.0,
+      "emission": 0.0
+    },
+    "mesh_sha256": "5fe73f3ccb3f38cbe146515c9374ab35777a8df6877fccad5ff1300da57cf016"
+  },
+  "bug-swift": {
+    "group": "04_Swarm",
+    "triangles": 288,
+    "vertices": 746,
+    "max_delta": {
+      "positions": 0.0,
+      "normals": 0.0,
+      "paint": 0.0,
+      "emission": 0.0
+    },
+    "mesh_sha256": "5a9ab09c22e84744a93e0fcfe5636fbf84392bfdd7283386f49ed785795a79ed"
+  },
+  "leg-1swift": {
+    "group": "04_Swarm",
+    "triangles": 96,
+    "vertices": 252,
+    "max_delta": {
+      "positions": 0.0,
+      "normals": 0.0,
+      "paint": 0.0,
+      "emission": 0.0
+    },
+    "mesh_sha256": "bfae672c34e82e4ca8b55a0de85b2004b66a9ad1a33ff0c2e9f5e36a6daa861c"
+  },
+  "leg1swift": {
+    "group": "04_Swarm",
+    "triangles": 96,
+    "vertices": 252,
+    "max_delta": {
+      "positions": 0.0,
+      "normals": 0.0,
+      "paint": 0.0,
+      "emission": 0.0
+    },
+    "mesh_sha256": "cfc3978648d5d5061d60ffd26ecab35db25c9cc01609ba10027e13174cdb68c5"
+  },
+  "bug-brute": {
+    "group": "04_Swarm",
+    "triangles": 364,
+    "vertices": 962,
+    "max_delta": {
+      "positions": 0.0,
+      "normals": 0.0,
+      "paint": 0.0,
+      "emission": 0.0
+    },
+    "mesh_sha256": "09dfd34fffec5b3bf773c1cfbd447654533c50210eb4534badb60a8a0eadd5a2"
+  },
+  "leg-1brute": {
+    "group": "04_Swarm",
+    "triangles": 96,
+    "vertices": 252,
+    "max_delta": {
+      "positions": 0.0,
+      "normals": 0.0,
+      "paint": 0.0,
+      "emission": 0.0
+    },
+    "mesh_sha256": "2fa16e70eefc14e3f73319d0f07c22db2c88857fda14e3634c6cfa884f17c397"
+  },
+  "leg1brute": {
+    "group": "04_Swarm",
+    "triangles": 96,
+    "vertices": 252,
+    "max_delta": {
+      "positions": 0.0,
+      "normals": 0.0,
+      "paint": 0.0,
+      "emission": 0.0
+    },
+    "mesh_sha256": "2a21de697ab5cc242576caec2ffa9a0662275aea53f3ba27b7d5cf074a721e3c"
+  },
+  "bug-swarm": {
+    "group": "04_Swarm",
+    "triangles": 280,
+    "vertices": 716,
+    "max_delta": {
+      "positions": 0.0,
+      "normals": 0.0,
+      "paint": 0.0,
+      "emission": 0.0
+    },
+    "mesh_sha256": "a690b8804bd3d86271e525098b0127c7bd1373c2494309dfcc03efe4e4159329"
+  },
+  "leg-1swarm": {
+    "group": "04_Swarm",
+    "triangles": 96,
+    "vertices": 252,
+    "max_delta": {
+      "positions": 0.0,
+      "normals": 0.0,
+      "paint": 0.0,
+      "emission": 0.0
+    },
+    "mesh_sha256": "d8d35d4daa2227588808a757c3d894bafa6c99b6c10ab30ef2b190020aea4cd2"
+  },
+  "leg1swarm": {
+    "group": "04_Swarm",
+    "triangles": 96,
+    "vertices": 252,
+    "max_delta": {
+      "positions": 0.0,
+      "normals": 0.0,
+      "paint": 0.0,
+      "emission": 0.0
+    },
+    "mesh_sha256": "cd0cecf374cf1d1f1ddd525cfecbcb216d4fd75c1ae17c7c262780f748641073"
+  },
+  "bug-queen": {
+    "group": "04_Swarm",
+    "triangles": 1390,
+    "vertices": 1992,
+    "max_delta": {
+      "positions": 0.0,
+      "normals": 0.0,
+      "paint": 0.0,
+      "emission": 0.0
+    },
+    "mesh_sha256": "eb5c994df34a5e4470e041db0437db4e6f1fb7274e6a9623e752ba79622b9d81"
+  },
+  "leg-1queen": {
+    "group": "04_Swarm",
+    "triangles": 96,
+    "vertices": 252,
+    "max_delta": {
+      "positions": 0.0,
+      "normals": 0.0,
+      "paint": 0.0,
+      "emission": 0.0
+    },
+    "mesh_sha256": "314ece6190d9fafd4876ab5fd3fa96ee0146a560650ee87c3f931cd29e16252d"
+  },
+  "leg1queen": {
+    "group": "04_Swarm",
+    "triangles": 96,
+    "vertices": 252,
+    "max_delta": {
+      "positions": 0.0,
+      "normals": 0.0,
+      "paint": 0.0,
+      "emission": 0.0
+    },
+    "mesh_sha256": "35101531f07d7252799d37a42895b1b819f5d71403f21c2ba7a7ffdaf8652413"
+  },
+  "bug-worm": {
+    "group": "04_Swarm",
+    "triangles": 916,
+    "vertices": 1756,
+    "max_delta": {
+      "positions": 0.0,
+      "normals": 0.0,
+      "paint": 0.0,
+      "emission": 0.0
+    },
+    "mesh_sha256": "757f7b5a54a4a2cd1e273a473371100ab26158c67475b0c2c00d63013bb7ffdd"
+  },
+  "leg-1worm": {
+    "group": "04_Swarm",
+    "triangles": 80,
+    "vertices": 192,
+    "max_delta": {
+      "positions": 0.0,
+      "normals": 0.0,
+      "paint": 0.0,
+      "emission": 0.0
+    },
+    "mesh_sha256": "62719cacb00f6873b6760fb3c15cc6d10f68132303549e12d008b0b41a4ec513"
+  },
+  "leg1worm": {
+    "group": "04_Swarm",
+    "triangles": 80,
+    "vertices": 192,
+    "max_delta": {
+      "positions": 0.0,
+      "normals": 0.0,
+      "paint": 0.0,
+      "emission": 0.0
+    },
+    "mesh_sha256": "05c6c61181946aa536888803b52f0743890f29a1760b442c3a31fc5af1c3eb0c"
+  },
+  "bug-devourer": {
+    "group": "04_Swarm",
+    "triangles": 1048,
+    "vertices": 2133,
+    "max_delta": {
+      "positions": 0.0,
+      "normals": 0.0,
+      "paint": 0.0,
+      "emission": 0.0
+    },
+    "mesh_sha256": "22be152a160eb38c90616f572bc08d77cd71827dc8b7fcbfc9c7d1d45f5c24cf"
+  },
+  "leg-1devourer": {
+    "group": "04_Swarm",
+    "triangles": 80,
+    "vertices": 192,
+    "max_delta": {
+      "positions": 0.0,
+      "normals": 0.0,
+      "paint": 0.0,
+      "emission": 0.0
+    },
+    "mesh_sha256": "289c12f1d7d25966089dfedd10dfa2d476be3d6f4562c853ea30e88e4848334e"
+  },
+  "leg1devourer": {
+    "group": "04_Swarm",
+    "triangles": 80,
+    "vertices": 192,
+    "max_delta": {
+      "positions": 0.0,
+      "normals": 0.0,
+      "paint": 0.0,
+      "emission": 0.0
+    },
+    "mesh_sha256": "c98630204f0ab952ee77dbf4e9e69faeabd497a90fc47edfa769c9fafabbb107"
+  },
+  "bug-boss": {
+    "group": "04_Swarm",
+    "triangles": 2348,
+    "vertices": 2495,
+    "max_delta": {
+      "positions": 0.0,
+      "normals": 0.0,
+      "paint": 0.0,
+      "emission": 0.0
+    },
+    "mesh_sha256": "7b19bdda14c897078d9761c0f60a9a408899c2f267c5a1ce7a9d81e66dfb2dee"
+  },
+  "leg-1boss": {
+    "group": "04_Swarm",
+    "triangles": 128,
+    "vertices": 336,
+    "max_delta": {
+      "positions": 0.0,
+      "normals": 0.0,
+      "paint": 0.0,
+      "emission": 0.0
+    },
+    "mesh_sha256": "bbf088769e4c1e9a417b3255cfe65ded1baa46f3726a01fdfb3fea24ad8514e6"
+  },
+  "leg1boss": {
+    "group": "04_Swarm",
+    "triangles": 128,
+    "vertices": 336,
+    "max_delta": {
+      "positions": 0.0,
+      "normals": 0.0,
+      "paint": 0.0,
+      "emission": 0.0
+    },
+    "mesh_sha256": "a3e69014b335b1f2a18936340f62051016ecbdfa65c667def3c3535e24e790b1"
+  },
+  "pipe-bed": {
+    "group": "05_Transport",
+    "triangles": 56,
+    "vertices": 96,
+    "max_delta": {
+      "positions": 0.0,
+      "normals": 0.0,
+      "paint": 0.0,
+      "emission": 0.0
+    },
+    "mesh_sha256": "96630eb4338d64dc2ad2dc747df13b0940e3c61d3cd13ef777376a5fe3e01bea"
+  },
+  "pipe-shaft": {
+    "group": "05_Transport",
+    "triangles": 800,
+    "vertices": 1110,
+    "max_delta": {
+      "positions": 0.0,
+      "normals": 0.0,
+      "paint": 0.0,
+      "emission": 0.0
+    },
+    "mesh_sha256": "aadfadd13d5a9bf34ea1dbec40447f78464a5d232cfc5270970ef690f915429b"
+  },
+  "pipe-conduit": {
+    "group": "05_Transport",
+    "triangles": 620,
+    "vertices": 832,
+    "max_delta": {
+      "positions": 0.0,
+      "normals": 0.0,
+      "paint": 0.0,
+      "emission": 0.0
+    },
+    "mesh_sha256": "29b97ebbbb98d227971d2775795cb48716950f96343f589dee14c14adfb140b7"
+  },
+  "pipe-coupling": {
+    "group": "05_Transport",
+    "triangles": 152,
+    "vertices": 204,
+    "max_delta": {
+      "positions": 0.0,
+      "normals": 0.0,
+      "paint": 0.0,
+      "emission": 0.0
+    },
+    "mesh_sha256": "5cfd8bd1ec8b803d06c1d84da5835a36854f30f939812d6a96b947e5f9176b91"
+  },
+  "pipe-port": {
+    "group": "05_Transport",
+    "triangles": 804,
+    "vertices": 1396,
+    "max_delta": {
+      "positions": 0.0,
+      "normals": 0.0,
+      "paint": 0.0,
+      "emission": 0.0
+    },
+    "mesh_sha256": "f38634283837e393a9dc7fb3d933f610e8f0afec6161832f20f914f10327e25d"
+  },
+  "pipe-socket": {
+    "group": "05_Transport",
+    "triangles": 188,
+    "vertices": 292,
+    "max_delta": {
+      "positions": 0.0,
+      "normals": 0.0,
+      "paint": 0.0,
+      "emission": 0.0
+    },
+    "mesh_sha256": "252d9c9a2cfd632450cb9f5bdc21a072a821ab3c69fdbfcab7c39f2a14c4ff36"
+  },
+  "pipe-transfer": {
+    "group": "05_Transport",
+    "triangles": 96,
+    "vertices": 148,
+    "max_delta": {
+      "positions": 0.0,
+      "normals": 0.0,
+      "paint": 0.0,
+      "emission": 0.0
+    },
+    "mesh_sha256": "f3b007372713aae4b40eb165b24410bbefe86913b0476306b6506f51134c312e"
+  },
+  "pipe-plumb": {
+    "group": "05_Transport",
+    "triangles": 240,
+    "vertices": 480,
+    "max_delta": {
+      "positions": 0.0,
+      "normals": 0.0,
+      "paint": 0.0,
+      "emission": 0.0
+    },
+    "mesh_sha256": "b5cc1129151061d8c7db9918bb1046d4b6e16906fc368e94c9511e59c03692c7"
+  },
+  "pipe-arrow": {
+    "group": "05_Transport",
+    "triangles": 24,
+    "vertices": 48,
+    "max_delta": {
+      "positions": 0.0,
+      "normals": 1.1785134678107584e-16,
+      "paint": 0.0,
+      "emission": 0.0
+    },
+    "mesh_sha256": "19b489e7633b5d59cf4b952cdb968980361af0a9c2c0541c4f9e27fceb7236e1"
+  },
+  "pipe-cargo": {
+    "group": "05_Transport",
+    "triangles": 132,
+    "vertices": 240,
+    "max_delta": {
+      "positions": 0.0,
+      "normals": 0.0,
+      "paint": 0.0,
+      "emission": 0.0
+    },
+    "mesh_sha256": "1c55a3bf6a2606a6d64f85adda0e507148d242be848ceea4a94591a2eeb80537"
+  },
+  "pipe-preview": {
+    "group": "05_Transport",
+    "triangles": 80,
+    "vertices": 94,
+    "max_delta": {
+      "positions": 0.0,
+      "normals": 0.0,
+      "paint": 0.0,
+      "emission": 0.0
+    },
+    "mesh_sha256": "42d945e772f3fade86c0222915a74a7f73d2582baab71f368d8d0aebf5bdd6b4"
+  },
+  "pipe-marker": {
+    "group": "05_Transport",
+    "triangles": 96,
+    "vertices": 192,
+    "max_delta": {
+      "positions": 0.0,
+      "normals": 0.0,
+      "paint": 0.0,
+      "emission": 0.0
+    },
+    "mesh_sha256": "c91ac777f493a4279fe47ce6de4017f9d188bf3dac99a375c21064e789420c40"
+  },
+  "pipe-pipeArt": {
+    "group": "05_Transport",
+    "triangles": 1012,
+    "vertices": 1370,
+    "max_delta": {
+      "positions": 0.0,
+      "normals": 4.755272744387694e-17,
+      "paint": 0.0,
+      "emission": 0.0
+    },
+    "mesh_sha256": "8f10833e9345ceeacb7e9d878bebc706a3d86c7e3e60dc1509e3d293d2c5e9d8"
+  },
+  "nest": {
+    "group": "06_Basin",
+    "triangles": 2084,
+    "vertices": 3716,
+    "max_delta": {
+      "positions": 0.0,
+      "normals": 0.0,
+      "paint": 0.0,
+      "emission": 0.0
+    },
+    "mesh_sha256": "778b17291807aef4e5f3a64072003a50ca14cd03ed661c33383106beb56dc219"
+  },
+  "cache": {
+    "group": "06_Basin",
+    "triangles": 236,
+    "vertices": 440,
+    "max_delta": {
+      "positions": 0.0,
+      "normals": 0.0,
+      "paint": 0.0,
+      "emission": 0.0
+    },
+    "mesh_sha256": "415b01875841625243064ec804d618a4abd4f1bde4a32882cf0a36394ed89926"
+  },
+  "ridge0": {
+    "group": "06_Basin",
+    "triangles": 1020,
+    "vertices": 2730,
+    "max_delta": {
+      "positions": 0.0,
+      "normals": 0.0,
+      "paint": 0.0,
+      "emission": 0.0
+    },
+    "mesh_sha256": "a2d95cbdb025e67f6e4fa109eaceee1d6237e85bb572eb5322b61f868d17ccaa"
+  },
+  "debris0": {
+    "group": "06_Basin",
+    "triangles": 888,
+    "vertices": 2224,
+    "max_delta": {
+      "positions": 0.0,
+      "normals": 0.0,
+      "paint": 0.0,
+      "emission": 0.0
+    },
+    "mesh_sha256": "8520022137228e238b3b0c6559c7c37607346b9568583b547fa2ff257a632a1d"
+  },
+  "wreck0": {
+    "group": "06_Basin",
+    "triangles": 680,
+    "vertices": 1328,
+    "max_delta": {
+      "positions": 0.0,
+      "normals": 0.0,
+      "paint": 0.0,
+      "emission": 0.0
+    },
+    "mesh_sha256": "5c8657b813287fa39fb56d567ef5875cb111445a20458b14cb4008113add90e1"
+  },
+  "dune-ridge0": {
+    "group": "07_Desert",
+    "triangles": 568,
+    "vertices": 1296,
+    "max_delta": {
+      "positions": 0.0,
+      "normals": 0.0,
+      "paint": 0.0,
+      "emission": 0.0
+    },
+    "mesh_sha256": "98de00b3d7950254317fac34cfa328c72cea93cd4f837f1e09622ae8851e8ade"
+  },
+  "dune-pool0": {
+    "group": "07_Desert",
+    "triangles": 880,
+    "vertices": 2038,
+    "max_delta": {
+      "positions": 0.0,
+      "normals": 7.092804422634765e-17,
+      "paint": 0.0,
+      "emission": 0.0
+    },
+    "mesh_sha256": "3bde45bb79e6904e606b1a1597f4b725956069e36eb5c88c0161cfb6f9e98727"
+  },
+  "dune-ruins0": {
+    "group": "07_Desert",
+    "triangles": 693,
+    "vertices": 1267,
+    "max_delta": {
+      "positions": 0.0,
+      "normals": 1.1694662294917964e-16,
+      "paint": 0.0,
+      "emission": 0.0
+    },
+    "mesh_sha256": "ac48fa9496de53460c3a963d4b70d6a1fac29fae8a31ee40eedd7008fd75d0a8"
+  },
+  "dune-sand0": {
+    "group": "07_Desert",
+    "triangles": 588,
+    "vertices": 1400,
+    "max_delta": {
+      "positions": 0.0,
+      "normals": 0.0,
+      "paint": 0.0,
+      "emission": 0.0
+    },
+    "mesh_sha256": "82961ff896d6db5c278010718dc04ec2dcf0ed6ed42760337b58ff48b2ab5837"
+  },
+  "ridge1": {
+    "group": "06_Basin",
+    "triangles": 1020,
+    "vertices": 2700,
+    "max_delta": {
+      "positions": 0.0,
+      "normals": 0.0,
+      "paint": 0.0,
+      "emission": 0.0
+    },
+    "mesh_sha256": "785113d132274e5bcdcc0ae43e22eb270325f80a8c94083be65469c68d46ba06"
+  },
+  "debris1": {
+    "group": "06_Basin",
+    "triangles": 783,
+    "vertices": 1969,
+    "max_delta": {
+      "positions": 0.0,
+      "normals": 0.0,
+      "paint": 0.0,
+      "emission": 0.0
+    },
+    "mesh_sha256": "65c9757021784b16ec8730071066e93af44383c9cf5979e3bda6572644271a50"
+  },
+  "wreck1": {
+    "group": "06_Basin",
+    "triangles": 884,
+    "vertices": 1402,
+    "max_delta": {
+      "positions": 0.0,
+      "normals": 0.0,
+      "paint": 0.0,
+      "emission": 0.0
+    },
+    "mesh_sha256": "b7e798db70f9835d014001ab65c53ec7777bd98e2d70ecee60f1ac575e1510cf"
+  },
+  "dune-ridge1": {
+    "group": "07_Desert",
+    "triangles": 568,
+    "vertices": 1296,
+    "max_delta": {
+      "positions": 0.0,
+      "normals": 0.0,
+      "paint": 0.0,
+      "emission": 0.0
+    },
+    "mesh_sha256": "88dd46f0aab344da6c17cb8caaaa5dc1a3f9a0f589265417e9a65147e1c4de5a"
+  },
+  "dune-pool1": {
+    "group": "07_Desert",
+    "triangles": 880,
+    "vertices": 2038,
+    "max_delta": {
+      "positions": 0.0,
+      "normals": 3.410633086912114e-17,
+      "paint": 0.0,
+      "emission": 0.0
+    },
+    "mesh_sha256": "0f9e00de56cc449d4bb9d3c8411ec2e413ae6e0e75083cdef627216b5dabc29a"
+  },
+  "dune-ruins1": {
+    "group": "07_Desert",
+    "triangles": 693,
+    "vertices": 1267,
+    "max_delta": {
+      "positions": 0.0,
+      "normals": 5.3596512663328286e-17,
+      "paint": 0.0,
+      "emission": 0.0
+    },
+    "mesh_sha256": "43015c501f075896cc26be8226d0a4dd0b6eb083ef3f63a74ae24c7d4feee428"
+  },
+  "dune-sand1": {
+    "group": "07_Desert",
+    "triangles": 588,
+    "vertices": 1400,
+    "max_delta": {
+      "positions": 0.0,
+      "normals": 0.0,
+      "paint": 0.0,
+      "emission": 0.0
+    },
+    "mesh_sha256": "730c8401a388cc4817a7b8cd4319e982d93a8b2bc078d539357fd5a2bb299358"
+  },
+  "ridge2": {
+    "group": "06_Basin",
+    "triangles": 1020,
+    "vertices": 2724,
+    "max_delta": {
+      "positions": 0.0,
+      "normals": 0.0,
+      "paint": 0.0,
+      "emission": 0.0
+    },
+    "mesh_sha256": "1314fd9ba2a474c0e067bcb7df211179bbc1047f2ac8a78cb3db8180dc8c4045"
+  },
+  "debris2": {
+    "group": "06_Basin",
+    "triangles": 783,
+    "vertices": 1969,
+    "max_delta": {
+      "positions": 0.0,
+      "normals": 0.0,
+      "paint": 0.0,
+      "emission": 0.0
+    },
+    "mesh_sha256": "6d0caa3b54e9597ff40625d7596ac358b812feb584bb2e0fb4651fc71b596002"
+  },
+  "wreck2": {
+    "group": "06_Basin",
+    "triangles": 720,
+    "vertices": 1196,
+    "max_delta": {
+      "positions": 0.0,
+      "normals": 0.0,
+      "paint": 0.0,
+      "emission": 0.0
+    },
+    "mesh_sha256": "f295ab0e45c7a8fb6a4461fc53f210404a4fbe1da0bce7bfbc2403e63e947653"
+  },
+  "dune-ridge2": {
+    "group": "07_Desert",
+    "triangles": 568,
+    "vertices": 1296,
+    "max_delta": {
+      "positions": 0.0,
+      "normals": 0.0,
+      "paint": 0.0,
+      "emission": 0.0
+    },
+    "mesh_sha256": "ca6d52e08f60ce2a96bb0f55677f768f93f1f6532967d773a42d7fae37c663c9"
+  },
+  "dune-pool2": {
+    "group": "07_Desert",
+    "triangles": 880,
+    "vertices": 2038,
+    "max_delta": {
+      "positions": 0.0,
+      "normals": 7.466400877166585e-17,
+      "paint": 0.0,
+      "emission": 0.0
+    },
+    "mesh_sha256": "b946474a9010c48063511b6f1b19cf82676244ef58b6f9f619561e617d417e76"
+  },
+  "dune-ruins2": {
+    "group": "07_Desert",
+    "triangles": 808,
+    "vertices": 1285,
+    "max_delta": {
+      "positions": 0.0,
+      "normals": 4.45532017979147e-17,
+      "paint": 0.0,
+      "emission": 0.0
+    },
+    "mesh_sha256": "3d68456820b3d812d65fd5758cb216e1903d033147feb0d13c96937703c232f1"
+  },
+  "dune-sand2": {
+    "group": "07_Desert",
+    "triangles": 588,
+    "vertices": 1400,
+    "max_delta": {
+      "positions": 0.0,
+      "normals": 0.0,
+      "paint": 0.0,
+      "emission": 0.0
+    },
+    "mesh_sha256": "da911b3e50a2defc054d8d01fee187d65ae4af7b2872f6df8e67d453bd5fc10b"
+  },
+  "ridge3": {
+    "group": "06_Basin",
+    "triangles": 1020,
+    "vertices": 2712,
+    "max_delta": {
+      "positions": 0.0,
+      "normals": 0.0,
+      "paint": 0.0,
+      "emission": 0.0
+    },
+    "mesh_sha256": "757351299b3926af93d00f5ca58f22eaffcb102f380dad852c4813aec8d6ef7b"
+  },
+  "debris3": {
+    "group": "06_Basin",
+    "triangles": 713,
+    "vertices": 1799,
+    "max_delta": {
+      "positions": 0.0,
+      "normals": 0.0,
+      "paint": 0.0,
+      "emission": 0.0
+    },
+    "mesh_sha256": "e51864ea6cf338c2dbb8ff5737c6075ebda93723e0d324fe634da1a218fd5e84"
+  },
+  "wreck3": {
+    "group": "06_Basin",
+    "triangles": 312,
+    "vertices": 624,
+    "max_delta": {
+      "positions": 0.0,
+      "normals": 2.6750016812701276e-17,
+      "paint": 0.0,
+      "emission": 0.0
+    },
+    "mesh_sha256": "8e1b8f9e7beb172b6961ac90d524affa6778347ce2e70d55cc2defe9b4fcc190"
+  },
+  "dune-ridge3": {
+    "group": "07_Desert",
+    "triangles": 568,
+    "vertices": 1296,
+    "max_delta": {
+      "positions": 0.0,
+      "normals": 0.0,
+      "paint": 0.0,
+      "emission": 0.0
+    },
+    "mesh_sha256": "e0e22af6b64d44689a7a188a082dd68dabe71ebc79a596f8bf0f83003477c5b3"
+  },
+  "dune-pool3": {
+    "group": "07_Desert",
+    "triangles": 880,
+    "vertices": 2038,
+    "max_delta": {
+      "positions": 0.0,
+      "normals": 1.4723826814844713e-16,
+      "paint": 0.0,
+      "emission": 0.0
+    },
+    "mesh_sha256": "e4be80c5b37d77e3cf1a78dd17f6d4b80dda8bdc782ebb600805a724e8d74965"
+  },
+  "dune-ruins3": {
+    "group": "07_Desert",
+    "triangles": 693,
+    "vertices": 1267,
+    "max_delta": {
+      "positions": 0.0,
+      "normals": 9.419151957255629e-17,
+      "paint": 0.0,
+      "emission": 0.0
+    },
+    "mesh_sha256": "0fe17a85abb6f6d4d26e00aea4ceb2c103ef6d9441544f9eff1680a292050e22"
+  },
+  "dune-sand3": {
+    "group": "07_Desert",
+    "triangles": 588,
+    "vertices": 1400,
+    "max_delta": {
+      "positions": 0.0,
+      "normals": 0.0,
+      "paint": 0.0,
+      "emission": 0.0
+    },
+    "mesh_sha256": "016ffe8a5123c9bbf26cfcfb2d267782ba0386b01352be6145179009393e183c"
+  },
+  "ridge4": {
+    "group": "06_Basin",
+    "triangles": 1020,
+    "vertices": 2730,
+    "max_delta": {
+      "positions": 0.0,
+      "normals": 0.0,
+      "paint": 0.0,
+      "emission": 0.0
+    },
+    "mesh_sha256": "d981f01fa39acf7e60e14fd1f2ac5680097e49ea9321424eecec944a552c0297"
+  },
+  "debris4": {
+    "group": "06_Basin",
+    "triangles": 713,
+    "vertices": 1799,
+    "max_delta": {
+      "positions": 0.0,
+      "normals": 0.0,
+      "paint": 0.0,
+      "emission": 0.0
+    },
+    "mesh_sha256": "99aa133e06ca4a37ef0d2110312e036bbb312bc46646d5a66a674af562975291"
+  },
+  "wreck4": {
+    "group": "06_Basin",
+    "triangles": 2008,
+    "vertices": 3528,
+    "max_delta": {
+      "positions": 0.0,
+      "normals": 0.0,
+      "paint": 0.0,
+      "emission": 0.0
+    },
+    "mesh_sha256": "8d1ab223152e8f60a85bffecfc50dd6ce28a2299f3a97c7a97d8c0ced7573933"
+  },
+  "dune-ridge4": {
+    "group": "07_Desert",
+    "triangles": 568,
+    "vertices": 1296,
+    "max_delta": {
+      "positions": 0.0,
+      "normals": 0.0,
+      "paint": 0.0,
+      "emission": 0.0
+    },
+    "mesh_sha256": "5008950652be6d08825b6c6eb3dac422fa8b5a62be32e8120d44f57196d46139"
+  },
+  "dune-pool4": {
+    "group": "07_Desert",
+    "triangles": 880,
+    "vertices": 2038,
+    "max_delta": {
+      "positions": 0.0,
+      "normals": 1.3990554362873606e-16,
+      "paint": 0.0,
+      "emission": 0.0
+    },
+    "mesh_sha256": "8ad6f39c3fba2b844bb27d2db58b87fba2dc85bed766241355c545df30ca5160"
+  },
+  "dune-ruins4": {
+    "group": "07_Desert",
+    "triangles": 693,
+    "vertices": 1267,
+    "max_delta": {
+      "positions": 0.0,
+      "normals": 7.208291409292479e-17,
+      "paint": 0.0,
+      "emission": 0.0
+    },
+    "mesh_sha256": "a4ae5c2cb3de5f013b2cad87fdd0d3905cb5741529af0ba0c3975d76f729330e"
+  },
+  "dune-sand4": {
+    "group": "07_Desert",
+    "triangles": 588,
+    "vertices": 1400,
+    "max_delta": {
+      "positions": 0.0,
+      "normals": 0.0,
+      "paint": 0.0,
+      "emission": 0.0
+    },
+    "mesh_sha256": "ed4b909038adf63c233050f9be4a636acc9d8b9ae95ead767f333e18c2716531"
+  },
+  "ridge5": {
+    "group": "06_Basin",
+    "triangles": 1020,
+    "vertices": 2732,
+    "max_delta": {
+      "positions": 0.0,
+      "normals": 0.0,
+      "paint": 0.0,
+      "emission": 0.0
+    },
+    "mesh_sha256": "8bb8a40e7ef96bb51a539d93faf389f9d3698b6f28662903b6211e4c5cf81c7b"
+  },
+  "debris5": {
+    "group": "06_Basin",
+    "triangles": 818,
+    "vertices": 2054,
+    "max_delta": {
+      "positions": 0.0,
+      "normals": 0.0,
+      "paint": 0.0,
+      "emission": 0.0
+    },
+    "mesh_sha256": "453b6fd19ea39e574974c857dbe4f91feae8f929d30c43aa2255a4b640477843"
+  },
+  "wreck5": {
+    "group": "06_Basin",
+    "triangles": 1712,
+    "vertices": 2672,
+    "max_delta": {
+      "positions": 0.0,
+      "normals": 0.0,
+      "paint": 0.0,
+      "emission": 0.0
+    },
+    "mesh_sha256": "30c6fa084d1ba07730c75267c81398819ddc7dc89db6561c70124c1133ed27d9"
+  },
+  "dune-ridge5": {
+    "group": "07_Desert",
+    "triangles": 568,
+    "vertices": 1296,
+    "max_delta": {
+      "positions": 0.0,
+      "normals": 0.0,
+      "paint": 0.0,
+      "emission": 0.0
+    },
+    "mesh_sha256": "a9228610a16b31e7859c488e43f4d3564fe42b34ca4607797546ce72e531ad67"
+  },
+  "dune-pool5": {
+    "group": "07_Desert",
+    "triangles": 880,
+    "vertices": 2038,
+    "max_delta": {
+      "positions": 0.0,
+      "normals": 7.193234075166053e-17,
+      "paint": 0.0,
+      "emission": 0.0
+    },
+    "mesh_sha256": "ae00f94a0d7370d0cb831f655bb4b352338508651c05b3498bfd28280518819e"
+  },
+  "dune-ruins5": {
+    "group": "07_Desert",
+    "triangles": 808,
+    "vertices": 1285,
+    "max_delta": {
+      "positions": 0.0,
+      "normals": 3.429368396914195e-17,
+      "paint": 0.0,
+      "emission": 0.0
+    },
+    "mesh_sha256": "4224646a8d8ae380b88f3a4995fc9712fad5d47fa9f94d218b7475526a393943"
+  },
+  "dune-sand5": {
+    "group": "07_Desert",
+    "triangles": 588,
+    "vertices": 1400,
+    "max_delta": {
+      "positions": 0.0,
+      "normals": 0.0,
+      "paint": 0.0,
+      "emission": 0.0
+    },
+    "mesh_sha256": "75b70ecbc5ae8f7b0234d523927b1735ee3b2e219e85ebc1c2517c127b97252b"
+  },
+  "apron": {
+    "group": "08_Outpost",
+    "triangles": 9464,
+    "vertices": 16990,
+    "max_delta": {
+      "positions": 0.0,
+      "normals": 0.0,
+      "paint": 0.0,
+      "emission": 0.0
+    },
+    "mesh_sha256": "4973082cb979ce6710216e28de972e46a217bb79c7ad3ce5d499e65477cd142b"
+  },
+  "skyline": {
+    "group": "08_Outpost",
+    "triangles": 22244,
+    "vertices": 37872,
+    "max_delta": {
+      "positions": 0.0,
+      "normals": 0.0,
+      "paint": 0.0,
+      "emission": 0.0
+    },
+    "mesh_sha256": "c2177a637f0d9d803fa8fd650077028c61e542e6b3b7d3077e4eaa59305b73c1"
+  }
+}

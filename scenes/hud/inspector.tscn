@@ -1,0 +1,1015 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/hud/inspection/upgrade_gain.tscn" id="gain"]
+[ext_resource type="Theme" path="res://ui/theme/mission.tres" id="1_mission"]
+[ext_resource type="Script" path="res://ui/hud/inspector.gd" id="2_inspector"]
+[ext_resource type="Shader" path="res://ui/shaders/console.gdshader" id="3_console"]
+[ext_resource type="Texture2D" path="res://assets/hud/thumb/gun.png" id="4_gun"]
+[ext_resource type="Font" path="res://ui/theme/heading.tres" id="5_heading"]
+[ext_resource type="Font" path="res://ui/theme/digits.tres" id="6_digits"]
+[ext_resource type="Texture2D" path="res://assets/hud/icons/close.png" id="7_close"]
+[ext_resource type="StyleBox" path="res://ui/theme/tag.tres" id="8_tag"]
+[ext_resource type="Font" path="res://ui/theme/sans.tres" id="9_sans"]
+[ext_resource type="Font" path="res://ui/theme/din.tres" id="10_din"]
+[ext_resource type="PackedScene" path="res://scenes/hud/inspection/reactor.tscn" id="11_reactor"]
+[ext_resource type="PackedScene" path="res://scenes/hud/inspection/battery.tscn" id="12_battery"]
+[ext_resource type="PackedScene" path="res://scenes/hud/inspection/utility.tscn" id="13_utility"]
+[ext_resource type="PackedScene" path="res://scenes/hud/inspection/production.tscn" id="14_production"]
+[ext_resource type="PackedScene" path="res://scenes/hud/inspection/supply.tscn" id="15_supply"]
+[ext_resource type="PackedScene" path="res://scenes/hud/inspection/survey.tscn" id="16_survey"]
+[ext_resource type="PackedScene" path="res://scenes/hud/inspection/invasion.tscn" id="17_invasion"]
+[ext_resource type="Texture2D" path="res://assets/hud/icons/upgrade.png" id="18_upgrade"]
+[ext_resource type="Font" path="res://ui/theme/bold.tres" id="19_bold"]
+[ext_resource type="Texture2D" path="res://assets/hud/stock/metal.png" id="20_metal"]
+[ext_resource type="Texture2D" path="res://assets/hud/stock/matrix.png" id="21_matrix"]
+[ext_resource type="Texture2D" path="res://assets/hud/icons/repair.png" id="22_repair"]
+[ext_resource type="Texture2D" path="res://assets/hud/icons/pause.png" id="23_pause"]
+[ext_resource type="Texture2D" path="res://assets/hud/icons/sell.png" id="24_sell"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_1"]
+shader = ExtResource("3_console")
+shader_parameter/top_color = Color(0.0627451, 0.152941, 0.223529, 0.968627)
+shader_parameter/bottom_color = Color(0.027451, 0.0784314, 0.133333, 0.980392)
+shader_parameter/bevel = Vector4(0, 0, 0, 0)
+shader_parameter/edge = 0.0
+shader_parameter/sheen = 0.21
+shader_parameter/trim = Color(0.258824, 0.4, 0.478431, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_2"]
+shader = ExtResource("3_console")
+shader_parameter/top_color = Color(0.0705882, 0.176471, 0.247059, 1)
+shader_parameter/bottom_color = Color(0.0352941, 0.0941176, 0.145098, 1)
+shader_parameter/bevel = Vector4(0, 0, 0, 0)
+shader_parameter/edge = 0.0
+shader_parameter/sheen = 0.14
+shader_parameter/trim = Color(0.258824, 0.4, 0.478431, 1)
+
+[node name="Inspector" type="Control"]
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme = ExtResource("1_mission")
+script = ExtResource("2_inspector")
+
+[node name="Panel" type="Control" parent="."]
+layout_mode = 1
+mouse_force_pass_scroll_events = false
+anchors_preset = -1
+anchor_left = 1
+anchor_right = 1
+offset_left = -346
+offset_top = 261
+offset_right = -27
+offset_bottom = 685
+mouse_filter = 0
+
+[node name="Base" type="ColorRect" parent="Panel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(1, 1, 1, 1)
+material = SubResource("ShaderMaterial_1")
+
+[node name="Header" type="Control" parent="Panel"]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1
+grow_horizontal = 2
+offset_bottom = 47
+mouse_filter = 2
+
+[node name="Plate" type="ColorRect" parent="Panel/Header"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.0627451, 0.145098, 0.203922, 0.929412)
+
+[node name="Tint" type="ColorRect" parent="Panel/Header"]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1
+grow_horizontal = 2
+offset_bottom = 2
+mouse_filter = 2
+color = Color(0.439216, 0.917647, 1, 1)
+
+[node name="Line" type="ColorRect" parent="Panel/Header"]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1
+grow_horizontal = 2
+offset_top = 46
+offset_bottom = 47
+mouse_filter = 2
+color = Color(0.160784, 0.262745, 0.329412, 1)
+
+[node name="Icon" type="TextureRect" parent="Panel/Header"]
+layout_mode = 0
+offset_left = 8
+offset_top = 4
+offset_right = 58
+offset_bottom = 43
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("4_gun")
+stretch_mode = 5
+
+[node name="Title" type="Label" parent="Panel/Header"]
+layout_mode = 0
+offset_left = 66
+offset_top = 1
+offset_right = 184
+offset_bottom = 47
+mouse_filter = 2
+text = "机枪塔"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("5_heading")
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(0.929412, 0.964706, 1, 1)
+clip_text = true
+
+[node name="Subtitle" type="Label" parent="Panel/Header"]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1
+grow_horizontal = 2
+offset_left = 134
+offset_top = 1
+offset_right = -46
+offset_bottom = 47
+mouse_filter = 2
+text = "LV. 1 / 10"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("6_digits")
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(1, 0.705882, 0.356863, 1)
+clip_text = true
+
+[node name="Dismiss" type="Button" parent="Panel/Header"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1
+anchor_right = 1
+offset_left = -44
+offset_top = 8
+offset_right = -8
+offset_bottom = 41
+mouse_filter = 0
+text = ""
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 16
+theme_type_variation = &"Flat"
+metadata/hint = "dismiss"
+
+[node name="Icon" type="TextureRect" parent="Panel/Header/Dismiss"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -9
+offset_top = -9
+offset_right = 9
+offset_bottom = 9
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("7_close")
+stretch_mode = 5
+self_modulate = Color(0.772549, 0.866667, 0.92549, 1)
+
+[node name="Key" type="Panel" parent="Panel/Header/Dismiss"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1
+anchor_right = 1
+offset_left = -26
+offset_top = -8
+offset_right = -1
+offset_bottom = 8
+mouse_filter = 2
+theme_override_styles/panel = ExtResource("8_tag")
+
+[node name="Text" type="Label" parent="Panel/Header/Dismiss/Key"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+text = "Esc"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("6_digits")
+theme_override_font_sizes/font_size = 11
+theme_override_colors/font_color = Color(0.768627, 0.85098, 0.909804, 1)
+clip_text = true
+
+[node name="Scroll" type="ScrollContainer" parent="Panel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+offset_top = 48
+offset_bottom = -112
+mouse_filter = 0
+mouse_force_pass_scroll_events = false
+horizontal_scroll_mode = 0
+vertical_scroll_mode = 1
+follow_focus = true
+
+[node name="Padding" type="MarginContainer" parent="Panel/Scroll"]
+layout_mode = 2
+mouse_filter = 2
+size_flags_horizontal = 3
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_bottom = 8
+theme_override_constants/margin_left = 14
+theme_override_constants/margin_right = 14
+
+[node name="Contents" type="VBoxContainer" parent="Panel/Scroll/Padding"]
+layout_mode = 2
+mouse_filter = 2
+custom_minimum_size = Vector2(0, 0)
+theme_override_constants/separation = 0
+
+[node name="Status" type="Control" parent="Panel/Scroll/Padding/Contents"]
+layout_mode = 2
+mouse_filter = 2
+custom_minimum_size = Vector2(0, 22)
+
+[node name="Text" type="Label" parent="Panel/Scroll/Padding/Contents/Status"]
+layout_mode = 0
+offset_top = -2
+offset_right = 165
+offset_bottom = 19
+mouse_filter = 2
+text = "● 已就绪"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("9_sans")
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(0.392157, 0.941176, 0.737255, 1)
+clip_text = true
+
+[node name="Facts" type="Label" parent="Panel/Scroll/Padding/Contents/Status"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1
+anchor_right = 1
+offset_left = -180
+offset_top = -2
+offset_bottom = 19
+mouse_filter = 2
+text = "击杀 0　·　开火 0"
+horizontal_alignment = 2
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("10_din")
+theme_override_font_sizes/font_size = 12
+theme_override_colors/font_color = Color(0.607843, 0.709804, 0.784314, 1)
+clip_text = true
+
+[node name="Hull" type="Control" parent="Panel/Scroll/Padding/Contents"]
+layout_mode = 2
+mouse_filter = 2
+custom_minimum_size = Vector2(0, 35)
+
+[node name="HP" type="Control" parent="Panel/Scroll/Padding/Contents/Hull"]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1
+grow_horizontal = 2
+offset_bottom = 27
+mouse_filter = 2
+
+[node name="Title" type="Label" parent="Panel/Scroll/Padding/Contents/Hull/HP"]
+layout_mode = 1
+anchors_preset = -1
+anchor_bottom = 1
+grow_vertical = 2
+offset_right = 143
+mouse_filter = 2
+text = "生命值"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("9_sans")
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(0.662745, 0.756863, 0.823529, 1)
+clip_text = true
+
+[node name="Right" type="HBoxContainer" parent="Panel/Scroll/Padding/Contents/Hull/HP"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+alignment = 2
+theme_override_constants/separation = 5
+
+[node name="Value" type="Label" parent="Panel/Scroll/Padding/Contents/Hull/HP/Right"]
+layout_mode = 2
+mouse_filter = 2
+text = "100 / 100"
+horizontal_alignment = 2
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("6_digits")
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.929412, 0.964706, 1, 1)
+clip_text = false
+
+[node name="Gain" parent="Panel/Scroll/Padding/Contents/Hull/HP/Right" instance=ExtResource("gain")]
+layout_mode = 2
+
+[node name="Track" type="ColorRect" parent="Panel/Scroll/Padding/Contents/Hull"]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1
+grow_horizontal = 2
+offset_top = 27
+offset_bottom = 31
+mouse_filter = 2
+color = Color(0.152941, 0.266667, 0.337255, 1)
+
+[node name="Fill" type="ColorRect" parent="Panel/Scroll/Padding/Contents/Hull/Track"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.470588, 0.909804, 0.976471, 1)
+
+[node name="Tick1" type="ColorRect" parent="Panel/Scroll/Padding/Contents/Hull/Track"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.1
+anchor_right = 0.1
+offset_left = -0.8
+offset_right = 0.8
+offset_bottom = 4
+mouse_filter = 2
+color = Color(0.0784314, 0.196078, 0.27451, 1)
+
+[node name="Tick2" type="ColorRect" parent="Panel/Scroll/Padding/Contents/Hull/Track"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.2
+anchor_right = 0.2
+offset_left = -0.8
+offset_right = 0.8
+offset_bottom = 4
+mouse_filter = 2
+color = Color(0.0784314, 0.196078, 0.27451, 1)
+
+[node name="Tick3" type="ColorRect" parent="Panel/Scroll/Padding/Contents/Hull/Track"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.3
+anchor_right = 0.3
+offset_left = -0.8
+offset_right = 0.8
+offset_bottom = 4
+mouse_filter = 2
+color = Color(0.0784314, 0.196078, 0.27451, 1)
+
+[node name="Tick4" type="ColorRect" parent="Panel/Scroll/Padding/Contents/Hull/Track"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.4
+anchor_right = 0.4
+offset_left = -0.8
+offset_right = 0.8
+offset_bottom = 4
+mouse_filter = 2
+color = Color(0.0784314, 0.196078, 0.27451, 1)
+
+[node name="Tick5" type="ColorRect" parent="Panel/Scroll/Padding/Contents/Hull/Track"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -0.8
+offset_right = 0.8
+offset_bottom = 4
+mouse_filter = 2
+color = Color(0.0784314, 0.196078, 0.27451, 1)
+
+[node name="Tick6" type="ColorRect" parent="Panel/Scroll/Padding/Contents/Hull/Track"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.6
+anchor_right = 0.6
+offset_left = -0.8
+offset_right = 0.8
+offset_bottom = 4
+mouse_filter = 2
+color = Color(0.0784314, 0.196078, 0.27451, 1)
+
+[node name="Tick7" type="ColorRect" parent="Panel/Scroll/Padding/Contents/Hull/Track"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.7
+anchor_right = 0.7
+offset_left = -0.8
+offset_right = 0.8
+offset_bottom = 4
+mouse_filter = 2
+color = Color(0.0784314, 0.196078, 0.27451, 1)
+
+[node name="Tick8" type="ColorRect" parent="Panel/Scroll/Padding/Contents/Hull/Track"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.8
+anchor_right = 0.8
+offset_left = -0.8
+offset_right = 0.8
+offset_bottom = 4
+mouse_filter = 2
+color = Color(0.0784314, 0.196078, 0.27451, 1)
+
+[node name="Tick9" type="ColorRect" parent="Panel/Scroll/Padding/Contents/Hull/Track"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.9
+anchor_right = 0.9
+offset_left = -0.8
+offset_right = 0.8
+offset_bottom = 4
+mouse_filter = 2
+color = Color(0.0784314, 0.196078, 0.27451, 1)
+
+[node name="Reactor" parent="Panel/Scroll/Padding/Contents" instance=ExtResource("11_reactor")]
+layout_mode = 2
+visible = false
+
+[node name="Battery" parent="Panel/Scroll/Padding/Contents" instance=ExtResource("12_battery")]
+layout_mode = 2
+visible = true
+
+[node name="Utility" parent="Panel/Scroll/Padding/Contents" instance=ExtResource("13_utility")]
+layout_mode = 2
+visible = false
+
+[node name="Production" parent="Panel/Scroll/Padding/Contents" instance=ExtResource("14_production")]
+layout_mode = 2
+visible = false
+
+[node name="Supply" parent="Panel/Scroll/Padding/Contents" instance=ExtResource("15_supply")]
+layout_mode = 2
+visible = false
+
+[node name="Survey" parent="Panel/Scroll/Padding/Contents" instance=ExtResource("16_survey")]
+layout_mode = 2
+visible = false
+
+[node name="Invasion" parent="Panel/Scroll/Padding/Contents" instance=ExtResource("17_invasion")]
+layout_mode = 2
+visible = false
+
+[node name="Description" type="Control" parent="Panel/Scroll/Padding/Contents"]
+layout_mode = 2
+mouse_filter = 2
+custom_minimum_size = Vector2(0, 48)
+visible = false
+
+[node name="Text" type="Label" parent="Panel/Scroll/Padding/Contents/Description"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+text = ""
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("9_sans")
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(0.686275, 0.768627, 0.827451, 1)
+autowrap_mode = 3
+theme_override_constants/line_spacing = 4
+
+[node name="Footer" type="Control" parent="Panel"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 1
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+offset_top = -112
+mouse_filter = 2
+
+[node name="Fill" type="ColorRect" parent="Panel/Footer"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(1, 1, 1, 1)
+material = SubResource("ShaderMaterial_2")
+
+[node name="Line" type="ColorRect" parent="Panel/Footer"]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1
+grow_horizontal = 2
+offset_bottom = 1
+mouse_filter = 2
+color = Color(0.160784, 0.282353, 0.364706, 1)
+
+[node name="Continue" type="Button" parent="Panel/Footer"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.75
+anchor_right = 1
+visible = false
+grow_horizontal = 2
+offset_left = -6.5
+offset_top = 11
+offset_right = -13
+offset_bottom = 53
+mouse_filter = 0
+text = ""
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 14
+metadata/hint = "upgrade"
+
+[node name="Title" type="Label" parent="Panel/Footer/Continue"]
+layout_mode = 1
+anchor_right = 1
+offset_top = 1
+offset_bottom = 21
+mouse_filter = 2
+text = "连续升级"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("19_bold")
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(0.929412, 0.964706, 1, 1)
+clip_text = true
+
+[node name="Metal" type="TextureRect" parent="Panel/Footer/Continue"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -23
+offset_top = 21
+offset_right = -5
+offset_bottom = 39
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("20_metal")
+stretch_mode = 5
+
+[node name="Cost" type="Label" parent="Panel/Footer/Continue"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -2
+offset_top = 21
+offset_right = 30
+offset_bottom = 40
+mouse_filter = 2
+text = "10"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("6_digits")
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.929412, 0.964706, 1, 1)
+clip_text = true
+
+[node name="Upgrade" type="Button" parent="Panel/Footer"]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1
+grow_horizontal = 2
+offset_left = 13
+offset_top = 11
+offset_right = -13
+offset_bottom = 53
+mouse_filter = 0
+text = ""
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 14
+metadata/hint = "upgrade"
+
+[node name="Icon" type="TextureRect" parent="Panel/Footer/Upgrade"]
+layout_mode = 0
+offset_left = 12
+offset_top = 12
+offset_right = 30
+offset_bottom = 30
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("18_upgrade")
+stretch_mode = 5
+self_modulate = Color(0.439216, 0.917647, 1, 1)
+
+[node name="Title" type="Label" parent="Panel/Footer/Upgrade"]
+layout_mode = 0
+offset_left = 35
+offset_right = 134
+offset_bottom = 42
+mouse_filter = 2
+text = "升至 Lv.2"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("19_bold")
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.929412, 0.964706, 1, 1)
+clip_text = true
+
+[node name="Time" type="Label" parent="Panel/Footer/Upgrade"]
+layout_mode = 0
+offset_left = 111
+offset_right = 212
+offset_bottom = 42
+mouse_filter = 2
+text = "停机 2 秒"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("10_din")
+theme_override_font_sizes/font_size = 12
+theme_override_colors/font_color = Color(1, 0.705882, 0.356863, 1)
+clip_text = true
+
+[node name="Metal" type="TextureRect" parent="Panel/Footer/Upgrade"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1
+anchor_right = 1
+offset_left = -64
+offset_top = 10
+offset_right = -43
+offset_bottom = 32
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("20_metal")
+stretch_mode = 5
+
+[node name="Cost" type="Label" parent="Panel/Footer/Upgrade"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1
+anchor_right = 1
+offset_left = -39
+offset_top = 1
+offset_right = -4
+offset_bottom = 43
+mouse_filter = 2
+text = "10"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("6_digits")
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.929412, 0.964706, 1, 1)
+clip_text = true
+
+[node name="Matrix" type="TextureRect" parent="Panel/Footer/Upgrade"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1
+anchor_right = 1
+offset_left = -50
+offset_top = 10
+offset_right = -31
+offset_bottom = 30
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("21_matrix")
+stretch_mode = 5
+visible = false
+
+[node name="Count" type="Label" parent="Panel/Footer/Upgrade"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1
+anchor_right = 1
+offset_left = -25
+offset_right = -6
+offset_bottom = 42
+mouse_filter = 2
+text = "1"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("6_digits")
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(1, 0.470588, 0.368627, 1)
+clip_text = true
+visible = false
+
+[node name="Key" type="Panel" parent="Panel/Footer/Upgrade"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1
+anchor_right = 1
+offset_left = -20
+offset_right = -1
+offset_bottom = 14
+mouse_filter = 2
+theme_override_styles/panel = ExtResource("8_tag")
+
+[node name="Text" type="Label" parent="Panel/Footer/Upgrade/Key"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+text = "U"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("6_digits")
+theme_override_font_sizes/font_size = 11
+theme_override_colors/font_color = Color(0.768627, 0.85098, 0.909804, 1)
+clip_text = true
+metadata/catalog_text = "{controls.upgrade.label}"
+
+[node name="Repair" type="Button" parent="Panel/Footer"]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1
+grow_horizontal = 2
+offset_left = 13
+offset_top = 61
+offset_right = -13
+offset_bottom = 103
+mouse_filter = 0
+text = "修复 200 耐久"
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 14
+visible = false
+metadata/hint = "repair"
+
+[node name="Icon" type="TextureRect" parent="Panel/Footer/Repair"]
+layout_mode = 0
+offset_left = 12
+offset_top = 11
+offset_right = 32
+offset_bottom = 31
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("22_repair")
+stretch_mode = 5
+self_modulate = Color(0.392157, 0.941176, 0.737255, 1)
+
+[node name="Metal" type="TextureRect" parent="Panel/Footer/Repair"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1
+anchor_right = 1
+offset_left = -62
+offset_top = 10
+offset_right = -41
+offset_bottom = 32
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("20_metal")
+stretch_mode = 5
+
+[node name="Cost" type="Label" parent="Panel/Footer/Repair"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1
+anchor_right = 1
+offset_left = -39
+offset_right = -2
+offset_bottom = 42
+mouse_filter = 2
+text = "100"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("6_digits")
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.929412, 0.964706, 1, 1)
+clip_text = true
+
+[node name="Meter" type="ColorRect" parent="Panel/Footer/Repair"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 1
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+offset_top = -2
+mouse_filter = 2
+color = Color(0.392157, 0.941176, 0.737255, 1)
+
+[node name="Work" type="Control" parent="Panel/Footer"]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 0.75
+grow_horizontal = 2
+offset_left = 13
+offset_top = 11
+offset_right = -14.5
+offset_bottom = 53
+mouse_filter = 2
+visible = false
+
+[node name="Title" type="Label" parent="Panel/Footer/Work"]
+layout_mode = 1
+anchor_right = 1
+offset_top = -2
+offset_right = -54
+offset_bottom = 27
+mouse_filter = 2
+text = "升至 Lv.2"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("19_bold")
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(1, 0.705882, 0.356863, 1)
+clip_text = true
+
+[node name="Time" type="Label" parent="Panel/Footer/Work"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1
+anchor_right = 1
+offset_left = -56
+offset_bottom = 26
+mouse_filter = 2
+text = "2.0 秒"
+horizontal_alignment = 2
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("6_digits")
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(1, 0.705882, 0.356863, 1)
+clip_text = true
+
+[node name="Track" type="ColorRect" parent="Panel/Footer/Work"]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1
+grow_horizontal = 2
+offset_top = 31
+offset_bottom = 38
+mouse_filter = 2
+color = Color(0.160784, 0.262745, 0.341176, 1)
+
+[node name="Fill" type="ColorRect" parent="Panel/Footer/Work/Track"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(1, 0.705882, 0.356863, 1)
+
+[node name="Info" type="Label" parent="Panel/Footer"]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1
+grow_horizontal = 2
+offset_left = 13
+offset_top = 11
+offset_right = -13
+offset_bottom = 53
+mouse_filter = 2
+text = "在附近部署维修站可恢复运作"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("9_sans")
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(0.392157, 0.941176, 0.737255, 1)
+clip_text = true
+visible = false
+
+[node name="Actions" type="Control" parent="Panel/Footer"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 1
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+offset_left = 13
+offset_top = -50
+offset_right = -13
+offset_bottom = -12
+mouse_filter = 2
+
+[node name="Power" type="Button" parent="Panel/Footer/Actions"]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 0.5
+grow_horizontal = 2
+offset_right = -11
+offset_bottom = 38
+mouse_filter = 0
+text = "　停机"
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 13
+
+[node name="Icon" type="TextureRect" parent="Panel/Footer/Actions/Power"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -33
+offset_top = -9
+offset_right = -15
+offset_bottom = 9
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("23_pause")
+stretch_mode = 5
+self_modulate = Color(0.929412, 0.964706, 1, 1)
+
+[node name="Recycle" type="Button" parent="Panel/Footer/Actions"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_right = 1
+grow_horizontal = 2
+offset_left = -3
+offset_bottom = 38
+mouse_filter = 0
+text = "　拆除最多 +48"
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 13
+
+[node name="Icon" type="TextureRect" parent="Panel/Footer/Actions/Recycle"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -64
+offset_top = -9
+offset_right = -46
+offset_bottom = 9
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("24_sell")
+stretch_mode = 5
+self_modulate = Color(0.929412, 0.964706, 1, 1)
+
+[node name="Key" type="Panel" parent="Panel/Footer/Actions/Recycle"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1
+anchor_right = 1
+offset_left = -24
+offset_bottom = 14
+mouse_filter = 2
+theme_override_styles/panel = ExtResource("8_tag")
+
+[node name="Text" type="Label" parent="Panel/Footer/Actions/Recycle/Key"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+text = "Del"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("6_digits")
+theme_override_font_sizes/font_size = 11
+theme_override_colors/font_color = Color(0.768627, 0.85098, 0.909804, 1)
+clip_text = true
+metadata/catalog_text = "{controls.recycle.label}"
+
+[connection signal="pressed" from="Panel/Header/Dismiss" to="." method="_on_action" binds=["dismiss"]]
+[connection signal="action" from="Panel/Scroll/Padding/Contents/Reactor" to="." method="_on_action"]
+[connection signal="action" from="Panel/Scroll/Padding/Contents/Battery" to="." method="_on_action"]
+[connection signal="action" from="Panel/Scroll/Padding/Contents/Utility" to="." method="_on_action"]
+[connection signal="action" from="Panel/Scroll/Padding/Contents/Production" to="." method="_on_action"]
+[connection signal="action" from="Panel/Scroll/Padding/Contents/Supply" to="." method="_on_action"]
+[connection signal="action" from="Panel/Scroll/Padding/Contents/Survey" to="." method="_on_action"]
+[connection signal="action" from="Panel/Scroll/Padding/Contents/Invasion" to="." method="_on_action"]
+[connection signal="pressed" from="Panel/Footer/Continue" to="." method="_on_action" binds=["upgrade"]]
+[connection signal="pressed" from="Panel/Footer/Upgrade" to="." method="_on_action" binds=["upgrade"]]
+[connection signal="pressed" from="Panel/Footer/Repair" to="." method="_on_action" binds=["repair"]]
+[connection signal="pressed" from="Panel/Footer/Actions/Power" to="." method="_on_action" binds=["switchB"]]
+[connection signal="pressed" from="Panel/Footer/Actions/Recycle" to="." method="_on_action" binds=["recycle"]]

@@ -1,0 +1,73 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://render/battlefield.gd" id="1_battlefield"]
+[ext_resource type="Script" path="res://render/camera_rig.gd" id="2_camera_rig"]
+[ext_resource type="PackedScene" path="res://scenes/world/atmosphere.tscn" id="3_atmosphere"]
+[ext_resource type="PackedScene" path="res://scenes/world/reactor.tscn" id="4_reactor"]
+[ext_resource type="PackedScene" path="res://scenes/maps/academy.tscn" id="5_academy"]
+[ext_resource type="PackedScene" path="res://scenes/maps/range.tscn" id="6_range"]
+[ext_resource type="PackedScene" path="res://scenes/maps/campaign.tscn" id="7_campaign"]
+[ext_resource type="PackedScene" path="res://scenes/maps/dunes.tscn" id="8_dunes"]
+[ext_resource type="PackedScene" path="res://scenes/world/terrain.tscn" id="9_terrain"]
+[ext_resource type="PackedScene" path="res://scenes/world/facilities.tscn" id="10_facilities"]
+[ext_resource type="PackedScene" path="res://scenes/world/machinery.tscn" id="11_machinery"]
+[ext_resource type="PackedScene" path="res://scenes/world/swarm.tscn" id="12_swarm"]
+[ext_resource type="PackedScene" path="res://scenes/world/placement.tscn" id="13_placement"]
+[ext_resource type="PackedScene" path="res://scenes/world/walls.tscn" id="14_walls"]
+[ext_resource type="PackedScene" path="res://scenes/world/subsurface.tscn" id="15_subsurface"]
+[ext_resource type="PackedScene" path="res://scenes/world/effects.tscn" id="16_effects"]
+
+[node name="Battlefield" type="Node3D"]
+script = ExtResource("1_battlefield")
+
+[node name="Camera" type="Camera3D" parent="."]
+current = true
+projection = 1
+size = 12.72
+near = 0.1
+far = 150
+position = Vector3(18.29, 48.3, 30.51)
+rotation = Vector3(-0.936, 0.54, 0)
+cull_mask = 1
+script = ExtResource("2_camera_rig")
+
+[node name="Atmosphere" parent="." instance=ExtResource("3_atmosphere")]
+
+[node name="Reactor" parent="." instance=ExtResource("4_reactor")]
+
+[node name="Maps" type="Node3D" parent="."]
+
+[node name="Academy" parent="Maps" instance=ExtResource("5_academy")]
+visible = true
+
+[node name="Range" parent="Maps" instance=ExtResource("6_range")]
+visible = false
+
+[node name="Campaign" parent="Maps" instance=ExtResource("7_campaign")]
+visible = false
+
+[node name="Dunes" parent="Maps" instance=ExtResource("8_dunes")]
+visible = false
+
+[node name="Terrain" parent="." instance=ExtResource("9_terrain")]
+visible = true
+
+[node name="Facilities" parent="." instance=ExtResource("10_facilities")]
+visible = true
+
+[node name="Machinery" parent="." instance=ExtResource("11_machinery")]
+visible = true
+
+[node name="Swarm" parent="." instance=ExtResource("12_swarm")]
+visible = true
+
+[node name="Placement" parent="." instance=ExtResource("13_placement")]
+visible = true
+
+[node name="Walls" parent="." instance=ExtResource("14_walls")]
+visible = true
+
+[node name="Subsurface" parent="." instance=ExtResource("15_subsurface")]
+visible = false
+
+[node name="Effects" parent="." instance=ExtResource("16_effects")]

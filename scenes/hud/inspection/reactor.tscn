@@ -1,0 +1,590 @@
+[gd_scene format=3]
+
+[ext_resource type="Theme" path="res://ui/theme/mission.tres" id="1_mission"]
+[ext_resource type="Script" path="res://ui/hud/inspection/reactor.gd" id="2_reactor"]
+[ext_resource type="Texture2D" path="res://assets/hud/thumb/core.png" id="3_core"]
+[ext_resource type="Font" path="res://ui/theme/sans.tres" id="4_sans"]
+[ext_resource type="Font" path="res://ui/theme/digits.tres" id="5_digits"]
+[ext_resource type="Font" path="res://ui/theme/din.tres" id="6_din"]
+[ext_resource type="Texture2D" path="res://assets/hud/stock/matrix.png" id="8_matrix"]
+[ext_resource type="Font" path="res://ui/theme/bold.tres" id="9_bold"]
+[ext_resource type="PackedScene" path="res://scenes/hud/inspection/upgrade_gain.tscn" id="10_gain"]
+
+[node name="Reactor" type="Control"]
+offset_right = 290
+offset_bottom = 294
+mouse_filter = 2
+theme = ExtResource("1_mission")
+script = ExtResource("2_reactor")
+custom_minimum_size = Vector2(0, 294)
+
+[node name="Core" type="TextureRect" parent="."]
+layout_mode = 0
+offset_right = 72
+offset_bottom = 58
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("3_core")
+stretch_mode = 5
+
+[node name="Hull" type="Label" parent="."]
+layout_mode = 0
+offset_left = 86
+offset_right = 189
+offset_bottom = 21
+mouse_filter = 2
+text = "结构耐久"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("4_sans")
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(0.678431, 0.788235, 0.85098, 1)
+clip_text = true
+
+[node name="Health" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1
+anchor_right = 1
+offset_left = -121
+offset_right = -2
+offset_bottom = 21
+mouse_filter = 2
+text = "1000 / 1000"
+horizontal_alignment = 2
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("5_digits")
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.929412, 0.964706, 1, 1)
+clip_text = true
+
+[node name="Rail" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1
+grow_horizontal = 2
+offset_left = 87
+offset_top = 26
+offset_right = -5
+offset_bottom = 31
+mouse_filter = 2
+color = Color(0.160784, 0.278431, 0.345098, 1)
+
+[node name="Fill" type="ColorRect" parent="Rail"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.427451, 0.937255, 1, 1)
+
+[node name="Tick1" type="ColorRect" parent="Rail"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.1
+anchor_right = 0.1
+offset_left = -1
+offset_right = 1
+offset_bottom = 5
+mouse_filter = 2
+color = Color(0.0431373, 0.14902, 0.231373, 1)
+
+[node name="Tick2" type="ColorRect" parent="Rail"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.2
+anchor_right = 0.2
+offset_left = -1
+offset_right = 1
+offset_bottom = 5
+mouse_filter = 2
+color = Color(0.0431373, 0.14902, 0.231373, 1)
+
+[node name="Tick3" type="ColorRect" parent="Rail"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.3
+anchor_right = 0.3
+offset_left = -1
+offset_right = 1
+offset_bottom = 5
+mouse_filter = 2
+color = Color(0.0431373, 0.14902, 0.231373, 1)
+
+[node name="Tick4" type="ColorRect" parent="Rail"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.4
+anchor_right = 0.4
+offset_left = -1
+offset_right = 1
+offset_bottom = 5
+mouse_filter = 2
+color = Color(0.0431373, 0.14902, 0.231373, 1)
+
+[node name="Tick5" type="ColorRect" parent="Rail"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -1
+offset_right = 1
+offset_bottom = 5
+mouse_filter = 2
+color = Color(0.0431373, 0.14902, 0.231373, 1)
+
+[node name="Tick6" type="ColorRect" parent="Rail"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.6
+anchor_right = 0.6
+offset_left = -1
+offset_right = 1
+offset_bottom = 5
+mouse_filter = 2
+color = Color(0.0431373, 0.14902, 0.231373, 1)
+
+[node name="Tick7" type="ColorRect" parent="Rail"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.7
+anchor_right = 0.7
+offset_left = -1
+offset_right = 1
+offset_bottom = 5
+mouse_filter = 2
+color = Color(0.0431373, 0.14902, 0.231373, 1)
+
+[node name="Tick8" type="ColorRect" parent="Rail"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.8
+anchor_right = 0.8
+offset_left = -1
+offset_right = 1
+offset_bottom = 5
+mouse_filter = 2
+color = Color(0.0431373, 0.14902, 0.231373, 1)
+
+[node name="Tick9" type="ColorRect" parent="Rail"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.9
+anchor_right = 0.9
+offset_left = -1
+offset_right = 1
+offset_bottom = 5
+mouse_filter = 2
+color = Color(0.0431373, 0.14902, 0.231373, 1)
+
+[node name="Stats" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1
+grow_horizontal = 2
+offset_left = 86
+offset_top = 35
+offset_bottom = 60
+mouse_filter = 2
+text = "歼敌 0　最高连击 0"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("6_din")
+theme_override_font_sizes/font_size = 12
+theme_override_colors/font_color = Color(0.607843, 0.709804, 0.784314, 1)
+clip_text = true
+
+[node name="Divider" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1
+grow_horizontal = 2
+offset_top = 65
+offset_bottom = 66
+mouse_filter = 2
+color = Color(0.164706, 0.262745, 0.341176, 1)
+
+[node name="Bonus0" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1
+grow_horizontal = 2
+offset_top = 68
+offset_bottom = 93
+mouse_filter = 2
+
+[node name="Title" type="Label" parent="Bonus0"]
+layout_mode = 1
+anchors_preset = -1
+anchor_bottom = 1
+grow_vertical = 2
+offset_right = 143
+mouse_filter = 2
+text = "基地等级"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("4_sans")
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(0.662745, 0.756863, 0.823529, 1)
+clip_text = true
+
+[node name="Right" type="HBoxContainer" parent="Bonus0"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+alignment = 2
+theme_override_constants/separation = 5
+
+[node name="Value" type="Label" parent="Bonus0/Right"]
+layout_mode = 2
+mouse_filter = 2
+text = "Lv.1"
+horizontal_alignment = 2
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("5_digits")
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.929412, 0.964706, 1, 1)
+clip_text = false
+
+[node name="Gain" parent="Bonus0/Right" instance=ExtResource("10_gain")]
+layout_mode = 2
+
+[node name="Bonus1" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1
+grow_horizontal = 2
+offset_top = 93
+offset_bottom = 118
+mouse_filter = 2
+
+[node name="Title" type="Label" parent="Bonus1"]
+layout_mode = 1
+anchors_preset = -1
+anchor_bottom = 1
+grow_vertical = 2
+offset_right = 143
+mouse_filter = 2
+text = "仓储容量"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("4_sans")
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(0.662745, 0.756863, 0.823529, 1)
+clip_text = true
+
+[node name="Right" type="HBoxContainer" parent="Bonus1"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+alignment = 2
+theme_override_constants/separation = 5
+
+[node name="Value" type="Label" parent="Bonus1/Right"]
+layout_mode = 2
+mouse_filter = 2
+text = "+0%"
+horizontal_alignment = 2
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("5_digits")
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.929412, 0.964706, 1, 1)
+clip_text = false
+
+[node name="Gain" parent="Bonus1/Right" instance=ExtResource("10_gain")]
+layout_mode = 2
+
+[node name="Bonus2" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1
+grow_horizontal = 2
+offset_top = 118
+offset_bottom = 143
+mouse_filter = 2
+
+[node name="Title" type="Label" parent="Bonus2"]
+layout_mode = 1
+anchors_preset = -1
+anchor_bottom = 1
+grow_vertical = 2
+offset_right = 143
+mouse_filter = 2
+text = "生产效率"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("4_sans")
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(0.662745, 0.756863, 0.823529, 1)
+clip_text = true
+
+[node name="Right" type="HBoxContainer" parent="Bonus2"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+alignment = 2
+theme_override_constants/separation = 5
+
+[node name="Value" type="Label" parent="Bonus2/Right"]
+layout_mode = 2
+mouse_filter = 2
+text = "+0%"
+horizontal_alignment = 2
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("5_digits")
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.929412, 0.964706, 1, 1)
+clip_text = false
+
+[node name="Gain" parent="Bonus2/Right" instance=ExtResource("10_gain")]
+layout_mode = 2
+
+[node name="Bonus3" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1
+grow_horizontal = 2
+offset_top = 143
+offset_bottom = 168
+mouse_filter = 2
+
+[node name="Title" type="Label" parent="Bonus3"]
+layout_mode = 1
+anchors_preset = -1
+anchor_bottom = 1
+grow_vertical = 2
+offset_right = 143
+mouse_filter = 2
+text = "防御塔攻击力"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("4_sans")
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(0.662745, 0.756863, 0.823529, 1)
+clip_text = true
+
+[node name="Right" type="HBoxContainer" parent="Bonus3"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+alignment = 2
+theme_override_constants/separation = 5
+
+[node name="Value" type="Label" parent="Bonus3/Right"]
+layout_mode = 2
+mouse_filter = 2
+text = "+0%"
+horizontal_alignment = 2
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("5_digits")
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.929412, 0.964706, 1, 1)
+clip_text = false
+
+[node name="Gain" parent="Bonus3/Right" instance=ExtResource("10_gain")]
+layout_mode = 2
+
+[node name="Durability" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1
+grow_horizontal = 2
+offset_top = 168
+offset_bottom = 194
+mouse_filter = 2
+
+[node name="Title" type="Label" parent="Durability"]
+layout_mode = 1
+anchors_preset = -1
+anchor_bottom = 1
+grow_vertical = 2
+offset_right = 143
+mouse_filter = 2
+text = "战术设施生命上限"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("4_sans")
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(0.662745, 0.756863, 0.823529, 1)
+clip_text = true
+
+[node name="Right" type="HBoxContainer" parent="Durability"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+alignment = 2
+theme_override_constants/separation = 5
+
+[node name="Value" type="Label" parent="Durability/Right"]
+layout_mode = 2
+mouse_filter = 2
+text = "100"
+horizontal_alignment = 2
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("5_digits")
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.929412, 0.964706, 1, 1)
+clip_text = false
+
+[node name="Gain" parent="Durability/Right" instance=ExtResource("10_gain")]
+layout_mode = 2
+
+[node name="Limit" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1
+grow_horizontal = 2
+offset_top = 194
+offset_bottom = 221
+mouse_filter = 2
+
+[node name="Title" type="Label" parent="Limit"]
+layout_mode = 1
+anchors_preset = -1
+anchor_bottom = 1
+grow_vertical = 2
+offset_right = 143
+mouse_filter = 2
+text = "生产设施等级上限"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("4_sans")
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(0.662745, 0.756863, 0.823529, 1)
+clip_text = true
+
+[node name="Right" type="HBoxContainer" parent="Limit"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+alignment = 2
+theme_override_constants/separation = 5
+
+[node name="Value" type="Label" parent="Limit/Right"]
+layout_mode = 2
+mouse_filter = 2
+text = "Lv.3"
+horizontal_alignment = 2
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("5_digits")
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.929412, 0.964706, 1, 1)
+clip_text = false
+
+[node name="Gain" parent="Limit/Right" instance=ExtResource("10_gain")]
+layout_mode = 2
+
+[node name="Loot" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1
+grow_horizontal = 2
+offset_top = 227
+offset_bottom = 276
+mouse_filter = 2
+color = Color(0.0784314, 0.105882, 0.184314, 0.968627)
+
+[node name="Edge" type="ColorRect" parent="Loot"]
+layout_mode = 0
+offset_right = 2
+offset_bottom = 49
+mouse_filter = 2
+color = Color(0.745098, 0.54902, 1, 1)
+
+[node name="Icon" type="TextureRect" parent="Loot"]
+layout_mode = 0
+offset_left = 14
+offset_top = 8
+offset_right = 47
+offset_bottom = 41
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("8_matrix")
+stretch_mode = 5
+
+[node name="Amount" type="Label" parent="Loot"]
+layout_mode = 0
+offset_left = 59
+offset_top = 2
+offset_right = 272
+offset_bottom = 27
+mouse_filter = 2
+text = "矩阵核心 × 0"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("9_bold")
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.913725, 0.85098, 1, 1)
+clip_text = true
+
+[node name="Tip" type="Label" parent="Loot"]
+layout_mode = 0
+offset_left = 59
+offset_top = 24
+offset_right = 279
+offset_bottom = 45
+mouse_filter = 2
+text = "探索迷雾，回收遗落补给箱"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("4_sans")
+theme_override_font_sizes/font_size = 12
+theme_override_colors/font_color = Color(0.760784, 0.72549, 0.862745, 1)
+clip_text = true
+
+[node name="Count" type="Label" parent="."]
+layout_mode = 0
+offset_top = 277
+offset_right = 142
+offset_bottom = 298
+mouse_filter = 2
+text = "已建设施 0"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("6_din")
+theme_override_font_sizes/font_size = 12
+theme_override_colors/font_color = Color(0.607843, 0.709804, 0.784314, 1)
+clip_text = true
+
+[node name="Coverage" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1
+anchor_right = 1
+offset_left = -147
+offset_top = 277
+offset_bottom = 298
+mouse_filter = 2
+text = "视野覆盖 10%"
+horizontal_alignment = 2
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("6_din")
+theme_override_font_sizes/font_size = 12
+theme_override_colors/font_color = Color(0.607843, 0.709804, 0.784314, 1)
+clip_text = true

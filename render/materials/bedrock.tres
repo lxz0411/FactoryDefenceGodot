@@ -1,0 +1,8 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://render/shaders/bedrock.gdshader" id="1_bedrock"]
+[ext_resource type="Texture2D" path="res://assets/data/geology.res" id="2_geology"]
+
+[resource]
+shader = ExtResource("1_bedrock")
+shader_parameter/geology = ExtResource("2_geology")

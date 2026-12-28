@@ -1,0 +1,2602 @@
+[gd_scene format=3]
+
+[ext_resource type="Theme" path="res://ui/theme/mission.tres" id="mission"]
+[ext_resource type="Font" path="res://ui/theme/bold.tres" id="bold"]
+[ext_resource type="Font" path="res://ui/theme/heading.tres" id="heading"]
+[ext_resource type="Font" path="res://ui/theme/digits.tres" id="digits"]
+[ext_resource type="Font" path="res://ui/theme/sans.tres" id="regular"]
+[ext_resource type="Script" path="res://ui/front/tablet.gd" id="control"]
+[ext_resource type="Font" path="res://ui/theme/code.tres" id="code"]
+[ext_resource type="Shader" path="res://ui/shaders/terminal_display.gdshader" id="terminal_display"]
+[ext_resource type="Shader" path="res://ui/shaders/terminal_sector.gdshader" id="terminal_sector"]
+[ext_resource type="Shader" path="res://ui/shaders/terminal_orbit.gdshader" id="terminal_orbit"]
+[ext_resource type="Shader" path="res://ui/shaders/holo_pod.gdshader" id="holo_pod"]
+[ext_resource type="Shader" path="res://ui/shaders/holo_unit.gdshader" id="holo_unit"]
+[ext_resource type="Shader" path="res://ui/shaders/plate.gdshader" id="plate"]
+[ext_resource type="Shader" path="res://ui/shaders/console.gdshader" id="console"]
+[ext_resource type="Texture2D" path="res://assets/hud/icons/arrow.png" id="arrow"]
+[ext_resource type="Texture2D" path="res://assets/hud/icons/signal.png" id="signal"]
+[ext_resource type="Texture2D" path="res://assets/hud/icons/grid.png" id="grid"]
+[ext_resource type="Texture2D" path="res://assets/hud/icons/bug.png" id="bug"]
+[ext_resource type="Texture2D" path="res://assets/hud/icons/defense.png" id="defense"]
+[ext_resource type="Texture2D" path="res://assets/hud/icons/radar.png" id="radar"]
+[ext_resource type="PackedScene" path="res://scenes/front/loadout_slot.tscn" id="socket"]
+[ext_resource type="Texture2D" path="res://assets/hud/icons/lock.png" id="lock"]
+[ext_resource type="Texture2D" path="res://assets/hud/icons/info.png" id="info"]
+[ext_resource type="Texture2D" path="res://assets/hud/icons/factory.png" id="factory"]
+[ext_resource type="Texture2D" path="res://assets/hud/icons/target.png" id="target"]
+[ext_resource type="Texture2D" path="res://assets/hud/icons/chevron.png" id="chevron"]
+[ext_resource type="Texture2D" path="res://assets/hud/thumb/gun.png" id="gun"]
+[ext_resource type="Texture2D" path="res://assets/hud/thumb/mortar.png" id="mortar"]
+[ext_resource type="Texture2D" path="res://assets/hud/thumb/arc.png" id="arc"]
+[ext_resource type="Texture2D" path="res://assets/hud/thumb/rail.png" id="rail"]
+[ext_resource type="Texture2D" path="res://assets/hud/thumb/quake.png" id="quake"]
+[ext_resource type="Texture2D" path="res://assets/hud/thumb/beacon.png" id="beacon"]
+[ext_resource type="Texture2D" path="res://assets/hud/thumb/depot.png" id="depot"]
+[ext_resource type="Texture2D" path="res://assets/hud/thumb/charge.png" id="charge"]
+[ext_resource type="Texture2D" path="res://assets/hud/thumb/repair.png" id="repair"]
+[ext_resource type="Texture2D" path="res://assets/hud/thumb/wall.png" id="wall"]
+[ext_resource type="Texture2D" path="res://assets/hud/tablet/console.png" id="frame"]
+[ext_resource type="Texture2D" path="res://assets/hud/landscape0.jpg" id="art"]
+[ext_resource type="Texture2D" path="res://assets/hud/relief0.png" id="relief"]
+[ext_resource type="Texture2D" path="res://assets/hud/stock/metal.png" id="metal"]
+
+[sub_resource type="ShaderMaterial" id="Screen"]
+resource_local_to_scene = true
+shader = ExtResource("terminal_display")
+
+[sub_resource type="ShaderMaterial" id="Reflections"]
+resource_local_to_scene = true
+shader = ExtResource("terminal_display")
+shader_parameter/overlay = true
+
+[sub_resource type="ShaderMaterial" id="Sector"]
+resource_local_to_scene = true
+shader = ExtResource("terminal_sector")
+
+[sub_resource type="ShaderMaterial" id="Lines"]
+resource_local_to_scene = true
+shader = ExtResource("terminal_sector")
+shader_parameter/relief = true
+
+[sub_resource type="ShaderMaterial" id="Sweep"]
+resource_local_to_scene = true
+shader = ExtResource("terminal_orbit")
+
+[sub_resource type="ShaderMaterial" id="Go"]
+resource_local_to_scene = true
+shader = ExtResource("plate")
+shader_parameter/cut = 12.0
+shader_parameter/grid = false
+shader_parameter/start_color = Color(0.68627, 1, 1, 1)
+shader_parameter/end_color = Color(0.21569, 0.86275, 0.96471, 1)
+
+[sub_resource type="ShaderMaterial" id="GoTrack"]
+resource_local_to_scene = true
+shader = ExtResource("console")
+shader_parameter/bevel = Vector4(15, 0, 15, 0)
+shader_parameter/trim = Color(0.3098, 0.91765, 1, 1)
+shader_parameter/top_color = Color(0.07059, 0.42353, 0.5451, 1)
+shader_parameter/bottom_color = Color(0.05882, 0.3098, 0.42353, 1)
+shader_parameter/edge = 1.0
+
+[sub_resource type="ShaderMaterial" id="Slate"]
+resource_local_to_scene = true
+shader = ExtResource("console")
+shader_parameter/bevel = Vector4(12,0,12,0)
+shader_parameter/trim = Color(0.16863, 0.38824, 0.4902, 0.76471)
+shader_parameter/top_color = Color(0.04706, 0.20784, 0.29412, 0.64706)
+shader_parameter/bottom_color = Color(0.02745, 0.12157, 0.19608, 0.90196)
+shader_parameter/edge = 1.0
+
+[sub_resource type="ShaderMaterial" id="Pod_gun"]
+resource_local_to_scene = true
+shader = ExtResource("holo_pod")
+
+[sub_resource type="ShaderMaterial" id="Unit_gun"]
+resource_local_to_scene = true
+shader = ExtResource("holo_unit")
+shader_parameter/slot = Vector2(0, 0)
+
+[sub_resource type="ShaderMaterial" id="Pod_mortar"]
+resource_local_to_scene = true
+shader = ExtResource("holo_pod")
+
+[sub_resource type="ShaderMaterial" id="Unit_mortar"]
+resource_local_to_scene = true
+shader = ExtResource("holo_unit")
+shader_parameter/slot = Vector2(1, 0)
+
+[sub_resource type="ShaderMaterial" id="Pod_arc"]
+resource_local_to_scene = true
+shader = ExtResource("holo_pod")
+
+[sub_resource type="ShaderMaterial" id="Unit_arc"]
+resource_local_to_scene = true
+shader = ExtResource("holo_unit")
+shader_parameter/slot = Vector2(2, 0)
+
+[sub_resource type="ShaderMaterial" id="Pod_rail"]
+resource_local_to_scene = true
+shader = ExtResource("holo_pod")
+
+[sub_resource type="ShaderMaterial" id="Unit_rail"]
+resource_local_to_scene = true
+shader = ExtResource("holo_unit")
+shader_parameter/slot = Vector2(3, 0)
+
+[sub_resource type="ShaderMaterial" id="Pod_quake"]
+resource_local_to_scene = true
+shader = ExtResource("holo_pod")
+
+[sub_resource type="ShaderMaterial" id="Unit_quake"]
+resource_local_to_scene = true
+shader = ExtResource("holo_unit")
+shader_parameter/slot = Vector2(4, 0)
+
+[sub_resource type="ShaderMaterial" id="Pod_wall"]
+resource_local_to_scene = true
+shader = ExtResource("holo_pod")
+
+[sub_resource type="ShaderMaterial" id="Unit_wall"]
+resource_local_to_scene = true
+shader = ExtResource("holo_unit")
+shader_parameter/slot = Vector2(0, 1)
+
+[sub_resource type="ShaderMaterial" id="Pod_beacon"]
+resource_local_to_scene = true
+shader = ExtResource("holo_pod")
+
+[sub_resource type="ShaderMaterial" id="Unit_beacon"]
+resource_local_to_scene = true
+shader = ExtResource("holo_unit")
+shader_parameter/slot = Vector2(1, 1)
+
+[sub_resource type="ShaderMaterial" id="Pod_depot"]
+resource_local_to_scene = true
+shader = ExtResource("holo_pod")
+
+[sub_resource type="ShaderMaterial" id="Unit_depot"]
+resource_local_to_scene = true
+shader = ExtResource("holo_unit")
+shader_parameter/slot = Vector2(2, 1)
+
+[sub_resource type="ShaderMaterial" id="Pod_charge"]
+resource_local_to_scene = true
+shader = ExtResource("holo_pod")
+
+[sub_resource type="ShaderMaterial" id="Unit_charge"]
+resource_local_to_scene = true
+shader = ExtResource("holo_unit")
+shader_parameter/slot = Vector2(3, 1)
+
+[sub_resource type="ShaderMaterial" id="Pod_repair"]
+resource_local_to_scene = true
+shader = ExtResource("holo_pod")
+
+[sub_resource type="ShaderMaterial" id="Unit_repair"]
+resource_local_to_scene = true
+shader = ExtResource("holo_unit")
+shader_parameter/slot = Vector2(4, 1)
+
+[node name="Tablet" type="Control"]
+offset_right = 1360
+offset_bottom = 842
+mouse_filter = 0
+theme = ExtResource("mission")
+script = ExtResource("control")
+
+[node name="Housing" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0
+anchor_top = 0
+anchor_right = 1
+anchor_bottom = 1
+offset_left = 0
+offset_top = 0
+offset_right = 0
+offset_bottom = 0
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 0
+texture = ExtResource("frame")
+texture_filter = 4
+
+[node name="Screen" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0
+anchor_top = 0
+anchor_right = 1
+anchor_bottom = 1
+offset_left = 48
+offset_top = 40
+offset_right = -48
+offset_bottom = -40
+mouse_filter = 2
+color = Color(1, 1, 1, 1)
+material = SubResource("Screen")
+
+[node name="Header" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0
+anchor_top = 0
+anchor_right = 1
+anchor_bottom = 0
+offset_left = 72
+offset_top = 52
+offset_right = -72
+offset_bottom = 112
+mouse_filter = 2
+
+[node name="Back" type="Button" parent="Header"]
+layout_mode = 0
+offset_left = 0
+offset_top = 6
+offset_right = 52
+offset_bottom = 51
+mouse_default_cursor_shape = 2
+text = ""
+theme_override_font_sizes/font_size = 16
+theme_type_variation = &"Flat"
+
+[node name="Backlit" type="ColorRect" parent="Header/Back"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0
+anchor_top = 0
+anchor_right = 1
+anchor_bottom = 1
+offset_left = 0
+offset_top = 0
+offset_right = 0
+offset_bottom = 0
+mouse_filter = 2
+color = Color(0.28627, 0.77647, 0.92157, 0.16078)
+
+[node name="Bar" type="ColorRect" parent="Header/Back"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0
+anchor_top = 0
+anchor_right = 0
+anchor_bottom = 1
+offset_left = 0
+offset_top = 0
+offset_right = 2
+offset_bottom = 0
+mouse_filter = 2
+color = Color(0.38431, 0.93725, 1, 1)
+
+[node name="Arrow" type="TextureRect" parent="Header/Back"]
+layout_mode = 0
+offset_left = 13
+offset_top = 10
+offset_right = 39
+offset_bottom = 35
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+texture = ExtResource("arrow")
+self_modulate = Color(0.77647, 0.98039, 1, 1)
+flip_h = true
+
+[node name="Title" type="Label" parent="Header"]
+layout_mode = 0
+offset_left = 70
+offset_top = -1
+offset_right = 223
+offset_bottom = 56
+mouse_filter = 2
+text = "战术部署"
+horizontal_alignment = 0
+vertical_alignment = 1
+clip_text = true
+theme_override_fonts/font = ExtResource("heading")
+theme_override_font_sizes/font_size = 27
+theme_override_colors/font_color = Color(0.92549, 0.98431, 1, 1)
+
+[node name="Separator" type="ColorRect" parent="Header"]
+layout_mode = 0
+offset_left = 229
+offset_top = 17
+offset_right = 230
+offset_bottom = 40
+mouse_filter = 2
+color = Color(0.32157, 0.51765, 0.64706, 1)
+
+[node name="Mode" type="Label" parent="Header"]
+layout_mode = 0
+offset_left = 248
+offset_top = 7
+offset_right = 478
+offset_bottom = 50
+mouse_filter = 2
+text = "出击准备"
+horizontal_alignment = 0
+vertical_alignment = 1
+clip_text = true
+theme_override_fonts/font = ExtResource("regular")
+theme_override_font_sizes/font_size = 16
+theme_override_colors/font_color = Color(0.50588, 0.77255, 0.88235, 1)
+
+[node name="Uplink" type="TextureRect" parent="Header"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1
+anchor_top = 0
+anchor_right = 1
+anchor_bottom = 0
+offset_left = -338
+offset_top = 18
+offset_right = -319
+offset_bottom = 37
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+texture = ExtResource("signal")
+self_modulate = Color(0.45098, 0.96078, 0.8549, 1)
+
+[node name="Link" type="Label" parent="Header"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1
+anchor_top = 0
+anchor_right = 1
+anchor_bottom = 0
+offset_left = -309
+offset_top = 7
+offset_right = -196
+offset_bottom = 49
+mouse_filter = 2
+text = "连接正常"
+horizontal_alignment = 0
+vertical_alignment = 1
+clip_text = true
+theme_override_fonts/font = ExtResource("regular")
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.50196, 0.96471, 0.8549, 1)
+
+[node name="Divider" type="ColorRect" parent="Header"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1
+anchor_top = 0
+anchor_right = 1
+anchor_bottom = 0
+offset_left = -221
+offset_top = 15
+offset_right = -220
+offset_bottom = 41
+mouse_filter = 2
+color = Color(0.32941, 0.51373, 0.62745, 0.67451)
+
+[node name="Metal" type="TextureRect" parent="Header"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1
+anchor_top = 0
+anchor_right = 1
+anchor_bottom = 0
+offset_left = -193
+offset_top = 14
+offset_right = -164
+offset_bottom = 41
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+texture = ExtResource("metal")
+self_modulate = Color(1, 1, 1, 1)
+
+[node name="Intro" type="Label" parent="Header"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1
+anchor_top = 0
+anchor_right = 1
+anchor_bottom = 0
+offset_left = -160
+offset_top = 5
+offset_right = -3
+offset_bottom = 51
+mouse_filter = 2
+text = "初始合金　162"
+horizontal_alignment = 2
+vertical_alignment = 1
+clip_text = true
+theme_override_fonts/font = ExtResource("bold")
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(0.87451, 0.96078, 1, 1)
+
+[node name="Hairline" type="ColorRect" parent="Header"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0
+anchor_top = 1
+anchor_right = 1
+anchor_bottom = 1
+offset_left = 0
+offset_top = -1
+offset_right = 0
+offset_bottom = 0
+mouse_filter = 2
+color = Color(0.27843, 0.53333, 0.60784, 0.58039)
+
+[node name="Underline" type="ColorRect" parent="Header"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0
+anchor_top = 1
+anchor_right = 0
+anchor_bottom = 1
+offset_left = 0
+offset_top = -1
+offset_right = 102
+offset_bottom = 1
+mouse_filter = 2
+color = Color(0.40784, 0.92157, 1, 1)
+
+[node name="Intel" type="Control" parent="."]
+layout_mode = 0
+offset_left = 72
+offset_top = 132
+offset_right = 432
+offset_bottom = 623
+mouse_filter = 2
+
+[node name="Recess" type="ColorRect" parent="Intel"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0
+anchor_top = 0
+anchor_right = 1
+anchor_bottom = 1
+offset_left = 0
+offset_top = 0
+offset_right = 0
+offset_bottom = 0
+mouse_filter = 2
+color = Color(1, 1, 1, 1)
+material = SubResource("Slate")
+
+[node name="Art" type="TextureRect" parent="Intel"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 360
+offset_bottom = 211
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 0
+texture = ExtResource("art")
+material = SubResource("Sector")
+
+[node name="Tag" type="Label" parent="Intel"]
+layout_mode = 0
+offset_left = 22
+offset_top = 75
+offset_right = 186
+offset_bottom = 102
+mouse_filter = 2
+text = "教学 01"
+horizontal_alignment = 0
+vertical_alignment = 1
+clip_text = true
+theme_override_fonts/font = ExtResource("bold")
+theme_override_font_sizes/font_size = 16
+theme_override_colors/font_color = Color(0.45882, 0.94902, 1, 1)
+
+[node name="Title" type="Label" parent="Intel"]
+layout_mode = 0
+offset_left = 19
+offset_top = 100
+offset_right = 339
+offset_bottom = 158
+mouse_filter = 2
+text = "北境隘口"
+horizontal_alignment = 0
+vertical_alignment = 1
+clip_text = true
+theme_override_fonts/font = ExtResource("heading")
+theme_override_font_sizes/font_size = 39
+theme_override_colors/font_color = Color(0.96078, 0.99216, 1, 1)
+
+[node name="Code" type="Label" parent="Intel"]
+layout_mode = 0
+offset_left = 24
+offset_top = 154
+offset_right = 294
+offset_bottom = 177
+mouse_filter = 2
+text = "NORTH PASS"
+horizontal_alignment = 0
+vertical_alignment = 1
+clip_text = true
+theme_override_fonts/font = ExtResource("code")
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.64314, 0.85098, 0.90588, 1)
+
+[node name="Grid" type="TextureRect" parent="Intel"]
+layout_mode = 0
+offset_left = 21
+offset_top = 231
+offset_right = 42
+offset_bottom = 252
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+texture = ExtResource("grid")
+self_modulate = Color(0.45098, 0.95294, 1, 1)
+
+[node name="Size" type="Label" parent="Intel"]
+layout_mode = 0
+offset_left = 51
+offset_top = 223
+offset_right = 153
+offset_bottom = 262
+mouse_filter = 2
+text = "9 × 17"
+horizontal_alignment = 0
+vertical_alignment = 1
+clip_text = true
+theme_override_fonts/font = ExtResource("digits")
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(0.62745, 0.93725, 1, 1)
+
+[node name="Swarm" type="TextureRect" parent="Intel"]
+layout_mode = 0
+offset_left = 167
+offset_top = 231
+offset_right = 190
+offset_bottom = 252
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+texture = ExtResource("bug")
+self_modulate = Color(0.49412, 0.93725, 1, 1)
+
+[node name="Waves" type="Label" parent="Intel"]
+layout_mode = 0
+offset_left = 198
+offset_top = 223
+offset_right = 301
+offset_bottom = 262
+mouse_filter = 2
+text = "3 波"
+horizontal_alignment = 0
+vertical_alignment = 1
+clip_text = true
+theme_override_fonts/font = ExtResource("digits")
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(0.61176, 0.93333, 1, 1)
+
+[node name="Brief" type="Label" parent="Intel"]
+layout_mode = 0
+offset_left = 22
+offset_top = 257
+offset_right = 341
+offset_bottom = 308
+mouse_filter = 2
+text = "守住隘口，建立第一条弹药补给线。"
+horizontal_alignment = 0
+vertical_alignment = 1
+clip_text = true
+theme_override_fonts/font = ExtResource("regular")
+theme_override_font_sizes/font_size = 16
+theme_override_colors/font_color = Color(0.78824, 0.87451, 0.91765, 1)
+autowrap_mode = 3
+
+[node name="Fine" type="ColorRect" parent="Intel"]
+layout_mode = 0
+offset_left = 22
+offset_top = 310
+offset_right = 338
+offset_bottom = 311
+mouse_filter = 2
+color = Color(0.22353, 0.47451, 0.56863, 0.6)
+
+[node name="Target" type="TextureRect" parent="Intel"]
+layout_mode = 0
+offset_left = 22
+offset_top = 327
+offset_right = 41
+offset_bottom = 346
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+texture = ExtResource("target")
+self_modulate = Color(0.46275, 0.87451, 0.95294, 1)
+
+[node name="Subtitle" type="Label" parent="Intel"]
+layout_mode = 0
+offset_left = 51
+offset_top = 316
+offset_right = 202
+offset_bottom = 356
+mouse_filter = 2
+text = "战区地形"
+horizontal_alignment = 0
+vertical_alignment = 1
+clip_text = true
+theme_override_fonts/font = ExtResource("bold")
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.58824, 0.89412, 0.97255, 1)
+
+[node name="Coordinates" type="Label" parent="Intel"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1
+anchor_top = 0
+anchor_right = 1
+anchor_bottom = 0
+offset_left = -134
+offset_top = 316
+offset_right = -22
+offset_bottom = 356
+mouse_filter = 2
+text = "01  /  04"
+horizontal_alignment = 2
+vertical_alignment = 1
+clip_text = true
+theme_override_fonts/font = ExtResource("digits")
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.44314, 0.62353, 0.68627, 1)
+
+[node name="Scan" type="ColorRect" parent="Intel"]
+layout_mode = 0
+offset_left = 8
+offset_top = 347
+offset_right = 352
+offset_bottom = 476
+mouse_filter = 2
+color = Color(1, 1, 1, 1)
+material = SubResource("Sweep")
+
+[node name="Relief" type="TextureRect" parent="Intel"]
+layout_mode = 0
+offset_left = 23
+offset_top = 332
+offset_right = 338
+offset_bottom = 490
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 0
+texture = ExtResource("relief")
+material = SubResource("Lines")
+
+[node name="Kit" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0
+anchor_top = 0
+anchor_right = 1
+anchor_bottom = 0
+offset_left = 454
+offset_top = 122
+offset_right = -72
+offset_bottom = 626
+mouse_filter = 2
+
+[node name="Towers" type="Control" parent="Kit"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0
+anchor_top = 0
+anchor_right = 1
+anchor_bottom = 0.5
+offset_left = 0
+offset_top = 0
+offset_right = 0
+offset_bottom = -20.5
+mouse_filter = 2
+
+[node name="Icon" type="TextureRect" parent="Kit/Towers"]
+layout_mode = 0
+offset_left = 0
+offset_top = 9
+offset_right = 25
+offset_bottom = 33
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+texture = ExtResource("defense")
+self_modulate = Color(0.38431, 0.92157, 1, 1)
+
+[node name="Title" type="Label" parent="Kit/Towers"]
+layout_mode = 0
+offset_left = 35
+offset_top = 0
+offset_right = 159
+offset_bottom = 41
+mouse_filter = 2
+text = "防御火力"
+horizontal_alignment = 0
+vertical_alignment = 1
+clip_text = true
+theme_override_fonts/font = ExtResource("heading")
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(0.86275, 0.96863, 1, 1)
+
+[node name="Line" type="ColorRect" parent="Kit/Towers"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0
+anchor_top = 0
+anchor_right = 1
+anchor_bottom = 0
+offset_left = 155
+offset_top = 21
+offset_right = -188
+offset_bottom = 22
+mouse_filter = 2
+color = Color(0.21569, 0.47059, 0.58431, 0.56471)
+
+[node name="Digit0" type="ColorRect" parent="Kit/Towers"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1
+anchor_top = 0
+anchor_right = 1
+anchor_bottom = 0
+offset_left = -171
+offset_top = 17
+offset_right = -149
+offset_bottom = 23
+mouse_filter = 2
+color = Color(0.38431, 0.92157, 1, 1)
+
+[node name="Digit1" type="ColorRect" parent="Kit/Towers"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1
+anchor_top = 0
+anchor_right = 1
+anchor_bottom = 0
+offset_left = -145
+offset_top = 17
+offset_right = -123
+offset_bottom = 23
+mouse_filter = 2
+color = Color(0.38431, 0.92157, 1, 1)
+
+[node name="Digit2" type="ColorRect" parent="Kit/Towers"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1
+anchor_top = 0
+anchor_right = 1
+anchor_bottom = 0
+offset_left = -119
+offset_top = 17
+offset_right = -97
+offset_bottom = 23
+mouse_filter = 2
+color = Color(0.38431, 0.92157, 1, 1)
+
+[node name="Digit3" type="ColorRect" parent="Kit/Towers"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1
+anchor_top = 0
+anchor_right = 1
+anchor_bottom = 0
+offset_left = -93
+offset_top = 17
+offset_right = -71
+offset_bottom = 23
+mouse_filter = 2
+color = Color(0.38431, 0.92157, 1, 1)
+
+[node name="Count" type="Label" parent="Kit/Towers"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1
+anchor_top = 0
+anchor_right = 1
+anchor_bottom = 0
+offset_left = -69
+offset_top = -1
+offset_right = -39
+offset_bottom = 41
+mouse_filter = 2
+text = "4"
+horizontal_alignment = 2
+vertical_alignment = 1
+clip_text = true
+theme_override_fonts/font = ExtResource("digits")
+theme_override_font_sizes/font_size = 23
+theme_override_colors/font_color = Color(0.38431, 0.92157, 1, 1)
+
+[node name="OutOf" type="Label" parent="Kit/Towers"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1
+anchor_top = 0
+anchor_right = 1
+anchor_bottom = 0
+offset_left = -32
+offset_top = 3
+offset_right = -1
+offset_bottom = 39
+mouse_filter = 2
+text = "/ 4"
+horizontal_alignment = 2
+vertical_alignment = 1
+clip_text = true
+theme_override_fonts/font = ExtResource("digits")
+theme_override_font_sizes/font_size = 17
+theme_override_colors/font_color = Color(0.58824, 0.7098, 0.81176, 1)
+
+[node name="Cards" type="HBoxContainer" parent="Kit/Towers"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0
+anchor_top = 0
+anchor_right = 1
+anchor_bottom = 1
+offset_left = 0
+offset_top = 44
+offset_right = 0
+offset_bottom = -10
+mouse_filter = 2
+theme_override_constants/separation = 12
+
+[node name="Gun" type="Button" parent="Kit/Towers/Cards"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_default_cursor_shape = 2
+theme_type_variation = &"Bare"
+metadata/unit = "gun"
+
+[node name="Background" type="ColorRect" parent="Kit/Towers/Cards/Gun"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0
+anchor_top = 0
+anchor_right = 1
+anchor_bottom = 1
+offset_left = 0
+offset_top = 0
+offset_right = 0
+offset_bottom = 0
+mouse_filter = 2
+color = Color(1, 1, 1, 1)
+material = SubResource("Pod_gun")
+
+[node name="Model" type="TextureRect" parent="Kit/Towers/Cards/Gun"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0
+anchor_top = 0.123
+anchor_right = 1
+anchor_bottom = 0.703
+offset_left = 1
+offset_top = 1
+offset_right = -1
+offset_bottom = -1
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 0
+texture = ExtResource("gun")
+material = SubResource("Unit_gun")
+
+[node name="Metal" type="TextureRect" parent="Kit/Towers/Cards/Gun"]
+layout_mode = 0
+offset_left = 13
+offset_top = 11
+offset_right = 34
+offset_bottom = 31
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+texture = ExtResource("metal")
+self_modulate = Color(1, 1, 1, 1)
+
+[node name="Cost" type="Label" parent="Kit/Towers/Cards/Gun"]
+layout_mode = 0
+offset_left = 40
+offset_top = 4
+offset_right = 104
+offset_bottom = 38
+mouse_filter = 2
+text = "60"
+horizontal_alignment = 0
+vertical_alignment = 1
+clip_text = true
+theme_override_fonts/font = ExtResource("digits")
+theme_override_font_sizes/font_size = 17
+theme_override_colors/font_color = Color(0.96471, 0.89412, 0.71765, 1)
+metadata/catalog_text = "{units.gun.cost}"
+
+[node name="Lock" type="TextureRect" parent="Kit/Towers/Cards/Gun"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1
+anchor_top = 0
+anchor_right = 1
+anchor_bottom = 0
+offset_left = -34
+offset_top = 9
+offset_right = -13
+offset_bottom = 30
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+texture = ExtResource("lock")
+self_modulate = Color(1, 0.825, 0.464, 1)
+
+[node name="Name" type="Label" parent="Kit/Towers/Cards/Gun"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0
+anchor_top = 0.806
+anchor_right = 1
+anchor_bottom = 0.806
+offset_left = 1
+offset_top = -17
+offset_right = -1
+offset_bottom = 15
+mouse_filter = 2
+text = "机枪塔"
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+theme_override_fonts/font = ExtResource("heading")
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(0.94118, 0.98824, 1, 1)
+metadata/catalog_text = "{units.gun.name}"
+
+[node name="Details" type="Label" parent="Kit/Towers/Cards/Gun"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0
+anchor_top = 0.918
+anchor_right = 1
+anchor_bottom = 0.918
+offset_left = 1
+offset_top = -15
+offset_right = -1
+offset_bottom = 12
+mouse_filter = 2
+text = ""
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+theme_override_fonts/font = ExtResource("regular")
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.63922, 0.78824, 0.8549, 1)
+
+[node name="Mortar" type="Button" parent="Kit/Towers/Cards"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_default_cursor_shape = 2
+theme_type_variation = &"Bare"
+metadata/unit = "mortar"
+
+[node name="Background" type="ColorRect" parent="Kit/Towers/Cards/Mortar"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0
+anchor_top = 0
+anchor_right = 1
+anchor_bottom = 1
+offset_left = 0
+offset_top = 0
+offset_right = 0
+offset_bottom = 0
+mouse_filter = 2
+color = Color(1, 1, 1, 1)
+material = SubResource("Pod_mortar")
+
+[node name="Model" type="TextureRect" parent="Kit/Towers/Cards/Mortar"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0
+anchor_top = 0.123
+anchor_right = 1
+anchor_bottom = 0.703
+offset_left = 1
+offset_top = 1
+offset_right = -1
+offset_bottom = -1
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 0
+texture = ExtResource("mortar")
+material = SubResource("Unit_mortar")
+
+[node name="Metal" type="TextureRect" parent="Kit/Towers/Cards/Mortar"]
+layout_mode = 0
+offset_left = 13
+offset_top = 11
+offset_right = 34
+offset_bottom = 31
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+texture = ExtResource("metal")
+self_modulate = Color(1, 1, 1, 1)
+
+[node name="Cost" type="Label" parent="Kit/Towers/Cards/Mortar"]
+layout_mode = 0
+offset_left = 40
+offset_top = 4
+offset_right = 104
+offset_bottom = 38
+mouse_filter = 2
+text = "95"
+horizontal_alignment = 0
+vertical_alignment = 1
+clip_text = true
+theme_override_fonts/font = ExtResource("digits")
+theme_override_font_sizes/font_size = 17
+theme_override_colors/font_color = Color(0.96471, 0.89412, 0.71765, 1)
+metadata/catalog_text = "{units.mortar.cost}"
+
+[node name="Lock" type="TextureRect" parent="Kit/Towers/Cards/Mortar"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1
+anchor_top = 0
+anchor_right = 1
+anchor_bottom = 0
+offset_left = -34
+offset_top = 9
+offset_right = -13
+offset_bottom = 30
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+texture = ExtResource("lock")
+self_modulate = Color(1, 0.825, 0.464, 1)
+visible = false
+
+[node name="Name" type="Label" parent="Kit/Towers/Cards/Mortar"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0
+anchor_top = 0.806
+anchor_right = 1
+anchor_bottom = 0.806
+offset_left = 1
+offset_top = -17
+offset_right = -1
+offset_bottom = 15
+mouse_filter = 2
+text = "榴弹炮"
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+theme_override_fonts/font = ExtResource("heading")
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(0.94118, 0.98824, 1, 1)
+metadata/catalog_text = "{units.mortar.name}"
+
+[node name="Details" type="Label" parent="Kit/Towers/Cards/Mortar"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0
+anchor_top = 0.918
+anchor_right = 1
+anchor_bottom = 0.918
+offset_left = 1
+offset_top = -15
+offset_right = -1
+offset_bottom = 12
+mouse_filter = 2
+text = ""
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+theme_override_fonts/font = ExtResource("regular")
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.63922, 0.78824, 0.8549, 1)
+
+[node name="Arc" type="Button" parent="Kit/Towers/Cards"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_default_cursor_shape = 2
+theme_type_variation = &"Bare"
+metadata/unit = "arc"
+
+[node name="Background" type="ColorRect" parent="Kit/Towers/Cards/Arc"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0
+anchor_top = 0
+anchor_right = 1
+anchor_bottom = 1
+offset_left = 0
+offset_top = 0
+offset_right = 0
+offset_bottom = 0
+mouse_filter = 2
+color = Color(1, 1, 1, 1)
+material = SubResource("Pod_arc")
+
+[node name="Model" type="TextureRect" parent="Kit/Towers/Cards/Arc"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0
+anchor_top = 0.123
+anchor_right = 1
+anchor_bottom = 0.703
+offset_left = 1
+offset_top = 1
+offset_right = -1
+offset_bottom = -1
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 0
+texture = ExtResource("arc")
+material = SubResource("Unit_arc")
+
+[node name="Metal" type="TextureRect" parent="Kit/Towers/Cards/Arc"]
+layout_mode = 0
+offset_left = 13
+offset_top = 11
+offset_right = 34
+offset_bottom = 31
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+texture = ExtResource("metal")
+self_modulate = Color(1, 1, 1, 1)
+
+[node name="Cost" type="Label" parent="Kit/Towers/Cards/Arc"]
+layout_mode = 0
+offset_left = 40
+offset_top = 4
+offset_right = 104
+offset_bottom = 38
+mouse_filter = 2
+text = "85"
+horizontal_alignment = 0
+vertical_alignment = 1
+clip_text = true
+theme_override_fonts/font = ExtResource("digits")
+theme_override_font_sizes/font_size = 17
+theme_override_colors/font_color = Color(0.96471, 0.89412, 0.71765, 1)
+metadata/catalog_text = "{units.arc.cost}"
+
+[node name="Lock" type="TextureRect" parent="Kit/Towers/Cards/Arc"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1
+anchor_top = 0
+anchor_right = 1
+anchor_bottom = 0
+offset_left = -34
+offset_top = 9
+offset_right = -13
+offset_bottom = 30
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+texture = ExtResource("lock")
+self_modulate = Color(1, 0.825, 0.464, 1)
+visible = false
+
+[node name="Name" type="Label" parent="Kit/Towers/Cards/Arc"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0
+anchor_top = 0.806
+anchor_right = 1
+anchor_bottom = 0.806
+offset_left = 1
+offset_top = -17
+offset_right = -1
+offset_bottom = 15
+mouse_filter = 2
+text = "电弧塔"
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+theme_override_fonts/font = ExtResource("heading")
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(0.94118, 0.98824, 1, 1)
+metadata/catalog_text = "{units.arc.name}"
+
+[node name="Details" type="Label" parent="Kit/Towers/Cards/Arc"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0
+anchor_top = 0.918
+anchor_right = 1
+anchor_bottom = 0.918
+offset_left = 1
+offset_top = -15
+offset_right = -1
+offset_bottom = 12
+mouse_filter = 2
+text = ""
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+theme_override_fonts/font = ExtResource("regular")
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.63922, 0.78824, 0.8549, 1)
+
+[node name="Rail" type="Button" parent="Kit/Towers/Cards"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_default_cursor_shape = 2
+theme_type_variation = &"Bare"
+metadata/unit = "rail"
+
+[node name="Background" type="ColorRect" parent="Kit/Towers/Cards/Rail"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0
+anchor_top = 0
+anchor_right = 1
+anchor_bottom = 1
+offset_left = 0
+offset_top = 0
+offset_right = 0
+offset_bottom = 0
+mouse_filter = 2
+color = Color(1, 1, 1, 1)
+material = SubResource("Pod_rail")
+
+[node name="Model" type="TextureRect" parent="Kit/Towers/Cards/Rail"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0
+anchor_top = 0.123
+anchor_right = 1
+anchor_bottom = 0.703
+offset_left = 1
+offset_top = 1
+offset_right = -1
+offset_bottom = -1
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 0
+texture = ExtResource("rail")
+material = SubResource("Unit_rail")
+
+[node name="Metal" type="TextureRect" parent="Kit/Towers/Cards/Rail"]
+layout_mode = 0
+offset_left = 13
+offset_top = 11
+offset_right = 34
+offset_bottom = 31
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+texture = ExtResource("metal")
+self_modulate = Color(1, 1, 1, 1)
+
+[node name="Cost" type="Label" parent="Kit/Towers/Cards/Rail"]
+layout_mode = 0
+offset_left = 40
+offset_top = 4
+offset_right = 104
+offset_bottom = 38
+mouse_filter = 2
+text = "125"
+horizontal_alignment = 0
+vertical_alignment = 1
+clip_text = true
+theme_override_fonts/font = ExtResource("digits")
+theme_override_font_sizes/font_size = 17
+theme_override_colors/font_color = Color(0.96471, 0.89412, 0.71765, 1)
+metadata/catalog_text = "{units.rail.cost}"
+
+[node name="Lock" type="TextureRect" parent="Kit/Towers/Cards/Rail"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1
+anchor_top = 0
+anchor_right = 1
+anchor_bottom = 0
+offset_left = -34
+offset_top = 9
+offset_right = -13
+offset_bottom = 30
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+texture = ExtResource("lock")
+self_modulate = Color(1, 0.825, 0.464, 1)
+visible = false
+
+[node name="Name" type="Label" parent="Kit/Towers/Cards/Rail"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0
+anchor_top = 0.806
+anchor_right = 1
+anchor_bottom = 0.806
+offset_left = 1
+offset_top = -17
+offset_right = -1
+offset_bottom = 15
+mouse_filter = 2
+text = "磁轨炮"
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+theme_override_fonts/font = ExtResource("heading")
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(0.94118, 0.98824, 1, 1)
+metadata/catalog_text = "{units.rail.name}"
+
+[node name="Details" type="Label" parent="Kit/Towers/Cards/Rail"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0
+anchor_top = 0.918
+anchor_right = 1
+anchor_bottom = 0.918
+offset_left = 1
+offset_top = -15
+offset_right = -1
+offset_bottom = 12
+mouse_filter = 2
+text = ""
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+theme_override_fonts/font = ExtResource("regular")
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.63922, 0.78824, 0.8549, 1)
+
+[node name="Quake" type="Button" parent="Kit/Towers/Cards"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_default_cursor_shape = 2
+theme_type_variation = &"Bare"
+metadata/unit = "quake"
+
+[node name="Background" type="ColorRect" parent="Kit/Towers/Cards/Quake"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0
+anchor_top = 0
+anchor_right = 1
+anchor_bottom = 1
+offset_left = 0
+offset_top = 0
+offset_right = 0
+offset_bottom = 0
+mouse_filter = 2
+color = Color(1, 1, 1, 1)
+material = SubResource("Pod_quake")
+
+[node name="Model" type="TextureRect" parent="Kit/Towers/Cards/Quake"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0
+anchor_top = 0.123
+anchor_right = 1
+anchor_bottom = 0.703
+offset_left = 1
+offset_top = 1
+offset_right = -1
+offset_bottom = -1
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 0
+texture = ExtResource("quake")
+material = SubResource("Unit_quake")
+
+[node name="Metal" type="TextureRect" parent="Kit/Towers/Cards/Quake"]
+layout_mode = 0
+offset_left = 13
+offset_top = 11
+offset_right = 34
+offset_bottom = 31
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+texture = ExtResource("metal")
+self_modulate = Color(1, 1, 1, 1)
+
+[node name="Cost" type="Label" parent="Kit/Towers/Cards/Quake"]
+layout_mode = 0
+offset_left = 40
+offset_top = 4
+offset_right = 104
+offset_bottom = 38
+mouse_filter = 2
+text = "85"
+horizontal_alignment = 0
+vertical_alignment = 1
+clip_text = true
+theme_override_fonts/font = ExtResource("digits")
+theme_override_font_sizes/font_size = 17
+theme_override_colors/font_color = Color(0.96471, 0.89412, 0.71765, 1)
+metadata/catalog_text = "{units.quake.cost}"
+
+[node name="Lock" type="TextureRect" parent="Kit/Towers/Cards/Quake"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1
+anchor_top = 0
+anchor_right = 1
+anchor_bottom = 0
+offset_left = -34
+offset_top = 9
+offset_right = -13
+offset_bottom = 30
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+texture = ExtResource("lock")
+self_modulate = Color(1, 0.825, 0.464, 1)
+visible = false
+
+[node name="Name" type="Label" parent="Kit/Towers/Cards/Quake"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0
+anchor_top = 0.806
+anchor_right = 1
+anchor_bottom = 0.806
+offset_left = 1
+offset_top = -17
+offset_right = -1
+offset_bottom = 15
+mouse_filter = 2
+text = "地震仪"
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+theme_override_fonts/font = ExtResource("heading")
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(0.94118, 0.98824, 1, 1)
+metadata/catalog_text = "{units.quake.name}"
+
+[node name="Details" type="Label" parent="Kit/Towers/Cards/Quake"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0
+anchor_top = 0.918
+anchor_right = 1
+anchor_bottom = 0.918
+offset_left = 1
+offset_top = -15
+offset_right = -1
+offset_bottom = 12
+mouse_filter = 2
+text = ""
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+theme_override_fonts/font = ExtResource("regular")
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.63922, 0.78824, 0.8549, 1)
+
+[node name="Tactics" type="Control" parent="Kit"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0
+anchor_top = 0.5
+anchor_right = 1
+anchor_bottom = 1
+offset_left = 0
+offset_top = -20.5
+offset_right = 0
+offset_bottom = -41
+mouse_filter = 2
+
+[node name="Icon" type="TextureRect" parent="Kit/Tactics"]
+layout_mode = 0
+offset_left = 0
+offset_top = 9
+offset_right = 25
+offset_bottom = 33
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+texture = ExtResource("radar")
+self_modulate = Color(0.44706, 0.95686, 0.83137, 1)
+
+[node name="Title" type="Label" parent="Kit/Tactics"]
+layout_mode = 0
+offset_left = 35
+offset_top = 0
+offset_right = 159
+offset_bottom = 41
+mouse_filter = 2
+text = "战术设施"
+horizontal_alignment = 0
+vertical_alignment = 1
+clip_text = true
+theme_override_fonts/font = ExtResource("heading")
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(0.86275, 0.96863, 1, 1)
+
+[node name="Line" type="ColorRect" parent="Kit/Tactics"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0
+anchor_top = 0
+anchor_right = 1
+anchor_bottom = 0
+offset_left = 155
+offset_top = 21
+offset_right = -188
+offset_bottom = 22
+mouse_filter = 2
+color = Color(0.21569, 0.47059, 0.58431, 0.56471)
+
+[node name="Digit0" type="ColorRect" parent="Kit/Tactics"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1
+anchor_top = 0
+anchor_right = 1
+anchor_bottom = 0
+offset_left = -171
+offset_top = 17
+offset_right = -149
+offset_bottom = 23
+mouse_filter = 2
+color = Color(0.44706, 0.95686, 0.83137, 1)
+
+[node name="Digit1" type="ColorRect" parent="Kit/Tactics"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1
+anchor_top = 0
+anchor_right = 1
+anchor_bottom = 0
+offset_left = -145
+offset_top = 17
+offset_right = -123
+offset_bottom = 23
+mouse_filter = 2
+color = Color(0.44706, 0.95686, 0.83137, 1)
+
+[node name="Digit2" type="ColorRect" parent="Kit/Tactics"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1
+anchor_top = 0
+anchor_right = 1
+anchor_bottom = 0
+offset_left = -119
+offset_top = 17
+offset_right = -97
+offset_bottom = 23
+mouse_filter = 2
+color = Color(0.44706, 0.95686, 0.83137, 1)
+
+[node name="Digit3" type="ColorRect" parent="Kit/Tactics"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1
+anchor_top = 0
+anchor_right = 1
+anchor_bottom = 0
+offset_left = -93
+offset_top = 17
+offset_right = -71
+offset_bottom = 23
+mouse_filter = 2
+color = Color(0.44706, 0.95686, 0.83137, 1)
+
+[node name="Count" type="Label" parent="Kit/Tactics"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1
+anchor_top = 0
+anchor_right = 1
+anchor_bottom = 0
+offset_left = -69
+offset_top = -1
+offset_right = -39
+offset_bottom = 41
+mouse_filter = 2
+text = "4"
+horizontal_alignment = 2
+vertical_alignment = 1
+clip_text = true
+theme_override_fonts/font = ExtResource("digits")
+theme_override_font_sizes/font_size = 23
+theme_override_colors/font_color = Color(0.44706, 0.95686, 0.83137, 1)
+
+[node name="OutOf" type="Label" parent="Kit/Tactics"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1
+anchor_top = 0
+anchor_right = 1
+anchor_bottom = 0
+offset_left = -32
+offset_top = 3
+offset_right = -1
+offset_bottom = 39
+mouse_filter = 2
+text = "/ 4"
+horizontal_alignment = 2
+vertical_alignment = 1
+clip_text = true
+theme_override_fonts/font = ExtResource("digits")
+theme_override_font_sizes/font_size = 17
+theme_override_colors/font_color = Color(0.58824, 0.7098, 0.81176, 1)
+
+[node name="Cards" type="HBoxContainer" parent="Kit/Tactics"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0
+anchor_top = 0
+anchor_right = 1
+anchor_bottom = 1
+offset_left = 0
+offset_top = 44
+offset_right = 0
+offset_bottom = -10
+mouse_filter = 2
+theme_override_constants/separation = 12
+
+[node name="Wall" type="Button" parent="Kit/Tactics/Cards"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_default_cursor_shape = 2
+theme_type_variation = &"Bare"
+metadata/unit = "wall"
+
+[node name="Background" type="ColorRect" parent="Kit/Tactics/Cards/Wall"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0
+anchor_top = 0
+anchor_right = 1
+anchor_bottom = 1
+offset_left = 0
+offset_top = 0
+offset_right = 0
+offset_bottom = 0
+mouse_filter = 2
+color = Color(1, 1, 1, 1)
+material = SubResource("Pod_wall")
+
+[node name="Model" type="TextureRect" parent="Kit/Tactics/Cards/Wall"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0
+anchor_top = 0.123
+anchor_right = 1
+anchor_bottom = 0.703
+offset_left = 1
+offset_top = 1
+offset_right = -1
+offset_bottom = -1
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 0
+texture = ExtResource("wall")
+material = SubResource("Unit_wall")
+
+[node name="Metal" type="TextureRect" parent="Kit/Tactics/Cards/Wall"]
+layout_mode = 0
+offset_left = 13
+offset_top = 11
+offset_right = 34
+offset_bottom = 31
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+texture = ExtResource("metal")
+self_modulate = Color(1, 1, 1, 1)
+
+[node name="Cost" type="Label" parent="Kit/Tactics/Cards/Wall"]
+layout_mode = 0
+offset_left = 40
+offset_top = 4
+offset_right = 104
+offset_bottom = 38
+mouse_filter = 2
+text = "5"
+horizontal_alignment = 0
+vertical_alignment = 1
+clip_text = true
+theme_override_fonts/font = ExtResource("digits")
+theme_override_font_sizes/font_size = 17
+theme_override_colors/font_color = Color(0.96471, 0.89412, 0.71765, 1)
+metadata/catalog_text = "{units.wall.cost}"
+
+[node name="Lock" type="TextureRect" parent="Kit/Tactics/Cards/Wall"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1
+anchor_top = 0
+anchor_right = 1
+anchor_bottom = 0
+offset_left = -34
+offset_top = 9
+offset_right = -13
+offset_bottom = 30
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+texture = ExtResource("lock")
+self_modulate = Color(1, 0.825, 0.464, 1)
+
+[node name="Name" type="Label" parent="Kit/Tactics/Cards/Wall"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0
+anchor_top = 0.806
+anchor_right = 1
+anchor_bottom = 0.806
+offset_left = 1
+offset_top = -17
+offset_right = -1
+offset_bottom = 15
+mouse_filter = 2
+text = "防护墙"
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+theme_override_fonts/font = ExtResource("heading")
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(0.94118, 0.98824, 1, 1)
+metadata/catalog_text = "{units.wall.name}"
+
+[node name="Details" type="Label" parent="Kit/Tactics/Cards/Wall"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0
+anchor_top = 0.918
+anchor_right = 1
+anchor_bottom = 0.918
+offset_left = 1
+offset_top = -15
+offset_right = -1
+offset_bottom = 12
+mouse_filter = 2
+text = ""
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+theme_override_fonts/font = ExtResource("regular")
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.63922, 0.78824, 0.8549, 1)
+
+[node name="Beacon" type="Button" parent="Kit/Tactics/Cards"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_default_cursor_shape = 2
+theme_type_variation = &"Bare"
+metadata/unit = "beacon"
+
+[node name="Background" type="ColorRect" parent="Kit/Tactics/Cards/Beacon"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0
+anchor_top = 0
+anchor_right = 1
+anchor_bottom = 1
+offset_left = 0
+offset_top = 0
+offset_right = 0
+offset_bottom = 0
+mouse_filter = 2
+color = Color(1, 1, 1, 1)
+material = SubResource("Pod_beacon")
+
+[node name="Model" type="TextureRect" parent="Kit/Tactics/Cards/Beacon"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0
+anchor_top = 0.123
+anchor_right = 1
+anchor_bottom = 0.703
+offset_left = 1
+offset_top = 1
+offset_right = -1
+offset_bottom = -1
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 0
+texture = ExtResource("beacon")
+material = SubResource("Unit_beacon")
+
+[node name="Metal" type="TextureRect" parent="Kit/Tactics/Cards/Beacon"]
+layout_mode = 0
+offset_left = 13
+offset_top = 11
+offset_right = 34
+offset_bottom = 31
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+texture = ExtResource("metal")
+self_modulate = Color(1, 1, 1, 1)
+
+[node name="Cost" type="Label" parent="Kit/Tactics/Cards/Beacon"]
+layout_mode = 0
+offset_left = 40
+offset_top = 4
+offset_right = 104
+offset_bottom = 38
+mouse_filter = 2
+text = "40"
+horizontal_alignment = 0
+vertical_alignment = 1
+clip_text = true
+theme_override_fonts/font = ExtResource("digits")
+theme_override_font_sizes/font_size = 17
+theme_override_colors/font_color = Color(0.96471, 0.89412, 0.71765, 1)
+metadata/catalog_text = "{units.beacon.cost}"
+
+[node name="Lock" type="TextureRect" parent="Kit/Tactics/Cards/Beacon"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1
+anchor_top = 0
+anchor_right = 1
+anchor_bottom = 0
+offset_left = -34
+offset_top = 9
+offset_right = -13
+offset_bottom = 30
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+texture = ExtResource("lock")
+self_modulate = Color(1, 0.825, 0.464, 1)
+
+[node name="Name" type="Label" parent="Kit/Tactics/Cards/Beacon"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0
+anchor_top = 0.806
+anchor_right = 1
+anchor_bottom = 0.806
+offset_left = 1
+offset_top = -17
+offset_right = -1
+offset_bottom = 15
+mouse_filter = 2
+text = "视野塔"
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+theme_override_fonts/font = ExtResource("heading")
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(0.94118, 0.98824, 1, 1)
+metadata/catalog_text = "{units.beacon.name}"
+
+[node name="Details" type="Label" parent="Kit/Tactics/Cards/Beacon"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0
+anchor_top = 0.918
+anchor_right = 1
+anchor_bottom = 0.918
+offset_left = 1
+offset_top = -15
+offset_right = -1
+offset_bottom = 12
+mouse_filter = 2
+text = ""
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+theme_override_fonts/font = ExtResource("regular")
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.63922, 0.78824, 0.8549, 1)
+
+[node name="Depot" type="Button" parent="Kit/Tactics/Cards"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_default_cursor_shape = 2
+theme_type_variation = &"Bare"
+metadata/unit = "depot"
+
+[node name="Background" type="ColorRect" parent="Kit/Tactics/Cards/Depot"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0
+anchor_top = 0
+anchor_right = 1
+anchor_bottom = 1
+offset_left = 0
+offset_top = 0
+offset_right = 0
+offset_bottom = 0
+mouse_filter = 2
+color = Color(1, 1, 1, 1)
+material = SubResource("Pod_depot")
+
+[node name="Model" type="TextureRect" parent="Kit/Tactics/Cards/Depot"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0
+anchor_top = 0.123
+anchor_right = 1
+anchor_bottom = 0.703
+offset_left = 1
+offset_top = 1
+offset_right = -1
+offset_bottom = -1
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 0
+texture = ExtResource("depot")
+material = SubResource("Unit_depot")
+
+[node name="Metal" type="TextureRect" parent="Kit/Tactics/Cards/Depot"]
+layout_mode = 0
+offset_left = 13
+offset_top = 11
+offset_right = 34
+offset_bottom = 31
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+texture = ExtResource("metal")
+self_modulate = Color(1, 1, 1, 1)
+
+[node name="Cost" type="Label" parent="Kit/Tactics/Cards/Depot"]
+layout_mode = 0
+offset_left = 40
+offset_top = 4
+offset_right = 104
+offset_bottom = 38
+mouse_filter = 2
+text = "30"
+horizontal_alignment = 0
+vertical_alignment = 1
+clip_text = true
+theme_override_fonts/font = ExtResource("digits")
+theme_override_font_sizes/font_size = 17
+theme_override_colors/font_color = Color(0.96471, 0.89412, 0.71765, 1)
+metadata/catalog_text = "{units.depot.cost}"
+
+[node name="Lock" type="TextureRect" parent="Kit/Tactics/Cards/Depot"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1
+anchor_top = 0
+anchor_right = 1
+anchor_bottom = 0
+offset_left = -34
+offset_top = 9
+offset_right = -13
+offset_bottom = 30
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+texture = ExtResource("lock")
+self_modulate = Color(1, 0.825, 0.464, 1)
+visible = false
+
+[node name="Name" type="Label" parent="Kit/Tactics/Cards/Depot"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0
+anchor_top = 0.806
+anchor_right = 1
+anchor_bottom = 0.806
+offset_left = 1
+offset_top = -17
+offset_right = -1
+offset_bottom = 15
+mouse_filter = 2
+text = "扩展仓库"
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+theme_override_fonts/font = ExtResource("heading")
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(0.94118, 0.98824, 1, 1)
+metadata/catalog_text = "{units.depot.name}"
+
+[node name="Details" type="Label" parent="Kit/Tactics/Cards/Depot"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0
+anchor_top = 0.918
+anchor_right = 1
+anchor_bottom = 0.918
+offset_left = 1
+offset_top = -15
+offset_right = -1
+offset_bottom = 12
+mouse_filter = 2
+text = ""
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+theme_override_fonts/font = ExtResource("regular")
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.63922, 0.78824, 0.8549, 1)
+
+[node name="Charge" type="Button" parent="Kit/Tactics/Cards"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_default_cursor_shape = 2
+theme_type_variation = &"Bare"
+metadata/unit = "charge"
+
+[node name="Background" type="ColorRect" parent="Kit/Tactics/Cards/Charge"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0
+anchor_top = 0
+anchor_right = 1
+anchor_bottom = 1
+offset_left = 0
+offset_top = 0
+offset_right = 0
+offset_bottom = 0
+mouse_filter = 2
+color = Color(1, 1, 1, 1)
+material = SubResource("Pod_charge")
+
+[node name="Model" type="TextureRect" parent="Kit/Tactics/Cards/Charge"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0
+anchor_top = 0.123
+anchor_right = 1
+anchor_bottom = 0.703
+offset_left = 1
+offset_top = 1
+offset_right = -1
+offset_bottom = -1
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 0
+texture = ExtResource("charge")
+material = SubResource("Unit_charge")
+
+[node name="Metal" type="TextureRect" parent="Kit/Tactics/Cards/Charge"]
+layout_mode = 0
+offset_left = 13
+offset_top = 11
+offset_right = 34
+offset_bottom = 31
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+texture = ExtResource("metal")
+self_modulate = Color(1, 1, 1, 1)
+
+[node name="Cost" type="Label" parent="Kit/Tactics/Cards/Charge"]
+layout_mode = 0
+offset_left = 40
+offset_top = 4
+offset_right = 104
+offset_bottom = 38
+mouse_filter = 2
+text = "80"
+horizontal_alignment = 0
+vertical_alignment = 1
+clip_text = true
+theme_override_fonts/font = ExtResource("digits")
+theme_override_font_sizes/font_size = 17
+theme_override_colors/font_color = Color(0.96471, 0.89412, 0.71765, 1)
+metadata/catalog_text = "{units.charge.cost}"
+
+[node name="Lock" type="TextureRect" parent="Kit/Tactics/Cards/Charge"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1
+anchor_top = 0
+anchor_right = 1
+anchor_bottom = 0
+offset_left = -34
+offset_top = 9
+offset_right = -13
+offset_bottom = 30
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+texture = ExtResource("lock")
+self_modulate = Color(1, 0.825, 0.464, 1)
+visible = false
+
+[node name="Name" type="Label" parent="Kit/Tactics/Cards/Charge"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0
+anchor_top = 0.806
+anchor_right = 1
+anchor_bottom = 0.806
+offset_left = 1
+offset_top = -17
+offset_right = -1
+offset_bottom = 15
+mouse_filter = 2
+text = "爆破单元"
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+theme_override_fonts/font = ExtResource("heading")
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(0.94118, 0.98824, 1, 1)
+metadata/catalog_text = "{units.charge.name}"
+
+[node name="Details" type="Label" parent="Kit/Tactics/Cards/Charge"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0
+anchor_top = 0.918
+anchor_right = 1
+anchor_bottom = 0.918
+offset_left = 1
+offset_top = -15
+offset_right = -1
+offset_bottom = 12
+mouse_filter = 2
+text = ""
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+theme_override_fonts/font = ExtResource("regular")
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.63922, 0.78824, 0.8549, 1)
+
+[node name="Repair" type="Button" parent="Kit/Tactics/Cards"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_default_cursor_shape = 2
+theme_type_variation = &"Bare"
+metadata/unit = "repair"
+
+[node name="Background" type="ColorRect" parent="Kit/Tactics/Cards/Repair"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0
+anchor_top = 0
+anchor_right = 1
+anchor_bottom = 1
+offset_left = 0
+offset_top = 0
+offset_right = 0
+offset_bottom = 0
+mouse_filter = 2
+color = Color(1, 1, 1, 1)
+material = SubResource("Pod_repair")
+
+[node name="Model" type="TextureRect" parent="Kit/Tactics/Cards/Repair"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0
+anchor_top = 0.123
+anchor_right = 1
+anchor_bottom = 0.703
+offset_left = 1
+offset_top = 1
+offset_right = -1
+offset_bottom = -1
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 0
+texture = ExtResource("repair")
+material = SubResource("Unit_repair")
+
+[node name="Metal" type="TextureRect" parent="Kit/Tactics/Cards/Repair"]
+layout_mode = 0
+offset_left = 13
+offset_top = 11
+offset_right = 34
+offset_bottom = 31
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+texture = ExtResource("metal")
+self_modulate = Color(1, 1, 1, 1)
+
+[node name="Cost" type="Label" parent="Kit/Tactics/Cards/Repair"]
+layout_mode = 0
+offset_left = 40
+offset_top = 4
+offset_right = 104
+offset_bottom = 38
+mouse_filter = 2
+text = "70"
+horizontal_alignment = 0
+vertical_alignment = 1
+clip_text = true
+theme_override_fonts/font = ExtResource("digits")
+theme_override_font_sizes/font_size = 17
+theme_override_colors/font_color = Color(0.96471, 0.89412, 0.71765, 1)
+metadata/catalog_text = "{units.repair.cost}"
+
+[node name="Lock" type="TextureRect" parent="Kit/Tactics/Cards/Repair"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1
+anchor_top = 0
+anchor_right = 1
+anchor_bottom = 0
+offset_left = -34
+offset_top = 9
+offset_right = -13
+offset_bottom = 30
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+texture = ExtResource("lock")
+self_modulate = Color(1, 0.825, 0.464, 1)
+visible = false
+
+[node name="Name" type="Label" parent="Kit/Tactics/Cards/Repair"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0
+anchor_top = 0.806
+anchor_right = 1
+anchor_bottom = 0.806
+offset_left = 1
+offset_top = -17
+offset_right = -1
+offset_bottom = 15
+mouse_filter = 2
+text = "维修站"
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+theme_override_fonts/font = ExtResource("heading")
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(0.94118, 0.98824, 1, 1)
+metadata/catalog_text = "{units.repair.name}"
+
+[node name="Details" type="Label" parent="Kit/Tactics/Cards/Repair"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0
+anchor_top = 0.918
+anchor_right = 1
+anchor_bottom = 0.918
+offset_left = 1
+offset_top = -15
+offset_right = -1
+offset_bottom = 12
+mouse_filter = 2
+text = ""
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+theme_override_fonts/font = ExtResource("regular")
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.63922, 0.78824, 0.8549, 1)
+
+[node name="Info" type="TextureRect" parent="Kit"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0
+anchor_top = 1
+anchor_right = 0
+anchor_bottom = 1
+offset_left = 1
+offset_top = -29.5
+offset_right = 20
+offset_bottom = -10.5
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+texture = ExtResource("info")
+self_modulate = Color(0.44314, 0.83529, 0.93333, 1)
+
+[node name="Hint" type="Label" parent="Kit"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0
+anchor_top = 1
+anchor_right = 1
+anchor_bottom = 1
+offset_left = 30
+offset_top = -41
+offset_right = -6
+offset_bottom = 0
+mouse_filter = 2
+text = "点击设施装入下方槽位，点击槽内设施可撤下。"
+horizontal_alignment = 0
+vertical_alignment = 1
+clip_text = true
+theme_override_fonts/font = ExtResource("regular")
+theme_override_font_sizes/font_size = 16
+theme_override_colors/font_color = Color(0.72941, 0.83529, 0.87451, 1)
+autowrap_mode = 3
+
+[node name="Footer" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0
+anchor_top = 1
+anchor_right = 1
+anchor_bottom = 1
+offset_left = 72
+offset_top = -204
+offset_right = -72
+offset_bottom = -64
+mouse_filter = 2
+
+[node name="Divider" type="ColorRect" parent="Footer"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0
+anchor_top = 0
+anchor_right = 1
+anchor_bottom = 0
+offset_left = 0
+offset_top = -7
+offset_right = 0
+offset_bottom = -6
+mouse_filter = 2
+color = Color(0.21569, 0.47451, 0.58431, 0.70196)
+
+[node name="Towers" type="Control" parent="Footer"]
+layout_mode = 0
+offset_left = 0
+offset_top = 2
+offset_right = 428
+offset_bottom = 128
+mouse_filter = 2
+
+[node name="Caption" type="Label" parent="Footer/Towers"]
+layout_mode = 0
+offset_left = 1
+offset_top = 0
+offset_right = 124
+offset_bottom = 30
+mouse_filter = 2
+text = "防御槽位"
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("bold")
+theme_override_font_sizes/font_size = 16
+theme_override_colors/font_color = Color(0.4, 0.909, 1, 1)
+
+[node name="Rule" type="ColorRect" parent="Footer/Towers"]
+layout_mode = 1
+anchor_right = 1.0
+offset_left = 87
+offset_top = 15
+offset_bottom = 16
+mouse_filter = 2
+color = Color(0.4, 0.909, 1, 1)
+self_modulate = Color(1, 1, 1, 0.36)
+
+[node name="Slots" type="HBoxContainer" parent="Footer/Towers"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 35
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="Slot1" parent="Footer/Towers/Slots" instance=ExtResource("socket")]
+layout_mode = 2
+
+[node name="Slot2" parent="Footer/Towers/Slots" instance=ExtResource("socket")]
+layout_mode = 2
+
+[node name="Slot3" parent="Footer/Towers/Slots" instance=ExtResource("socket")]
+layout_mode = 2
+
+[node name="Slot4" parent="Footer/Towers/Slots" instance=ExtResource("socket")]
+layout_mode = 2
+
+[node name="Tactics" type="Control" parent="Footer"]
+layout_mode = 0
+offset_left = 454
+offset_top = 2
+offset_right = 882
+offset_bottom = 128
+mouse_filter = 2
+
+[node name="Caption" type="Label" parent="Footer/Tactics"]
+layout_mode = 0
+offset_left = 1
+offset_top = 0
+offset_right = 124
+offset_bottom = 30
+mouse_filter = 2
+text = "战术槽位"
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("bold")
+theme_override_font_sizes/font_size = 16
+theme_override_colors/font_color = Color(0.4, 1, 0.822, 1)
+
+[node name="Rule" type="ColorRect" parent="Footer/Tactics"]
+layout_mode = 1
+anchor_right = 1.0
+offset_left = 87
+offset_top = 15
+offset_bottom = 16
+mouse_filter = 2
+color = Color(0.4, 1, 0.822, 1)
+self_modulate = Color(1, 1, 1, 0.36)
+
+[node name="Slots" type="HBoxContainer" parent="Footer/Tactics"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 35
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="Slot1" parent="Footer/Tactics/Slots" instance=ExtResource("socket")]
+layout_mode = 2
+
+[node name="Slot2" parent="Footer/Tactics/Slots" instance=ExtResource("socket")]
+layout_mode = 2
+
+[node name="Slot3" parent="Footer/Tactics/Slots" instance=ExtResource("socket")]
+layout_mode = 2
+
+[node name="Slot4" parent="Footer/Tactics/Slots" instance=ExtResource("socket")]
+layout_mode = 2
+
+[node name="Factory" type="TextureRect" parent="Footer"]
+layout_mode = 0
+offset_left = 971
+offset_top = 15
+offset_right = 998
+offset_bottom = 39
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+texture = ExtResource("factory")
+self_modulate = Color(0.48627, 0.85882, 0.93725, 1)
+
+[node name="Ready" type="Label" parent="Footer"]
+layout_mode = 0
+offset_left = 1011
+offset_top = 4
+offset_right = 1215
+offset_bottom = 49
+mouse_filter = 2
+text = "全部生产设施已配备"
+horizontal_alignment = 0
+vertical_alignment = 1
+clip_text = true
+theme_override_fonts/font = ExtResource("regular")
+theme_override_font_sizes/font_size = 17
+theme_override_colors/font_color = Color(0.68235, 0.83922, 0.90588, 1)
+
+[node name="Launch" type="Button" parent="Footer"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1
+anchor_top = 0
+anchor_right = 1
+anchor_bottom = 0
+offset_left = -293
+offset_top = 57
+offset_right = 0
+offset_bottom = 128
+mouse_default_cursor_shape = 2
+text = ""
+theme_override_font_sizes/font_size = 16
+theme_type_variation = &"Bare"
+
+[node name="Frame" type="ColorRect" parent="Footer/Launch"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0
+anchor_top = 0
+anchor_right = 1
+anchor_bottom = 1
+offset_left = 0
+offset_top = 0
+offset_right = 0
+offset_bottom = 0
+mouse_filter = 2
+color = Color(1, 1, 1, 1)
+material = SubResource("GoTrack")
+
+[node name="Background" type="ColorRect" parent="Footer/Launch"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0
+anchor_top = 0
+anchor_right = 1
+anchor_bottom = 1
+offset_left = 4
+offset_top = 4
+offset_right = -4
+offset_bottom = -4
+mouse_filter = 2
+color = Color(1, 1, 1, 1)
+material = SubResource("Go")
+
+[node name="Title" type="Label" parent="Footer/Launch"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0
+anchor_top = 0
+anchor_right = 1
+anchor_bottom = 1
+offset_left = 0
+offset_top = 0
+offset_right = -19
+offset_bottom = 0
+mouse_filter = 2
+text = "开始教学"
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+theme_override_fonts/font = ExtResource("heading")
+theme_override_font_sizes/font_size = 23
+theme_override_colors/font_color = Color(0.01569, 0.1451, 0.23529, 1)
+
+[node name="Chevron" type="TextureRect" parent="Footer/Launch"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1
+anchor_top = 0.5
+anchor_right = 1
+anchor_bottom = 0.5
+offset_left = -61
+offset_top = -13
+offset_right = -35
+offset_bottom = 13
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+texture = ExtResource("chevron")
+self_modulate = Color(0.01176, 0.24706, 0.32941, 1)
+
+[node name="Reflections" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0
+anchor_top = 0
+anchor_right = 1
+anchor_bottom = 1
+offset_left = 48
+offset_top = 40
+offset_right = -48
+offset_bottom = -40
+mouse_filter = 2
+color = Color(1, 1, 1, 1)
+material = SubResource("Reflections")
+
+[connection signal="pressed" from="Header/Back" to="." method="_on_action" binds=["back"]]
+[connection signal="pressed" from="Kit/Towers/Cards/Gun" to="." method="_toggle" binds=["gun"]]
+[connection signal="mouse_entered" from="Kit/Towers/Cards/Gun" to="." method="_describe" binds=["gun"]]
+[connection signal="mouse_exited" from="Kit/Towers/Cards/Gun" to="." method="_describe" binds=[""]]
+[connection signal="focus_entered" from="Kit/Towers/Cards/Gun" to="." method="_describe" binds=["gun"]]
+[connection signal="pressed" from="Kit/Towers/Cards/Mortar" to="." method="_toggle" binds=["mortar"]]
+[connection signal="mouse_entered" from="Kit/Towers/Cards/Mortar" to="." method="_describe" binds=["mortar"]]
+[connection signal="mouse_exited" from="Kit/Towers/Cards/Mortar" to="." method="_describe" binds=[""]]
+[connection signal="focus_entered" from="Kit/Towers/Cards/Mortar" to="." method="_describe" binds=["mortar"]]
+[connection signal="pressed" from="Kit/Towers/Cards/Arc" to="." method="_toggle" binds=["arc"]]
+[connection signal="mouse_entered" from="Kit/Towers/Cards/Arc" to="." method="_describe" binds=["arc"]]
+[connection signal="mouse_exited" from="Kit/Towers/Cards/Arc" to="." method="_describe" binds=[""]]
+[connection signal="focus_entered" from="Kit/Towers/Cards/Arc" to="." method="_describe" binds=["arc"]]
+[connection signal="pressed" from="Kit/Towers/Cards/Rail" to="." method="_toggle" binds=["rail"]]
+[connection signal="pressed" from="Kit/Towers/Cards/Quake" to="." method="_toggle" binds=["quake"]]
+[connection signal="mouse_entered" from="Kit/Towers/Cards/Rail" to="." method="_describe" binds=["rail"]]
+[connection signal="mouse_entered" from="Kit/Towers/Cards/Quake" to="." method="_describe" binds=["quake"]]
+[connection signal="mouse_exited" from="Kit/Towers/Cards/Rail" to="." method="_describe" binds=[""]]
+[connection signal="mouse_exited" from="Kit/Towers/Cards/Quake" to="." method="_describe" binds=[""]]
+[connection signal="focus_entered" from="Kit/Towers/Cards/Rail" to="." method="_describe" binds=["rail"]]
+[connection signal="focus_entered" from="Kit/Towers/Cards/Quake" to="." method="_describe" binds=["quake"]]
+[connection signal="pressed" from="Kit/Tactics/Cards/Wall" to="." method="_toggle" binds=["wall"]]
+[connection signal="mouse_entered" from="Kit/Tactics/Cards/Wall" to="." method="_describe" binds=["wall"]]
+[connection signal="mouse_exited" from="Kit/Tactics/Cards/Wall" to="." method="_describe" binds=[""]]
+[connection signal="focus_entered" from="Kit/Tactics/Cards/Wall" to="." method="_describe" binds=["wall"]]
+[connection signal="pressed" from="Kit/Tactics/Cards/Beacon" to="." method="_toggle" binds=["beacon"]]
+[connection signal="mouse_entered" from="Kit/Tactics/Cards/Beacon" to="." method="_describe" binds=["beacon"]]
+[connection signal="mouse_exited" from="Kit/Tactics/Cards/Beacon" to="." method="_describe" binds=[""]]
+[connection signal="focus_entered" from="Kit/Tactics/Cards/Beacon" to="." method="_describe" binds=["beacon"]]
+[connection signal="pressed" from="Kit/Tactics/Cards/Depot" to="." method="_toggle" binds=["depot"]]
+[connection signal="mouse_entered" from="Kit/Tactics/Cards/Depot" to="." method="_describe" binds=["depot"]]
+[connection signal="mouse_exited" from="Kit/Tactics/Cards/Depot" to="." method="_describe" binds=[""]]
+[connection signal="focus_entered" from="Kit/Tactics/Cards/Depot" to="." method="_describe" binds=["depot"]]
+[connection signal="pressed" from="Kit/Tactics/Cards/Charge" to="." method="_toggle" binds=["charge"]]
+[connection signal="mouse_entered" from="Kit/Tactics/Cards/Charge" to="." method="_describe" binds=["charge"]]
+[connection signal="mouse_exited" from="Kit/Tactics/Cards/Charge" to="." method="_describe" binds=[""]]
+[connection signal="focus_entered" from="Kit/Tactics/Cards/Charge" to="." method="_describe" binds=["charge"]]
+[connection signal="pressed" from="Kit/Tactics/Cards/Repair" to="." method="_toggle" binds=["repair"]]
+[connection signal="mouse_entered" from="Kit/Tactics/Cards/Repair" to="." method="_describe" binds=["repair"]]
+[connection signal="mouse_exited" from="Kit/Tactics/Cards/Repair" to="." method="_describe" binds=[""]]
+[connection signal="focus_entered" from="Kit/Tactics/Cards/Repair" to="." method="_describe" binds=["repair"]]
+[connection signal="pressed" from="Footer/Launch" to="." method="_on_action" binds=["start"]]

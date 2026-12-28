@@ -1,0 +1,328 @@
+[gd_scene format=3]
+
+[ext_resource type="Theme" path="res://ui/theme/mission.tres" id="1_mission"]
+[ext_resource type="Script" path="res://ui/hud/inspection/survey.gd" id="2_survey"]
+[ext_resource type="Texture2D" path="res://assets/hud/stock/iron.png" id="3_iron"]
+[ext_resource type="Font" path="res://ui/theme/digits.tres" id="4_digits"]
+[ext_resource type="Font" path="res://ui/theme/sans.tres" id="5_sans"]
+[ext_resource type="Texture2D" path="res://assets/hud/icons/plus.png" id="6_plus"]
+[ext_resource type="Texture2D" path="res://assets/hud/stock/metal.png" id="7_metal"]
+[ext_resource type="Texture2D" path="res://assets/hud/icons/target.png" id="8_target"]
+
+[node name="Survey" type="VBoxContainer"]
+offset_right = 290
+offset_bottom = 35
+mouse_filter = 2
+theme = ExtResource("1_mission")
+script = ExtResource("2_survey")
+custom_minimum_size = Vector2(0, 0)
+theme_override_constants/separation = 0
+
+[node name="Deposit" type="Control" parent="."]
+layout_mode = 2
+mouse_filter = 2
+custom_minimum_size = Vector2(0, 72)
+
+[node name="Base" type="ColorRect" parent="Deposit"]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1
+grow_horizontal = 2
+offset_top = 4
+offset_bottom = 63
+mouse_filter = 2
+color = Color(0.0980392, 0.211765, 0.313725, 0.662745)
+
+[node name="Sample" type="TextureRect" parent="Deposit"]
+layout_mode = 0
+offset_left = 20
+offset_top = 11
+offset_right = 70
+offset_bottom = 57
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("3_iron")
+stretch_mode = 5
+
+[node name="Rate" type="Label" parent="Deposit"]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1
+grow_horizontal = 2
+offset_left = 79
+offset_top = 4
+offset_bottom = 62
+mouse_filter = 2
+text = "2 赤铜矿 / 0.8 秒"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("4_digits")
+theme_override_font_sizes/font_size = 16
+theme_override_colors/font_color = Color(0.929412, 0.964706, 1, 1)
+clip_text = true
+
+[node name="Position" type="Control" parent="."]
+layout_mode = 2
+mouse_filter = 2
+custom_minimum_size = Vector2(0, 27)
+
+[node name="Title" type="Label" parent="Position"]
+layout_mode = 1
+anchors_preset = -1
+anchor_bottom = 1
+grow_vertical = 2
+offset_right = 143
+mouse_filter = 2
+text = "矿脉坐标"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("5_sans")
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(0.662745, 0.756863, 0.823529, 1)
+clip_text = true
+
+[node name="Right" type="HBoxContainer" parent="Position"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+alignment = 2
+theme_override_constants/separation = 5
+
+[node name="Value" type="Label" parent="Position/Right"]
+layout_mode = 2
+mouse_filter = 2
+text = "X 3　Z 2"
+horizontal_alignment = 2
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("4_digits")
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.929412, 0.964706, 1, 1)
+clip_text = false
+
+[node name="Details" type="Control" parent="."]
+layout_mode = 2
+mouse_filter = 2
+custom_minimum_size = Vector2(0, 55)
+
+[node name="Text" type="Label" parent="Details"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+text = "供弹药厂制造弹药。矿藏可持续开采。"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("5_sans")
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(0.686275, 0.768627, 0.827451, 1)
+autowrap_mode = 3
+theme_override_constants/line_spacing = 4
+
+[node name="Wave" type="Control" parent="."]
+layout_mode = 2
+mouse_filter = 2
+custom_minimum_size = Vector2(0, 27)
+
+[node name="Title" type="Label" parent="Wave"]
+layout_mode = 1
+anchors_preset = -1
+anchor_bottom = 1
+grow_vertical = 2
+offset_right = 143
+mouse_filter = 2
+text = "激活波次"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("5_sans")
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(0.662745, 0.756863, 0.823529, 1)
+clip_text = true
+
+[node name="Right" type="HBoxContainer" parent="Wave"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+alignment = 2
+theme_override_constants/separation = 5
+
+[node name="Value" type="Label" parent="Wave/Right"]
+layout_mode = 2
+mouse_filter = 2
+text = "第 1 波"
+horizontal_alignment = 2
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("4_digits")
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.929412, 0.964706, 1, 1)
+clip_text = false
+
+[node name="Steps" type="Control" parent="."]
+layout_mode = 2
+mouse_filter = 2
+custom_minimum_size = Vector2(0, 27)
+
+[node name="Title" type="Label" parent="Steps"]
+layout_mode = 1
+anchors_preset = -1
+anchor_bottom = 1
+grow_vertical = 2
+offset_right = 143
+mouse_filter = 2
+text = "进攻距离"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("5_sans")
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(0.662745, 0.756863, 0.823529, 1)
+clip_text = true
+
+[node name="Right" type="HBoxContainer" parent="Steps"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+alignment = 2
+theme_override_constants/separation = 5
+
+[node name="Value" type="Label" parent="Steps/Right"]
+layout_mode = 2
+mouse_filter = 2
+text = "17 格"
+horizontal_alignment = 2
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("4_digits")
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.929412, 0.964706, 1, 1)
+clip_text = false
+
+[node name="Mine" type="Button" parent="."]
+layout_mode = 2
+mouse_filter = 0
+text = "建造采矿机"
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 14
+custom_minimum_size = Vector2(0, 40)
+
+[node name="Icon" type="TextureRect" parent="Mine"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 13
+offset_top = -10
+offset_right = 33
+offset_bottom = 10
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("6_plus")
+stretch_mode = 5
+self_modulate = Color(0.439216, 0.917647, 1, 1)
+
+[node name="Metal" type="TextureRect" parent="Mine"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1
+anchor_right = 1
+offset_left = -61
+offset_top = 10
+offset_right = -40
+offset_bottom = 30
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("7_metal")
+stretch_mode = 5
+
+[node name="Price" type="Label" parent="Mine"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1
+anchor_right = 1
+offset_left = -40
+offset_right = -8
+offset_bottom = 40
+mouse_filter = 2
+text = "40"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("4_digits")
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.929412, 0.964706, 1, 1)
+clip_text = true
+metadata/catalog_text = "{units.mine.cost}"
+
+[node name="Charge" type="Button" parent="."]
+layout_mode = 2
+mouse_filter = 0
+text = "爆破清理"
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 14
+custom_minimum_size = Vector2(0, 40)
+
+[node name="Icon" type="TextureRect" parent="Charge"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 13
+offset_top = -10
+offset_right = 33
+offset_bottom = 10
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("8_target")
+stretch_mode = 5
+self_modulate = Color(0.439216, 0.917647, 1, 1)
+
+[node name="Metal" type="TextureRect" parent="Charge"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1
+anchor_right = 1
+offset_left = -61
+offset_top = 10
+offset_right = -40
+offset_bottom = 30
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("7_metal")
+stretch_mode = 5
+
+[node name="Price" type="Label" parent="Charge"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1
+anchor_right = 1
+offset_left = -40
+offset_right = -8
+offset_bottom = 40
+mouse_filter = 2
+text = "80"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("4_digits")
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.929412, 0.964706, 1, 1)
+clip_text = true
+metadata/catalog_text = "{units.charge.cost}"
+
+[node name="End" type="Control" parent="."]
+layout_mode = 2
+mouse_filter = 2
+custom_minimum_size = Vector2(0, 7)
+
+[connection signal="pressed" from="Mine" to="." method="_on_action" binds=["placeMine"]]
+[connection signal="pressed" from="Charge" to="." method="_on_action" binds=["placeCharge"]]

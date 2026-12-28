@@ -1,0 +1,71 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/models/reactor.res" id="1_reactor"]
+[ext_resource type="Material" path="res://render/materials/solid.tres" id="2_solid"]
+[ext_resource type="Material" path="res://render/materials/sun_depth.tres" id="3_sun_depth"]
+[ext_resource type="ArrayMesh" path="res://assets/models/plasma.res" id="4_plasma"]
+[ext_resource type="ArrayMesh" path="res://assets/models/gyro.res" id="5_gyro"]
+[ext_resource type="ArrayMesh" path="res://assets/models/matrixRail.res" id="6_matrixRail"]
+[ext_resource type="ArrayMesh" path="res://assets/models/drone.res" id="7_drone"]
+
+[node name="Reactor" type="Node3D"]
+
+[node name="Foundation" type="MeshInstance3D" parent="."]
+mesh = ExtResource("1_reactor")
+material_override = ExtResource("2_solid")
+cast_shadow = 0
+visible = true
+
+[node name="Silhouette" type="MeshInstance3D" parent="Foundation"]
+mesh = ExtResource("1_reactor")
+material_override = ExtResource("3_sun_depth")
+cast_shadow = 0
+layers = 2
+visible = false
+
+[node name="Plasma" type="MeshInstance3D" parent="."]
+mesh = ExtResource("4_plasma")
+material_override = ExtResource("2_solid")
+cast_shadow = 0
+position = Vector3(0, 1.842, 0)
+visible = true
+
+[node name="Silhouette" type="MeshInstance3D" parent="Plasma"]
+mesh = ExtResource("4_plasma")
+material_override = ExtResource("3_sun_depth")
+cast_shadow = 0
+layers = 2
+visible = false
+
+[node name="Gyroscope" type="MeshInstance3D" parent="."]
+mesh = ExtResource("5_gyro")
+material_override = ExtResource("2_solid")
+cast_shadow = 0
+position = Vector3(0, 1.386, 0)
+visible = true
+
+[node name="Silhouette" type="MeshInstance3D" parent="Gyroscope"]
+mesh = ExtResource("5_gyro")
+material_override = ExtResource("3_sun_depth")
+cast_shadow = 0
+layers = 2
+visible = false
+
+[node name="MatrixRail" type="MeshInstance3D" parent="."]
+mesh = ExtResource("6_matrixRail")
+material_override = ExtResource("2_solid")
+cast_shadow = 0
+position = Vector3(0, 1.633, 0)
+visible = false
+
+[node name="Hauler0" type="MeshInstance3D" parent="."]
+mesh = ExtResource("7_drone")
+material_override = ExtResource("2_solid")
+cast_shadow = 0
+position = Vector3(1.3, 1.35, 1.92)
+
+[node name="Hauler1" type="MeshInstance3D" parent="."]
+mesh = ExtResource("7_drone")
+material_override = ExtResource("2_solid")
+cast_shadow = 0
+position = Vector3(-1.3, 1.35, -1.92)

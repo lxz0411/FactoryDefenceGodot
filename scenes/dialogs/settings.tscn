@@ -1,0 +1,1280 @@
+[gd_scene format=3]
+
+[ext_resource type="Theme" path="res://ui/theme/mission.tres" id="1_mission"]
+[ext_resource type="Texture2D" path="res://assets/hud/icons/tool.png" id="23_tool"]
+[ext_resource type="Script" path="res://ui/dialogs/settings.gd" id="2_settings"]
+[ext_resource type="Shader" path="res://ui/shaders/console.gdshader" id="3_console"]
+[ext_resource type="Texture2D" path="res://assets/hud/icons/gear.png" id="4_gear"]
+[ext_resource type="Font" path="res://ui/theme/heading.tres" id="5_heading"]
+[ext_resource type="Texture2D" path="res://assets/hud/icons/close.png" id="6_close"]
+[ext_resource type="StyleBox" path="res://ui/theme/tag.tres" id="7_tag"]
+[ext_resource type="Font" path="res://ui/theme/digits.tres" id="8_digits"]
+[ext_resource type="Texture2D" path="res://assets/hud/icons/overhead.png" id="9_overhead"]
+[ext_resource type="Texture2D" path="res://assets/hud/icons/audio.png" id="10_audio"]
+[ext_resource type="Font" path="res://ui/theme/sans.tres" id="11_sans"]
+[ext_resource type="StyleBox" path="res://ui/theme/selected.tres" id="12_selected"]
+[ext_resource type="StyleBox" path="res://ui/theme/focus.tres" id="13_focus"]
+[ext_resource type="StyleBox" path="res://ui/theme/invisible.tres" id="14_invisible"]
+[ext_resource type="StyleBox" path="res://ui/theme/hot.tres" id="15_hot"]
+[ext_resource type="Texture2D" path="res://assets/hud/badges/slider.svg" id="16_slider"]
+[ext_resource type="Texture2D" path="res://assets/hud/icons/save.png" id="17_save"]
+[ext_resource type="Texture2D" path="res://assets/hud/icons/defense.png" id="18_defense"]
+[ext_resource type="Font" path="res://ui/theme/bold.tres" id="19_bold"]
+[ext_resource type="Font" path="res://ui/theme/din.tres" id="20_din"]
+[ext_resource type="Texture2D" path="res://assets/hud/icons/chevron.png" id="21_chevron"]
+[ext_resource type="Texture2D" path="res://assets/hud/icons/expand.png" id="22_expand"]
+[ext_resource type="Texture2D" path="res://assets/hud/icons/repeat.png" id="23_repeat"]
+[ext_resource type="StyleBox" path="res://ui/theme/chip.tres" id="24_chip"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
+bg_color = Color(0.0352941, 0.0941176, 0.152941, 0.988235)
+border_color = Color(0.278431, 0.376471, 0.454902, 0.466667)
+anti_aliasing = true
+border_width_left = 1
+border_width_right = 1
+border_width_top = 1
+border_width_bottom = 1
+corner_radius_top_left = 0
+corner_radius_top_right = 0
+corner_radius_bottom_left = 0
+corner_radius_bottom_right = 0
+shadow_color = Color(0, 0.0196078, 0.0509804, 0.521569)
+shadow_size = 23
+shadow_offset = Vector2(0, 3)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_2"]
+shader = ExtResource("3_console")
+shader_parameter/top_color = Color(0.0509804, 0.12549, 0.184314, 0.984314)
+shader_parameter/bottom_color = Color(0.0352941, 0.0941176, 0.152941, 0.984314)
+shader_parameter/bevel = Vector4(0, 0, 0, 0)
+shader_parameter/edge = 0.0
+shader_parameter/sheen = 0.12
+shader_parameter/trim = Color(0.258824, 0.4, 0.478431, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_3"]
+shader = ExtResource("3_console")
+shader_parameter/top_color = Color(0.0666667, 0.145098, 0.207843, 0.466667)
+shader_parameter/bottom_color = Color(0.0627451, 0.145098, 0.215686, 0.313725)
+shader_parameter/bevel = Vector4(0, 0, 0, 0)
+shader_parameter/edge = 0.0
+shader_parameter/sheen = 0.26
+shader_parameter/trim = Color(0.258824, 0.4, 0.478431, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4"]
+bg_color = Color(0.0313725, 0.0941176, 0.152941, 1)
+border_color = Color(0.211765, 0.32549, 0.419608, 1)
+anti_aliasing = true
+border_width_left = 1
+content_margin_left = 11
+border_width_right = 1
+content_margin_right = 11
+border_width_top = 1
+content_margin_top = 11
+border_width_bottom = 1
+content_margin_bottom = 11
+corner_radius_top_left = 1
+corner_radius_top_right = 1
+corner_radius_bottom_left = 1
+corner_radius_bottom_right = 1
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5"]
+bg_color = Color(0.0666667, 0.176471, 0.247059, 1)
+border_color = Color(0.411765, 0.803922, 0.937255, 1)
+anti_aliasing = true
+border_width_left = 1
+content_margin_left = 11
+border_width_right = 1
+content_margin_right = 11
+border_width_top = 1
+content_margin_top = 11
+border_width_bottom = 1
+content_margin_bottom = 11
+corner_radius_top_left = 1
+corner_radius_top_right = 1
+corner_radius_bottom_left = 1
+corner_radius_bottom_right = 1
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6"]
+bg_color = Color(0.160784, 0.27451, 0.352941, 1)
+border_color = Color(0.160784, 0.27451, 0.352941, 1)
+anti_aliasing = true
+border_width_left = 0
+content_margin_left = 2
+border_width_right = 0
+content_margin_right = 2
+border_width_top = 0
+content_margin_top = 2
+border_width_bottom = 0
+content_margin_bottom = 2
+corner_radius_top_left = 0
+corner_radius_top_right = 0
+corner_radius_bottom_left = 0
+corner_radius_bottom_right = 0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7"]
+bg_color = Color(0.439216, 0.917647, 1, 1)
+border_color = Color(0.439216, 0.917647, 1, 1)
+anti_aliasing = true
+border_width_left = 0
+content_margin_left = 2
+border_width_right = 0
+content_margin_right = 2
+border_width_top = 0
+content_margin_top = 2
+border_width_bottom = 0
+content_margin_bottom = 2
+corner_radius_top_left = 0
+corner_radius_top_right = 0
+corner_radius_bottom_left = 0
+corner_radius_bottom_right = 0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8"]
+bg_color = Color(0.596078, 0.937255, 1, 1)
+border_color = Color(0.596078, 0.937255, 1, 1)
+anti_aliasing = true
+border_width_left = 0
+content_margin_left = 2
+border_width_right = 0
+content_margin_right = 2
+border_width_top = 0
+content_margin_top = 2
+border_width_bottom = 0
+content_margin_bottom = 2
+corner_radius_top_left = 0
+corner_radius_top_right = 0
+corner_radius_bottom_left = 0
+corner_radius_bottom_right = 0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_9"]
+bg_color = Color(0.160784, 0.27451, 0.352941, 1)
+border_color = Color(0.160784, 0.27451, 0.352941, 1)
+anti_aliasing = true
+border_width_left = 0
+content_margin_left = 2
+border_width_right = 0
+content_margin_right = 2
+border_width_top = 0
+content_margin_top = 2
+border_width_bottom = 0
+content_margin_bottom = 2
+corner_radius_top_left = 0
+corner_radius_top_right = 0
+corner_radius_bottom_left = 0
+corner_radius_bottom_right = 0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_10"]
+bg_color = Color(0.439216, 0.917647, 1, 1)
+border_color = Color(0.439216, 0.917647, 1, 1)
+anti_aliasing = true
+border_width_left = 0
+content_margin_left = 2
+border_width_right = 0
+content_margin_right = 2
+border_width_top = 0
+content_margin_top = 2
+border_width_bottom = 0
+content_margin_bottom = 2
+corner_radius_top_left = 0
+corner_radius_top_right = 0
+corner_radius_bottom_left = 0
+corner_radius_bottom_right = 0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_11"]
+bg_color = Color(0.596078, 0.937255, 1, 1)
+border_color = Color(0.596078, 0.937255, 1, 1)
+anti_aliasing = true
+border_width_left = 0
+content_margin_left = 2
+border_width_right = 0
+content_margin_right = 2
+border_width_top = 0
+content_margin_top = 2
+border_width_bottom = 0
+content_margin_bottom = 2
+corner_radius_top_left = 0
+corner_radius_top_right = 0
+corner_radius_bottom_left = 0
+corner_radius_bottom_right = 0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_12"]
+shader = ExtResource("3_console")
+shader_parameter/top_color = Color(0.309804, 0.223529, 0.152941, 0.4)
+shader_parameter/bottom_color = Color(0.129412, 0.117647, 0.0980392, 0.0705882)
+shader_parameter/bevel = Vector4(0, 0, 0, 0)
+shader_parameter/edge = 1.0
+shader_parameter/sheen = 0.0
+shader_parameter/trim = Color(0.596078, 0.411765, 0.227451, 0.54902)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_13"]
+shader = ExtResource("3_console")
+shader_parameter/top_color = Color(1, 0.819608, 0.490196, 1)
+shader_parameter/bottom_color = Color(1, 0.666667, 0.278431, 1)
+shader_parameter/bevel = Vector4(9, 0, 9, 0)
+shader_parameter/edge = 0.0
+shader_parameter/sheen = 0.0
+shader_parameter/trim = Color(0.258824, 0.4, 0.478431, 1)
+
+[node name="Settings" type="Control"]
+offset_right = 632
+offset_bottom = 719
+mouse_filter = 0
+theme = ExtResource("1_mission")
+script = ExtResource("2_settings")
+
+[node name="Surface" type="Panel" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_1")
+
+[node name="Body" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+offset_left = 1
+offset_top = 1
+offset_right = -1
+offset_bottom = -1
+mouse_filter = 2
+color = Color(1, 1, 1, 1)
+material = SubResource("ShaderMaterial_2")
+
+[node name="Header" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1
+grow_horizontal = 2
+offset_top = 2
+offset_bottom = 60
+mouse_filter = 2
+
+[node name="Surface" type="ColorRect" parent="Header"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(1, 1, 1, 1)
+material = SubResource("ShaderMaterial_3")
+
+[node name="Glyph" type="TextureRect" parent="Header"]
+layout_mode = 0
+offset_left = 25
+offset_top = 18
+offset_right = 47
+offset_bottom = 40
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("4_gear")
+stretch_mode = 5
+self_modulate = Color(0.439216, 0.917647, 1, 1)
+
+[node name="Name" type="Label" parent="Header"]
+layout_mode = 0
+offset_left = 59
+offset_right = 224
+offset_bottom = 58
+mouse_filter = 2
+text = "系统设置"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("5_heading")
+theme_override_font_sizes/font_size = 21
+theme_override_colors/font_color = Color(0.929412, 0.964706, 1, 1)
+clip_text = true
+
+[node name="Stripe0" type="Polygon2D" parent="Header"]
+position = Vector2(176, 23)
+color = Color(0.439216, 0.917647, 1, 0.247059)
+polygon = PackedVector2Array(0,12, 8,0, 11,0, 3,12)
+
+[node name="Stripe1" type="Polygon2D" parent="Header"]
+position = Vector2(183, 23)
+color = Color(0.439216, 0.917647, 1, 0.247059)
+polygon = PackedVector2Array(0,12, 8,0, 11,0, 3,12)
+
+[node name="Stripe2" type="Polygon2D" parent="Header"]
+position = Vector2(190, 23)
+color = Color(0.439216, 0.917647, 1, 0.247059)
+polygon = PackedVector2Array(0,12, 8,0, 11,0, 3,12)
+
+[node name="Stripe3" type="Polygon2D" parent="Header"]
+position = Vector2(197, 23)
+color = Color(0.439216, 0.917647, 1, 0.247059)
+polygon = PackedVector2Array(0,12, 8,0, 11,0, 3,12)
+
+[node name="Stripe4" type="Polygon2D" parent="Header"]
+position = Vector2(204, 23)
+color = Color(0.439216, 0.917647, 1, 0.247059)
+polygon = PackedVector2Array(0,12, 8,0, 11,0, 3,12)
+
+[node name="Stripe5" type="Polygon2D" parent="Header"]
+position = Vector2(211, 23)
+color = Color(0.439216, 0.917647, 1, 0.247059)
+polygon = PackedVector2Array(0,12, 8,0, 11,0, 3,12)
+
+[node name="Stripe6" type="Polygon2D" parent="Header"]
+position = Vector2(218, 23)
+color = Color(0.439216, 0.917647, 1, 0.247059)
+polygon = PackedVector2Array(0,12, 8,0, 11,0, 3,12)
+
+[node name="Edge" type="ColorRect" parent="Header"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 1
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+offset_top = -1
+mouse_filter = 2
+color = Color(0.54902, 0.8, 0.898039, 0.164706)
+
+[node name="Dismiss" type="Button" parent="Header"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1
+anchor_right = 1
+offset_left = -52
+offset_top = 12
+offset_right = -16
+offset_bottom = 45
+mouse_filter = 0
+text = ""
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 16
+theme_type_variation = &"Flat"
+metadata/hint = "dismiss"
+
+[node name="Icon" type="TextureRect" parent="Header/Dismiss"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -9
+offset_top = -9
+offset_right = 9
+offset_bottom = 9
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("6_close")
+stretch_mode = 5
+self_modulate = Color(0.772549, 0.866667, 0.92549, 1)
+
+[node name="Key" type="Panel" parent="Header/Dismiss"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1
+anchor_right = 1
+offset_left = -26
+offset_top = -8
+offset_right = -1
+offset_bottom = 8
+mouse_filter = 2
+theme_override_styles/panel = ExtResource("7_tag")
+
+[node name="Text" type="Label" parent="Header/Dismiss/Key"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+text = "Esc"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("8_digits")
+theme_override_font_sizes/font_size = 11
+theme_override_colors/font_color = Color(0.768627, 0.85098, 0.909804, 1)
+clip_text = true
+
+[node name="Edge" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1
+grow_horizontal = 2
+offset_bottom = 2
+mouse_filter = 2
+color = Color(0.439216, 0.917647, 1, 1)
+
+[node name="Video" type="Control" parent="."]
+layout_mode = 0
+offset_left = 26
+offset_top = 76
+offset_right = 606
+offset_bottom = 101
+mouse_filter = 2
+
+[node name="Glyph" type="TextureRect" parent="Video"]
+layout_mode = 0
+offset_top = 4
+offset_right = 16
+offset_bottom = 20
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("9_overhead")
+stretch_mode = 5
+self_modulate = Color(0.439216, 0.917647, 1, 1)
+
+[node name="Title" type="Label" parent="Video"]
+layout_mode = 0
+offset_left = 26
+offset_right = 84
+offset_bottom = 25
+mouse_filter = 2
+text = "画面"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("5_heading")
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.439216, 0.917647, 1, 1)
+clip_text = true
+
+[node name="Line" type="ColorRect" parent="Video"]
+layout_mode = 0
+offset_left = 66
+offset_top = 12
+offset_right = 582
+offset_bottom = 13
+mouse_filter = 2
+color = Color(0.439216, 0.596078, 0.682353, 0.258824)
+
+[node name="Audio" type="Control" parent="."]
+layout_mode = 0
+offset_left = 26
+offset_top = 296
+offset_right = 606
+offset_bottom = 321
+mouse_filter = 2
+
+[node name="Glyph" type="TextureRect" parent="Audio"]
+layout_mode = 0
+offset_top = 4
+offset_right = 16
+offset_bottom = 20
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("10_audio")
+stretch_mode = 5
+self_modulate = Color(0.439216, 0.917647, 1, 1)
+
+[node name="Title" type="Label" parent="Audio"]
+layout_mode = 0
+offset_left = 26
+offset_right = 84
+offset_bottom = 25
+mouse_filter = 2
+text = "声音"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("5_heading")
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.439216, 0.917647, 1, 1)
+clip_text = true
+
+[node name="Line" type="ColorRect" parent="Audio"]
+layout_mode = 0
+offset_left = 66
+offset_top = 12
+offset_right = 582
+offset_bottom = 13
+mouse_filter = 2
+color = Color(0.439216, 0.596078, 0.682353, 0.258824)
+
+[node name="QualityLabel" type="Label" parent="."]
+layout_mode = 0
+offset_left = 51
+offset_top = 104
+offset_right = 255
+offset_bottom = 148
+mouse_filter = 2
+text = "画面质量"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("11_sans")
+theme_override_font_sizes/font_size = 15
+theme_override_colors/font_color = Color(0.929412, 0.964706, 1, 1)
+clip_text = true
+
+[node name="Quality" type="OptionButton" parent="."]
+layout_mode = 0
+offset_left = 394
+offset_top = 107
+offset_right = 602
+offset_bottom = 144
+mouse_filter = 0
+mouse_default_cursor_shape = 2
+item_count = 3
+selected = 0
+popup/item_0/text = "自动"
+popup/item_1/text = "精细 · 辉光与阴影"
+popup/item_2/text = "流畅 · 精简光影"
+popup/item_0/id = 0
+popup/item_1/id = 1
+popup/item_2/id = 2
+theme_override_fonts/font = ExtResource("11_sans")
+theme_override_font_sizes/font_size = 14
+theme_override_styles/normal = SubResource("StyleBoxFlat_4")
+theme_override_styles/hover = SubResource("StyleBoxFlat_5")
+theme_override_styles/pressed = ExtResource("12_selected")
+theme_override_styles/focus = ExtResource("13_focus")
+
+[node name="Grid" type="Button" parent="."]
+layout_mode = 0
+offset_left = 45
+offset_top = 148
+offset_right = 606
+offset_bottom = 192
+mouse_filter = 0
+text = ""
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 16
+theme_type_variation = &"Flat"
+toggle_mode = true
+metadata/key = "grid"
+theme_override_styles/pressed = ExtResource("14_invisible")
+theme_override_styles/hover_pressed = ExtResource("15_hot")
+
+[node name="Caption" type="Label" parent="Grid"]
+layout_mode = 0
+offset_left = 6
+offset_right = 370
+offset_bottom = 44
+mouse_filter = 2
+text = "地表网格"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("11_sans")
+theme_override_font_sizes/font_size = 15
+theme_override_colors/font_color = Color(0.929412, 0.964706, 1, 1)
+clip_text = true
+
+[node name="Border" type="ColorRect" parent="Grid"]
+layout_mode = 0
+offset_left = 504
+offset_top = 10
+offset_right = 557
+offset_bottom = 34
+mouse_filter = 2
+color = Color(0.243137, 0.505882, 0.592157, 1)
+
+[node name="Inside" type="ColorRect" parent="Grid"]
+layout_mode = 0
+offset_left = 505
+offset_top = 11
+offset_right = 556
+offset_bottom = 33
+mouse_filter = 2
+color = Color(0.0823529, 0.333333, 0.415686, 1)
+
+[node name="Thumb" type="ColorRect" parent="Grid"]
+layout_mode = 0
+offset_left = 534
+offset_top = 14
+offset_right = 553
+offset_bottom = 30
+mouse_filter = 2
+color = Color(0.501961, 0.92549, 0.988235, 1)
+
+[node name="Labels" type="Button" parent="."]
+layout_mode = 0
+offset_left = 45
+offset_top = 192
+offset_right = 606
+offset_bottom = 236
+mouse_filter = 0
+text = ""
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 16
+theme_type_variation = &"Flat"
+toggle_mode = true
+metadata/key = "labels"
+theme_override_styles/pressed = ExtResource("14_invisible")
+theme_override_styles/hover_pressed = ExtResource("15_hot")
+
+[node name="Caption" type="Label" parent="Labels"]
+layout_mode = 0
+offset_left = 6
+offset_right = 370
+offset_bottom = 44
+mouse_filter = 2
+text = "矿脉标记"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("11_sans")
+theme_override_font_sizes/font_size = 15
+theme_override_colors/font_color = Color(0.929412, 0.964706, 1, 1)
+clip_text = true
+
+[node name="Border" type="ColorRect" parent="Labels"]
+layout_mode = 0
+offset_left = 504
+offset_top = 10
+offset_right = 557
+offset_bottom = 34
+mouse_filter = 2
+color = Color(0.243137, 0.505882, 0.592157, 1)
+
+[node name="Inside" type="ColorRect" parent="Labels"]
+layout_mode = 0
+offset_left = 505
+offset_top = 11
+offset_right = 556
+offset_bottom = 33
+mouse_filter = 2
+color = Color(0.0823529, 0.333333, 0.415686, 1)
+
+[node name="Thumb" type="ColorRect" parent="Labels"]
+layout_mode = 0
+offset_left = 534
+offset_top = 14
+offset_right = 553
+offset_bottom = 30
+mouse_filter = 2
+color = Color(0.501961, 0.92549, 0.988235, 1)
+
+[node name="Reduced" type="Button" parent="."]
+layout_mode = 0
+offset_left = 45
+offset_top = 236
+offset_right = 606
+offset_bottom = 280
+mouse_filter = 0
+text = ""
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 16
+theme_type_variation = &"Flat"
+toggle_mode = true
+metadata/key = "reduced"
+theme_override_styles/pressed = ExtResource("14_invisible")
+theme_override_styles/hover_pressed = ExtResource("15_hot")
+
+[node name="Caption" type="Label" parent="Reduced"]
+layout_mode = 0
+offset_left = 6
+offset_right = 370
+offset_bottom = 44
+mouse_filter = 2
+text = "减少粒子与动态效果"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("11_sans")
+theme_override_font_sizes/font_size = 15
+theme_override_colors/font_color = Color(0.929412, 0.964706, 1, 1)
+clip_text = true
+
+[node name="Border" type="ColorRect" parent="Reduced"]
+layout_mode = 0
+offset_left = 504
+offset_top = 10
+offset_right = 557
+offset_bottom = 34
+mouse_filter = 2
+color = Color(0.243137, 0.505882, 0.592157, 1)
+
+[node name="Inside" type="ColorRect" parent="Reduced"]
+layout_mode = 0
+offset_left = 505
+offset_top = 11
+offset_right = 556
+offset_bottom = 33
+mouse_filter = 2
+color = Color(0.0823529, 0.333333, 0.415686, 1)
+
+[node name="Thumb" type="ColorRect" parent="Reduced"]
+layout_mode = 0
+offset_left = 534
+offset_top = 14
+offset_right = 553
+offset_bottom = 30
+mouse_filter = 2
+color = Color(0.501961, 0.92549, 0.988235, 1)
+
+[node name="Sound" type="Button" parent="."]
+layout_mode = 0
+offset_left = 45
+offset_top = 324
+offset_right = 606
+offset_bottom = 368
+mouse_filter = 0
+text = ""
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 16
+theme_type_variation = &"Flat"
+toggle_mode = true
+metadata/key = "sound"
+theme_override_styles/pressed = ExtResource("14_invisible")
+theme_override_styles/hover_pressed = ExtResource("15_hot")
+
+[node name="Caption" type="Label" parent="Sound"]
+layout_mode = 0
+offset_left = 6
+offset_right = 370
+offset_bottom = 44
+mouse_filter = 2
+text = "游戏声音"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("11_sans")
+theme_override_font_sizes/font_size = 15
+theme_override_colors/font_color = Color(0.929412, 0.964706, 1, 1)
+clip_text = true
+
+[node name="Border" type="ColorRect" parent="Sound"]
+layout_mode = 0
+offset_left = 504
+offset_top = 10
+offset_right = 557
+offset_bottom = 34
+mouse_filter = 2
+color = Color(0.243137, 0.505882, 0.592157, 1)
+
+[node name="Inside" type="ColorRect" parent="Sound"]
+layout_mode = 0
+offset_left = 505
+offset_top = 11
+offset_right = 556
+offset_bottom = 33
+mouse_filter = 2
+color = Color(0.0823529, 0.333333, 0.415686, 1)
+
+[node name="Thumb" type="ColorRect" parent="Sound"]
+layout_mode = 0
+offset_left = 534
+offset_top = 14
+offset_right = 553
+offset_bottom = 30
+mouse_filter = 2
+color = Color(0.501961, 0.92549, 0.988235, 1)
+
+[node name="Sfx" type="Control" parent="."]
+layout_mode = 0
+offset_left = 51
+offset_top = 368
+offset_right = 602
+offset_bottom = 412
+mouse_filter = 2
+
+[node name="Caption" type="Label" parent="Sfx"]
+layout_mode = 0
+offset_right = 228
+offset_bottom = 44
+mouse_filter = 2
+text = "战斗与交互音量"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("11_sans")
+theme_override_font_sizes/font_size = 15
+theme_override_colors/font_color = Color(0.929412, 0.964706, 1, 1)
+clip_text = true
+
+[node name="Amount" type="Label" parent="Sfx"]
+layout_mode = 0
+offset_left = 503
+offset_right = 551
+offset_bottom = 44
+mouse_filter = 2
+text = "56%"
+horizontal_alignment = 2
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("8_digits")
+theme_override_font_sizes/font_size = 15
+theme_override_colors/font_color = Color(0.439216, 0.917647, 1, 1)
+clip_text = true
+
+[node name="Slider" type="HSlider" parent="Sfx"]
+layout_mode = 0
+offset_left = 259
+offset_top = 8
+offset_right = 496
+offset_bottom = 36
+mouse_filter = 0
+value = 56
+step = 1
+max_value = 100
+mouse_default_cursor_shape = 2
+theme_override_icons/grabber = ExtResource("16_slider")
+theme_override_icons/grabber_highlight = ExtResource("16_slider")
+theme_override_icons/grabber_disabled = ExtResource("16_slider")
+theme_override_styles/slider = SubResource("StyleBoxFlat_6")
+theme_override_styles/grabber_area = SubResource("StyleBoxFlat_7")
+theme_override_styles/grabber_area_highlight = SubResource("StyleBoxFlat_8")
+
+[node name="Music" type="Control" parent="."]
+layout_mode = 0
+offset_left = 51
+offset_top = 412
+offset_right = 602
+offset_bottom = 456
+mouse_filter = 2
+
+[node name="Caption" type="Label" parent="Music"]
+layout_mode = 0
+offset_right = 228
+offset_bottom = 44
+mouse_filter = 2
+text = "背景音乐音量"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("11_sans")
+theme_override_font_sizes/font_size = 15
+theme_override_colors/font_color = Color(0.929412, 0.964706, 1, 1)
+clip_text = true
+
+[node name="Amount" type="Label" parent="Music"]
+layout_mode = 0
+offset_left = 503
+offset_right = 551
+offset_bottom = 44
+mouse_filter = 2
+text = "25%"
+horizontal_alignment = 2
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("8_digits")
+theme_override_font_sizes/font_size = 15
+theme_override_colors/font_color = Color(0.439216, 0.917647, 1, 1)
+clip_text = true
+
+[node name="Slider" type="HSlider" parent="Music"]
+layout_mode = 0
+offset_left = 259
+offset_top = 8
+offset_right = 496
+offset_bottom = 36
+mouse_filter = 0
+value = 25
+step = 1
+max_value = 100
+mouse_default_cursor_shape = 2
+theme_override_icons/grabber = ExtResource("16_slider")
+theme_override_icons/grabber_highlight = ExtResource("16_slider")
+theme_override_icons/grabber_disabled = ExtResource("16_slider")
+theme_override_styles/slider = SubResource("StyleBoxFlat_9")
+theme_override_styles/grabber_area = SubResource("StyleBoxFlat_10")
+theme_override_styles/grabber_area_highlight = SubResource("StyleBoxFlat_11")
+
+[node name="Assistance" type="Control" parent="."]
+layout_mode = 0
+offset_left = 26
+offset_top = 463
+offset_right = 606
+offset_bottom = 488
+mouse_filter = 2
+
+[node name="Glyph" type="TextureRect" parent="Assistance"]
+layout_mode = 0
+offset_top = 4
+offset_right = 16
+offset_bottom = 20
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("23_tool")
+stretch_mode = 5
+self_modulate = Color(0.439216, 0.917647, 1, 1)
+
+[node name="Title" type="Label" parent="Assistance"]
+layout_mode = 0
+offset_left = 26
+offset_right = 84
+offset_bottom = 25
+mouse_filter = 2
+text = "辅助"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("5_heading")
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.439216, 0.917647, 1, 1)
+clip_text = true
+
+[node name="Line" type="ColorRect" parent="Assistance"]
+layout_mode = 0
+offset_left = 66
+offset_top = 12
+offset_right = 582
+offset_bottom = 13
+mouse_filter = 2
+color = Color(0.439216, 0.596078, 0.682353, 0.258824)
+
+[node name="GM" type="Button" parent="."]
+layout_mode = 0
+offset_left = 45
+offset_top = 490
+offset_right = 606
+offset_bottom = 534
+mouse_filter = 0
+text = ""
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 16
+theme_type_variation = &"Flat"
+toggle_mode = true
+metadata/key = "gm"
+theme_override_styles/pressed = ExtResource("14_invisible")
+theme_override_styles/hover_pressed = ExtResource("15_hot")
+
+[node name="Caption" type="Label" parent="GM"]
+layout_mode = 0
+offset_left = 6
+offset_right = 370
+offset_bottom = 44
+mouse_filter = 2
+text = "打开GM"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("11_sans")
+theme_override_font_sizes/font_size = 15
+theme_override_colors/font_color = Color(0.929412, 0.964706, 1, 1)
+clip_text = true
+
+[node name="Border" type="ColorRect" parent="GM"]
+layout_mode = 0
+offset_left = 504
+offset_top = 10
+offset_right = 557
+offset_bottom = 34
+mouse_filter = 2
+color = Color(0.243137, 0.505882, 0.592157, 1)
+
+[node name="Inside" type="ColorRect" parent="GM"]
+layout_mode = 0
+offset_left = 505
+offset_top = 11
+offset_right = 556
+offset_bottom = 33
+mouse_filter = 2
+color = Color(0.0823529, 0.333333, 0.415686, 1)
+
+[node name="Thumb" type="ColorRect" parent="GM"]
+layout_mode = 0
+offset_left = 534
+offset_top = 14
+offset_right = 553
+offset_bottom = 30
+mouse_filter = 2
+color = Color(0.501961, 0.92549, 0.988235, 1)
+
+[node name="Hint" type="Label" parent="GM"]
+layout_mode = 0
+offset_left = 84
+offset_top = 0
+offset_right = 498
+offset_bottom = 44
+mouse_filter = 2
+text = "选关时可跳关，关卡内可补给资源、立即升级"
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("11_sans")
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(0.56, 0.73, 0.81, 1)
+
+[node name="Drive" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 26
+offset_top = 553
+offset_right = 42
+offset_bottom = 569
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("17_save")
+stretch_mode = 5
+self_modulate = Color(0.545098, 0.768627, 0.862745, 1)
+
+[node name="Status" type="Label" parent="."]
+layout_mode = 0
+offset_left = 52
+offset_top = 542
+offset_right = 602
+offset_bottom = 580
+mouse_filter = 2
+text = "各关进度独立保存。"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("11_sans")
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(0.607843, 0.709804, 0.784314, 1)
+clip_text = true
+
+[node name="Saves" type="HBoxContainer" parent="."]
+layout_mode = 0
+offset_left = 26
+offset_top = 585
+offset_right = 606
+offset_bottom = 634
+theme_override_constants/separation = 12
+
+[node name="Save" type="Button" parent="Saves"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_default_cursor_shape = 2
+text = "手动存档"
+
+[node name="Symbol" type="TextureRect" parent="Saves/Save"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -68
+offset_top = -10
+offset_right = -48
+offset_bottom = 10
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+self_modulate = Color(0.49, 0.88, 0.99, 1)
+texture = ExtResource("17_save")
+
+[node name="Load" type="Button" parent="Saves"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_default_cursor_shape = 2
+text = "读取存档"
+
+[node name="Symbol" type="TextureRect" parent="Saves/Load"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -68
+offset_top = -9
+offset_right = -50
+offset_bottom = 9
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+self_modulate = Color(0.49, 0.88, 0.99, 1)
+texture = ExtResource("21_chevron")
+
+[node name="Commands" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 1
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+offset_left = 26
+offset_top = -132
+offset_right = -26
+offset_bottom = -83
+mouse_filter = 2
+
+[node name="Fullscreen" type="Button" parent="Commands"]
+layout_mode = 0
+offset_top = 6
+offset_right = 110
+offset_bottom = 43
+mouse_filter = 0
+text = ""
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 16
+theme_type_variation = &"Flat"
+
+[node name="Symbol" type="TextureRect" parent="Commands/Fullscreen"]
+layout_mode = 0
+offset_top = 10
+offset_right = 17
+offset_bottom = 27
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("22_expand")
+stretch_mode = 5
+self_modulate = Color(0.709804, 0.823529, 0.878431, 1)
+
+[node name="Caption" type="Label" parent="Commands/Fullscreen"]
+layout_mode = 0
+offset_left = 24
+offset_right = 108
+offset_bottom = 37
+mouse_filter = 2
+text = "进入全屏"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("11_sans")
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.709804, 0.823529, 0.878431, 1)
+clip_text = true
+
+[node name="Restart" type="Button" parent="Commands"]
+layout_mode = 0
+offset_left = 470
+offset_top = 6
+offset_right = 580
+offset_bottom = 43
+mouse_filter = 0
+text = ""
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 16
+theme_type_variation = &"Flat"
+
+[node name="Symbol" type="TextureRect" parent="Commands/Restart"]
+layout_mode = 0
+offset_left = 19
+offset_top = 10
+offset_right = 36
+offset_bottom = 27
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("23_repeat")
+stretch_mode = 5
+self_modulate = Color(1, 0.686275, 0.52549, 1)
+
+[node name="Caption" type="Label" parent="Commands/Restart"]
+layout_mode = 0
+offset_left = 43
+offset_right = 127
+offset_bottom = 37
+mouse_filter = 2
+text = "重新开局"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("11_sans")
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(1, 0.686275, 0.52549, 1)
+clip_text = true
+
+[node name="Footer" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 1
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+offset_top = -83
+mouse_filter = 2
+
+[node name="Bg" type="ColorRect" parent="Footer"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.0196078, 0.0705882, 0.121569, 0.321569)
+
+[node name="Rule" type="ColorRect" parent="Footer"]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1
+grow_horizontal = 2
+offset_bottom = 1
+mouse_filter = 2
+color = Color(0.45098, 0.588235, 0.682353, 0.196078)
+
+[node name="Title" type="Button" parent="Footer"]
+layout_mode = 0
+offset_left = 25
+offset_top = 17
+offset_right = 296
+offset_bottom = 62
+mouse_filter = 0
+text = "返回主界面"
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 15
+
+[node name="Resume" type="Button" parent="Footer"]
+layout_mode = 0
+offset_left = 306
+offset_top = 17
+offset_right = 607
+offset_bottom = 62
+mouse_filter = 0
+text = ""
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 15
+theme_type_variation = &"Bare"
+
+[node name="Fill" type="ColorRect" parent="Footer/Resume"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(1, 1, 1, 1)
+material = SubResource("ShaderMaterial_13")
+
+[node name="Base" type="ColorRect" parent="Footer/Resume"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 1
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+offset_top = -4
+offset_right = -10
+mouse_filter = 2
+color = Color(0.92549, 0.541176, 0.188235, 0.533333)
+
+[node name="Text" type="Label" parent="Footer/Resume"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+text = "返回游戏"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("19_bold")
+theme_override_font_sizes/font_size = 15
+theme_override_colors/font_color = Color(0.141176, 0.0862745, 0.0196078, 1)
+clip_text = true
+
+[node name="Key" type="Panel" parent="Footer/Resume"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1
+anchor_right = 1
+offset_left = -23
+offset_top = 1
+offset_right = -1
+offset_bottom = 16
+mouse_filter = 2
+theme_override_styles/panel = ExtResource("24_chip")
+
+[node name="Label" type="Label" parent="Footer/Resume/Key"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+text = "Esc"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("8_digits")
+theme_override_font_sizes/font_size = 11
+theme_override_colors/font_color = Color(0.831373, 0.937255, 0.980392, 1)
+clip_text = true
+
+[connection signal="pressed" from="Header/Dismiss" to="." method="_on_action" binds=["dismiss"]]
+[connection signal="item_selected" from="Quality" to="." method="_select_quality"]
+[connection signal="toggled" from="Grid" to="." method="_toggle" binds=["grid"]]
+[connection signal="toggled" from="Labels" to="." method="_toggle" binds=["labels"]]
+[connection signal="toggled" from="Reduced" to="." method="_toggle" binds=["reduced"]]
+[connection signal="toggled" from="Sound" to="." method="_toggle" binds=["sound"]]
+[connection signal="toggled" from="GM" to="." method="_toggle" binds=["gm"]]
+[connection signal="value_changed" from="Sfx/Slider" to="." method="_volume" binds=["sfx"]]
+[connection signal="value_changed" from="Music/Slider" to="." method="_volume" binds=["music"]]
+[connection signal="pressed" from="Saves/Save" to="." method="_on_action" binds=["saveGame"]]
+[connection signal="pressed" from="Saves/Load" to="." method="_on_action" binds=["loadGame"]]
+[connection signal="pressed" from="Commands/Fullscreen" to="." method="_on_action" binds=["fullscreen"]]
+[connection signal="pressed" from="Commands/Restart" to="." method="_on_action" binds=["newGame"]]
+[connection signal="pressed" from="Footer/Title" to="." method="_on_action" binds=["returnTitle"]]
+[connection signal="pressed" from="Footer/Resume" to="." method="_on_action" binds=["resume"]]

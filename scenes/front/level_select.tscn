@@ -1,0 +1,1149 @@
+[gd_scene format=3]
+
+[ext_resource type="Theme" path="res://ui/theme/mission.tres" id="1_mission"]
+[ext_resource type="Script" path="res://ui/front/levels.gd" id="2_levels"]
+[ext_resource type="Material" path="res://ui/materials/sector_scrim.tres" id="3_sector_scrim"]
+[ext_resource type="Texture2D" path="res://assets/hud/icons/arrow.png" id="4_arrow"]
+[ext_resource type="Font" path="res://ui/theme/digits.tres" id="6_digits"]
+[ext_resource type="Font" path="res://ui/theme/heading.tres" id="7_heading"]
+[ext_resource type="Font" path="res://ui/theme/bold.tres" id="8_bold"]
+[ext_resource type="Shader" path="res://ui/shaders/sector_art.gdshader" id="9_sector_art"]
+[ext_resource type="Texture2D" path="res://assets/hud/landscape0.jpg" id="10_landscape0"]
+[ext_resource type="Font" path="res://ui/theme/tracking.tres" id="11_tracking"]
+[ext_resource type="Texture2D" path="res://assets/hud/icons/lock.png" id="12_lock"]
+[ext_resource type="Texture2D" path="res://assets/hud/landscape1.jpg" id="13_landscape1"]
+[ext_resource type="Texture2D" path="res://assets/hud/landscape2.jpg" id="14_landscape2"]
+[ext_resource type="Texture2D" path="res://assets/hud/landscape3.jpg" id="15_landscape3"]
+[ext_resource type="Texture2D" path="res://assets/hud/icons/save.png" id="16_save"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_1"]
+shader = ExtResource("9_sector_art")
+shader_parameter/accent = Color(0.411765, 0.92549, 1, 1)
+shader_parameter/locked = false
+shader_parameter/active = true
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_2"]
+shader = ExtResource("9_sector_art")
+shader_parameter/accent = Color(0.772549, 0.709804, 1, 1)
+shader_parameter/locked = true
+shader_parameter/active = false
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_3"]
+shader = ExtResource("9_sector_art")
+shader_parameter/accent = Color(1, 0.737255, 0.454902, 1)
+shader_parameter/locked = true
+shader_parameter/active = false
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_4"]
+shader = ExtResource("9_sector_art")
+shader_parameter/accent = Color(1, 0.619608, 0.388235, 1)
+shader_parameter/locked = true
+shader_parameter/active = false
+
+[node name="LevelSelect" type="Control"]
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 0
+theme = ExtResource("1_mission")
+script = ExtResource("2_levels")
+
+[node name="Scrim" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(1, 1, 1, 1)
+material = ExtResource("3_sector_scrim")
+
+[node name="Board" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.07
+anchor_top = 0.06
+anchor_right = 0.93
+anchor_bottom = 0.94
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Back" type="Button" parent="Board"]
+layout_mode = 0
+offset_right = 68
+offset_bottom = 52
+mouse_filter = 0
+text = ""
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 16
+theme_type_variation = &"Flat"
+
+[node name="Base" type="ColorRect" parent="Board/Back"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.133333, 0.25098, 0.333333, 0.537255)
+
+[node name="Bar" type="ColorRect" parent="Board/Back"]
+layout_mode = 1
+anchors_preset = -1
+anchor_bottom = 1
+grow_vertical = 2
+offset_right = 2
+mouse_filter = 2
+color = Color(0.470588, 0.909804, 1, 1)
+
+[node name="Arrow" type="TextureRect" parent="Board/Back"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -13
+offset_top = -13
+offset_right = 13
+offset_bottom = 13
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("4_arrow")
+stretch_mode = 5
+flip_h = true
+self_modulate = Color(0.85098, 0.94902, 1, 1)
+
+[node name="Heading" type="Label" parent="Board"]
+layout_mode = 0
+offset_left = 92
+offset_right = 287
+offset_bottom = 52
+mouse_filter = 2
+text = "关卡选择"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("7_heading")
+theme_override_font_sizes/font_size = 35
+theme_override_colors/font_color = Color(0.929412, 0.964706, 1, 1)
+clip_text = true
+
+[node name="Rule" type="ColorRect" parent="Board"]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1
+grow_horizontal = 2
+offset_left = 268
+offset_top = 26
+offset_right = -341
+offset_bottom = 27
+mouse_filter = 2
+color = Color(0.427451, 0.654902, 0.74902, 0.270588)
+
+[node name="Progress" type="Control" parent="Board"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1
+anchor_right = 1
+offset_left = -340
+offset_bottom = 52
+mouse_filter = 2
+
+[node name="Bar0" type="Polygon2D" parent="Board/Progress"]
+position = Vector2(0, 21)
+polygon = PackedVector2Array(4, 0, 25, 0, 21, 10, 0, 10)
+color = Color(0.196078, 0.282353, 0.345098, 1)
+antialiased = true
+
+[node name="Bar1" type="Polygon2D" parent="Board/Progress"]
+position = Vector2(28, 21)
+polygon = PackedVector2Array(4, 0, 25, 0, 21, 10, 0, 10)
+color = Color(0.196078, 0.282353, 0.345098, 1)
+antialiased = true
+
+[node name="Bar2" type="Polygon2D" parent="Board/Progress"]
+position = Vector2(56, 21)
+polygon = PackedVector2Array(4, 0, 25, 0, 21, 10, 0, 10)
+color = Color(0.196078, 0.282353, 0.345098, 1)
+antialiased = true
+
+[node name="Bar3" type="Polygon2D" parent="Board/Progress"]
+position = Vector2(84, 21)
+polygon = PackedVector2Array(4, 0, 25, 0, 21, 10, 0, 10)
+color = Color(0.196078, 0.282353, 0.345098, 1)
+antialiased = true
+
+[node name="Count" type="Label" parent="Board/Progress"]
+layout_mode = 0
+offset_left = 130
+offset_right = 262
+offset_bottom = 52
+mouse_filter = 2
+text = "已完成　0 / 4"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("8_bold")
+theme_override_font_sizes/font_size = 17
+theme_override_colors/font_color = Color(0.8, 0.894118, 0.929412, 1)
+clip_text = true
+
+[node name="GM" type="Button" parent="Board/Progress"]
+visible = false
+layout_mode = 0
+offset_left = 262
+offset_top = 5
+offset_right = 340
+offset_bottom = 48
+mouse_filter = 0
+text = ""
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 15
+theme_type_variation = &"Flat"
+toggle_mode = true
+tooltip_text = "GM 跳关"
+
+[node name="Title" type="Label" parent="Board/Progress/GM"]
+layout_mode = 0
+offset_left = 6
+offset_right = 34
+offset_bottom = 43
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("6_digits")
+theme_override_font_sizes/font_size = 15
+theme_override_colors/font_color = Color(0.565, 0.678, 0.749, 1)
+text = "GM"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Badge" type="ColorRect" parent="Board/Progress/GM"]
+layout_mode = 0
+offset_left = 40
+offset_top = 9
+offset_right = 70
+offset_bottom = 34
+mouse_filter = 2
+color = Color(0.133,0.224,0.294,1)
+
+[node name="State" type="Label" parent="Board/Progress/GM/Badge"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("8_bold")
+theme_override_font_sizes/font_size = 15
+theme_override_colors/font_color = Color(0.565,0.678,0.749,1)
+text = "关"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Stages" type="GridContainer" parent="Board"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+offset_top = 78
+offset_bottom = -71
+mouse_filter = 2
+columns = 2
+theme_override_constants/h_separation = 16
+theme_override_constants/v_separation = 16
+
+[node name="Academy" type="Control" parent="Board/Stages"]
+layout_mode = 2
+mouse_filter = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="Choose" type="Button" parent="Board/Stages/Academy"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 0
+text = ""
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 16
+theme_type_variation = &"Bare"
+disabled = false
+
+[node name="Art" type="TextureRect" parent="Board/Stages/Academy/Choose"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("10_landscape0")
+stretch_mode = 0
+material = SubResource("ShaderMaterial_1")
+
+[node name="Badge" type="ColorRect" parent="Board/Stages/Academy/Choose"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.052
+anchor_top = 0.073
+anchor_right = 0.052
+anchor_bottom = 0.073
+offset_top = 10
+offset_right = 3
+offset_bottom = 28
+mouse_filter = 2
+color = Color(0.411765, 0.92549, 1, 1)
+
+[node name="Group" type="Label" parent="Board/Stages/Academy/Choose"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.052
+anchor_top = 0.073
+anchor_right = 0.052
+anchor_bottom = 0.073
+offset_left = 15
+offset_right = 69
+offset_bottom = 38
+mouse_filter = 2
+text = "教学"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("7_heading")
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(0.411765, 0.92549, 1, 1)
+clip_text = true
+
+[node name="Index" type="Label" parent="Board/Stages/Academy/Choose"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.052
+anchor_top = 0.073
+anchor_right = 0.052
+anchor_bottom = 0.073
+offset_left = 66
+offset_top = -3
+offset_right = 124
+offset_bottom = 37
+mouse_filter = 2
+text = "01"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("6_digits")
+theme_override_font_sizes/font_size = 32
+theme_override_colors/font_color = Color(0.411765, 0.92549, 1, 1)
+clip_text = true
+
+[node name="Title" type="Label" parent="Board/Stages/Academy/Choose"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.052
+anchor_top = 0.56
+anchor_right = 0.052
+anchor_bottom = 0.56
+offset_top = -30
+offset_right = 330
+offset_bottom = 30
+mouse_filter = 2
+text = "北境隘口"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("7_heading")
+theme_override_font_sizes/font_size = 43
+theme_override_colors/font_color = Color(0.929412, 0.964706, 1, 1)
+theme_override_colors/font_shadow_color = Color(0.00392157, 0.0313725, 0.0705882, 0.411765)
+theme_override_constants/shadow_offset_x = 0
+theme_override_constants/shadow_offset_y = 1
+theme_override_constants/shadow_outline_size = 7
+clip_text = true
+metadata/catalog_text = "{stages.academy.name}"
+
+[node name="Subtitle" type="Label" parent="Board/Stages/Academy/Choose"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.052
+anchor_top = 0.56
+anchor_right = 0.052
+anchor_bottom = 0.56
+offset_top = 30
+offset_right = 420
+offset_bottom = 64
+mouse_filter = 2
+text = "物资生产 · 迷宫布防"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("11_tracking")
+theme_override_font_sizes/font_size = 17
+theme_override_colors/font_color = Color(0.788235, 0.862745, 0.901961, 1)
+theme_override_colors/font_shadow_color = Color(0.00392157, 0.0313725, 0.0705882, 0.411765)
+theme_override_constants/shadow_offset_x = 0
+theme_override_constants/shadow_offset_y = 1
+theme_override_constants/shadow_outline_size = 3
+clip_text = true
+metadata/catalog_text = "{stages.academy.subtitle}"
+
+[node name="Progress" type="Label" parent="Board/Stages/Academy/Choose"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.052
+anchor_top = 0.89
+anchor_right = 0.052
+anchor_bottom = 0.89
+offset_top = -16
+offset_right = 134
+offset_bottom = 16
+mouse_filter = 2
+text = "03 波"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("6_digits")
+theme_override_font_sizes/font_size = 16
+theme_override_colors/font_color = Color(0.65098, 0.745098, 0.803922, 1)
+clip_text = true
+
+[node name="StateIcon" type="TextureRect" parent="Board/Stages/Academy/Choose"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.95
+anchor_top = 0.13
+anchor_right = 0.95
+anchor_bottom = 0.13
+offset_left = -72
+offset_top = -10
+offset_right = -54
+offset_bottom = 8
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("12_lock")
+stretch_mode = 5
+visible = false
+self_modulate = Color(0.772549, 0.843137, 0.894118, 1)
+
+[node name="State" type="Label" parent="Board/Stages/Academy/Choose"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.95
+anchor_top = 0.13
+anchor_right = 0.95
+anchor_bottom = 0.13
+offset_left = -60
+offset_top = -15
+offset_bottom = 15
+mouse_filter = 2
+text = "未解锁"
+horizontal_alignment = 2
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("11_tracking")
+theme_override_font_sizes/font_size = 15
+theme_override_colors/font_color = Color(0.772549, 0.843137, 0.894118, 1)
+clip_text = true
+visible = false
+
+[node name="Grant" type="Button" parent="Board/Stages/Academy"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1
+anchor_top = 0.07
+anchor_right = 1
+anchor_bottom = 0.07
+offset_left = -144
+offset_right = -24
+offset_bottom = 39
+mouse_filter = 0
+text = "设为已通过"
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 15
+theme_type_variation = &"Launch"
+visible = false
+
+[node name="Range" type="Control" parent="Board/Stages"]
+layout_mode = 2
+mouse_filter = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="Choose" type="Button" parent="Board/Stages/Range"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 0
+text = ""
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 16
+theme_type_variation = &"Bare"
+disabled = true
+
+[node name="Art" type="TextureRect" parent="Board/Stages/Range/Choose"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("13_landscape1")
+stretch_mode = 0
+material = SubResource("ShaderMaterial_2")
+
+[node name="Badge" type="ColorRect" parent="Board/Stages/Range/Choose"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.052
+anchor_top = 0.073
+anchor_right = 0.052
+anchor_bottom = 0.073
+offset_top = 10
+offset_right = 3
+offset_bottom = 28
+mouse_filter = 2
+color = Color(0.772549, 0.709804, 1, 1)
+
+[node name="Group" type="Label" parent="Board/Stages/Range/Choose"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.052
+anchor_top = 0.073
+anchor_right = 0.052
+anchor_bottom = 0.073
+offset_left = 15
+offset_right = 69
+offset_bottom = 38
+mouse_filter = 2
+text = "教学"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("7_heading")
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(0.772549, 0.709804, 1, 1)
+clip_text = true
+
+[node name="Index" type="Label" parent="Board/Stages/Range/Choose"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.052
+anchor_top = 0.073
+anchor_right = 0.052
+anchor_bottom = 0.073
+offset_left = 66
+offset_top = -3
+offset_right = 124
+offset_bottom = 37
+mouse_filter = 2
+text = "02"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("6_digits")
+theme_override_font_sizes/font_size = 32
+theme_override_colors/font_color = Color(0.772549, 0.709804, 1, 1)
+clip_text = true
+
+[node name="Title" type="Label" parent="Board/Stages/Range/Choose"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.052
+anchor_top = 0.56
+anchor_right = 0.052
+anchor_bottom = 0.56
+offset_top = -30
+offset_right = 330
+offset_bottom = 30
+mouse_filter = 2
+text = "双脊峡谷"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("7_heading")
+theme_override_font_sizes/font_size = 43
+theme_override_colors/font_color = Color(0.796078, 0.85098, 0.87451, 1)
+theme_override_colors/font_shadow_color = Color(0.00392157, 0.0313725, 0.0705882, 0.411765)
+theme_override_constants/shadow_offset_x = 0
+theme_override_constants/shadow_offset_y = 1
+theme_override_constants/shadow_outline_size = 7
+clip_text = true
+metadata/catalog_text = "{stages.range.name}"
+
+[node name="Subtitle" type="Label" parent="Board/Stages/Range/Choose"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.052
+anchor_top = 0.56
+anchor_right = 0.052
+anchor_bottom = 0.56
+offset_top = 30
+offset_right = 420
+offset_bottom = 64
+mouse_filter = 2
+text = "双抗识别 · 交叉火力"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("11_tracking")
+theme_override_font_sizes/font_size = 17
+theme_override_colors/font_color = Color(0.788235, 0.862745, 0.901961, 1)
+theme_override_colors/font_shadow_color = Color(0.00392157, 0.0313725, 0.0705882, 0.411765)
+theme_override_constants/shadow_offset_x = 0
+theme_override_constants/shadow_offset_y = 1
+theme_override_constants/shadow_outline_size = 3
+clip_text = true
+metadata/catalog_text = "{stages.range.subtitle}"
+
+[node name="Progress" type="Label" parent="Board/Stages/Range/Choose"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.052
+anchor_top = 0.89
+anchor_right = 0.052
+anchor_bottom = 0.89
+offset_top = -16
+offset_right = 134
+offset_bottom = 16
+mouse_filter = 2
+text = "03 波"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("6_digits")
+theme_override_font_sizes/font_size = 16
+theme_override_colors/font_color = Color(0.65098, 0.745098, 0.803922, 1)
+clip_text = true
+
+[node name="StateIcon" type="TextureRect" parent="Board/Stages/Range/Choose"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.95
+anchor_top = 0.13
+anchor_right = 0.95
+anchor_bottom = 0.13
+offset_left = -72
+offset_top = -10
+offset_right = -54
+offset_bottom = 8
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("12_lock")
+stretch_mode = 5
+visible = true
+self_modulate = Color(0.772549, 0.843137, 0.894118, 1)
+
+[node name="State" type="Label" parent="Board/Stages/Range/Choose"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.95
+anchor_top = 0.13
+anchor_right = 0.95
+anchor_bottom = 0.13
+offset_left = -60
+offset_top = -15
+offset_bottom = 15
+mouse_filter = 2
+text = "未解锁"
+horizontal_alignment = 2
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("11_tracking")
+theme_override_font_sizes/font_size = 15
+theme_override_colors/font_color = Color(0.772549, 0.843137, 0.894118, 1)
+clip_text = true
+visible = true
+
+[node name="Grant" type="Button" parent="Board/Stages/Range"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1
+anchor_top = 0.07
+anchor_right = 1
+anchor_bottom = 0.07
+offset_left = -144
+offset_right = -24
+offset_bottom = 39
+mouse_filter = 0
+text = "设为已通过"
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 15
+theme_type_variation = &"Launch"
+visible = false
+
+[node name="Campaign" type="Control" parent="Board/Stages"]
+layout_mode = 2
+mouse_filter = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="Choose" type="Button" parent="Board/Stages/Campaign"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 0
+text = ""
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 16
+theme_type_variation = &"Bare"
+disabled = true
+
+[node name="Art" type="TextureRect" parent="Board/Stages/Campaign/Choose"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("14_landscape2")
+stretch_mode = 0
+material = SubResource("ShaderMaterial_3")
+
+[node name="Badge" type="ColorRect" parent="Board/Stages/Campaign/Choose"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.052
+anchor_top = 0.073
+anchor_right = 0.052
+anchor_bottom = 0.073
+offset_top = 10
+offset_right = 3
+offset_bottom = 28
+mouse_filter = 2
+color = Color(1, 0.737255, 0.454902, 1)
+
+[node name="Group" type="Label" parent="Board/Stages/Campaign/Choose"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.052
+anchor_top = 0.073
+anchor_right = 0.052
+anchor_bottom = 0.073
+offset_left = 15
+offset_right = 69
+offset_bottom = 38
+mouse_filter = 2
+text = "战役"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("7_heading")
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(1, 0.737255, 0.454902, 1)
+clip_text = true
+
+[node name="Index" type="Label" parent="Board/Stages/Campaign/Choose"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.052
+anchor_top = 0.073
+anchor_right = 0.052
+anchor_bottom = 0.073
+offset_left = 66
+offset_top = -3
+offset_right = 124
+offset_bottom = 37
+mouse_filter = 2
+text = "01"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("6_digits")
+theme_override_font_sizes/font_size = 32
+theme_override_colors/font_color = Color(1, 0.737255, 0.454902, 1)
+clip_text = true
+
+[node name="Title" type="Label" parent="Board/Stages/Campaign/Choose"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.052
+anchor_top = 0.56
+anchor_right = 0.052
+anchor_bottom = 0.56
+offset_top = -30
+offset_right = 330
+offset_bottom = 30
+mouse_filter = 2
+text = "灰烬盆地"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("7_heading")
+theme_override_font_sizes/font_size = 43
+theme_override_colors/font_color = Color(0.796078, 0.85098, 0.87451, 1)
+theme_override_colors/font_shadow_color = Color(0.00392157, 0.0313725, 0.0705882, 0.411765)
+theme_override_constants/shadow_offset_x = 0
+theme_override_constants/shadow_offset_y = 1
+theme_override_constants/shadow_outline_size = 7
+clip_text = true
+metadata/catalog_text = "{stages.campaign.name}"
+
+[node name="Subtitle" type="Label" parent="Board/Stages/Campaign/Choose"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.052
+anchor_top = 0.56
+anchor_right = 0.052
+anchor_bottom = 0.56
+offset_top = 30
+offset_right = 420
+offset_bottom = 64
+mouse_filter = 2
+text = "荒原探索 · 核心扩张"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("11_tracking")
+theme_override_font_sizes/font_size = 17
+theme_override_colors/font_color = Color(0.788235, 0.862745, 0.901961, 1)
+theme_override_colors/font_shadow_color = Color(0.00392157, 0.0313725, 0.0705882, 0.411765)
+theme_override_constants/shadow_offset_x = 0
+theme_override_constants/shadow_offset_y = 1
+theme_override_constants/shadow_outline_size = 3
+clip_text = true
+metadata/catalog_text = "{stages.campaign.subtitle}"
+
+[node name="Progress" type="Label" parent="Board/Stages/Campaign/Choose"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.052
+anchor_top = 0.89
+anchor_right = 0.052
+anchor_bottom = 0.89
+offset_top = -16
+offset_right = 134
+offset_bottom = 16
+mouse_filter = 2
+text = "15 波"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("6_digits")
+theme_override_font_sizes/font_size = 16
+theme_override_colors/font_color = Color(0.65098, 0.745098, 0.803922, 1)
+clip_text = true
+
+[node name="StateIcon" type="TextureRect" parent="Board/Stages/Campaign/Choose"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.95
+anchor_top = 0.13
+anchor_right = 0.95
+anchor_bottom = 0.13
+offset_left = -72
+offset_top = -10
+offset_right = -54
+offset_bottom = 8
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("12_lock")
+stretch_mode = 5
+visible = true
+self_modulate = Color(0.772549, 0.843137, 0.894118, 1)
+
+[node name="State" type="Label" parent="Board/Stages/Campaign/Choose"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.95
+anchor_top = 0.13
+anchor_right = 0.95
+anchor_bottom = 0.13
+offset_left = -60
+offset_top = -15
+offset_bottom = 15
+mouse_filter = 2
+text = "未解锁"
+horizontal_alignment = 2
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("11_tracking")
+theme_override_font_sizes/font_size = 15
+theme_override_colors/font_color = Color(0.772549, 0.843137, 0.894118, 1)
+clip_text = true
+visible = true
+
+[node name="Grant" type="Button" parent="Board/Stages/Campaign"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1
+anchor_top = 0.07
+anchor_right = 1
+anchor_bottom = 0.07
+offset_left = -144
+offset_right = -24
+offset_bottom = 39
+mouse_filter = 0
+text = "设为已通过"
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 15
+theme_type_variation = &"Launch"
+visible = false
+
+[node name="Dunes" type="Control" parent="Board/Stages"]
+layout_mode = 2
+mouse_filter = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="Choose" type="Button" parent="Board/Stages/Dunes"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 0
+text = ""
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 16
+theme_type_variation = &"Bare"
+disabled = true
+
+[node name="Art" type="TextureRect" parent="Board/Stages/Dunes/Choose"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("15_landscape3")
+stretch_mode = 0
+material = SubResource("ShaderMaterial_4")
+
+[node name="Badge" type="ColorRect" parent="Board/Stages/Dunes/Choose"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.052
+anchor_top = 0.073
+anchor_right = 0.052
+anchor_bottom = 0.073
+offset_top = 10
+offset_right = 3
+offset_bottom = 28
+mouse_filter = 2
+color = Color(1, 0.619608, 0.388235, 1)
+
+[node name="Group" type="Label" parent="Board/Stages/Dunes/Choose"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.052
+anchor_top = 0.073
+anchor_right = 0.052
+anchor_bottom = 0.073
+offset_left = 15
+offset_right = 69
+offset_bottom = 38
+mouse_filter = 2
+text = "战役"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("7_heading")
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(1, 0.619608, 0.388235, 1)
+clip_text = true
+
+[node name="Index" type="Label" parent="Board/Stages/Dunes/Choose"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.052
+anchor_top = 0.073
+anchor_right = 0.052
+anchor_bottom = 0.073
+offset_left = 66
+offset_top = -3
+offset_right = 124
+offset_bottom = 37
+mouse_filter = 2
+text = "02"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("6_digits")
+theme_override_font_sizes/font_size = 32
+theme_override_colors/font_color = Color(1, 0.619608, 0.388235, 1)
+clip_text = true
+
+[node name="Title" type="Label" parent="Board/Stages/Dunes/Choose"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.052
+anchor_top = 0.56
+anchor_right = 0.052
+anchor_bottom = 0.56
+offset_top = -30
+offset_right = 330
+offset_bottom = 30
+mouse_filter = 2
+text = "赤砂荒原"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("7_heading")
+theme_override_font_sizes/font_size = 43
+theme_override_colors/font_color = Color(0.796078, 0.85098, 0.87451, 1)
+theme_override_colors/font_shadow_color = Color(0.00392157, 0.0313725, 0.0705882, 0.411765)
+theme_override_constants/shadow_offset_x = 0
+theme_override_constants/shadow_offset_y = 1
+theme_override_constants/shadow_outline_size = 7
+clip_text = true
+metadata/catalog_text = "{stages.dunes.name}"
+
+[node name="Subtitle" type="Label" parent="Board/Stages/Dunes/Choose"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.052
+anchor_top = 0.56
+anchor_right = 0.052
+anchor_bottom = 0.56
+offset_top = 30
+offset_right = 420
+offset_bottom = 64
+mouse_filter = 2
+text = "黄沙侵袭 · 前线抢修"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("11_tracking")
+theme_override_font_sizes/font_size = 17
+theme_override_colors/font_color = Color(0.788235, 0.862745, 0.901961, 1)
+theme_override_colors/font_shadow_color = Color(0.00392157, 0.0313725, 0.0705882, 0.411765)
+theme_override_constants/shadow_offset_x = 0
+theme_override_constants/shadow_offset_y = 1
+theme_override_constants/shadow_outline_size = 3
+clip_text = true
+metadata/catalog_text = "{stages.dunes.subtitle}"
+
+[node name="Progress" type="Label" parent="Board/Stages/Dunes/Choose"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.052
+anchor_top = 0.89
+anchor_right = 0.052
+anchor_bottom = 0.89
+offset_top = -16
+offset_right = 134
+offset_bottom = 16
+mouse_filter = 2
+text = "15 波"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("6_digits")
+theme_override_font_sizes/font_size = 16
+theme_override_colors/font_color = Color(0.65098, 0.745098, 0.803922, 1)
+clip_text = true
+
+[node name="StateIcon" type="TextureRect" parent="Board/Stages/Dunes/Choose"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.95
+anchor_top = 0.13
+anchor_right = 0.95
+anchor_bottom = 0.13
+offset_left = -72
+offset_top = -10
+offset_right = -54
+offset_bottom = 8
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("12_lock")
+stretch_mode = 5
+visible = true
+self_modulate = Color(0.772549, 0.843137, 0.894118, 1)
+
+[node name="State" type="Label" parent="Board/Stages/Dunes/Choose"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.95
+anchor_top = 0.13
+anchor_right = 0.95
+anchor_bottom = 0.13
+offset_left = -60
+offset_top = -15
+offset_bottom = 15
+mouse_filter = 2
+text = "未解锁"
+horizontal_alignment = 2
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("11_tracking")
+theme_override_font_sizes/font_size = 15
+theme_override_colors/font_color = Color(0.772549, 0.843137, 0.894118, 1)
+clip_text = true
+visible = true
+
+[node name="Grant" type="Button" parent="Board/Stages/Dunes"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1
+anchor_top = 0.07
+anchor_right = 1
+anchor_bottom = 0.07
+offset_left = -144
+offset_right = -24
+offset_bottom = 39
+mouse_filter = 0
+text = "设为已通过"
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 15
+theme_type_variation = &"Launch"
+visible = false
+
+[node name="Footer" type="Control" parent="Board"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 1
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+offset_top = -49
+mouse_filter = 2
+
+[node name="Icon" type="TextureRect" parent="Board/Footer"]
+layout_mode = 0
+offset_top = 14
+offset_right = 22
+offset_bottom = 35
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("16_save")
+stretch_mode = 5
+self_modulate = Color(0.607843, 0.709804, 0.784314, 1)
+
+[node name="Hint" type="Label" parent="Board/Footer"]
+layout_mode = 0
+offset_left = 32
+offset_right = 485
+offset_bottom = 49
+mouse_filter = 2
+text = "各关进度独立保存"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("11_tracking")
+theme_override_font_sizes/font_size = 15
+theme_override_colors/font_color = Color(0.607843, 0.709804, 0.784314, 1)
+clip_text = true
+
+[connection signal="pressed" from="Board/Back" to="." method="_on_action" binds=["back"]]
+[connection signal="pressed" from="Board/Progress/GM" to="." method="_on_action" binds=["gm"]]
+[connection signal="pressed" from="Board/Stages/Academy/Choose" to="." method="_choose" binds=[0]]
+[connection signal="pressed" from="Board/Stages/Academy/Grant" to="." method="_pass_stage" binds=[0]]
+[connection signal="mouse_entered" from="Board/Stages/Academy/Choose" to="." method="_highlight" binds=[0, true]]
+[connection signal="mouse_exited" from="Board/Stages/Academy/Choose" to="." method="_highlight" binds=[0, false]]
+[connection signal="focus_entered" from="Board/Stages/Academy/Choose" to="." method="_highlight" binds=[0, true]]
+[connection signal="focus_exited" from="Board/Stages/Academy/Choose" to="." method="_highlight" binds=[0, false]]
+[connection signal="pressed" from="Board/Stages/Range/Choose" to="." method="_choose" binds=[1]]
+[connection signal="pressed" from="Board/Stages/Range/Grant" to="." method="_pass_stage" binds=[1]]
+[connection signal="mouse_entered" from="Board/Stages/Range/Choose" to="." method="_highlight" binds=[1, true]]
+[connection signal="mouse_exited" from="Board/Stages/Range/Choose" to="." method="_highlight" binds=[1, false]]
+[connection signal="focus_entered" from="Board/Stages/Range/Choose" to="." method="_highlight" binds=[1, true]]
+[connection signal="focus_exited" from="Board/Stages/Range/Choose" to="." method="_highlight" binds=[1, false]]
+[connection signal="pressed" from="Board/Stages/Campaign/Choose" to="." method="_choose" binds=[2]]
+[connection signal="pressed" from="Board/Stages/Campaign/Grant" to="." method="_pass_stage" binds=[2]]
+[connection signal="mouse_entered" from="Board/Stages/Campaign/Choose" to="." method="_highlight" binds=[2, true]]
+[connection signal="mouse_exited" from="Board/Stages/Campaign/Choose" to="." method="_highlight" binds=[2, false]]
+[connection signal="focus_entered" from="Board/Stages/Campaign/Choose" to="." method="_highlight" binds=[2, true]]
+[connection signal="focus_exited" from="Board/Stages/Campaign/Choose" to="." method="_highlight" binds=[2, false]]
+[connection signal="pressed" from="Board/Stages/Dunes/Choose" to="." method="_choose" binds=[3]]
+[connection signal="pressed" from="Board/Stages/Dunes/Grant" to="." method="_pass_stage" binds=[3]]
+[connection signal="mouse_entered" from="Board/Stages/Dunes/Choose" to="." method="_highlight" binds=[3, true]]
+[connection signal="mouse_exited" from="Board/Stages/Dunes/Choose" to="." method="_highlight" binds=[3, false]]
+[connection signal="focus_entered" from="Board/Stages/Dunes/Choose" to="." method="_highlight" binds=[3, true]]
+[connection signal="focus_exited" from="Board/Stages/Dunes/Choose" to="." method="_highlight" binds=[3, false]]

@@ -1,0 +1,486 @@
+[gd_scene format=3]
+
+[ext_resource type="Theme" path="res://ui/theme/mission.tres" id="1_mission"]
+[ext_resource type="Script" path="res://ui/dialogs/report.gd" id="2_report"]
+[ext_resource type="Shader" path="res://ui/shaders/console.gdshader" id="3_console"]
+[ext_resource type="Material" path="res://ui/materials/commendation.tres" id="4_commendation"]
+[ext_resource type="Texture2D" path="res://assets/hud/icons/locator.png" id="5_locator"]
+[ext_resource type="Font" path="res://ui/theme/heading.tres" id="6_heading"]
+[ext_resource type="Texture2D" path="res://assets/hud/badges/victory.svg" id="7_victory"]
+[ext_resource type="Font" path="res://ui/theme/display.tres" id="8_display"]
+[ext_resource type="Font" path="res://ui/theme/sans.tres" id="9_sans"]
+[ext_resource type="Font" path="res://ui/theme/digits.tres" id="10_digits"]
+[ext_resource type="Font" path="res://ui/theme/bold.tres" id="11_bold"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
+bg_color = Color(0.0352941, 0.0941176, 0.152941, 0.988235)
+border_color = Color(0.278431, 0.376471, 0.454902, 0.466667)
+anti_aliasing = true
+border_width_left = 1
+border_width_right = 1
+border_width_top = 1
+border_width_bottom = 1
+corner_radius_top_left = 0
+corner_radius_top_right = 0
+corner_radius_bottom_left = 0
+corner_radius_bottom_right = 0
+shadow_color = Color(0, 0.0196078, 0.0509804, 0.521569)
+shadow_size = 23
+shadow_offset = Vector2(0, 3)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_2"]
+shader = ExtResource("3_console")
+shader_parameter/top_color = Color(0.0509804, 0.12549, 0.184314, 0.984314)
+shader_parameter/bottom_color = Color(0.0352941, 0.0941176, 0.152941, 0.984314)
+shader_parameter/bevel = Vector4(0, 0, 0, 0)
+shader_parameter/edge = 0.0
+shader_parameter/sheen = 0.12
+shader_parameter/trim = Color(0.258824, 0.4, 0.478431, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_3"]
+shader = ExtResource("3_console")
+shader_parameter/top_color = Color(1, 0.819608, 0.490196, 1)
+shader_parameter/bottom_color = Color(1, 0.666667, 0.278431, 1)
+shader_parameter/bevel = Vector4(9, 0, 9, 0)
+shader_parameter/edge = 0.0
+shader_parameter/sheen = 0.0
+shader_parameter/trim = Color(0.258824, 0.4, 0.478431, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_4"]
+shader = ExtResource("3_console")
+shader_parameter/top_color = Color(1, 0.819608, 0.490196, 1)
+shader_parameter/bottom_color = Color(1, 0.666667, 0.278431, 1)
+shader_parameter/bevel = Vector4(9, 0, 9, 0)
+shader_parameter/edge = 0.0
+shader_parameter/sheen = 0.0
+shader_parameter/trim = Color(0.258824, 0.4, 0.478431, 1)
+
+[node name="Report" type="Control"]
+offset_right = 654
+offset_bottom = 482
+mouse_filter = 0
+theme = ExtResource("1_mission")
+script = ExtResource("2_report")
+
+[node name="Surface" type="Panel" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_1")
+
+[node name="Body" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+offset_left = 1
+offset_top = 1
+offset_right = -1
+offset_bottom = -1
+mouse_filter = 2
+color = Color(1, 1, 1, 1)
+material = SubResource("ShaderMaterial_2")
+
+[node name="Edge" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1
+grow_horizontal = 2
+offset_bottom = 2
+mouse_filter = 2
+color = Color(0.439216, 0.917647, 1, 1)
+
+[node name="Glow" type="ColorRect" parent="."]
+layout_mode = 0
+offset_top = 2
+offset_right = 654
+offset_bottom = 283
+mouse_filter = 2
+color = Color(1, 1, 1, 1)
+material = ExtResource("4_commendation")
+
+[node name="Pin" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 274
+offset_top = 27
+offset_right = 291
+offset_bottom = 44
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("5_locator")
+stretch_mode = 5
+self_modulate = Color(0.439216, 0.917647, 1, 1)
+
+[node name="Stage" type="Label" parent="."]
+layout_mode = 0
+offset_left = 298
+offset_top = 19
+offset_right = 462
+offset_bottom = 52
+mouse_filter = 2
+text = "灰烬盆地"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("6_heading")
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.439216, 0.917647, 1, 1)
+clip_text = true
+
+[node name="Beam0" type="ColorRect" parent="."]
+layout_mode = 0
+offset_left = 199
+offset_top = 35
+offset_right = 254
+offset_bottom = 36
+mouse_filter = 2
+color = Color(0.439216, 0.917647, 1, 0.509804)
+
+[node name="Beam1" type="ColorRect" parent="."]
+layout_mode = 0
+offset_left = 398
+offset_top = 35
+offset_right = 453
+offset_bottom = 36
+mouse_filter = 2
+color = Color(0.439216, 0.917647, 1, 0.509804)
+
+[node name="Badge" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 230
+offset_top = 59
+offset_right = 424
+offset_bottom = 159
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("7_victory")
+stretch_mode = 5
+
+[node name="Title" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1
+grow_horizontal = 2
+offset_left = 20
+offset_top = 168
+offset_right = -20
+offset_bottom = 228
+mouse_filter = 2
+text = "防线坚守成功"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("8_display")
+theme_override_font_sizes/font_size = 37
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+clip_text = true
+
+[node name="Info" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1
+grow_horizontal = 2
+offset_left = 20
+offset_top = 229
+offset_right = -20
+offset_bottom = 263
+mouse_filter = 2
+text = "已击退 15 波虫潮，前哨基地恢复通讯。"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("9_sans")
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.729412, 0.811765, 0.866667, 1)
+clip_text = true
+
+[node name="Divider" type="ColorRect" parent="."]
+layout_mode = 0
+offset_top = 283
+offset_right = 654
+offset_bottom = 284
+mouse_filter = 2
+color = Color(0.235294, 0.329412, 0.4, 1)
+
+[node name="Result0" type="Control" parent="."]
+layout_mode = 0
+offset_left = 12
+offset_top = 306
+offset_right = 222
+offset_bottom = 371
+mouse_filter = 2
+
+[node name="Value" type="Label" parent="Result0"]
+layout_mode = 0
+offset_right = 210
+offset_bottom = 38
+mouse_filter = 2
+text = "15"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("10_digits")
+theme_override_font_sizes/font_size = 30
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+clip_text = true
+
+[node name="Label" type="Label" parent="Result0"]
+layout_mode = 0
+offset_top = 40
+offset_right = 210
+offset_bottom = 66
+mouse_filter = 2
+text = "已守波次"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("9_sans")
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.619608, 0.717647, 0.803922, 1)
+clip_text = true
+
+[node name="Result1" type="Control" parent="."]
+layout_mode = 0
+offset_left = 222
+offset_top = 306
+offset_right = 432
+offset_bottom = 371
+mouse_filter = 2
+
+[node name="Rule" type="ColorRect" parent="Result1"]
+layout_mode = 0
+offset_top = 2
+offset_right = 1
+offset_bottom = 63
+mouse_filter = 2
+color = Color(0.470588, 0.568627, 0.67451, 0.282353)
+
+[node name="Value" type="Label" parent="Result1"]
+layout_mode = 0
+offset_right = 210
+offset_bottom = 38
+mouse_filter = 2
+text = "2699"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("10_digits")
+theme_override_font_sizes/font_size = 30
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+clip_text = true
+
+[node name="Label" type="Label" parent="Result1"]
+layout_mode = 0
+offset_top = 40
+offset_right = 210
+offset_bottom = 66
+mouse_filter = 2
+text = "累计歼敌"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("9_sans")
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.619608, 0.717647, 0.803922, 1)
+clip_text = true
+
+[node name="Result2" type="Control" parent="."]
+layout_mode = 0
+offset_left = 432
+offset_top = 306
+offset_right = 642
+offset_bottom = 371
+mouse_filter = 2
+
+[node name="Rule" type="ColorRect" parent="Result2"]
+layout_mode = 0
+offset_top = 2
+offset_right = 1
+offset_bottom = 63
+mouse_filter = 2
+color = Color(0.470588, 0.568627, 0.67451, 0.282353)
+
+[node name="Value" type="Label" parent="Result2"]
+layout_mode = 0
+offset_right = 210
+offset_bottom = 38
+mouse_filter = 2
+text = "4 / 4"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("10_digits")
+theme_override_font_sizes/font_size = 30
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+clip_text = true
+
+[node name="Label" type="Label" parent="Result2"]
+layout_mode = 0
+offset_top = 40
+offset_right = 210
+offset_bottom = 66
+mouse_filter = 2
+text = "发现虫巢"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("9_sans")
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.619608, 0.717647, 0.803922, 1)
+clip_text = true
+
+[node name="Footer" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 1
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+offset_top = -83
+mouse_filter = 2
+
+[node name="Bg" type="ColorRect" parent="Footer"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.0196078, 0.0705882, 0.121569, 0.321569)
+
+[node name="Rule" type="ColorRect" parent="Footer"]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1
+grow_horizontal = 2
+offset_bottom = 1
+mouse_filter = 2
+color = Color(0.45098, 0.588235, 0.682353, 0.196078)
+
+[node name="Levels" type="Button" parent="Footer"]
+layout_mode = 0
+offset_left = 25
+offset_top = 17
+offset_right = 213
+offset_bottom = 62
+mouse_filter = 0
+text = "关卡选择"
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 15
+
+[node name="Restart" type="Button" parent="Footer"]
+layout_mode = 0
+offset_left = 223
+offset_top = 17
+offset_right = 411
+offset_bottom = 62
+mouse_filter = 0
+text = "重新开局"
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 15
+
+[node name="Endless" type="Button" parent="Footer"]
+layout_mode = 0
+offset_left = 421
+offset_top = 17
+offset_right = 629
+offset_bottom = 62
+mouse_filter = 0
+text = ""
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 15
+theme_type_variation = &"Bare"
+
+[node name="Fill" type="ColorRect" parent="Footer/Endless"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(1, 1, 1, 1)
+material = SubResource("ShaderMaterial_3")
+
+[node name="Base" type="ColorRect" parent="Footer/Endless"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 1
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+offset_top = -4
+offset_right = -10
+mouse_filter = 2
+color = Color(0.92549, 0.541176, 0.188235, 0.533333)
+
+[node name="Text" type="Label" parent="Footer/Endless"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+text = "继续无尽模式"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("11_bold")
+theme_override_font_sizes/font_size = 15
+theme_override_colors/font_color = Color(0.141176, 0.0862745, 0.0196078, 1)
+clip_text = true
+
+[node name="Retry" type="Button" parent="Footer"]
+layout_mode = 0
+offset_left = 421
+offset_top = 17
+offset_right = 629
+offset_bottom = 62
+mouse_filter = 0
+text = ""
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 15
+theme_type_variation = &"Bare"
+visible = false
+
+[node name="Fill" type="ColorRect" parent="Footer/Retry"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(1, 1, 1, 1)
+material = SubResource("ShaderMaterial_4")
+
+[node name="Base" type="ColorRect" parent="Footer/Retry"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 1
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+offset_top = -4
+offset_right = -10
+mouse_filter = 2
+color = Color(0.92549, 0.541176, 0.188235, 0.533333)
+
+[node name="Text" type="Label" parent="Footer/Retry"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+text = "重试本波"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("11_bold")
+theme_override_font_sizes/font_size = 15
+theme_override_colors/font_color = Color(0.141176, 0.0862745, 0.0196078, 1)
+clip_text = true
+
+[connection signal="pressed" from="Footer/Levels" to="." method="_on_action" binds=["returnLevels"]]
+[connection signal="pressed" from="Footer/Restart" to="." method="_on_action" binds=["newGame"]]
+[connection signal="pressed" from="Footer/Endless" to="." method="_on_action" binds=["endless"]]
+[connection signal="pressed" from="Footer/Retry" to="." method="_on_action" binds=["retry"]]

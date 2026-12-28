@@ -1,0 +1,343 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/models/bug-boss.res" id="1_bug_boss"]
+[ext_resource type="Material" path="res://render/materials/solid.tres" id="2_solid"]
+[ext_resource type="ArrayMesh" path="res://assets/models/bug-brute.res" id="3_bug_brute"]
+[ext_resource type="ArrayMesh" path="res://assets/models/bug-crawler.res" id="4_bug_crawler"]
+[ext_resource type="ArrayMesh" path="res://assets/models/bug-devourer.res" id="5_bug_devourer"]
+[ext_resource type="ArrayMesh" path="res://assets/models/bug-queen.res" id="6_bug_queen"]
+[ext_resource type="ArrayMesh" path="res://assets/models/bug-swarm.res" id="7_bug_swarm"]
+[ext_resource type="ArrayMesh" path="res://assets/models/bug-swift.res" id="8_bug_swift"]
+[ext_resource type="ArrayMesh" path="res://assets/models/bug-worm.res" id="9_bug_worm"]
+[ext_resource type="ArrayMesh" path="res://assets/models/leg-1boss.res" id="10_leg_1boss"]
+[ext_resource type="ArrayMesh" path="res://assets/models/leg-1brute.res" id="11_leg_1brute"]
+[ext_resource type="ArrayMesh" path="res://assets/models/leg-1crawler.res" id="12_leg_1crawler"]
+[ext_resource type="ArrayMesh" path="res://assets/models/leg-1devourer.res" id="13_leg_1devourer"]
+[ext_resource type="ArrayMesh" path="res://assets/models/leg-1queen.res" id="14_leg_1queen"]
+[ext_resource type="ArrayMesh" path="res://assets/models/leg-1swarm.res" id="15_leg_1swarm"]
+[ext_resource type="ArrayMesh" path="res://assets/models/leg-1swift.res" id="16_leg_1swift"]
+[ext_resource type="ArrayMesh" path="res://assets/models/leg-1worm.res" id="17_leg_1worm"]
+[ext_resource type="ArrayMesh" path="res://assets/models/leg1boss.res" id="18_leg1boss"]
+[ext_resource type="ArrayMesh" path="res://assets/models/leg1brute.res" id="19_leg1brute"]
+[ext_resource type="ArrayMesh" path="res://assets/models/leg1crawler.res" id="20_leg1crawler"]
+[ext_resource type="ArrayMesh" path="res://assets/models/leg1devourer.res" id="21_leg1devourer"]
+[ext_resource type="ArrayMesh" path="res://assets/models/leg1queen.res" id="22_leg1queen"]
+[ext_resource type="ArrayMesh" path="res://assets/models/leg1swarm.res" id="23_leg1swarm"]
+[ext_resource type="ArrayMesh" path="res://assets/models/leg1swift.res" id="24_leg1swift"]
+[ext_resource type="ArrayMesh" path="res://assets/models/leg1worm.res" id="25_leg1worm"]
+
+[sub_resource type="MultiMesh" id="MultiMesh_1"]
+resource_local_to_scene = true
+transform_format = 1
+use_colors = true
+mesh = ExtResource("1_bug_boss")
+custom_aabb = AABB(-25,-4,-25,50,12,50)
+
+[sub_resource type="MultiMesh" id="MultiMesh_2"]
+resource_local_to_scene = true
+transform_format = 1
+use_colors = true
+mesh = ExtResource("3_bug_brute")
+custom_aabb = AABB(-25,-4,-25,50,12,50)
+
+[sub_resource type="MultiMesh" id="MultiMesh_3"]
+resource_local_to_scene = true
+transform_format = 1
+use_colors = true
+mesh = ExtResource("4_bug_crawler")
+custom_aabb = AABB(-25,-4,-25,50,12,50)
+
+[sub_resource type="MultiMesh" id="MultiMesh_4"]
+resource_local_to_scene = true
+transform_format = 1
+use_colors = true
+mesh = ExtResource("5_bug_devourer")
+custom_aabb = AABB(-25,-4,-25,50,12,50)
+
+[sub_resource type="MultiMesh" id="MultiMesh_5"]
+resource_local_to_scene = true
+transform_format = 1
+use_colors = true
+mesh = ExtResource("6_bug_queen")
+custom_aabb = AABB(-25,-4,-25,50,12,50)
+
+[sub_resource type="MultiMesh" id="MultiMesh_6"]
+resource_local_to_scene = true
+transform_format = 1
+use_colors = true
+mesh = ExtResource("7_bug_swarm")
+custom_aabb = AABB(-25,-4,-25,50,12,50)
+
+[sub_resource type="MultiMesh" id="MultiMesh_7"]
+resource_local_to_scene = true
+transform_format = 1
+use_colors = true
+mesh = ExtResource("8_bug_swift")
+custom_aabb = AABB(-25,-4,-25,50,12,50)
+
+[sub_resource type="MultiMesh" id="MultiMesh_8"]
+resource_local_to_scene = true
+transform_format = 1
+use_colors = true
+mesh = ExtResource("9_bug_worm")
+custom_aabb = AABB(-25,-4,-25,50,12,50)
+
+[sub_resource type="MultiMesh" id="MultiMesh_9"]
+resource_local_to_scene = true
+transform_format = 1
+use_colors = false
+mesh = ExtResource("10_leg_1boss")
+custom_aabb = AABB(-25,-4,-25,50,12,50)
+
+[sub_resource type="MultiMesh" id="MultiMesh_10"]
+resource_local_to_scene = true
+transform_format = 1
+use_colors = false
+mesh = ExtResource("11_leg_1brute")
+custom_aabb = AABB(-25,-4,-25,50,12,50)
+
+[sub_resource type="MultiMesh" id="MultiMesh_11"]
+resource_local_to_scene = true
+transform_format = 1
+use_colors = false
+mesh = ExtResource("12_leg_1crawler")
+custom_aabb = AABB(-25,-4,-25,50,12,50)
+
+[sub_resource type="MultiMesh" id="MultiMesh_12"]
+resource_local_to_scene = true
+transform_format = 1
+use_colors = false
+mesh = ExtResource("13_leg_1devourer")
+custom_aabb = AABB(-25,-4,-25,50,12,50)
+
+[sub_resource type="MultiMesh" id="MultiMesh_13"]
+resource_local_to_scene = true
+transform_format = 1
+use_colors = false
+mesh = ExtResource("14_leg_1queen")
+custom_aabb = AABB(-25,-4,-25,50,12,50)
+
+[sub_resource type="MultiMesh" id="MultiMesh_14"]
+resource_local_to_scene = true
+transform_format = 1
+use_colors = false
+mesh = ExtResource("15_leg_1swarm")
+custom_aabb = AABB(-25,-4,-25,50,12,50)
+
+[sub_resource type="MultiMesh" id="MultiMesh_15"]
+resource_local_to_scene = true
+transform_format = 1
+use_colors = false
+mesh = ExtResource("16_leg_1swift")
+custom_aabb = AABB(-25,-4,-25,50,12,50)
+
+[sub_resource type="MultiMesh" id="MultiMesh_16"]
+resource_local_to_scene = true
+transform_format = 1
+use_colors = false
+mesh = ExtResource("17_leg_1worm")
+custom_aabb = AABB(-25,-4,-25,50,12,50)
+
+[sub_resource type="MultiMesh" id="MultiMesh_17"]
+resource_local_to_scene = true
+transform_format = 1
+use_colors = false
+mesh = ExtResource("18_leg1boss")
+custom_aabb = AABB(-25,-4,-25,50,12,50)
+
+[sub_resource type="MultiMesh" id="MultiMesh_18"]
+resource_local_to_scene = true
+transform_format = 1
+use_colors = false
+mesh = ExtResource("19_leg1brute")
+custom_aabb = AABB(-25,-4,-25,50,12,50)
+
+[sub_resource type="MultiMesh" id="MultiMesh_19"]
+resource_local_to_scene = true
+transform_format = 1
+use_colors = false
+mesh = ExtResource("20_leg1crawler")
+custom_aabb = AABB(-25,-4,-25,50,12,50)
+
+[sub_resource type="MultiMesh" id="MultiMesh_20"]
+resource_local_to_scene = true
+transform_format = 1
+use_colors = false
+mesh = ExtResource("21_leg1devourer")
+custom_aabb = AABB(-25,-4,-25,50,12,50)
+
+[sub_resource type="MultiMesh" id="MultiMesh_21"]
+resource_local_to_scene = true
+transform_format = 1
+use_colors = false
+mesh = ExtResource("22_leg1queen")
+custom_aabb = AABB(-25,-4,-25,50,12,50)
+
+[sub_resource type="MultiMesh" id="MultiMesh_22"]
+resource_local_to_scene = true
+transform_format = 1
+use_colors = false
+mesh = ExtResource("23_leg1swarm")
+custom_aabb = AABB(-25,-4,-25,50,12,50)
+
+[sub_resource type="MultiMesh" id="MultiMesh_23"]
+resource_local_to_scene = true
+transform_format = 1
+use_colors = false
+mesh = ExtResource("24_leg1swift")
+custom_aabb = AABB(-25,-4,-25,50,12,50)
+
+[sub_resource type="MultiMesh" id="MultiMesh_24"]
+resource_local_to_scene = true
+transform_format = 1
+use_colors = false
+mesh = ExtResource("25_leg1worm")
+custom_aabb = AABB(-25,-4,-25,50,12,50)
+
+[node name="Swarm" type="Node3D"]
+
+[node name="Models" type="Node3D" parent="."]
+
+[node name="bug-boss" type="MultiMeshInstance3D" parent="Models"]
+multimesh = SubResource("MultiMesh_1")
+material_override = ExtResource("2_solid")
+layers = 1
+cast_shadow = 0
+
+[node name="bug-brute" type="MultiMeshInstance3D" parent="Models"]
+multimesh = SubResource("MultiMesh_2")
+material_override = ExtResource("2_solid")
+layers = 1
+cast_shadow = 0
+
+[node name="bug-crawler" type="MultiMeshInstance3D" parent="Models"]
+multimesh = SubResource("MultiMesh_3")
+material_override = ExtResource("2_solid")
+layers = 1
+cast_shadow = 0
+
+[node name="bug-devourer" type="MultiMeshInstance3D" parent="Models"]
+multimesh = SubResource("MultiMesh_4")
+material_override = ExtResource("2_solid")
+layers = 1
+cast_shadow = 0
+
+[node name="bug-queen" type="MultiMeshInstance3D" parent="Models"]
+multimesh = SubResource("MultiMesh_5")
+material_override = ExtResource("2_solid")
+layers = 1
+cast_shadow = 0
+
+[node name="bug-swarm" type="MultiMeshInstance3D" parent="Models"]
+multimesh = SubResource("MultiMesh_6")
+material_override = ExtResource("2_solid")
+layers = 1
+cast_shadow = 0
+
+[node name="bug-swift" type="MultiMeshInstance3D" parent="Models"]
+multimesh = SubResource("MultiMesh_7")
+material_override = ExtResource("2_solid")
+layers = 1
+cast_shadow = 0
+
+[node name="bug-worm" type="MultiMeshInstance3D" parent="Models"]
+multimesh = SubResource("MultiMesh_8")
+material_override = ExtResource("2_solid")
+layers = 1
+cast_shadow = 0
+
+[node name="leg-1boss" type="MultiMeshInstance3D" parent="Models"]
+multimesh = SubResource("MultiMesh_9")
+material_override = ExtResource("2_solid")
+layers = 1
+cast_shadow = 0
+
+[node name="leg-1brute" type="MultiMeshInstance3D" parent="Models"]
+multimesh = SubResource("MultiMesh_10")
+material_override = ExtResource("2_solid")
+layers = 1
+cast_shadow = 0
+
+[node name="leg-1crawler" type="MultiMeshInstance3D" parent="Models"]
+multimesh = SubResource("MultiMesh_11")
+material_override = ExtResource("2_solid")
+layers = 1
+cast_shadow = 0
+
+[node name="leg-1devourer" type="MultiMeshInstance3D" parent="Models"]
+multimesh = SubResource("MultiMesh_12")
+material_override = ExtResource("2_solid")
+layers = 1
+cast_shadow = 0
+
+[node name="leg-1queen" type="MultiMeshInstance3D" parent="Models"]
+multimesh = SubResource("MultiMesh_13")
+material_override = ExtResource("2_solid")
+layers = 1
+cast_shadow = 0
+
+[node name="leg-1swarm" type="MultiMeshInstance3D" parent="Models"]
+multimesh = SubResource("MultiMesh_14")
+material_override = ExtResource("2_solid")
+layers = 1
+cast_shadow = 0
+
+[node name="leg-1swift" type="MultiMeshInstance3D" parent="Models"]
+multimesh = SubResource("MultiMesh_15")
+material_override = ExtResource("2_solid")
+layers = 1
+cast_shadow = 0
+
+[node name="leg-1worm" type="MultiMeshInstance3D" parent="Models"]
+multimesh = SubResource("MultiMesh_16")
+material_override = ExtResource("2_solid")
+layers = 1
+cast_shadow = 0
+
+[node name="leg1boss" type="MultiMeshInstance3D" parent="Models"]
+multimesh = SubResource("MultiMesh_17")
+material_override = ExtResource("2_solid")
+layers = 1
+cast_shadow = 0
+
+[node name="leg1brute" type="MultiMeshInstance3D" parent="Models"]
+multimesh = SubResource("MultiMesh_18")
+material_override = ExtResource("2_solid")
+layers = 1
+cast_shadow = 0
+
+[node name="leg1crawler" type="MultiMeshInstance3D" parent="Models"]
+multimesh = SubResource("MultiMesh_19")
+material_override = ExtResource("2_solid")
+layers = 1
+cast_shadow = 0
+
+[node name="leg1devourer" type="MultiMeshInstance3D" parent="Models"]
+multimesh = SubResource("MultiMesh_20")
+material_override = ExtResource("2_solid")
+layers = 1
+cast_shadow = 0
+
+[node name="leg1queen" type="MultiMeshInstance3D" parent="Models"]
+multimesh = SubResource("MultiMesh_21")
+material_override = ExtResource("2_solid")
+layers = 1
+cast_shadow = 0
+
+[node name="leg1swarm" type="MultiMeshInstance3D" parent="Models"]
+multimesh = SubResource("MultiMesh_22")
+material_override = ExtResource("2_solid")
+layers = 1
+cast_shadow = 0
+
+[node name="leg1swift" type="MultiMeshInstance3D" parent="Models"]
+multimesh = SubResource("MultiMesh_23")
+material_override = ExtResource("2_solid")
+layers = 1
+cast_shadow = 0
+
+[node name="leg1worm" type="MultiMeshInstance3D" parent="Models"]
+multimesh = SubResource("MultiMesh_24")
+material_override = ExtResource("2_solid")
+layers = 1
+cast_shadow = 0

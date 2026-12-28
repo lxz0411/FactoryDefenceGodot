@@ -1,0 +1,1115 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://ui/hud/arrival.gd" id="43_arrival"]
+[ext_resource type="Theme" path="res://ui/theme/mission.tres" id="1_mission"]
+[ext_resource type="Script" path="res://ui/hud/dashboard.gd" id="2_dashboard"]
+[ext_resource type="PackedScene" path="res://scenes/hud/labels.tscn" id="3_labels"]
+[ext_resource type="PackedScene" path="res://scenes/hud/status_bar.tscn" id="4_status_bar"]
+[ext_resource type="PackedScene" path="res://scenes/hud/threat.tscn" id="5_threat"]
+[ext_resource type="Shader" path="res://ui/shaders/console.gdshader" id="6_console"]
+[ext_resource type="Font" path="res://ui/theme/bold.tres" id="9_bold"]
+[ext_resource type="Font" path="res://ui/theme/sans.tres" id="10_sans"]
+[ext_resource type="Font" path="res://ui/theme/digits.tres" id="12_digits"]
+[ext_resource type="Texture2D" path="res://assets/hud/thumb/crawler.png" id="13_crawler"]
+[ext_resource type="Texture2D" path="res://assets/hud/thumb/swift.png" id="14_swift"]
+[ext_resource type="Texture2D" path="res://assets/hud/thumb/brute.png" id="15_brute"]
+[ext_resource type="Texture2D" path="res://assets/hud/thumb/swarm.png" id="16_swarm"]
+[ext_resource type="Texture2D" path="res://assets/hud/thumb/queen.png" id="17_queen"]
+[ext_resource type="Texture2D" path="res://assets/hud/thumb/worm.png" id="18_worm"]
+[ext_resource type="Texture2D" path="res://assets/hud/icons/defense.png" id="22_defense"]
+[ext_resource type="PackedScene" path="res://scenes/hud/radar.tscn" id="23_radar"]
+[ext_resource type="PackedScene" path="res://scenes/hud/dock.tscn" id="24_dock"]
+[ext_resource type="PackedScene" path="res://scenes/hud/utilities.tscn" id="25_utilities"]
+[ext_resource type="Font" path="res://ui/theme/din.tres" id="26_din"]
+[ext_resource type="Texture2D" path="res://assets/hud/icons/close.png" id="27_close"]
+[ext_resource type="StyleBox" path="res://ui/theme/tag.tres" id="28_tag"]
+[ext_resource type="Texture2D" path="res://assets/hud/icons/pause.png" id="29_pause"]
+[ext_resource type="PackedScene" path="res://scenes/hud/inspector.tscn" id="30_inspector"]
+[ext_resource type="PackedScene" path="res://scenes/hud/transmission.tscn" id="31_transmission"]
+[ext_resource type="PackedScene" path="res://scenes/hud/boss_meter.tscn" id="32_boss_meter"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2"]
+bg_color = Color(0.215686, 0.12549, 0.168627, 0.929412)
+border_color = Color(0.780392, 0.47451, 0.376471, 1)
+anti_aliasing = true
+border_width_left = 2
+border_width_right = 2
+border_width_top = 2
+border_width_bottom = 2
+corner_radius_top_left = 32
+corner_radius_top_right = 32
+corner_radius_bottom_left = 32
+corner_radius_bottom_right = 32
+shadow_color = Color(0, 0.0196078, 0.0509804, 0.521569)
+shadow_size = 6
+shadow_offset = Vector2(0, 3)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3"]
+bg_color = Color(0.937255, 0.294118, 0.262745, 1)
+border_color = Color(1, 0.870588, 0.67451, 1)
+anti_aliasing = true
+border_width_left = 1
+border_width_right = 1
+border_width_top = 1
+border_width_bottom = 1
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_left = 12
+corner_radius_bottom_right = 12
+shadow_color = Color(0, 0.0196078, 0.0509804, 0.521569)
+shadow_size = 4
+shadow_offset = Vector2(0, 3)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4"]
+bg_color = Color(0.215686, 0.12549, 0.168627, 0.929412)
+border_color = Color(0.780392, 0.47451, 0.376471, 1)
+anti_aliasing = true
+border_width_left = 2
+border_width_right = 2
+border_width_top = 2
+border_width_bottom = 2
+corner_radius_top_left = 32
+corner_radius_top_right = 32
+corner_radius_bottom_left = 32
+corner_radius_bottom_right = 32
+shadow_color = Color(0, 0.0196078, 0.0509804, 0.521569)
+shadow_size = 6
+shadow_offset = Vector2(0, 3)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5"]
+bg_color = Color(0.937255, 0.294118, 0.262745, 1)
+border_color = Color(1, 0.870588, 0.67451, 1)
+anti_aliasing = true
+border_width_left = 1
+border_width_right = 1
+border_width_top = 1
+border_width_bottom = 1
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_left = 12
+corner_radius_bottom_right = 12
+shadow_color = Color(0, 0.0196078, 0.0509804, 0.521569)
+shadow_size = 4
+shadow_offset = Vector2(0, 3)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6"]
+bg_color = Color(0.215686, 0.12549, 0.168627, 0.929412)
+border_color = Color(0.780392, 0.47451, 0.376471, 1)
+anti_aliasing = true
+border_width_left = 2
+border_width_right = 2
+border_width_top = 2
+border_width_bottom = 2
+corner_radius_top_left = 32
+corner_radius_top_right = 32
+corner_radius_bottom_left = 32
+corner_radius_bottom_right = 32
+shadow_color = Color(0, 0.0196078, 0.0509804, 0.521569)
+shadow_size = 6
+shadow_offset = Vector2(0, 3)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7"]
+bg_color = Color(0.937255, 0.294118, 0.262745, 1)
+border_color = Color(1, 0.870588, 0.67451, 1)
+anti_aliasing = true
+border_width_left = 1
+border_width_right = 1
+border_width_top = 1
+border_width_bottom = 1
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_left = 12
+corner_radius_bottom_right = 12
+shadow_color = Color(0, 0.0196078, 0.0509804, 0.521569)
+shadow_size = 4
+shadow_offset = Vector2(0, 3)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8"]
+bg_color = Color(0.215686, 0.12549, 0.168627, 0.929412)
+border_color = Color(0.780392, 0.47451, 0.376471, 1)
+anti_aliasing = true
+border_width_left = 2
+border_width_right = 2
+border_width_top = 2
+border_width_bottom = 2
+corner_radius_top_left = 32
+corner_radius_top_right = 32
+corner_radius_bottom_left = 32
+corner_radius_bottom_right = 32
+shadow_color = Color(0, 0.0196078, 0.0509804, 0.521569)
+shadow_size = 6
+shadow_offset = Vector2(0, 3)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_9"]
+bg_color = Color(0.937255, 0.294118, 0.262745, 1)
+border_color = Color(1, 0.870588, 0.67451, 1)
+anti_aliasing = true
+border_width_left = 1
+border_width_right = 1
+border_width_top = 1
+border_width_bottom = 1
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_left = 12
+corner_radius_bottom_right = 12
+shadow_color = Color(0, 0.0196078, 0.0509804, 0.521569)
+shadow_size = 4
+shadow_offset = Vector2(0, 3)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_10"]
+bg_color = Color(0.215686, 0.12549, 0.168627, 0.929412)
+border_color = Color(0.780392, 0.47451, 0.376471, 1)
+anti_aliasing = true
+border_width_left = 2
+border_width_right = 2
+border_width_top = 2
+border_width_bottom = 2
+corner_radius_top_left = 32
+corner_radius_top_right = 32
+corner_radius_bottom_left = 32
+corner_radius_bottom_right = 32
+shadow_color = Color(0, 0.0196078, 0.0509804, 0.521569)
+shadow_size = 6
+shadow_offset = Vector2(0, 3)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_11"]
+bg_color = Color(0.937255, 0.294118, 0.262745, 1)
+border_color = Color(1, 0.870588, 0.67451, 1)
+anti_aliasing = true
+border_width_left = 1
+border_width_right = 1
+border_width_top = 1
+border_width_bottom = 1
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_left = 12
+corner_radius_bottom_right = 12
+shadow_color = Color(0, 0.0196078, 0.0509804, 0.521569)
+shadow_size = 4
+shadow_offset = Vector2(0, 3)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_12"]
+bg_color = Color(0.215686, 0.12549, 0.168627, 0.929412)
+border_color = Color(0.780392, 0.47451, 0.376471, 1)
+anti_aliasing = true
+border_width_left = 2
+border_width_right = 2
+border_width_top = 2
+border_width_bottom = 2
+corner_radius_top_left = 32
+corner_radius_top_right = 32
+corner_radius_bottom_left = 32
+corner_radius_bottom_right = 32
+shadow_color = Color(0, 0.0196078, 0.0509804, 0.521569)
+shadow_size = 6
+shadow_offset = Vector2(0, 3)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_13"]
+bg_color = Color(0.937255, 0.294118, 0.262745, 1)
+border_color = Color(1, 0.870588, 0.67451, 1)
+anti_aliasing = true
+border_width_left = 1
+border_width_right = 1
+border_width_top = 1
+border_width_bottom = 1
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_left = 12
+corner_radius_bottom_right = 12
+shadow_color = Color(0, 0.0196078, 0.0509804, 0.521569)
+shadow_size = 4
+shadow_offset = Vector2(0, 3)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_15"]
+shader = ExtResource("6_console")
+shader_parameter/top_color = Color(0.196078, 0.109804, 0.109804, 0.913725)
+shader_parameter/bottom_color = Color(0.0980392, 0.0588235, 0.0901961, 0.811765)
+shader_parameter/bevel = Vector4(7, 0, 7, 0)
+shader_parameter/edge = 0.0
+shader_parameter/sheen = 0.0
+shader_parameter/trim = Color(0.258824, 0.4, 0.478431, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_16"]
+shader = ExtResource("6_console")
+shader_parameter/top_color = Color(0.0235294, 0.0823529, 0.141176, 1)
+shader_parameter/bottom_color = Color(0.0235294, 0.0823529, 0.141176, 1)
+shader_parameter/bevel = Vector4(0, 0, 0, 0)
+shader_parameter/edge = 0.0
+shader_parameter/sheen = 0.0
+shader_parameter/trim = Color(0.258824, 0.4, 0.478431, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_17"]
+shader = ExtResource("6_console")
+shader_parameter/top_color = Color(0.0392157, 0.105882, 0.160784, 0.968627)
+shader_parameter/bottom_color = Color(0.0313725, 0.0862745, 0.141176, 0.960784)
+shader_parameter/bevel = Vector4(8, 0, 8, 0)
+shader_parameter/edge = 1.0
+shader_parameter/sheen = 0.0
+shader_parameter/trim = Color(0.254902, 0.486275, 0.537255, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_18"]
+shader = ExtResource("6_console")
+shader_parameter/top_color = Color(0.0627451, 0.14902, 0.207843, 0.964706)
+shader_parameter/bottom_color = Color(0.0431373, 0.0941176, 0.14902, 0.933333)
+shader_parameter/bevel = Vector4(8, 0, 8, 0)
+shader_parameter/edge = 1.0
+shader_parameter/sheen = 0.0
+shader_parameter/trim = Color(0.372549, 0.741176, 0.811765, 1)
+
+[node name="Dashboard" type="Control"]
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme = ExtResource("1_mission")
+script = ExtResource("2_dashboard")
+
+[node name="Labels" parent="." instance=ExtResource("3_labels")]
+visible = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+offset_left = 0
+offset_top = 0
+offset_right = 0
+offset_bottom = 0
+
+[node name="StatusBar" parent="." instance=ExtResource("4_status_bar")]
+visible = true
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1
+grow_horizontal = 2
+offset_bottom = 74
+offset_left = 0
+offset_top = 0
+offset_right = 0
+
+[node name="Threat" parent="." instance=ExtResource("5_threat")]
+visible = true
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1
+anchor_right = 1
+offset_left = -307
+offset_top = 97
+offset_right = -27
+offset_bottom = 246
+
+[node name="Boss" parent="." instance=ExtResource("32_boss_meter")]
+visible = false
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -315
+offset_top = 87
+offset_right = 315
+offset_bottom = 155
+
+[node name="Contacts" type="HFlowContainer" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1
+anchor_right = 1
+offset_left = -470
+offset_top = 259
+offset_right = -26
+offset_bottom = 323
+mouse_filter = 2
+alignment = 2
+theme_override_constants/h_separation = 10
+theme_override_constants/v_separation = 10
+
+[node name="Crawler" type="Button" parent="Contacts"]
+layout_mode = 2
+mouse_filter = 0
+text = ""
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 16
+theme_type_variation = &"Bare"
+custom_minimum_size = Vector2(62, 64)
+visible = false
+metadata/enemy = "crawler"
+metadata/hint = "enemy/crawler"
+
+[node name="Face" type="Panel" parent="Contacts/Crawler"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+offset_left = 1
+offset_top = 1
+offset_right = -1
+offset_bottom = -1
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_2")
+
+[node name="Portrait" type="TextureRect" parent="Contacts/Crawler"]
+layout_mode = 0
+offset_left = -2
+offset_top = 6
+offset_right = 64
+offset_bottom = 58
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("13_crawler")
+stretch_mode = 5
+
+[node name="Badge" type="Panel" parent="Contacts/Crawler"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1
+anchor_right = 1
+offset_left = -20
+offset_right = 2
+offset_bottom = 22
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_3")
+
+[node name="Alert" type="Label" parent="Contacts/Crawler/Badge"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+text = "!"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("12_digits")
+theme_override_font_sizes/font_size = 17
+theme_override_colors/font_color = Color(1, 0.94902, 0.905882, 1)
+clip_text = true
+
+[node name="Swift" type="Button" parent="Contacts"]
+layout_mode = 2
+mouse_filter = 0
+text = ""
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 16
+theme_type_variation = &"Bare"
+custom_minimum_size = Vector2(62, 64)
+visible = false
+metadata/enemy = "swift"
+metadata/hint = "enemy/swift"
+
+[node name="Face" type="Panel" parent="Contacts/Swift"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+offset_left = 1
+offset_top = 1
+offset_right = -1
+offset_bottom = -1
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_4")
+
+[node name="Portrait" type="TextureRect" parent="Contacts/Swift"]
+layout_mode = 0
+offset_left = -2
+offset_top = 6
+offset_right = 64
+offset_bottom = 58
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("14_swift")
+stretch_mode = 5
+
+[node name="Badge" type="Panel" parent="Contacts/Swift"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1
+anchor_right = 1
+offset_left = -20
+offset_right = 2
+offset_bottom = 22
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_5")
+
+[node name="Alert" type="Label" parent="Contacts/Swift/Badge"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+text = "!"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("12_digits")
+theme_override_font_sizes/font_size = 17
+theme_override_colors/font_color = Color(1, 0.94902, 0.905882, 1)
+clip_text = true
+
+[node name="Brute" type="Button" parent="Contacts"]
+layout_mode = 2
+mouse_filter = 0
+text = ""
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 16
+theme_type_variation = &"Bare"
+custom_minimum_size = Vector2(62, 64)
+visible = false
+metadata/enemy = "brute"
+metadata/hint = "enemy/brute"
+
+[node name="Face" type="Panel" parent="Contacts/Brute"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+offset_left = 1
+offset_top = 1
+offset_right = -1
+offset_bottom = -1
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_6")
+
+[node name="Portrait" type="TextureRect" parent="Contacts/Brute"]
+layout_mode = 0
+offset_left = -2
+offset_top = 6
+offset_right = 64
+offset_bottom = 58
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("15_brute")
+stretch_mode = 5
+
+[node name="Badge" type="Panel" parent="Contacts/Brute"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1
+anchor_right = 1
+offset_left = -20
+offset_right = 2
+offset_bottom = 22
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_7")
+
+[node name="Alert" type="Label" parent="Contacts/Brute/Badge"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+text = "!"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("12_digits")
+theme_override_font_sizes/font_size = 17
+theme_override_colors/font_color = Color(1, 0.94902, 0.905882, 1)
+clip_text = true
+
+[node name="Swarm" type="Button" parent="Contacts"]
+layout_mode = 2
+mouse_filter = 0
+text = ""
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 16
+theme_type_variation = &"Bare"
+custom_minimum_size = Vector2(62, 64)
+visible = false
+metadata/enemy = "swarm"
+metadata/hint = "enemy/swarm"
+
+[node name="Face" type="Panel" parent="Contacts/Swarm"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+offset_left = 1
+offset_top = 1
+offset_right = -1
+offset_bottom = -1
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_8")
+
+[node name="Portrait" type="TextureRect" parent="Contacts/Swarm"]
+layout_mode = 0
+offset_left = -2
+offset_top = 6
+offset_right = 64
+offset_bottom = 58
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("16_swarm")
+stretch_mode = 5
+
+[node name="Badge" type="Panel" parent="Contacts/Swarm"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1
+anchor_right = 1
+offset_left = -20
+offset_right = 2
+offset_bottom = 22
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_9")
+
+[node name="Alert" type="Label" parent="Contacts/Swarm/Badge"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+text = "!"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("12_digits")
+theme_override_font_sizes/font_size = 17
+theme_override_colors/font_color = Color(1, 0.94902, 0.905882, 1)
+clip_text = true
+
+[node name="Queen" type="Button" parent="Contacts"]
+layout_mode = 2
+mouse_filter = 0
+text = ""
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 16
+theme_type_variation = &"Bare"
+custom_minimum_size = Vector2(62, 64)
+visible = false
+metadata/enemy = "queen"
+metadata/hint = "enemy/queen"
+
+[node name="Face" type="Panel" parent="Contacts/Queen"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+offset_left = 1
+offset_top = 1
+offset_right = -1
+offset_bottom = -1
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_10")
+
+[node name="Portrait" type="TextureRect" parent="Contacts/Queen"]
+layout_mode = 0
+offset_left = -2
+offset_top = 6
+offset_right = 64
+offset_bottom = 58
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("17_queen")
+stretch_mode = 5
+
+[node name="Badge" type="Panel" parent="Contacts/Queen"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1
+anchor_right = 1
+offset_left = -20
+offset_right = 2
+offset_bottom = 22
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_11")
+
+[node name="Alert" type="Label" parent="Contacts/Queen/Badge"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+text = "!"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("12_digits")
+theme_override_font_sizes/font_size = 17
+theme_override_colors/font_color = Color(1, 0.94902, 0.905882, 1)
+clip_text = true
+
+[node name="Worm" type="Button" parent="Contacts"]
+layout_mode = 2
+mouse_filter = 0
+text = ""
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 16
+theme_type_variation = &"Bare"
+custom_minimum_size = Vector2(62, 64)
+visible = false
+metadata/enemy = "worm"
+metadata/hint = "enemy/worm"
+
+[node name="Face" type="Panel" parent="Contacts/Worm"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+offset_left = 1
+offset_top = 1
+offset_right = -1
+offset_bottom = -1
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_12")
+
+[node name="Portrait" type="TextureRect" parent="Contacts/Worm"]
+layout_mode = 0
+offset_left = -2
+offset_top = 6
+offset_right = 64
+offset_bottom = 58
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("18_worm")
+stretch_mode = 5
+
+[node name="Badge" type="Panel" parent="Contacts/Worm"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1
+anchor_right = 1
+offset_left = -20
+offset_right = 2
+offset_bottom = 22
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_13")
+
+[node name="Alert" type="Label" parent="Contacts/Worm/Badge"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+text = "!"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("12_digits")
+theme_override_font_sizes/font_size = 17
+theme_override_colors/font_color = Color(1, 0.94902, 0.905882, 1)
+clip_text = true
+
+[node name="Streak" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -97
+offset_top = 109
+offset_right = 97
+offset_bottom = 166
+mouse_filter = 2
+visible = false
+
+[node name="Base" type="ColorRect" parent="Streak"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(1, 1, 1, 1)
+material = SubResource("ShaderMaterial_15")
+
+[node name="Icon" type="TextureRect" parent="Streak"]
+layout_mode = 0
+offset_left = 10
+offset_top = 14
+offset_right = 32
+offset_bottom = 36
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("22_defense")
+stretch_mode = 5
+self_modulate = Color(1, 0.705882, 0.356863, 1)
+
+[node name="Title" type="Label" parent="Streak"]
+layout_mode = 0
+offset_left = 40
+offset_top = 4
+offset_right = 135
+offset_bottom = 45
+mouse_filter = 2
+text = "连续击破 ×"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("9_bold")
+theme_override_font_sizes/font_size = 15
+theme_override_colors/font_color = Color(1, 0.862745, 0.662745, 1)
+clip_text = true
+
+[node name="Count" type="Label" parent="Streak"]
+layout_mode = 0
+offset_left = 123
+offset_top = 4
+offset_right = 191
+offset_bottom = 45
+mouse_filter = 2
+text = "12"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("12_digits")
+theme_override_font_sizes/font_size = 28
+theme_override_colors/font_color = Color(1, 0.717647, 0.388235, 1)
+clip_text = true
+
+[node name="Meter" type="ColorRect" parent="Streak"]
+layout_mode = 0
+offset_left = 8
+offset_top = 51
+offset_right = 185
+offset_bottom = 54
+mouse_filter = 2
+color = Color(1, 0.705882, 0.356863, 1)
+
+[node name="Radar" parent="." instance=ExtResource("23_radar")]
+visible = true
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 27
+offset_top = -247
+offset_right = 235
+offset_bottom = -18
+
+[node name="Dock" parent="." instance=ExtResource("24_dock")]
+visible = true
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 1
+anchor_right = 0.5
+anchor_bottom = 1
+offset_left = -472.5
+offset_top = -195
+offset_right = 472.5
+offset_bottom = 0
+
+[node name="Utilities" parent="." instance=ExtResource("25_utilities")]
+visible = true
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1
+anchor_top = 1
+anchor_right = 1
+anchor_bottom = 1
+offset_left = -227
+offset_top = -165
+offset_right = -27
+offset_bottom = -32
+
+[node name="Pipe" type="Button" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 1
+anchor_right = 0.5
+anchor_bottom = 1
+offset_left = -162
+offset_top = -241
+offset_right = 162
+offset_bottom = -202
+mouse_filter = 0
+text = ""
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 16
+theme_type_variation = &"Flat"
+visible = false
+
+[node name="Back" type="ColorRect" parent="Pipe"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(1, 1, 1, 1)
+material = SubResource("ShaderMaterial_16")
+
+[node name="Hint" type="Label" parent="Pipe"]
+layout_mode = 0
+offset_left = 10
+offset_right = 152
+offset_bottom = 39
+mouse_filter = 2
+text = "地下管线"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("9_bold")
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(0.533333, 0.937255, 0.996078, 1)
+clip_text = true
+
+[node name="Price" type="Label" parent="Pipe"]
+layout_mode = 0
+offset_left = 152
+offset_right = 288
+offset_bottom = 39
+mouse_filter = 2
+text = "1 合金 / 段"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("26_din")
+theme_override_font_sizes/font_size = 12
+theme_override_colors/font_color = Color(1, 0.792157, 0.454902, 1)
+clip_text = true
+
+[node name="Close" type="TextureRect" parent="Pipe"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1
+anchor_right = 1
+offset_left = -31
+offset_top = 12
+offset_right = -15
+offset_bottom = 28
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("27_close")
+stretch_mode = 5
+self_modulate = Color(0.607843, 0.709804, 0.784314, 1)
+
+[node name="Tool" type="Button" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 1
+anchor_right = 0.5
+anchor_bottom = 1
+offset_left = -162
+offset_top = -241
+offset_right = 162
+offset_bottom = -202
+mouse_filter = 0
+text = ""
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 16
+theme_type_variation = &"Flat"
+visible = false
+
+[node name="Back" type="ColorRect" parent="Tool"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(1, 1, 1, 1)
+material = SubResource("ShaderMaterial_17")
+
+[node name="Title" type="Label" parent="Tool"]
+layout_mode = 0
+offset_left = 12
+offset_right = 100
+offset_bottom = 39
+mouse_filter = 2
+text = "防护墙"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("9_bold")
+theme_override_font_sizes/font_size = 15
+theme_override_colors/font_color = Color(0.439216, 0.917647, 1, 1)
+clip_text = true
+
+[node name="Message" type="Label" parent="Tool"]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1
+grow_horizontal = 2
+offset_left = 102
+offset_right = -45
+offset_bottom = 39
+mouse_filter = 2
+text = "5 合金"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("10_sans")
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(0.776471, 0.862745, 0.933333, 1)
+clip_text = true
+
+[node name="Close" type="TextureRect" parent="Tool"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1
+anchor_right = 1
+offset_left = -31
+offset_top = 12
+offset_right = -15
+offset_bottom = 28
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("27_close")
+stretch_mode = 5
+self_modulate = Color(0.607843, 0.709804, 0.784314, 1)
+
+[node name="Paused" type="Button" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -139
+offset_top = 103
+offset_right = 139
+offset_bottom = 149
+mouse_filter = 0
+text = ""
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 16
+theme_type_variation = &"Flat"
+visible = false
+
+[node name="Body" type="ColorRect" parent="Paused"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(1, 1, 1, 1)
+material = SubResource("ShaderMaterial_18")
+
+[node name="Icon" type="TextureRect" parent="Paused"]
+layout_mode = 0
+offset_left = 17
+offset_top = 13
+offset_right = 37
+offset_bottom = 33
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("29_pause")
+stretch_mode = 5
+self_modulate = Color(0.439216, 0.917647, 1, 1)
+
+[node name="Pause" type="Label" parent="Paused"]
+layout_mode = 0
+offset_left = 48
+offset_top = 1
+offset_right = 133
+offset_bottom = 45
+mouse_filter = 2
+text = "战术暂停"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("9_bold")
+theme_override_font_sizes/font_size = 17
+theme_override_colors/font_color = Color(0.929412, 0.964706, 1, 1)
+clip_text = true
+
+[node name="Resume" type="Label" parent="Paused"]
+layout_mode = 0
+offset_left = 137
+offset_right = 264
+offset_bottom = 46
+mouse_filter = 2
+text = "可布防 · 点击继续"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("10_sans")
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(0.698039, 0.827451, 0.87451, 1)
+clip_text = true
+
+[node name="Key" type="Panel" parent="Paused"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1
+anchor_right = 1
+offset_left = -30
+offset_top = -8
+offset_right = -4
+offset_bottom = 7
+mouse_filter = 2
+theme_override_styles/panel = ExtResource("28_tag")
+
+[node name="Text" type="Label" parent="Paused/Key"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+text = "空格"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("12_digits")
+theme_override_font_sizes/font_size = 11
+theme_override_colors/font_color = Color(0.768627, 0.85098, 0.909804, 1)
+clip_text = true
+metadata/catalog_text = "{controls.pause.label}"
+
+[node name="Inspector" parent="." instance=ExtResource("30_inspector")]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+offset_left = 0
+offset_top = 0
+offset_right = 0
+offset_bottom = 0
+
+[node name="Guide" parent="." instance=ExtResource("31_transmission")]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+offset_left = 0
+offset_top = 0
+offset_right = 0
+offset_bottom = 0
+
+[node name="Arrival" type="Node" parent="."]
+script = ExtResource("43_arrival")
+duration = 0.5
+
+[connection signal="action" from="Labels" to="." method="_on_action"]
+[connection signal="action" from="StatusBar" to="." method="_on_action"]
+[connection signal="action" from="Threat" to="." method="_on_action"]
+[connection signal="pressed" from="Contacts/Crawler" to="." method="_on_action" binds=["enemy/crawler"]]
+[connection signal="pressed" from="Contacts/Swift" to="." method="_on_action" binds=["enemy/swift"]]
+[connection signal="pressed" from="Contacts/Brute" to="." method="_on_action" binds=["enemy/brute"]]
+[connection signal="pressed" from="Contacts/Swarm" to="." method="_on_action" binds=["enemy/swarm"]]
+[connection signal="pressed" from="Contacts/Queen" to="." method="_on_action" binds=["enemy/queen"]]
+[connection signal="pressed" from="Contacts/Worm" to="." method="_on_action" binds=["enemy/worm"]]
+[connection signal="action" from="Radar" to="." method="_on_action"]
+[connection signal="navigate" from="Radar" to="." method="_navigate"]
+[connection signal="action" from="Dock" to="." method="_on_action"]
+[connection signal="action" from="Utilities" to="." method="_on_action"]
+[connection signal="pressed" from="Pipe" to="." method="_on_action" binds=["pipeCancel"]]
+[connection signal="pressed" from="Tool" to="." method="_on_action" binds=["activeTool"]]
+[connection signal="pressed" from="Paused" to="." method="_on_action" binds=["pause"]]
+[connection signal="action" from="Inspector" to="." method="_on_action"]
+[connection signal="action" from="Guide" to="." method="_on_action"]

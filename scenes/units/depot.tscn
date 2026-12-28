@@ -1,0 +1,12 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/models/depot.res" id="1_depot"]
+[ext_resource type="Material" path="res://render/materials/solid.tres" id="2_solid"]
+
+[node name="Depot" type="Node3D"]
+metadata/art = "depot"
+
+[node name="Foundation" type="MeshInstance3D" parent="."]
+mesh = ExtResource("1_depot")
+material_override = ExtResource("2_solid")
+cast_shadow = 0

@@ -1,0 +1,111 @@
+[gd_resource type="Theme" format=3]
+
+[ext_resource type="Font" path="res://ui/theme/sans.tres" id="1_sans"]
+[ext_resource type="Font" path="res://ui/theme/bold.tres" id="2_bold"]
+[ext_resource type="StyleBox" path="res://ui/theme/control.tres" id="3_control"]
+[ext_resource type="StyleBox" path="res://ui/theme/off.tres" id="4_off"]
+[ext_resource type="StyleBox" path="res://ui/theme/control_hover.tres" id="5_control_hover"]
+[ext_resource type="StyleBox" path="res://ui/theme/selected.tres" id="6_selected"]
+[ext_resource type="StyleBox" path="res://ui/theme/focus.tres" id="7_focus"]
+[ext_resource type="StyleBox" path="res://ui/theme/invisible.tres" id="8_invisible"]
+[ext_resource type="StyleBox" path="res://ui/theme/hot.tres" id="9_hot"]
+[ext_resource type="StyleBox" path="res://ui/theme/primary.tres" id="10_primary"]
+[ext_resource type="StyleBox" path="res://ui/theme/cta.tres" id="11_cta"]
+[ext_resource type="StyleBox" path="res://ui/theme/warn.tres" id="12_warn"]
+[ext_resource type="StyleBox" path="res://ui/theme/gold.tres" id="13_gold"]
+
+[resource]
+default_font = ExtResource("1_sans")
+default_font_size = 16
+Label/colors/font_color = Color(0.929412, 0.964706, 1, 1)
+Button/fonts/font = ExtResource("2_bold")
+Button/styles/normal = ExtResource("3_control")
+Button/styles/disabled = ExtResource("4_off")
+Button/styles/hover = ExtResource("5_control_hover")
+Button/styles/pressed = ExtResource("6_selected")
+Button/styles/hover_pressed = ExtResource("6_selected")
+Button/styles/focus = ExtResource("7_focus")
+Button/colors/font_color = Color(0.878431, 0.933333, 0.964706, 1)
+Button/colors/font_focus_color = Color(0.878431, 0.933333, 0.964706, 1)
+Button/colors/font_hover_color = Color(0.878431, 0.933333, 0.964706, 1)
+Button/colors/font_pressed_color = Color(0.878431, 0.933333, 0.964706, 1)
+Button/colors/font_hover_pressed_color = Color(0.878431, 0.933333, 0.964706, 1)
+Button/colors/font_disabled_color = Color(0.517647, 0.611765, 0.67451, 1)
+Flat/base_type = &"Button"
+Flat/styles/normal = ExtResource("8_invisible")
+Flat/styles/disabled = ExtResource("8_invisible")
+Flat/styles/hover = ExtResource("9_hot")
+Flat/styles/pressed = ExtResource("6_selected")
+Flat/styles/hover_pressed = ExtResource("6_selected")
+Flat/styles/focus = ExtResource("7_focus")
+Flat/colors/font_color = Color(0.870588, 0.937255, 0.972549, 1)
+Flat/colors/font_focus_color = Color(0.870588, 0.937255, 0.972549, 1)
+Flat/colors/font_hover_color = Color(0.870588, 0.937255, 0.972549, 1)
+Flat/colors/font_pressed_color = Color(0.870588, 0.937255, 0.972549, 1)
+Flat/colors/font_hover_pressed_color = Color(0.870588, 0.937255, 0.972549, 1)
+Flat/colors/font_disabled_color = Color(0.517647, 0.611765, 0.67451, 1)
+Bare/base_type = &"Button"
+Bare/styles/normal = ExtResource("8_invisible")
+Bare/styles/disabled = ExtResource("8_invisible")
+Bare/styles/hover = ExtResource("8_invisible")
+Bare/styles/pressed = ExtResource("8_invisible")
+Bare/styles/hover_pressed = ExtResource("8_invisible")
+Bare/styles/focus = ExtResource("7_focus")
+Bare/colors/font_color = Color(0.929412, 0.964706, 1, 1)
+Bare/colors/font_focus_color = Color(0.929412, 0.964706, 1, 1)
+Bare/colors/font_hover_color = Color(0.929412, 0.964706, 1, 1)
+Bare/colors/font_pressed_color = Color(0.929412, 0.964706, 1, 1)
+Bare/colors/font_hover_pressed_color = Color(0.929412, 0.964706, 1, 1)
+Bare/colors/font_disabled_color = Color(0.517647, 0.611765, 0.67451, 1)
+Tab/base_type = &"Button"
+Tab/styles/normal = ExtResource("8_invisible")
+Tab/styles/disabled = ExtResource("8_invisible")
+Tab/styles/hover = ExtResource("9_hot")
+Tab/styles/pressed = ExtResource("6_selected")
+Tab/styles/hover_pressed = ExtResource("6_selected")
+Tab/styles/focus = ExtResource("7_focus")
+Tab/colors/font_color = Color(0.67451, 0.792157, 0.854902, 1)
+Tab/colors/font_focus_color = Color(0.67451, 0.792157, 0.854902, 1)
+Tab/colors/font_hover_color = Color(0.67451, 0.792157, 0.854902, 1)
+Tab/colors/font_pressed_color = Color(0.67451, 0.792157, 0.854902, 1)
+Tab/colors/font_hover_pressed_color = Color(0.67451, 0.792157, 0.854902, 1)
+Tab/colors/font_disabled_color = Color(0.517647, 0.611765, 0.67451, 1)
+Primary/base_type = &"Button"
+Primary/styles/normal = ExtResource("10_primary")
+Primary/styles/disabled = ExtResource("4_off")
+Primary/styles/hover = ExtResource("10_primary")
+Primary/styles/pressed = ExtResource("10_primary")
+Primary/styles/hover_pressed = ExtResource("10_primary")
+Primary/styles/focus = ExtResource("7_focus")
+Primary/colors/font_color = Color(0.0235294, 0.12549, 0.192157, 1)
+Primary/colors/font_focus_color = Color(0.0235294, 0.12549, 0.192157, 1)
+Primary/colors/font_hover_color = Color(0.0235294, 0.12549, 0.192157, 1)
+Primary/colors/font_pressed_color = Color(0.0235294, 0.12549, 0.192157, 1)
+Primary/colors/font_hover_pressed_color = Color(0.0235294, 0.12549, 0.192157, 1)
+Primary/colors/font_disabled_color = Color(0.517647, 0.611765, 0.67451, 1)
+Launch/base_type = &"Button"
+Launch/styles/normal = ExtResource("11_cta")
+Launch/styles/disabled = ExtResource("4_off")
+Launch/styles/hover = ExtResource("11_cta")
+Launch/styles/pressed = ExtResource("11_cta")
+Launch/styles/hover_pressed = ExtResource("11_cta")
+Launch/styles/focus = ExtResource("7_focus")
+Launch/colors/font_color = Color(0.141176, 0.0980392, 0.0431373, 1)
+Launch/colors/font_focus_color = Color(0.141176, 0.0980392, 0.0431373, 1)
+Launch/colors/font_hover_color = Color(0.141176, 0.0980392, 0.0431373, 1)
+Launch/colors/font_pressed_color = Color(0.141176, 0.0980392, 0.0431373, 1)
+Launch/colors/font_hover_pressed_color = Color(0.141176, 0.0980392, 0.0431373, 1)
+Launch/colors/font_disabled_color = Color(0.517647, 0.611765, 0.67451, 1)
+Danger/base_type = &"Button"
+Danger/styles/normal = ExtResource("12_warn")
+Danger/styles/disabled = ExtResource("4_off")
+Danger/styles/hover = ExtResource("12_warn")
+Danger/styles/pressed = ExtResource("13_gold")
+Danger/styles/hover_pressed = ExtResource("13_gold")
+Danger/styles/focus = ExtResource("7_focus")
+Danger/colors/font_color = Color(1, 0.576471, 0.482353, 1)
+Danger/colors/font_focus_color = Color(1, 0.576471, 0.482353, 1)
+Danger/colors/font_hover_color = Color(1, 0.576471, 0.482353, 1)
+Danger/colors/font_pressed_color = Color(1, 0.576471, 0.482353, 1)
+Danger/colors/font_hover_pressed_color = Color(1, 0.576471, 0.482353, 1)
+Danger/colors/font_disabled_color = Color(0.517647, 0.611765, 0.67451, 1)

@@ -1,0 +1,613 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/front/tablet.tscn" id="tablet"]
+[ext_resource type="Texture2D" path="res://assets/hud/tablet/handheld.png" id="handheld"]
+
+[node name="Portrait" instance=ExtResource("tablet")]
+offset_right = 624.0
+offset_bottom = 1220.0
+
+[node name="Housing" parent="." index="0"]
+texture = ExtResource("handheld")
+
+[node name="Screen" parent="." index="1"]
+anchor_top = 0.03278688524590164
+anchor_bottom = 0.9672131147540983
+offset_left = 37
+offset_top = 0
+offset_right = -37
+offset_bottom = 0
+
+[node name="Header" parent="." index="2"]
+offset_left = 54
+offset_top = 49
+offset_right = -54
+
+[node name="Title" parent="Header" index="1"]
+theme_override_font_sizes/font_size = 25
+
+[node name="Separator" parent="Header" index="2"]
+visible = false
+
+[node name="Mode" parent="Header" index="3"]
+visible = false
+
+[node name="Uplink" parent="Header" index="4"]
+visible = false
+
+[node name="Link" parent="Header" index="5"]
+visible = false
+
+[node name="Divider" parent="Header" index="6"]
+visible = false
+
+[node name="Intro" parent="Header" index="8"]
+theme_override_font_sizes/font_size = 16
+
+[node name="Intel" parent="." index="3"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0
+anchor_top = 0
+anchor_right = 1
+anchor_bottom = 0.253
+offset_left = 54
+offset_top = 125
+offset_right = -54
+offset_bottom = 45
+
+[node name="Art" parent="Intel" index="1"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0
+anchor_top = 0
+anchor_right = 1
+anchor_bottom = 1
+offset_right = 0
+offset_bottom = -43
+
+[node name="Tag" parent="Intel" index="2"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0
+anchor_top = 0.13
+anchor_right = 0
+anchor_bottom = 0.13
+offset_left = 21
+offset_top = 0
+offset_right = 166
+offset_bottom = 27
+theme_override_font_sizes/font_size = 17
+
+[node name="Title" parent="Intel" index="3"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0
+anchor_top = 0.38
+anchor_right = 0
+anchor_bottom = 0.38
+offset_left = 18
+offset_top = -25
+offset_right = 332
+offset_bottom = 35
+theme_override_font_sizes/font_size = 36
+
+[node name="Code" parent="Intel" index="4"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0
+anchor_top = 0.58
+anchor_right = 0
+anchor_bottom = 0.58
+offset_left = 22
+offset_top = -9
+offset_right = 252
+offset_bottom = 17
+theme_override_font_sizes/font_size = 13
+
+[node name="Grid" parent="Intel" index="5"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0
+anchor_top = 1
+anchor_right = 0
+anchor_bottom = 1
+offset_left = 260
+offset_top = -77
+offset_right = 279
+offset_bottom = -58
+
+[node name="Size" parent="Intel" index="6"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0
+anchor_top = 1
+anchor_right = 0
+anchor_bottom = 1
+offset_left = 286
+offset_top = -84
+offset_right = 392
+offset_bottom = -50
+
+[node name="Swarm" parent="Intel" index="7"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0
+anchor_top = 1
+anchor_right = 0
+anchor_bottom = 1
+offset_left = 395
+offset_top = -77
+offset_right = 416
+offset_bottom = -57
+
+[node name="Waves" parent="Intel" index="8"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0
+anchor_top = 1
+anchor_right = 0
+anchor_bottom = 1
+offset_left = 424
+offset_top = -84
+offset_right = 508
+offset_bottom = -50
+
+[node name="Brief" parent="Intel" index="9"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0
+anchor_top = 1
+anchor_right = 1
+anchor_bottom = 1
+offset_left = 14
+offset_top = -45
+offset_right = -14
+offset_bottom = -1
+
+[node name="Fine" parent="Intel" index="10"]
+visible = false
+
+[node name="Target" parent="Intel" index="11"]
+visible = false
+
+[node name="Subtitle" parent="Intel" index="12"]
+visible = false
+
+[node name="Coordinates" parent="Intel" index="13"]
+visible = false
+
+[node name="Scan" parent="Intel" index="14"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1
+anchor_top = 0
+anchor_right = 1
+anchor_bottom = 1
+offset_left = -267
+offset_top = -5
+offset_right = -12
+offset_bottom = -91
+
+[node name="Relief" parent="Intel" index="15"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1
+anchor_top = 0
+anchor_right = 1
+anchor_bottom = 1
+offset_left = -250
+offset_top = 12
+offset_right = -26
+offset_bottom = -86
+
+[node name="Kit" parent="." index="4"]
+anchor_top = 0.253
+anchor_bottom = 1
+offset_left = 54
+offset_top = 58
+offset_right = -54
+offset_bottom = -232
+
+[node name="Towers" parent="Kit" index="0"]
+offset_bottom = -29
+
+[node name="Title" parent="Kit/Towers" index="1"]
+theme_override_font_sizes/font_size = 21
+
+[node name="Cards" parent="Kit/Towers" index="9"]
+theme_override_constants/separation = 8
+
+[node name="Model" parent="Kit/Towers/Cards/Gun" index="1"]
+anchor_top = 0.174
+anchor_bottom = 0.669
+
+[node name="Metal" parent="Kit/Towers/Cards/Gun" index="2"]
+offset_left = 5
+offset_top = 6
+offset_right = 22
+offset_bottom = 23
+
+[node name="Cost" parent="Kit/Towers/Cards/Gun" index="3"]
+offset_left = 25
+offset_top = 1
+offset_right = 68
+offset_bottom = 28
+theme_override_font_sizes/font_size = 16
+
+[node name="Lock" parent="Kit/Towers/Cards/Gun" index="4"]
+offset_left = -23
+offset_right = -5
+offset_top = 6
+offset_bottom = 24
+
+[node name="Name" parent="Kit/Towers/Cards/Gun" index="5"]
+theme_override_font_sizes/font_size = 18
+anchor_top = 0.781
+anchor_bottom = 0.781
+
+[node name="Details" parent="Kit/Towers/Cards/Gun" index="6"]
+theme_override_font_sizes/font_size = 13
+
+[node name="Model" parent="Kit/Towers/Cards/Mortar" index="1"]
+anchor_top = 0.174
+anchor_bottom = 0.669
+
+[node name="Metal" parent="Kit/Towers/Cards/Mortar" index="2"]
+offset_left = 5
+offset_top = 6
+offset_right = 22
+offset_bottom = 23
+
+[node name="Cost" parent="Kit/Towers/Cards/Mortar" index="3"]
+offset_left = 25
+offset_top = 1
+offset_right = 68
+offset_bottom = 28
+theme_override_font_sizes/font_size = 16
+
+[node name="Lock" parent="Kit/Towers/Cards/Mortar" index="4"]
+offset_left = -23
+offset_right = -5
+offset_top = 6
+offset_bottom = 24
+
+[node name="Name" parent="Kit/Towers/Cards/Mortar" index="5"]
+theme_override_font_sizes/font_size = 18
+anchor_top = 0.781
+anchor_bottom = 0.781
+
+[node name="Details" parent="Kit/Towers/Cards/Mortar" index="6"]
+theme_override_font_sizes/font_size = 13
+
+[node name="Model" parent="Kit/Towers/Cards/Arc" index="1"]
+anchor_top = 0.174
+anchor_bottom = 0.669
+
+[node name="Metal" parent="Kit/Towers/Cards/Arc" index="2"]
+offset_left = 5
+offset_top = 6
+offset_right = 22
+offset_bottom = 23
+
+[node name="Cost" parent="Kit/Towers/Cards/Arc" index="3"]
+offset_left = 25
+offset_top = 1
+offset_right = 68
+offset_bottom = 28
+theme_override_font_sizes/font_size = 16
+
+[node name="Lock" parent="Kit/Towers/Cards/Arc" index="4"]
+offset_left = -23
+offset_right = -5
+offset_top = 6
+offset_bottom = 24
+
+[node name="Name" parent="Kit/Towers/Cards/Arc" index="5"]
+theme_override_font_sizes/font_size = 18
+anchor_top = 0.781
+anchor_bottom = 0.781
+
+[node name="Details" parent="Kit/Towers/Cards/Arc" index="6"]
+theme_override_font_sizes/font_size = 13
+
+[node name="Model" parent="Kit/Towers/Cards/Rail" index="1"]
+anchor_top = 0.174
+anchor_bottom = 0.669
+
+[node name="Metal" parent="Kit/Towers/Cards/Rail" index="2"]
+offset_left = 5
+offset_top = 6
+offset_right = 22
+offset_bottom = 23
+
+[node name="Cost" parent="Kit/Towers/Cards/Rail" index="3"]
+offset_left = 25
+offset_top = 1
+offset_right = 68
+offset_bottom = 28
+theme_override_font_sizes/font_size = 16
+
+[node name="Lock" parent="Kit/Towers/Cards/Rail" index="4"]
+offset_left = -23
+offset_right = -5
+offset_top = 6
+offset_bottom = 24
+
+[node name="Name" parent="Kit/Towers/Cards/Rail" index="5"]
+theme_override_font_sizes/font_size = 18
+anchor_top = 0.781
+anchor_bottom = 0.781
+
+[node name="Details" parent="Kit/Towers/Cards/Rail" index="6"]
+theme_override_font_sizes/font_size = 13
+
+[node name="Model" parent="Kit/Towers/Cards/Quake" index="1"]
+anchor_top = 0.174
+anchor_bottom = 0.669
+
+[node name="Metal" parent="Kit/Towers/Cards/Quake" index="2"]
+offset_left = 5
+offset_top = 6
+offset_right = 22
+offset_bottom = 23
+
+[node name="Cost" parent="Kit/Towers/Cards/Quake" index="3"]
+offset_left = 25
+offset_top = 1
+offset_right = 68
+offset_bottom = 28
+theme_override_font_sizes/font_size = 16
+
+[node name="Lock" parent="Kit/Towers/Cards/Quake" index="4"]
+offset_left = -23
+offset_right = -5
+offset_top = 6
+offset_bottom = 24
+
+[node name="Name" parent="Kit/Towers/Cards/Quake" index="5"]
+theme_override_font_sizes/font_size = 18
+anchor_top = 0.781
+anchor_bottom = 0.781
+
+[node name="Details" parent="Kit/Towers/Cards/Quake" index="6"]
+theme_override_font_sizes/font_size = 13
+
+[node name="Tactics" parent="Kit" index="1"]
+offset_top = -29
+offset_bottom = -58
+
+[node name="Title" parent="Kit/Tactics" index="1"]
+theme_override_font_sizes/font_size = 21
+
+[node name="Cards" parent="Kit/Tactics" index="9"]
+theme_override_constants/separation = 6
+
+[node name="Model" parent="Kit/Tactics/Cards/Wall" index="1"]
+anchor_top = 0.174
+anchor_bottom = 0.669
+
+[node name="Metal" parent="Kit/Tactics/Cards/Wall" index="2"]
+offset_left = 5
+offset_top = 6
+offset_right = 22
+offset_bottom = 23
+
+[node name="Cost" parent="Kit/Tactics/Cards/Wall" index="3"]
+offset_left = 25
+offset_top = 1
+offset_right = 68
+offset_bottom = 28
+theme_override_font_sizes/font_size = 16
+
+[node name="Lock" parent="Kit/Tactics/Cards/Wall" index="4"]
+offset_left = -23
+offset_right = -5
+offset_top = 6
+offset_bottom = 24
+
+[node name="Name" parent="Kit/Tactics/Cards/Wall" index="5"]
+theme_override_font_sizes/font_size = 18
+anchor_top = 0.781
+anchor_bottom = 0.781
+
+[node name="Details" parent="Kit/Tactics/Cards/Wall" index="6"]
+theme_override_font_sizes/font_size = 13
+
+[node name="Model" parent="Kit/Tactics/Cards/Beacon" index="1"]
+anchor_top = 0.174
+anchor_bottom = 0.669
+
+[node name="Metal" parent="Kit/Tactics/Cards/Beacon" index="2"]
+offset_left = 5
+offset_top = 6
+offset_right = 22
+offset_bottom = 23
+
+[node name="Cost" parent="Kit/Tactics/Cards/Beacon" index="3"]
+offset_left = 25
+offset_top = 1
+offset_right = 68
+offset_bottom = 28
+theme_override_font_sizes/font_size = 16
+
+[node name="Lock" parent="Kit/Tactics/Cards/Beacon" index="4"]
+offset_left = -23
+offset_right = -5
+offset_top = 6
+offset_bottom = 24
+
+[node name="Name" parent="Kit/Tactics/Cards/Beacon" index="5"]
+theme_override_font_sizes/font_size = 18
+anchor_top = 0.781
+anchor_bottom = 0.781
+
+[node name="Details" parent="Kit/Tactics/Cards/Beacon" index="6"]
+theme_override_font_sizes/font_size = 13
+
+[node name="Model" parent="Kit/Tactics/Cards/Depot" index="1"]
+anchor_top = 0.174
+anchor_bottom = 0.669
+
+[node name="Metal" parent="Kit/Tactics/Cards/Depot" index="2"]
+offset_left = 5
+offset_top = 6
+offset_right = 22
+offset_bottom = 23
+
+[node name="Cost" parent="Kit/Tactics/Cards/Depot" index="3"]
+offset_left = 25
+offset_top = 1
+offset_right = 68
+offset_bottom = 28
+theme_override_font_sizes/font_size = 16
+
+[node name="Lock" parent="Kit/Tactics/Cards/Depot" index="4"]
+offset_left = -23
+offset_right = -5
+offset_top = 6
+offset_bottom = 24
+
+[node name="Name" parent="Kit/Tactics/Cards/Depot" index="5"]
+theme_override_font_sizes/font_size = 18
+anchor_top = 0.781
+anchor_bottom = 0.781
+
+[node name="Details" parent="Kit/Tactics/Cards/Depot" index="6"]
+theme_override_font_sizes/font_size = 13
+
+[node name="Model" parent="Kit/Tactics/Cards/Charge" index="1"]
+anchor_top = 0.174
+anchor_bottom = 0.669
+
+[node name="Metal" parent="Kit/Tactics/Cards/Charge" index="2"]
+offset_left = 5
+offset_top = 6
+offset_right = 22
+offset_bottom = 23
+
+[node name="Cost" parent="Kit/Tactics/Cards/Charge" index="3"]
+offset_left = 25
+offset_top = 1
+offset_right = 68
+offset_bottom = 28
+theme_override_font_sizes/font_size = 16
+
+[node name="Lock" parent="Kit/Tactics/Cards/Charge" index="4"]
+offset_left = -23
+offset_right = -5
+offset_top = 6
+offset_bottom = 24
+
+[node name="Name" parent="Kit/Tactics/Cards/Charge" index="5"]
+theme_override_font_sizes/font_size = 18
+anchor_top = 0.781
+anchor_bottom = 0.781
+
+[node name="Details" parent="Kit/Tactics/Cards/Charge" index="6"]
+theme_override_font_sizes/font_size = 13
+
+[node name="Model" parent="Kit/Tactics/Cards/Repair" index="1"]
+anchor_top = 0.174
+anchor_bottom = 0.669
+
+[node name="Metal" parent="Kit/Tactics/Cards/Repair" index="2"]
+offset_left = 5
+offset_top = 6
+offset_right = 22
+offset_bottom = 23
+
+[node name="Cost" parent="Kit/Tactics/Cards/Repair" index="3"]
+offset_left = 25
+offset_top = 1
+offset_right = 68
+offset_bottom = 28
+theme_override_font_sizes/font_size = 16
+
+[node name="Lock" parent="Kit/Tactics/Cards/Repair" index="4"]
+offset_left = -23
+offset_right = -5
+offset_top = 6
+offset_bottom = 24
+
+[node name="Name" parent="Kit/Tactics/Cards/Repair" index="5"]
+theme_override_font_sizes/font_size = 18
+anchor_top = 0.781
+anchor_bottom = 0.781
+
+[node name="Details" parent="Kit/Tactics/Cards/Repair" index="6"]
+theme_override_font_sizes/font_size = 13
+
+[node name="Info" parent="Kit" index="2"]
+offset_top = -38
+offset_bottom = -19
+
+[node name="Hint" parent="Kit" index="3"]
+offset_top = -58
+theme_override_font_sizes/font_size = 17
+
+[node name="Footer" parent="." index="5"]
+offset_left = 54
+offset_top = -218
+offset_right = -54
+offset_bottom = -56
+
+[node name="Towers" parent="Footer" index="1"]
+offset_left = 0
+offset_top = 0
+offset_right = 252
+offset_bottom = 88
+
+[node name="Caption" parent="Footer/Towers" index="0"]
+offset_bottom = 24
+theme_override_font_sizes/font_size = 15
+
+[node name="Rule" parent="Footer/Towers" index="1"]
+offset_top = 11
+offset_bottom = 12
+
+[node name="Slots" parent="Footer/Towers" index="2"]
+offset_top = 27
+theme_override_constants/separation = 4
+
+[node name="Tactics" parent="Footer" index="2"]
+offset_left = 264
+offset_top = 0
+offset_right = 516
+offset_bottom = 88
+
+[node name="Caption" parent="Footer/Tactics" index="0"]
+offset_bottom = 24
+theme_override_font_sizes/font_size = 15
+
+[node name="Rule" parent="Footer/Tactics" index="1"]
+offset_top = 11
+offset_bottom = 12
+
+[node name="Slots" parent="Footer/Tactics" index="2"]
+offset_top = 27
+theme_override_constants/separation = 4
+
+[node name="Factory" parent="Footer" index="3"]
+visible = false
+
+[node name="Ready" parent="Footer" index="4"]
+visible = false
+
+[node name="Launch" parent="Footer" index="5"]
+anchor_left = 0
+offset_left = 0
+offset_top = 100
+offset_bottom = 160
+
+[node name="Title" parent="Footer/Launch" index="2"]
+theme_override_font_sizes/font_size = 24
+
+[node name="Reflections" parent="." index="6"]
+anchor_top = 0.03278688524590164
+anchor_bottom = 0.9672131147540983
+offset_left = 37
+offset_top = 0
+offset_right = -37
+offset_bottom = 0
+

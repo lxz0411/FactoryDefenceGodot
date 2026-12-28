@@ -1,0 +1,3184 @@
+[gd_scene format=3]
+
+[ext_resource type="Theme" path="res://ui/theme/mission.tres" id="1_mission"]
+[ext_resource type="Font" path="res://ui/theme/heading.tres" id="2_heading"]
+[ext_resource type="Font" path="res://ui/theme/sans.tres" id="3_sans"]
+[ext_resource type="Font" path="res://ui/theme/din.tres" id="4_din"]
+[ext_resource type="Texture2D" path="res://assets/hud/icons/info.png" id="5_info"]
+
+[node name="Shortcuts" type="ScrollContainer"]
+offset_right = 908
+offset_bottom = 605
+mouse_filter = 0
+theme = ExtResource("1_mission")
+horizontal_scroll_mode = 0
+vertical_scroll_mode = 1
+follow_focus = true
+
+[node name="Padding" type="MarginContainer" parent="."]
+layout_mode = 2
+mouse_filter = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/margin_top = 9
+theme_override_constants/margin_left = 27
+theme_override_constants/margin_right = 27
+theme_override_constants/margin_bottom = 23
+
+[node name="Rows" type="VBoxContainer" parent="Padding"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 0
+
+[node name="Sections" type="GridContainer" parent="Padding/Rows"]
+layout_mode = 2
+mouse_filter = 2
+columns = 2
+theme_override_constants/h_separation = 35
+theme_override_constants/v_separation = 8
+
+[node name="Map" type="Control" parent="Padding/Rows/Sections"]
+layout_mode = 2
+mouse_filter = 2
+custom_minimum_size = Vector2(0, 361)
+size_flags_vertical = 1
+size_flags_horizontal = 3
+
+[node name="Title" type="Label" parent="Padding/Rows/Sections/Map"]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1
+grow_horizontal = 2
+offset_top = 11
+offset_bottom = 41
+mouse_filter = 2
+text = "地图操作"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("2_heading")
+theme_override_font_sizes/font_size = 15
+theme_override_colors/font_color = Color(0.439216, 0.917647, 1, 1)
+clip_text = true
+
+[node name="Row0" type="Control" parent="Padding/Rows/Sections/Map"]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1
+grow_horizontal = 2
+offset_top = 46
+offset_bottom = 81
+mouse_filter = 2
+
+[node name="Caption" type="Label" parent="Padding/Rows/Sections/Map/Row0"]
+layout_mode = 0
+offset_right = 215
+offset_bottom = 35
+mouse_filter = 2
+text = "移动镜头"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("3_sans")
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.8, 0.870588, 0.913725, 1)
+clip_text = true
+
+[node name="Key" type="ColorRect" parent="Padding/Rows/Sections/Map/Row0"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1
+anchor_right = 1
+offset_left = -141
+offset_top = 5
+offset_bottom = 30
+mouse_filter = 2
+color = Color(0.137255, 0.262745, 0.345098, 0.490196)
+
+[node name="Bar" type="ColorRect" parent="Padding/Rows/Sections/Map/Row0/Key"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 1
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+offset_top = -1
+mouse_filter = 2
+color = Color(0.380392, 0.568627, 0.65098, 0.501961)
+
+[node name="Name" type="Label" parent="Padding/Rows/Sections/Map/Row0/Key"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+text = "W A S D / 中键拖动"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("4_din")
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(0.611765, 0.929412, 1, 1)
+clip_text = true
+
+[node name="Line" type="ColorRect" parent="Padding/Rows/Sections/Map/Row0"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 1
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+offset_top = -1
+mouse_filter = 2
+color = Color(0.45098, 0.588235, 0.682353, 0.196078)
+
+[node name="Row1" type="Control" parent="Padding/Rows/Sections/Map"]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1
+grow_horizontal = 2
+offset_top = 81
+offset_bottom = 116
+mouse_filter = 2
+
+[node name="Caption" type="Label" parent="Padding/Rows/Sections/Map/Row1"]
+layout_mode = 0
+offset_right = 215
+offset_bottom = 35
+mouse_filter = 2
+text = "旋转镜头"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("3_sans")
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.8, 0.870588, 0.913725, 1)
+clip_text = true
+
+[node name="Key" type="ColorRect" parent="Padding/Rows/Sections/Map/Row1"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1
+anchor_right = 1
+offset_left = -113
+offset_top = 5
+offset_bottom = 30
+mouse_filter = 2
+color = Color(0.137255, 0.262745, 0.345098, 0.490196)
+
+[node name="Bar" type="ColorRect" parent="Padding/Rows/Sections/Map/Row1/Key"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 1
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+offset_top = -1
+mouse_filter = 2
+color = Color(0.380392, 0.568627, 0.65098, 0.501961)
+
+[node name="Name" type="Label" parent="Padding/Rows/Sections/Map/Row1/Key"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+text = "Q E / 右键拖动"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("4_din")
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(0.611765, 0.929412, 1, 1)
+clip_text = true
+
+[node name="Line" type="ColorRect" parent="Padding/Rows/Sections/Map/Row1"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 1
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+offset_top = -1
+mouse_filter = 2
+color = Color(0.45098, 0.588235, 0.682353, 0.196078)
+
+[node name="Row2" type="Control" parent="Padding/Rows/Sections/Map"]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1
+grow_horizontal = 2
+offset_top = 116
+offset_bottom = 151
+mouse_filter = 2
+
+[node name="Caption" type="Label" parent="Padding/Rows/Sections/Map/Row2"]
+layout_mode = 0
+offset_right = 215
+offset_bottom = 35
+mouse_filter = 2
+text = "缩放视角"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("3_sans")
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.8, 0.870588, 0.913725, 1)
+clip_text = true
+
+[node name="Key" type="ColorRect" parent="Padding/Rows/Sections/Map/Row2"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1
+anchor_right = 1
+offset_left = -92
+offset_top = 5
+offset_bottom = 30
+mouse_filter = 2
+color = Color(0.137255, 0.262745, 0.345098, 0.490196)
+
+[node name="Bar" type="ColorRect" parent="Padding/Rows/Sections/Map/Row2/Key"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 1
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+offset_top = -1
+mouse_filter = 2
+color = Color(0.380392, 0.568627, 0.65098, 0.501961)
+
+[node name="Name" type="Label" parent="Padding/Rows/Sections/Map/Row2/Key"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+text = "滚轮 / 双指"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("4_din")
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(0.611765, 0.929412, 1, 1)
+clip_text = true
+
+[node name="Line" type="ColorRect" parent="Padding/Rows/Sections/Map/Row2"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 1
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+offset_top = -1
+mouse_filter = 2
+color = Color(0.45098, 0.588235, 0.682353, 0.196078)
+
+[node name="Row3" type="Control" parent="Padding/Rows/Sections/Map"]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1
+grow_horizontal = 2
+offset_top = 151
+offset_bottom = 186
+mouse_filter = 2
+
+[node name="Caption" type="Label" parent="Padding/Rows/Sections/Map/Row3"]
+layout_mode = 0
+offset_right = 215
+offset_bottom = 35
+mouse_filter = 2
+text = "快速定位"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("3_sans")
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.8, 0.870588, 0.913725, 1)
+clip_text = true
+
+[node name="Key" type="ColorRect" parent="Padding/Rows/Sections/Map/Row3"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1
+anchor_right = 1
+offset_left = -71
+offset_top = 5
+offset_bottom = 30
+mouse_filter = 2
+color = Color(0.137255, 0.262745, 0.345098, 0.490196)
+
+[node name="Bar" type="ColorRect" parent="Padding/Rows/Sections/Map/Row3/Key"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 1
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+offset_top = -1
+mouse_filter = 2
+color = Color(0.380392, 0.568627, 0.65098, 0.501961)
+
+[node name="Name" type="Label" parent="Padding/Rows/Sections/Map/Row3/Key"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+text = "点击雷达"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("4_din")
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(0.611765, 0.929412, 1, 1)
+clip_text = true
+
+[node name="Line" type="ColorRect" parent="Padding/Rows/Sections/Map/Row3"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 1
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+offset_top = -1
+mouse_filter = 2
+color = Color(0.45098, 0.588235, 0.682353, 0.196078)
+
+[node name="Row4" type="Control" parent="Padding/Rows/Sections/Map"]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1
+grow_horizontal = 2
+offset_top = 186
+offset_bottom = 221
+mouse_filter = 2
+
+[node name="Caption" type="Label" parent="Padding/Rows/Sections/Map/Row4"]
+layout_mode = 0
+offset_right = 215
+offset_bottom = 35
+mouse_filter = 2
+text = "查看地块"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("3_sans")
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.8, 0.870588, 0.913725, 1)
+clip_text = true
+
+[node name="Key" type="ColorRect" parent="Padding/Rows/Sections/Map/Row4"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1
+anchor_right = 1
+offset_left = -45
+offset_top = 5
+offset_bottom = 30
+mouse_filter = 2
+color = Color(0.137255, 0.262745, 0.345098, 0.490196)
+
+[node name="Bar" type="ColorRect" parent="Padding/Rows/Sections/Map/Row4/Key"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 1
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+offset_top = -1
+mouse_filter = 2
+color = Color(0.380392, 0.568627, 0.65098, 0.501961)
+
+[node name="Name" type="Label" parent="Padding/Rows/Sections/Map/Row4/Key"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+text = "左键"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("4_din")
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(0.611765, 0.929412, 1, 1)
+clip_text = true
+
+[node name="Line" type="ColorRect" parent="Padding/Rows/Sections/Map/Row4"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 1
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+offset_top = -1
+mouse_filter = 2
+color = Color(0.45098, 0.588235, 0.682353, 0.196078)
+
+[node name="Row5" type="Control" parent="Padding/Rows/Sections/Map"]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1
+grow_horizontal = 2
+offset_top = 221
+offset_bottom = 256
+mouse_filter = 2
+
+[node name="Caption" type="Label" parent="Padding/Rows/Sections/Map/Row5"]
+layout_mode = 0
+offset_right = 215
+offset_bottom = 35
+mouse_filter = 2
+text = "取消选择"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("3_sans")
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.8, 0.870588, 0.913725, 1)
+clip_text = true
+
+[node name="Key" type="ColorRect" parent="Padding/Rows/Sections/Map/Row5"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1
+anchor_right = 1
+offset_left = -87
+offset_top = 5
+offset_bottom = 30
+mouse_filter = 2
+color = Color(0.137255, 0.262745, 0.345098, 0.490196)
+
+[node name="Bar" type="ColorRect" parent="Padding/Rows/Sections/Map/Row5/Key"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 1
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+offset_top = -1
+mouse_filter = 2
+color = Color(0.380392, 0.568627, 0.65098, 0.501961)
+
+[node name="Name" type="Label" parent="Padding/Rows/Sections/Map/Row5/Key"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+text = "单击右键 / Esc"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("4_din")
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(0.611765, 0.929412, 1, 1)
+clip_text = true
+
+[node name="Line" type="ColorRect" parent="Padding/Rows/Sections/Map/Row5"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 1
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+offset_top = -1
+mouse_filter = 2
+color = Color(0.45098, 0.588235, 0.682353, 0.196078)
+
+[node name="Row6" type="Control" parent="Padding/Rows/Sections/Map"]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1
+grow_horizontal = 2
+offset_top = 256
+offset_bottom = 291
+mouse_filter = 2
+
+[node name="Caption" type="Label" parent="Padding/Rows/Sections/Map/Row6"]
+layout_mode = 0
+offset_right = 215
+offset_bottom = 35
+mouse_filter = 2
+text = "连续建造"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("3_sans")
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.8, 0.870588, 0.913725, 1)
+clip_text = true
+
+[node name="Key" type="ColorRect" parent="Padding/Rows/Sections/Map/Row6"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1
+anchor_right = 1
+offset_left = -87
+offset_top = 5
+offset_bottom = 30
+mouse_filter = 2
+color = Color(0.137255, 0.262745, 0.345098, 0.490196)
+
+[node name="Bar" type="ColorRect" parent="Padding/Rows/Sections/Map/Row6/Key"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 1
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+offset_top = -1
+mouse_filter = 2
+color = Color(0.380392, 0.568627, 0.65098, 0.501961)
+
+[node name="Name" type="Label" parent="Padding/Rows/Sections/Map/Row6/Key"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+text = "按住 Shift"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("4_din")
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(0.611765, 0.929412, 1, 1)
+clip_text = true
+
+[node name="Line" type="ColorRect" parent="Padding/Rows/Sections/Map/Row6"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 1
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+offset_top = -1
+mouse_filter = 2
+color = Color(0.45098, 0.588235, 0.682353, 0.196078)
+
+[node name="Row7" type="Control" parent="Padding/Rows/Sections/Map"]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1
+grow_horizontal = 2
+offset_top = 291
+offset_bottom = 326
+mouse_filter = 2
+
+[node name="Caption" type="Label" parent="Padding/Rows/Sections/Map/Row7"]
+layout_mode = 0
+offset_right = 215
+offset_bottom = 35
+mouse_filter = 2
+text = "布墙或铺管时转向"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("3_sans")
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.8, 0.870588, 0.913725, 1)
+clip_text = true
+
+[node name="Key" type="ColorRect" parent="Padding/Rows/Sections/Map/Row7"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1
+anchor_right = 1
+offset_left = -113
+offset_top = 5
+offset_bottom = 30
+mouse_filter = 2
+color = Color(0.137255, 0.262745, 0.345098, 0.490196)
+
+[node name="Bar" type="ColorRect" parent="Padding/Rows/Sections/Map/Row7/Key"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 1
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+offset_top = -1
+mouse_filter = 2
+color = Color(0.380392, 0.568627, 0.65098, 0.501961)
+
+[node name="Name" type="Label" parent="Padding/Rows/Sections/Map/Row7/Key"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+text = "按住右键拖动"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("4_din")
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(0.611765, 0.929412, 1, 1)
+clip_text = true
+
+[node name="Line" type="ColorRect" parent="Padding/Rows/Sections/Map/Row7"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 1
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+offset_top = -1
+mouse_filter = 2
+color = Color(0.45098, 0.588235, 0.682353, 0.196078)
+
+[node name="Row8" type="Control" parent="Padding/Rows/Sections/Map"]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1
+grow_horizontal = 2
+offset_top = 326
+offset_bottom = 361
+mouse_filter = 2
+
+[node name="Caption" type="Label" parent="Padding/Rows/Sections/Map/Row8"]
+layout_mode = 0
+offset_right = 215
+offset_bottom = 35
+mouse_filter = 2
+text = "布墙或铺管时移动"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("3_sans")
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.8, 0.870588, 0.913725, 1)
+clip_text = true
+
+[node name="Key" type="ColorRect" parent="Padding/Rows/Sections/Map/Row8"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1
+anchor_right = 1
+offset_left = -127
+offset_top = 5
+offset_bottom = 30
+mouse_filter = 2
+color = Color(0.137255, 0.262745, 0.345098, 0.490196)
+
+[node name="Bar" type="ColorRect" parent="Padding/Rows/Sections/Map/Row8/Key"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 1
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+offset_top = -1
+mouse_filter = 2
+color = Color(0.380392, 0.568627, 0.65098, 0.501961)
+
+[node name="Name" type="Label" parent="Padding/Rows/Sections/Map/Row8/Key"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+text = "按住中键拖动"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("4_din")
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(0.611765, 0.929412, 1, 1)
+clip_text = true
+
+[node name="Line" type="ColorRect" parent="Padding/Rows/Sections/Map/Row8"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 1
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+offset_top = -1
+mouse_filter = 2
+color = Color(0.45098, 0.588235, 0.682353, 0.196078)
+
+[node name="Tools" type="Control" parent="Padding/Rows/Sections"]
+layout_mode = 2
+mouse_filter = 2
+custom_minimum_size = Vector2(0, 501)
+size_flags_vertical = 1
+size_flags_horizontal = 3
+
+[node name="Title" type="Label" parent="Padding/Rows/Sections/Tools"]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1
+grow_horizontal = 2
+offset_top = 11
+offset_bottom = 41
+mouse_filter = 2
+text = "选择设施"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("2_heading")
+theme_override_font_sizes/font_size = 15
+theme_override_colors/font_color = Color(0.439216, 0.917647, 1, 1)
+clip_text = true
+
+[node name="Row0" type="Control" parent="Padding/Rows/Sections/Tools"]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1
+grow_horizontal = 2
+offset_top = 46
+offset_bottom = 81
+mouse_filter = 2
+
+[node name="Caption" type="Label" parent="Padding/Rows/Sections/Tools/Row0"]
+layout_mode = 0
+offset_right = 215
+offset_bottom = 35
+mouse_filter = 2
+text = "采矿机"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("3_sans")
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.8, 0.870588, 0.913725, 1)
+clip_text = true
+metadata/catalog_text = "{units.mine.name}"
+
+[node name="Key" type="ColorRect" parent="Padding/Rows/Sections/Tools/Row0"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1
+anchor_right = 1
+offset_left = -33
+offset_top = 5
+offset_bottom = 30
+mouse_filter = 2
+color = Color(0.137255, 0.262745, 0.345098, 0.490196)
+
+[node name="Bar" type="ColorRect" parent="Padding/Rows/Sections/Tools/Row0/Key"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 1
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+offset_top = -1
+mouse_filter = 2
+color = Color(0.380392, 0.568627, 0.65098, 0.501961)
+
+[node name="Name" type="Label" parent="Padding/Rows/Sections/Tools/Row0/Key"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+text = "1"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("4_din")
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(0.611765, 0.929412, 1, 1)
+clip_text = true
+metadata/catalog_text = "{keys.mine}"
+
+[node name="Line" type="ColorRect" parent="Padding/Rows/Sections/Tools/Row0"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 1
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+offset_top = -1
+mouse_filter = 2
+color = Color(0.45098, 0.588235, 0.682353, 0.196078)
+
+[node name="Row1" type="Control" parent="Padding/Rows/Sections/Tools"]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1
+grow_horizontal = 2
+offset_top = 81
+offset_bottom = 116
+mouse_filter = 2
+
+[node name="Caption" type="Label" parent="Padding/Rows/Sections/Tools/Row1"]
+layout_mode = 0
+offset_right = 215
+offset_bottom = 35
+mouse_filter = 2
+text = "弹药厂"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("3_sans")
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.8, 0.870588, 0.913725, 1)
+clip_text = true
+metadata/catalog_text = "{units.ammo.name}"
+
+[node name="Key" type="ColorRect" parent="Padding/Rows/Sections/Tools/Row1"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1
+anchor_right = 1
+offset_left = -33
+offset_top = 5
+offset_bottom = 30
+mouse_filter = 2
+color = Color(0.137255, 0.262745, 0.345098, 0.490196)
+
+[node name="Bar" type="ColorRect" parent="Padding/Rows/Sections/Tools/Row1/Key"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 1
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+offset_top = -1
+mouse_filter = 2
+color = Color(0.380392, 0.568627, 0.65098, 0.501961)
+
+[node name="Name" type="Label" parent="Padding/Rows/Sections/Tools/Row1/Key"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+text = "2"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("4_din")
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(0.611765, 0.929412, 1, 1)
+clip_text = true
+metadata/catalog_text = "{keys.ammo}"
+
+[node name="Line" type="ColorRect" parent="Padding/Rows/Sections/Tools/Row1"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 1
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+offset_top = -1
+mouse_filter = 2
+color = Color(0.45098, 0.588235, 0.682353, 0.196078)
+
+[node name="Row2" type="Control" parent="Padding/Rows/Sections/Tools"]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1
+grow_horizontal = 2
+offset_top = 116
+offset_bottom = 151
+mouse_filter = 2
+
+[node name="Caption" type="Label" parent="Padding/Rows/Sections/Tools/Row2"]
+layout_mode = 0
+offset_right = 215
+offset_bottom = 35
+mouse_filter = 2
+text = "发电站"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("3_sans")
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.8, 0.870588, 0.913725, 1)
+clip_text = true
+metadata/catalog_text = "{units.power.name}"
+
+[node name="Key" type="ColorRect" parent="Padding/Rows/Sections/Tools/Row2"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1
+anchor_right = 1
+offset_left = -33
+offset_top = 5
+offset_bottom = 30
+mouse_filter = 2
+color = Color(0.137255, 0.262745, 0.345098, 0.490196)
+
+[node name="Bar" type="ColorRect" parent="Padding/Rows/Sections/Tools/Row2/Key"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 1
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+offset_top = -1
+mouse_filter = 2
+color = Color(0.380392, 0.568627, 0.65098, 0.501961)
+
+[node name="Name" type="Label" parent="Padding/Rows/Sections/Tools/Row2/Key"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+text = "3"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("4_din")
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(0.611765, 0.929412, 1, 1)
+clip_text = true
+metadata/catalog_text = "{keys.power}"
+
+[node name="Line" type="ColorRect" parent="Padding/Rows/Sections/Tools/Row2"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 1
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+offset_top = -1
+mouse_filter = 2
+color = Color(0.45098, 0.588235, 0.682353, 0.196078)
+
+[node name="Row3" type="Control" parent="Padding/Rows/Sections/Tools"]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1
+grow_horizontal = 2
+offset_top = 151
+offset_bottom = 186
+mouse_filter = 2
+
+[node name="Caption" type="Label" parent="Padding/Rows/Sections/Tools/Row3"]
+layout_mode = 0
+offset_right = 215
+offset_bottom = 35
+mouse_filter = 2
+text = "机枪塔"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("3_sans")
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.8, 0.870588, 0.913725, 1)
+clip_text = true
+metadata/catalog_text = "{units.gun.name}"
+
+[node name="Key" type="ColorRect" parent="Padding/Rows/Sections/Tools/Row3"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1
+anchor_right = 1
+offset_left = -33
+offset_top = 5
+offset_bottom = 30
+mouse_filter = 2
+color = Color(0.137255, 0.262745, 0.345098, 0.490196)
+
+[node name="Bar" type="ColorRect" parent="Padding/Rows/Sections/Tools/Row3/Key"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 1
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+offset_top = -1
+mouse_filter = 2
+color = Color(0.380392, 0.568627, 0.65098, 0.501961)
+
+[node name="Name" type="Label" parent="Padding/Rows/Sections/Tools/Row3/Key"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+text = "4"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("4_din")
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(0.611765, 0.929412, 1, 1)
+clip_text = true
+metadata/catalog_text = "{keys.gun}"
+
+[node name="Line" type="ColorRect" parent="Padding/Rows/Sections/Tools/Row3"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 1
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+offset_top = -1
+mouse_filter = 2
+color = Color(0.45098, 0.588235, 0.682353, 0.196078)
+
+[node name="Row4" type="Control" parent="Padding/Rows/Sections/Tools"]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1
+grow_horizontal = 2
+offset_top = 186
+offset_bottom = 221
+mouse_filter = 2
+
+[node name="Caption" type="Label" parent="Padding/Rows/Sections/Tools/Row4"]
+layout_mode = 0
+offset_right = 215
+offset_bottom = 35
+mouse_filter = 2
+text = "榴弹炮"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("3_sans")
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.8, 0.870588, 0.913725, 1)
+clip_text = true
+metadata/catalog_text = "{units.mortar.name}"
+
+[node name="Key" type="ColorRect" parent="Padding/Rows/Sections/Tools/Row4"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1
+anchor_right = 1
+offset_left = -33
+offset_top = 5
+offset_bottom = 30
+mouse_filter = 2
+color = Color(0.137255, 0.262745, 0.345098, 0.490196)
+
+[node name="Bar" type="ColorRect" parent="Padding/Rows/Sections/Tools/Row4/Key"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 1
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+offset_top = -1
+mouse_filter = 2
+color = Color(0.380392, 0.568627, 0.65098, 0.501961)
+
+[node name="Name" type="Label" parent="Padding/Rows/Sections/Tools/Row4/Key"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+text = "5"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("4_din")
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(0.611765, 0.929412, 1, 1)
+clip_text = true
+metadata/catalog_text = "{keys.mortar}"
+
+[node name="Line" type="ColorRect" parent="Padding/Rows/Sections/Tools/Row4"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 1
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+offset_top = -1
+mouse_filter = 2
+color = Color(0.45098, 0.588235, 0.682353, 0.196078)
+
+[node name="Row5" type="Control" parent="Padding/Rows/Sections/Tools"]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1
+grow_horizontal = 2
+offset_top = 221
+offset_bottom = 256
+mouse_filter = 2
+
+[node name="Caption" type="Label" parent="Padding/Rows/Sections/Tools/Row5"]
+layout_mode = 0
+offset_right = 215
+offset_bottom = 35
+mouse_filter = 2
+text = "电弧塔"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("3_sans")
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.8, 0.870588, 0.913725, 1)
+clip_text = true
+metadata/catalog_text = "{units.arc.name}"
+
+[node name="Key" type="ColorRect" parent="Padding/Rows/Sections/Tools/Row5"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1
+anchor_right = 1
+offset_left = -33
+offset_top = 5
+offset_bottom = 30
+mouse_filter = 2
+color = Color(0.137255, 0.262745, 0.345098, 0.490196)
+
+[node name="Bar" type="ColorRect" parent="Padding/Rows/Sections/Tools/Row5/Key"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 1
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+offset_top = -1
+mouse_filter = 2
+color = Color(0.380392, 0.568627, 0.65098, 0.501961)
+
+[node name="Name" type="Label" parent="Padding/Rows/Sections/Tools/Row5/Key"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+text = "6"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("4_din")
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(0.611765, 0.929412, 1, 1)
+clip_text = true
+metadata/catalog_text = "{keys.arc}"
+
+[node name="Line" type="ColorRect" parent="Padding/Rows/Sections/Tools/Row5"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 1
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+offset_top = -1
+mouse_filter = 2
+color = Color(0.45098, 0.588235, 0.682353, 0.196078)
+
+[node name="Row6" type="Control" parent="Padding/Rows/Sections/Tools"]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1
+grow_horizontal = 2
+offset_top = 256
+offset_bottom = 291
+mouse_filter = 2
+
+[node name="Caption" type="Label" parent="Padding/Rows/Sections/Tools/Row6"]
+layout_mode = 0
+offset_right = 215
+offset_bottom = 35
+mouse_filter = 2
+text = "磁轨炮"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("3_sans")
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.8, 0.870588, 0.913725, 1)
+clip_text = true
+metadata/catalog_text = "{units.rail.name}"
+
+[node name="Key" type="ColorRect" parent="Padding/Rows/Sections/Tools/Row6"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1
+anchor_right = 1
+offset_left = -33
+offset_top = 5
+offset_bottom = 30
+mouse_filter = 2
+color = Color(0.137255, 0.262745, 0.345098, 0.490196)
+
+[node name="Bar" type="ColorRect" parent="Padding/Rows/Sections/Tools/Row6/Key"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 1
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+offset_top = -1
+mouse_filter = 2
+color = Color(0.380392, 0.568627, 0.65098, 0.501961)
+
+[node name="Name" type="Label" parent="Padding/Rows/Sections/Tools/Row6/Key"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+text = "7"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("4_din")
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(0.611765, 0.929412, 1, 1)
+clip_text = true
+metadata/catalog_text = "{keys.rail}"
+
+[node name="Line" type="ColorRect" parent="Padding/Rows/Sections/Tools/Row6"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 1
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+offset_top = -1
+mouse_filter = 2
+color = Color(0.45098, 0.588235, 0.682353, 0.196078)
+
+[node name="Seismograph" type="Control" parent="Padding/Rows/Sections/Tools"]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1
+grow_horizontal = 2
+offset_top = 256
+offset_bottom = 291
+mouse_filter = 2
+
+[node name="Caption" type="Label" parent="Padding/Rows/Sections/Tools/Seismograph"]
+layout_mode = 0
+offset_right = 215
+offset_bottom = 35
+mouse_filter = 2
+text = "地震仪"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("3_sans")
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.8, 0.870588, 0.913725, 1)
+clip_text = true
+metadata/catalog_text = "{units.quake.name}"
+
+[node name="Key" type="ColorRect" parent="Padding/Rows/Sections/Tools/Seismograph"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1
+anchor_right = 1
+offset_left = -33
+offset_top = 5
+offset_bottom = 30
+mouse_filter = 2
+color = Color(0.137255, 0.262745, 0.345098, 0.490196)
+
+[node name="Bar" type="ColorRect" parent="Padding/Rows/Sections/Tools/Seismograph/Key"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 1
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+offset_top = -1
+mouse_filter = 2
+color = Color(0.380392, 0.568627, 0.65098, 0.501961)
+
+[node name="Name" type="Label" parent="Padding/Rows/Sections/Tools/Seismograph/Key"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+text = "I"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("4_din")
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(0.611765, 0.929412, 1, 1)
+clip_text = true
+metadata/catalog_text = "{keys.quake}"
+
+[node name="Line" type="ColorRect" parent="Padding/Rows/Sections/Tools/Seismograph"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 1
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+offset_top = -1
+mouse_filter = 2
+color = Color(0.45098, 0.588235, 0.682353, 0.196078)
+
+[node name="Row7" type="Control" parent="Padding/Rows/Sections/Tools"]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1
+grow_horizontal = 2
+offset_top = 291
+offset_bottom = 326
+mouse_filter = 2
+
+[node name="Caption" type="Label" parent="Padding/Rows/Sections/Tools/Row7"]
+layout_mode = 0
+offset_right = 215
+offset_bottom = 35
+mouse_filter = 2
+text = "防护墙"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("3_sans")
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.8, 0.870588, 0.913725, 1)
+clip_text = true
+metadata/catalog_text = "{units.wall.name}"
+
+[node name="Key" type="ColorRect" parent="Padding/Rows/Sections/Tools/Row7"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1
+anchor_right = 1
+offset_left = -33
+offset_top = 5
+offset_bottom = 30
+mouse_filter = 2
+color = Color(0.137255, 0.262745, 0.345098, 0.490196)
+
+[node name="Bar" type="ColorRect" parent="Padding/Rows/Sections/Tools/Row7/Key"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 1
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+offset_top = -1
+mouse_filter = 2
+color = Color(0.380392, 0.568627, 0.65098, 0.501961)
+
+[node name="Name" type="Label" parent="Padding/Rows/Sections/Tools/Row7/Key"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+text = "8"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("4_din")
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(0.611765, 0.929412, 1, 1)
+clip_text = true
+metadata/catalog_text = "{keys.wall}"
+
+[node name="Line" type="ColorRect" parent="Padding/Rows/Sections/Tools/Row7"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 1
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+offset_top = -1
+mouse_filter = 2
+color = Color(0.45098, 0.588235, 0.682353, 0.196078)
+
+[node name="Row8" type="Control" parent="Padding/Rows/Sections/Tools"]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1
+grow_horizontal = 2
+offset_top = 326
+offset_bottom = 361
+mouse_filter = 2
+
+[node name="Caption" type="Label" parent="Padding/Rows/Sections/Tools/Row8"]
+layout_mode = 0
+offset_right = 215
+offset_bottom = 35
+mouse_filter = 2
+text = "视野塔"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("3_sans")
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.8, 0.870588, 0.913725, 1)
+clip_text = true
+metadata/catalog_text = "{units.beacon.name}"
+
+[node name="Key" type="ColorRect" parent="Padding/Rows/Sections/Tools/Row8"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1
+anchor_right = 1
+offset_left = -33
+offset_top = 5
+offset_bottom = 30
+mouse_filter = 2
+color = Color(0.137255, 0.262745, 0.345098, 0.490196)
+
+[node name="Bar" type="ColorRect" parent="Padding/Rows/Sections/Tools/Row8/Key"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 1
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+offset_top = -1
+mouse_filter = 2
+color = Color(0.380392, 0.568627, 0.65098, 0.501961)
+
+[node name="Name" type="Label" parent="Padding/Rows/Sections/Tools/Row8/Key"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+text = "9"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("4_din")
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(0.611765, 0.929412, 1, 1)
+clip_text = true
+metadata/catalog_text = "{keys.beacon}"
+
+[node name="Line" type="ColorRect" parent="Padding/Rows/Sections/Tools/Row8"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 1
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+offset_top = -1
+mouse_filter = 2
+color = Color(0.45098, 0.588235, 0.682353, 0.196078)
+
+[node name="Row9" type="Control" parent="Padding/Rows/Sections/Tools"]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1
+grow_horizontal = 2
+offset_top = 361
+offset_bottom = 396
+mouse_filter = 2
+
+[node name="Caption" type="Label" parent="Padding/Rows/Sections/Tools/Row9"]
+layout_mode = 0
+offset_right = 215
+offset_bottom = 35
+mouse_filter = 2
+text = "合金炉"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("3_sans")
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.8, 0.870588, 0.913725, 1)
+clip_text = true
+metadata/catalog_text = "{units.foundry.name}"
+
+[node name="Key" type="ColorRect" parent="Padding/Rows/Sections/Tools/Row9"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1
+anchor_right = 1
+offset_left = -33
+offset_top = 5
+offset_bottom = 30
+mouse_filter = 2
+color = Color(0.137255, 0.262745, 0.345098, 0.490196)
+
+[node name="Bar" type="ColorRect" parent="Padding/Rows/Sections/Tools/Row9/Key"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 1
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+offset_top = -1
+mouse_filter = 2
+color = Color(0.380392, 0.568627, 0.65098, 0.501961)
+
+[node name="Name" type="Label" parent="Padding/Rows/Sections/Tools/Row9/Key"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+text = "0"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("4_din")
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(0.611765, 0.929412, 1, 1)
+clip_text = true
+metadata/catalog_text = "{keys.foundry}"
+
+[node name="Line" type="ColorRect" parent="Padding/Rows/Sections/Tools/Row9"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 1
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+offset_top = -1
+mouse_filter = 2
+color = Color(0.45098, 0.588235, 0.682353, 0.196078)
+
+[node name="Row10" type="Control" parent="Padding/Rows/Sections/Tools"]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1
+grow_horizontal = 2
+offset_top = 396
+offset_bottom = 431
+mouse_filter = 2
+
+[node name="Caption" type="Label" parent="Padding/Rows/Sections/Tools/Row10"]
+layout_mode = 0
+offset_right = 215
+offset_bottom = 35
+mouse_filter = 2
+text = "扩展仓库"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("3_sans")
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.8, 0.870588, 0.913725, 1)
+clip_text = true
+metadata/catalog_text = "{units.depot.name}"
+
+[node name="Key" type="ColorRect" parent="Padding/Rows/Sections/Tools/Row10"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1
+anchor_right = 1
+offset_left = -33
+offset_top = 5
+offset_bottom = 30
+mouse_filter = 2
+color = Color(0.137255, 0.262745, 0.345098, 0.490196)
+
+[node name="Bar" type="ColorRect" parent="Padding/Rows/Sections/Tools/Row10/Key"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 1
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+offset_top = -1
+mouse_filter = 2
+color = Color(0.380392, 0.568627, 0.65098, 0.501961)
+
+[node name="Name" type="Label" parent="Padding/Rows/Sections/Tools/Row10/Key"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+text = "K"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("4_din")
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(0.611765, 0.929412, 1, 1)
+clip_text = true
+metadata/catalog_text = "{keys.depot}"
+
+[node name="Line" type="ColorRect" parent="Padding/Rows/Sections/Tools/Row10"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 1
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+offset_top = -1
+mouse_filter = 2
+color = Color(0.45098, 0.588235, 0.682353, 0.196078)
+
+[node name="Row11" type="Control" parent="Padding/Rows/Sections/Tools"]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1
+grow_horizontal = 2
+offset_top = 431
+offset_bottom = 466
+mouse_filter = 2
+
+[node name="Caption" type="Label" parent="Padding/Rows/Sections/Tools/Row11"]
+layout_mode = 0
+offset_right = 215
+offset_bottom = 35
+mouse_filter = 2
+text = "爆破单元"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("3_sans")
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.8, 0.870588, 0.913725, 1)
+clip_text = true
+metadata/catalog_text = "{units.charge.name}"
+
+[node name="Key" type="ColorRect" parent="Padding/Rows/Sections/Tools/Row11"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1
+anchor_right = 1
+offset_left = -33
+offset_top = 5
+offset_bottom = 30
+mouse_filter = 2
+color = Color(0.137255, 0.262745, 0.345098, 0.490196)
+
+[node name="Bar" type="ColorRect" parent="Padding/Rows/Sections/Tools/Row11/Key"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 1
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+offset_top = -1
+mouse_filter = 2
+color = Color(0.380392, 0.568627, 0.65098, 0.501961)
+
+[node name="Name" type="Label" parent="Padding/Rows/Sections/Tools/Row11/Key"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+text = "L"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("4_din")
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(0.611765, 0.929412, 1, 1)
+clip_text = true
+metadata/catalog_text = "{keys.charge}"
+
+[node name="Line" type="ColorRect" parent="Padding/Rows/Sections/Tools/Row11"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 1
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+offset_top = -1
+mouse_filter = 2
+color = Color(0.45098, 0.588235, 0.682353, 0.196078)
+
+[node name="Row12" type="Control" parent="Padding/Rows/Sections/Tools"]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1
+grow_horizontal = 2
+offset_top = 466
+offset_bottom = 501
+mouse_filter = 2
+
+[node name="Caption" type="Label" parent="Padding/Rows/Sections/Tools/Row12"]
+layout_mode = 0
+offset_right = 215
+offset_bottom = 35
+mouse_filter = 2
+text = "维修站"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("3_sans")
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.8, 0.870588, 0.913725, 1)
+clip_text = true
+metadata/catalog_text = "{units.repair.name}"
+
+[node name="Key" type="ColorRect" parent="Padding/Rows/Sections/Tools/Row12"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1
+anchor_right = 1
+offset_left = -33
+offset_top = 5
+offset_bottom = 30
+mouse_filter = 2
+color = Color(0.137255, 0.262745, 0.345098, 0.490196)
+
+[node name="Bar" type="ColorRect" parent="Padding/Rows/Sections/Tools/Row12/Key"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 1
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+offset_top = -1
+mouse_filter = 2
+color = Color(0.380392, 0.568627, 0.65098, 0.501961)
+
+[node name="Name" type="Label" parent="Padding/Rows/Sections/Tools/Row12/Key"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+text = "N"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("4_din")
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(0.611765, 0.929412, 1, 1)
+clip_text = true
+metadata/catalog_text = "{keys.repair}"
+
+[node name="Line" type="ColorRect" parent="Padding/Rows/Sections/Tools/Row12"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 1
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+offset_top = -1
+mouse_filter = 2
+color = Color(0.45098, 0.588235, 0.682353, 0.196078)
+
+[node name="Camera" type="Control" parent="Padding/Rows/Sections"]
+layout_mode = 2
+mouse_filter = 2
+custom_minimum_size = Vector2(0, 221)
+size_flags_vertical = 1
+size_flags_horizontal = 3
+
+[node name="Title" type="Label" parent="Padding/Rows/Sections/Camera"]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1
+grow_horizontal = 2
+offset_top = 11
+offset_bottom = 41
+mouse_filter = 2
+text = "镜头"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("2_heading")
+theme_override_font_sizes/font_size = 15
+theme_override_colors/font_color = Color(0.439216, 0.917647, 1, 1)
+clip_text = true
+
+[node name="Row0" type="Control" parent="Padding/Rows/Sections/Camera"]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1
+grow_horizontal = 2
+offset_top = 46
+offset_bottom = 81
+mouse_filter = 2
+
+[node name="Caption" type="Label" parent="Padding/Rows/Sections/Camera/Row0"]
+layout_mode = 0
+offset_right = 215
+offset_bottom = 35
+mouse_filter = 2
+text = "切换俯角或管线拐角"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("3_sans")
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.8, 0.870588, 0.913725, 1)
+clip_text = true
+metadata/catalog_text = "{controls.pitch.name}"
+
+[node name="Key" type="ColorRect" parent="Padding/Rows/Sections/Camera/Row0"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1
+anchor_right = 1
+offset_left = -33
+offset_top = 5
+offset_bottom = 30
+mouse_filter = 2
+color = Color(0.137255, 0.262745, 0.345098, 0.490196)
+
+[node name="Bar" type="ColorRect" parent="Padding/Rows/Sections/Camera/Row0/Key"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 1
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+offset_top = -1
+mouse_filter = 2
+color = Color(0.380392, 0.568627, 0.65098, 0.501961)
+
+[node name="Name" type="Label" parent="Padding/Rows/Sections/Camera/Row0/Key"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+text = "R"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("4_din")
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(0.611765, 0.929412, 1, 1)
+clip_text = true
+metadata/catalog_text = "{controls.pitch.label}"
+
+[node name="Line" type="ColorRect" parent="Padding/Rows/Sections/Camera/Row0"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 1
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+offset_top = -1
+mouse_filter = 2
+color = Color(0.45098, 0.588235, 0.682353, 0.196078)
+
+[node name="Row1" type="Control" parent="Padding/Rows/Sections/Camera"]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1
+grow_horizontal = 2
+offset_top = 81
+offset_bottom = 116
+mouse_filter = 2
+
+[node name="Caption" type="Label" parent="Padding/Rows/Sections/Camera/Row1"]
+layout_mode = 0
+offset_right = 215
+offset_bottom = 35
+mouse_filter = 2
+text = "回到基地"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("3_sans")
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.8, 0.870588, 0.913725, 1)
+clip_text = true
+metadata/catalog_text = "{controls.home.name}"
+
+[node name="Key" type="ColorRect" parent="Padding/Rows/Sections/Camera/Row1"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1
+anchor_right = 1
+offset_left = -33
+offset_top = 5
+offset_bottom = 30
+mouse_filter = 2
+color = Color(0.137255, 0.262745, 0.345098, 0.490196)
+
+[node name="Bar" type="ColorRect" parent="Padding/Rows/Sections/Camera/Row1/Key"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 1
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+offset_top = -1
+mouse_filter = 2
+color = Color(0.380392, 0.568627, 0.65098, 0.501961)
+
+[node name="Name" type="Label" parent="Padding/Rows/Sections/Camera/Row1/Key"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+text = "F"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("4_din")
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(0.611765, 0.929412, 1, 1)
+clip_text = true
+metadata/catalog_text = "{controls.home.label}"
+
+[node name="Line" type="ColorRect" parent="Padding/Rows/Sections/Camera/Row1"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 1
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+offset_top = -1
+mouse_filter = 2
+color = Color(0.45098, 0.588235, 0.682353, 0.196078)
+
+[node name="Row2" type="Control" parent="Padding/Rows/Sections/Camera"]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1
+grow_horizontal = 2
+offset_top = 116
+offset_bottom = 151
+mouse_filter = 2
+
+[node name="Caption" type="Label" parent="Padding/Rows/Sections/Camera/Row2"]
+layout_mode = 0
+offset_right = 215
+offset_bottom = 35
+mouse_filter = 2
+text = "垂直俯视或恢复倾角"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("3_sans")
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.8, 0.870588, 0.913725, 1)
+clip_text = true
+metadata/catalog_text = "{controls.topView.name}"
+
+[node name="Key" type="ColorRect" parent="Padding/Rows/Sections/Camera/Row2"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1
+anchor_right = 1
+offset_left = -33
+offset_top = 5
+offset_bottom = 30
+mouse_filter = 2
+color = Color(0.137255, 0.262745, 0.345098, 0.490196)
+
+[node name="Bar" type="ColorRect" parent="Padding/Rows/Sections/Camera/Row2/Key"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 1
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+offset_top = -1
+mouse_filter = 2
+color = Color(0.380392, 0.568627, 0.65098, 0.501961)
+
+[node name="Name" type="Label" parent="Padding/Rows/Sections/Camera/Row2/Key"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+text = "Y"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("4_din")
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(0.611765, 0.929412, 1, 1)
+clip_text = true
+metadata/catalog_text = "{controls.topView.label}"
+
+[node name="Line" type="ColorRect" parent="Padding/Rows/Sections/Camera/Row2"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 1
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+offset_top = -1
+mouse_filter = 2
+color = Color(0.45098, 0.588235, 0.682353, 0.196078)
+
+[node name="Row3" type="Control" parent="Padding/Rows/Sections/Camera"]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1
+grow_horizontal = 2
+offset_top = 151
+offset_bottom = 186
+mouse_filter = 2
+
+[node name="Caption" type="Label" parent="Padding/Rows/Sections/Camera/Row3"]
+layout_mode = 0
+offset_right = 215
+offset_bottom = 35
+mouse_filter = 2
+text = "全局视角"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("3_sans")
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.8, 0.870588, 0.913725, 1)
+clip_text = true
+metadata/catalog_text = "{controls.overview.name}"
+
+[node name="Key" type="ColorRect" parent="Padding/Rows/Sections/Camera/Row3"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1
+anchor_right = 1
+offset_left = -33
+offset_top = 5
+offset_bottom = 30
+mouse_filter = 2
+color = Color(0.137255, 0.262745, 0.345098, 0.490196)
+
+[node name="Bar" type="ColorRect" parent="Padding/Rows/Sections/Camera/Row3/Key"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 1
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+offset_top = -1
+mouse_filter = 2
+color = Color(0.380392, 0.568627, 0.65098, 0.501961)
+
+[node name="Name" type="Label" parent="Padding/Rows/Sections/Camera/Row3/Key"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+text = "B"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("4_din")
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(0.611765, 0.929412, 1, 1)
+clip_text = true
+metadata/catalog_text = "{controls.overview.label}"
+
+[node name="Line" type="ColorRect" parent="Padding/Rows/Sections/Camera/Row3"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 1
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+offset_top = -1
+mouse_filter = 2
+color = Color(0.45098, 0.588235, 0.682353, 0.196078)
+
+[node name="Row4" type="Control" parent="Padding/Rows/Sections/Camera"]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1
+grow_horizontal = 2
+offset_top = 186
+offset_bottom = 221
+mouse_filter = 2
+
+[node name="Caption" type="Label" parent="Padding/Rows/Sections/Camera/Row4"]
+layout_mode = 0
+offset_right = 215
+offset_bottom = 35
+mouse_filter = 2
+text = "观战模式"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("3_sans")
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.8, 0.870588, 0.913725, 1)
+clip_text = true
+metadata/catalog_text = "{controls.cinema.name}"
+
+[node name="Key" type="ColorRect" parent="Padding/Rows/Sections/Camera/Row4"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1
+anchor_right = 1
+offset_left = -33
+offset_top = 5
+offset_bottom = 30
+mouse_filter = 2
+color = Color(0.137255, 0.262745, 0.345098, 0.490196)
+
+[node name="Bar" type="ColorRect" parent="Padding/Rows/Sections/Camera/Row4/Key"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 1
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+offset_top = -1
+mouse_filter = 2
+color = Color(0.380392, 0.568627, 0.65098, 0.501961)
+
+[node name="Name" type="Label" parent="Padding/Rows/Sections/Camera/Row4/Key"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+text = "C"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("4_din")
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(0.611765, 0.929412, 1, 1)
+clip_text = true
+metadata/catalog_text = "{controls.cinema.label}"
+
+[node name="Line" type="ColorRect" parent="Padding/Rows/Sections/Camera/Row4"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 1
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+offset_top = -1
+mouse_filter = 2
+color = Color(0.45098, 0.588235, 0.682353, 0.196078)
+
+[node name="Combat" type="Control" parent="Padding/Rows/Sections"]
+layout_mode = 2
+mouse_filter = 2
+custom_minimum_size = Vector2(0, 221)
+size_flags_vertical = 1
+size_flags_horizontal = 3
+
+[node name="Title" type="Label" parent="Padding/Rows/Sections/Combat"]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1
+grow_horizontal = 2
+offset_top = 11
+offset_bottom = 41
+mouse_filter = 2
+text = "战斗"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("2_heading")
+theme_override_font_sizes/font_size = 15
+theme_override_colors/font_color = Color(0.439216, 0.917647, 1, 1)
+clip_text = true
+
+[node name="Row0" type="Control" parent="Padding/Rows/Sections/Combat"]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1
+grow_horizontal = 2
+offset_top = 46
+offset_bottom = 81
+mouse_filter = 2
+
+[node name="Caption" type="Label" parent="Padding/Rows/Sections/Combat/Row0"]
+layout_mode = 0
+offset_right = 215
+offset_bottom = 35
+mouse_filter = 2
+text = "战术暂停"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("3_sans")
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.8, 0.870588, 0.913725, 1)
+clip_text = true
+metadata/catalog_text = "{controls.pause.name}"
+
+[node name="Key" type="ColorRect" parent="Padding/Rows/Sections/Combat/Row0"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1
+anchor_right = 1
+offset_left = -45
+offset_top = 5
+offset_bottom = 30
+mouse_filter = 2
+color = Color(0.137255, 0.262745, 0.345098, 0.490196)
+
+[node name="Bar" type="ColorRect" parent="Padding/Rows/Sections/Combat/Row0/Key"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 1
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+offset_top = -1
+mouse_filter = 2
+color = Color(0.380392, 0.568627, 0.65098, 0.501961)
+
+[node name="Name" type="Label" parent="Padding/Rows/Sections/Combat/Row0/Key"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+text = "空格"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("4_din")
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(0.611765, 0.929412, 1, 1)
+clip_text = true
+metadata/catalog_text = "{controls.pause.label}"
+
+[node name="Line" type="ColorRect" parent="Padding/Rows/Sections/Combat/Row0"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 1
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+offset_top = -1
+mouse_filter = 2
+color = Color(0.45098, 0.588235, 0.682353, 0.196078)
+
+[node name="Row1" type="Control" parent="Padding/Rows/Sections/Combat"]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1
+grow_horizontal = 2
+offset_top = 81
+offset_bottom = 116
+mouse_filter = 2
+
+[node name="Caption" type="Label" parent="Padding/Rows/Sections/Combat/Row1"]
+layout_mode = 0
+offset_right = 215
+offset_bottom = 35
+mouse_filter = 2
+text = "切换倍速"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("3_sans")
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.8, 0.870588, 0.913725, 1)
+clip_text = true
+metadata/catalog_text = "{controls.speed.name}"
+
+[node name="Key" type="ColorRect" parent="Padding/Rows/Sections/Combat/Row1"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1
+anchor_right = 1
+offset_left = -33
+offset_top = 5
+offset_bottom = 30
+mouse_filter = 2
+color = Color(0.137255, 0.262745, 0.345098, 0.490196)
+
+[node name="Bar" type="ColorRect" parent="Padding/Rows/Sections/Combat/Row1/Key"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 1
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+offset_top = -1
+mouse_filter = 2
+color = Color(0.380392, 0.568627, 0.65098, 0.501961)
+
+[node name="Name" type="Label" parent="Padding/Rows/Sections/Combat/Row1/Key"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+text = "T"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("4_din")
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(0.611765, 0.929412, 1, 1)
+clip_text = true
+metadata/catalog_text = "{controls.speed.label}"
+
+[node name="Line" type="ColorRect" parent="Padding/Rows/Sections/Combat/Row1"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 1
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+offset_top = -1
+mouse_filter = 2
+color = Color(0.45098, 0.588235, 0.682353, 0.196078)
+
+[node name="Row2" type="Control" parent="Padding/Rows/Sections/Combat"]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1
+grow_horizontal = 2
+offset_top = 116
+offset_bottom = 151
+mouse_filter = 2
+
+[node name="Caption" type="Label" parent="Padding/Rows/Sections/Combat/Row2"]
+layout_mode = 0
+offset_right = 215
+offset_bottom = 35
+mouse_filter = 2
+text = "提前迎敌"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("3_sans")
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.8, 0.870588, 0.913725, 1)
+clip_text = true
+metadata/catalog_text = "{controls.startWave.name}"
+
+[node name="Key" type="ColorRect" parent="Padding/Rows/Sections/Combat/Row2"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1
+anchor_right = 1
+offset_left = -54
+offset_top = 5
+offset_bottom = 30
+mouse_filter = 2
+color = Color(0.137255, 0.262745, 0.345098, 0.490196)
+
+[node name="Bar" type="ColorRect" parent="Padding/Rows/Sections/Combat/Row2/Key"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 1
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+offset_top = -1
+mouse_filter = 2
+color = Color(0.380392, 0.568627, 0.65098, 0.501961)
+
+[node name="Name" type="Label" parent="Padding/Rows/Sections/Combat/Row2/Key"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+text = "Enter"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("4_din")
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(0.611765, 0.929412, 1, 1)
+clip_text = true
+metadata/catalog_text = "{controls.startWave.label}"
+
+[node name="Line" type="ColorRect" parent="Padding/Rows/Sections/Combat/Row2"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 1
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+offset_top = -1
+mouse_filter = 2
+color = Color(0.45098, 0.588235, 0.682353, 0.196078)
+
+[node name="Row3" type="Control" parent="Padding/Rows/Sections/Combat"]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1
+grow_horizontal = 2
+offset_top = 151
+offset_bottom = 186
+mouse_filter = 2
+
+[node name="Caption" type="Label" parent="Padding/Rows/Sections/Combat/Row3"]
+layout_mode = 0
+offset_right = 215
+offset_bottom = 35
+mouse_filter = 2
+text = "轨道打击"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("3_sans")
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.8, 0.870588, 0.913725, 1)
+clip_text = true
+metadata/catalog_text = "{controls.pulse.name}"
+
+[node name="Key" type="ColorRect" parent="Padding/Rows/Sections/Combat/Row3"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1
+anchor_right = 1
+offset_left = -33
+offset_top = 5
+offset_bottom = 30
+mouse_filter = 2
+color = Color(0.137255, 0.262745, 0.345098, 0.490196)
+
+[node name="Bar" type="ColorRect" parent="Padding/Rows/Sections/Combat/Row3/Key"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 1
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+offset_top = -1
+mouse_filter = 2
+color = Color(0.380392, 0.568627, 0.65098, 0.501961)
+
+[node name="Name" type="Label" parent="Padding/Rows/Sections/Combat/Row3/Key"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+text = "Z"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("4_din")
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(0.611765, 0.929412, 1, 1)
+clip_text = true
+metadata/catalog_text = "{controls.pulse.label}"
+
+[node name="Line" type="ColorRect" parent="Padding/Rows/Sections/Combat/Row3"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 1
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+offset_top = -1
+mouse_filter = 2
+color = Color(0.45098, 0.588235, 0.682353, 0.196078)
+
+[node name="Row4" type="Control" parent="Padding/Rows/Sections/Combat"]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1
+grow_horizontal = 2
+offset_top = 186
+offset_bottom = 221
+mouse_filter = 2
+
+[node name="Caption" type="Label" parent="Padding/Rows/Sections/Combat/Row4"]
+layout_mode = 0
+offset_right = 215
+offset_bottom = 35
+mouse_filter = 2
+text = "显示路线"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("3_sans")
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.8, 0.870588, 0.913725, 1)
+clip_text = true
+metadata/catalog_text = "{controls.paths.name}"
+
+[node name="Key" type="ColorRect" parent="Padding/Rows/Sections/Combat/Row4"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1
+anchor_right = 1
+offset_left = -33
+offset_top = 5
+offset_bottom = 30
+mouse_filter = 2
+color = Color(0.137255, 0.262745, 0.345098, 0.490196)
+
+[node name="Bar" type="ColorRect" parent="Padding/Rows/Sections/Combat/Row4/Key"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 1
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+offset_top = -1
+mouse_filter = 2
+color = Color(0.380392, 0.568627, 0.65098, 0.501961)
+
+[node name="Name" type="Label" parent="Padding/Rows/Sections/Combat/Row4/Key"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+text = "V"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("4_din")
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(0.611765, 0.929412, 1, 1)
+clip_text = true
+metadata/catalog_text = "{controls.paths.label}"
+
+[node name="Line" type="ColorRect" parent="Padding/Rows/Sections/Combat/Row4"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 1
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+offset_top = -1
+mouse_filter = 2
+color = Color(0.45098, 0.588235, 0.682353, 0.196078)
+
+[node name="Build" type="Control" parent="Padding/Rows/Sections"]
+layout_mode = 2
+mouse_filter = 2
+custom_minimum_size = Vector2(0, 221)
+size_flags_vertical = 1
+size_flags_horizontal = 3
+
+[node name="Title" type="Label" parent="Padding/Rows/Sections/Build"]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1
+grow_horizontal = 2
+offset_top = 11
+offset_bottom = 41
+mouse_filter = 2
+text = "建造"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("2_heading")
+theme_override_font_sizes/font_size = 15
+theme_override_colors/font_color = Color(0.439216, 0.917647, 1, 1)
+clip_text = true
+
+[node name="Row0" type="Control" parent="Padding/Rows/Sections/Build"]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1
+grow_horizontal = 2
+offset_top = 46
+offset_bottom = 81
+mouse_filter = 2
+
+[node name="Caption" type="Label" parent="Padding/Rows/Sections/Build/Row0"]
+layout_mode = 0
+offset_right = 215
+offset_bottom = 35
+mouse_filter = 2
+text = "升级选中建筑"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("3_sans")
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.8, 0.870588, 0.913725, 1)
+clip_text = true
+metadata/catalog_text = "{controls.upgrade.name}"
+
+[node name="Key" type="ColorRect" parent="Padding/Rows/Sections/Build/Row0"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1
+anchor_right = 1
+offset_left = -33
+offset_top = 5
+offset_bottom = 30
+mouse_filter = 2
+color = Color(0.137255, 0.262745, 0.345098, 0.490196)
+
+[node name="Bar" type="ColorRect" parent="Padding/Rows/Sections/Build/Row0/Key"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 1
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+offset_top = -1
+mouse_filter = 2
+color = Color(0.380392, 0.568627, 0.65098, 0.501961)
+
+[node name="Name" type="Label" parent="Padding/Rows/Sections/Build/Row0/Key"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+text = "U"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("4_din")
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(0.611765, 0.929412, 1, 1)
+clip_text = true
+metadata/catalog_text = "{controls.upgrade.label}"
+
+[node name="Line" type="ColorRect" parent="Padding/Rows/Sections/Build/Row0"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 1
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+offset_top = -1
+mouse_filter = 2
+color = Color(0.45098, 0.588235, 0.682353, 0.196078)
+
+[node name="Row1" type="Control" parent="Padding/Rows/Sections/Build"]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1
+grow_horizontal = 2
+offset_top = 81
+offset_bottom = 116
+mouse_filter = 2
+
+[node name="Caption" type="Label" parent="Padding/Rows/Sections/Build/Row1"]
+layout_mode = 0
+offset_right = 215
+offset_bottom = 35
+mouse_filter = 2
+text = "拆除选中建筑"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("3_sans")
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.8, 0.870588, 0.913725, 1)
+clip_text = true
+metadata/catalog_text = "{controls.recycle.name}"
+
+[node name="Key" type="ColorRect" parent="Padding/Rows/Sections/Build/Row1"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1
+anchor_right = 1
+offset_left = -40
+offset_top = 5
+offset_bottom = 30
+mouse_filter = 2
+color = Color(0.137255, 0.262745, 0.345098, 0.490196)
+
+[node name="Bar" type="ColorRect" parent="Padding/Rows/Sections/Build/Row1/Key"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 1
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+offset_top = -1
+mouse_filter = 2
+color = Color(0.380392, 0.568627, 0.65098, 0.501961)
+
+[node name="Name" type="Label" parent="Padding/Rows/Sections/Build/Row1/Key"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+text = "Del"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("4_din")
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(0.611765, 0.929412, 1, 1)
+clip_text = true
+metadata/catalog_text = "{controls.recycle.label}"
+
+[node name="Line" type="ColorRect" parent="Padding/Rows/Sections/Build/Row1"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 1
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+offset_top = -1
+mouse_filter = 2
+color = Color(0.45098, 0.588235, 0.682353, 0.196078)
+
+[node name="Row2" type="Control" parent="Padding/Rows/Sections/Build"]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1
+grow_horizontal = 2
+offset_top = 116
+offset_bottom = 151
+mouse_filter = 2
+
+[node name="Caption" type="Label" parent="Padding/Rows/Sections/Build/Row2"]
+layout_mode = 0
+offset_right = 215
+offset_bottom = 35
+mouse_filter = 2
+text = "拆除建筑或管线"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("3_sans")
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.8, 0.870588, 0.913725, 1)
+clip_text = true
+metadata/catalog_text = "{controls.sell.name}"
+
+[node name="Key" type="ColorRect" parent="Padding/Rows/Sections/Build/Row2"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1
+anchor_right = 1
+offset_left = -33
+offset_top = 5
+offset_bottom = 30
+mouse_filter = 2
+color = Color(0.137255, 0.262745, 0.345098, 0.490196)
+
+[node name="Bar" type="ColorRect" parent="Padding/Rows/Sections/Build/Row2/Key"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 1
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+offset_top = -1
+mouse_filter = 2
+color = Color(0.380392, 0.568627, 0.65098, 0.501961)
+
+[node name="Name" type="Label" parent="Padding/Rows/Sections/Build/Row2/Key"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+text = "X"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("4_din")
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(0.611765, 0.929412, 1, 1)
+clip_text = true
+metadata/catalog_text = "{controls.sell.label}"
+
+[node name="Line" type="ColorRect" parent="Padding/Rows/Sections/Build/Row2"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 1
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+offset_top = -1
+mouse_filter = 2
+color = Color(0.45098, 0.588235, 0.682353, 0.196078)
+
+[node name="Row3" type="Control" parent="Padding/Rows/Sections/Build"]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1
+grow_horizontal = 2
+offset_top = 151
+offset_bottom = 186
+mouse_filter = 2
+
+[node name="Caption" type="Label" parent="Padding/Rows/Sections/Build/Row3"]
+layout_mode = 0
+offset_right = 215
+offset_bottom = 35
+mouse_filter = 2
+text = "切换地下管线"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("3_sans")
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.8, 0.870588, 0.913725, 1)
+clip_text = true
+metadata/catalog_text = "{controls.pipeLayer.name}"
+
+[node name="Key" type="ColorRect" parent="Padding/Rows/Sections/Build/Row3"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1
+anchor_right = 1
+offset_left = -33
+offset_top = 5
+offset_bottom = 30
+mouse_filter = 2
+color = Color(0.137255, 0.262745, 0.345098, 0.490196)
+
+[node name="Bar" type="ColorRect" parent="Padding/Rows/Sections/Build/Row3/Key"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 1
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+offset_top = -1
+mouse_filter = 2
+color = Color(0.380392, 0.568627, 0.65098, 0.501961)
+
+[node name="Name" type="Label" parent="Padding/Rows/Sections/Build/Row3/Key"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+text = "P"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("4_din")
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(0.611765, 0.929412, 1, 1)
+clip_text = true
+metadata/catalog_text = "{controls.pipeLayer.label}"
+
+[node name="Line" type="ColorRect" parent="Padding/Rows/Sections/Build/Row3"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 1
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+offset_top = -1
+mouse_filter = 2
+color = Color(0.45098, 0.588235, 0.682353, 0.196078)
+
+[node name="Row4" type="Control" parent="Padding/Rows/Sections/Build"]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1
+grow_horizontal = 2
+offset_top = 186
+offset_bottom = 221
+mouse_filter = 2
+
+[node name="Caption" type="Label" parent="Padding/Rows/Sections/Build/Row4"]
+layout_mode = 0
+offset_right = 215
+offset_bottom = 35
+mouse_filter = 2
+text = "收起或展开设施"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("3_sans")
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.8, 0.870588, 0.913725, 1)
+clip_text = true
+metadata/catalog_text = "{controls.dockToggle.name}"
+
+[node name="Key" type="ColorRect" parent="Padding/Rows/Sections/Build/Row4"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1
+anchor_right = 1
+offset_left = -33
+offset_top = 5
+offset_bottom = 30
+mouse_filter = 2
+color = Color(0.137255, 0.262745, 0.345098, 0.490196)
+
+[node name="Bar" type="ColorRect" parent="Padding/Rows/Sections/Build/Row4/Key"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 1
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+offset_top = -1
+mouse_filter = 2
+color = Color(0.380392, 0.568627, 0.65098, 0.501961)
+
+[node name="Name" type="Label" parent="Padding/Rows/Sections/Build/Row4/Key"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+text = "J"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("4_din")
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(0.611765, 0.929412, 1, 1)
+clip_text = true
+metadata/catalog_text = "{controls.dockToggle.label}"
+
+[node name="Line" type="ColorRect" parent="Padding/Rows/Sections/Build/Row4"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 1
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+offset_top = -1
+mouse_filter = 2
+color = Color(0.45098, 0.588235, 0.682353, 0.196078)
+
+[node name="Interface" type="Control" parent="Padding/Rows/Sections"]
+layout_mode = 2
+mouse_filter = 2
+custom_minimum_size = Vector2(0, 151)
+size_flags_vertical = 1
+size_flags_horizontal = 3
+
+[node name="Title" type="Label" parent="Padding/Rows/Sections/Interface"]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1
+grow_horizontal = 2
+offset_top = 11
+offset_bottom = 41
+mouse_filter = 2
+text = "界面"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("2_heading")
+theme_override_font_sizes/font_size = 15
+theme_override_colors/font_color = Color(0.439216, 0.917647, 1, 1)
+clip_text = true
+
+[node name="Row0" type="Control" parent="Padding/Rows/Sections/Interface"]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1
+grow_horizontal = 2
+offset_top = 46
+offset_bottom = 81
+mouse_filter = 2
+
+[node name="Caption" type="Label" parent="Padding/Rows/Sections/Interface/Row0"]
+layout_mode = 0
+offset_right = 215
+offset_bottom = 35
+mouse_filter = 2
+text = "切换网格"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("3_sans")
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.8, 0.870588, 0.913725, 1)
+clip_text = true
+metadata/catalog_text = "{controls.pauseGrid.name}"
+
+[node name="Key" type="ColorRect" parent="Padding/Rows/Sections/Interface/Row0"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1
+anchor_right = 1
+offset_left = -33
+offset_top = 5
+offset_bottom = 30
+mouse_filter = 2
+color = Color(0.137255, 0.262745, 0.345098, 0.490196)
+
+[node name="Bar" type="ColorRect" parent="Padding/Rows/Sections/Interface/Row0/Key"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 1
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+offset_top = -1
+mouse_filter = 2
+color = Color(0.380392, 0.568627, 0.65098, 0.501961)
+
+[node name="Name" type="Label" parent="Padding/Rows/Sections/Interface/Row0/Key"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+text = "G"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("4_din")
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(0.611765, 0.929412, 1, 1)
+clip_text = true
+metadata/catalog_text = "{controls.pauseGrid.label}"
+
+[node name="Line" type="ColorRect" parent="Padding/Rows/Sections/Interface/Row0"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 1
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+offset_top = -1
+mouse_filter = 2
+color = Color(0.45098, 0.588235, 0.682353, 0.196078)
+
+[node name="Row1" type="Control" parent="Padding/Rows/Sections/Interface"]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1
+grow_horizontal = 2
+offset_top = 81
+offset_bottom = 116
+mouse_filter = 2
+
+[node name="Caption" type="Label" parent="Padding/Rows/Sections/Interface/Row1"]
+layout_mode = 0
+offset_right = 215
+offset_bottom = 35
+mouse_filter = 2
+text = "切换音效"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("3_sans")
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.8, 0.870588, 0.913725, 1)
+clip_text = true
+metadata/catalog_text = "{controls.sound.name}"
+
+[node name="Key" type="ColorRect" parent="Padding/Rows/Sections/Interface/Row1"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1
+anchor_right = 1
+offset_left = -33
+offset_top = 5
+offset_bottom = 30
+mouse_filter = 2
+color = Color(0.137255, 0.262745, 0.345098, 0.490196)
+
+[node name="Bar" type="ColorRect" parent="Padding/Rows/Sections/Interface/Row1/Key"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 1
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+offset_top = -1
+mouse_filter = 2
+color = Color(0.380392, 0.568627, 0.65098, 0.501961)
+
+[node name="Name" type="Label" parent="Padding/Rows/Sections/Interface/Row1/Key"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+text = "M"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("4_din")
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(0.611765, 0.929412, 1, 1)
+clip_text = true
+metadata/catalog_text = "{controls.sound.label}"
+
+[node name="Line" type="ColorRect" parent="Padding/Rows/Sections/Interface/Row1"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 1
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+offset_top = -1
+mouse_filter = 2
+color = Color(0.45098, 0.588235, 0.682353, 0.196078)
+
+[node name="Row2" type="Control" parent="Padding/Rows/Sections/Interface"]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1
+grow_horizontal = 2
+offset_top = 116
+offset_bottom = 151
+mouse_filter = 2
+
+[node name="Caption" type="Label" parent="Padding/Rows/Sections/Interface/Row2"]
+layout_mode = 0
+offset_right = 215
+offset_bottom = 35
+mouse_filter = 2
+text = "指挥手册"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("3_sans")
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.8, 0.870588, 0.913725, 1)
+clip_text = true
+metadata/catalog_text = "{controls.help.name}"
+
+[node name="Key" type="ColorRect" parent="Padding/Rows/Sections/Interface/Row2"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1
+anchor_right = 1
+offset_left = -33
+offset_top = 5
+offset_bottom = 30
+mouse_filter = 2
+color = Color(0.137255, 0.262745, 0.345098, 0.490196)
+
+[node name="Bar" type="ColorRect" parent="Padding/Rows/Sections/Interface/Row2/Key"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 1
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+offset_top = -1
+mouse_filter = 2
+color = Color(0.380392, 0.568627, 0.65098, 0.501961)
+
+[node name="Name" type="Label" parent="Padding/Rows/Sections/Interface/Row2/Key"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+text = "H"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("4_din")
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(0.611765, 0.929412, 1, 1)
+clip_text = true
+metadata/catalog_text = "{controls.help.label}"
+
+[node name="Line" type="ColorRect" parent="Padding/Rows/Sections/Interface/Row2"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 1
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+offset_top = -1
+mouse_filter = 2
+color = Color(0.45098, 0.588235, 0.682353, 0.196078)
+
+[node name="Note" type="Control" parent="Padding/Rows"]
+layout_mode = 2
+mouse_filter = 2
+custom_minimum_size = Vector2(0, 70)
+size_flags_vertical = 1
+
+[node name="Icon" type="TextureRect" parent="Padding/Rows/Note"]
+layout_mode = 0
+offset_top = 28
+offset_right = 16
+offset_bottom = 44
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("5_info")
+stretch_mode = 5
+self_modulate = Color(0.439216, 0.917647, 1, 1)
+
+[node name="Text" type="Label" parent="Padding/Rows/Note"]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1
+grow_horizontal = 2
+offset_left = 26
+offset_bottom = 70
+mouse_filter = 2
+text = "轻触建筑查看详情，双指拖动地图或缩放。点击底部建造提示可取消当前工具。"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("3_sans")
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(0.607843, 0.709804, 0.784314, 1)
+autowrap_mode = 3

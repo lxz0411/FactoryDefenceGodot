@@ -1,0 +1,3689 @@
+{
+  "rules": {
+    "firstPrep": 90,
+    "prep": 40,
+    "alertTime": 10,
+    "salvageRate": 1,
+    "trainingReserve": 5,
+    "earlyPerMinute": 50,
+    "waveReward": 65,
+    "waveIncrement": 7,
+    "chainTime": 0.85,
+    "resistK": 100,
+    "frenzyPercent": 15,
+    "coreHP": 1000,
+    "vision": 6.5,
+    "trainingVision": 8.25,
+    "corePrice": 100,
+    "coreIncrement": 50,
+    "coreCapacity": 40,
+    "coreBonus": 1,
+    "repairBase": 100,
+    "repairIncrement": 50,
+    "repairAmount": 200,
+    "repairCooldown": 20,
+    "cacheMetal": 75,
+    "cacheAmmo": 30,
+    "refund": 0.8,
+    "towerHP": 100,
+    "tacticHP": 100,
+    "tacticCap": 1000,
+    "factoryHP": 100,
+    "factoryGrowth": 10,
+    "droneHeal": 2,
+    "towerSlots": 4,
+    "tacticSlots": 4,
+    "pipePrice": 1,
+    "pipeSpeed": 3.6,
+    "shortLength": 3,
+    "boostPercent": 25,
+    "factoryLimit": 2,
+    "factorySeconds": 3,
+    "factoryOutput": 172,
+    "factoryStep": 93,
+    "factoryPrice": 85,
+    "factoryPriceStep": 45,
+    "towerPrice": 0.15,
+    "towerPriceStep": 0.025,
+    "towerSurcharge": 10,
+    "seismicStep": 10,
+    "towerGrowth": 0.16,
+    "towerCurve": 0.008,
+    "powerPerTier": 2,
+    "singleTargetGrowth": 1.04,
+    "baseBurst": 3,
+    "burstGap": 0.095,
+    "blastRadius": 1.65,
+    "shellFlight": 0.38,
+    "railWidth": 0.98,
+    "endlessLimit": 860,
+    "endlessCount": 12,
+    "endlessHP": 3
+  },
+  "tutorial": {
+    "surface": {
+      "title": "",
+      "caption": "返回地表",
+      "text": "管线接通了。点「返回地表」，我们去看看生产线的运转情况。",
+      "alert": false
+    },
+    "resume": {
+      "title": "",
+      "caption": "恢复行动",
+      "text": "时间已暂停。点「战术暂停」继续，生产、施工和战斗也会随之恢复。",
+      "alert": false
+    },
+    "expand": {
+      "title": "",
+      "caption": "展开设施",
+      "text": "点「展开设施」，我把接下来要用的设备标出来了。",
+      "alert": false
+    },
+    "pipe": {
+      "title": "",
+      "caption": "地下管线",
+      "text": "选择「地下管线」，把{ore}从采矿机送到{plant}，再把成品送进核心。",
+      "alert": false
+    },
+    "feed": {
+      "title": "输送{ore}",
+      "caption": "管线起点",
+      "text": "点击「{ore}采矿机」下方的发光接口，选定管线起点。",
+      "alert": false
+    },
+    "feedEnd": {
+      "title": "",
+      "caption": "接入{plant}",
+      "text": "再点「{plant}」的发光接口，把矿石送进工厂。",
+      "alert": false
+    },
+    "return": {
+      "title": "运回{item}",
+      "caption": "管线起点",
+      "text": "点击「{plant}」的发光接口，铺设成品回传管。",
+      "alert": false
+    },
+    "returnEnd": {
+      "title": "",
+      "caption": "接回核心",
+      "text": "点击「核心基地」，让{item}沿管线送回仓库。",
+      "alert": false
+    },
+    "reverse": {
+      "title": "",
+      "caption": "接通管线",
+      "text": "反过来接也可以。点一下另一端发光的接口。",
+      "alert": false
+    },
+    "loadingAmmo": {
+      "title": "等待弹药入库",
+      "caption": "",
+      "text": "赤铜矿送往弹药厂后，第一批弹药会沿「回传管线」进入核心，供炮塔使用。",
+      "alert": false
+    },
+    "loadingMetal": {
+      "title": "合金冶炼中",
+      "caption": "",
+      "text": "合金炉开工了。每批「{required} 份钛金矿」能炼成 {amount} 合金。攒够 {cost} 合金，就能升级机枪塔。",
+      "alert": false
+    },
+    "loadingPower": {
+      "title": "等待电能入库",
+      "caption": "",
+      "text": "蓝晶矿送到发电站后，首批「电能」会沿管线回到核心，给电弧塔供电。",
+      "alert": false
+    },
+    "refitting": {
+      "title": "机枪塔施工中",
+      "caption": "",
+      "text": "升级期间机枪塔会「暂停射击」，尽量把施工安排在两波敌人之间。",
+      "alert": false
+    },
+    "passGun": {
+      "title": "守住北隘",
+      "caption": "选择{unit}",
+      "text": "指挥官，我是工程副官岚。北侧雾区侦测到虫群，正向核心逼近！请先选择「机枪塔」。",
+      "alert": true
+    },
+    "passGunPlace": {
+      "title": "",
+      "caption": "部署{unit}",
+      "text": "点击两排岩石之间的「高亮空地」。机枪塔能从这里覆盖中间的直道。",
+      "alert": false
+    },
+    "passIron": {
+      "title": "开采赤铜矿",
+      "caption": "选择{unit}",
+      "text": "机枪塔上亮起了红色叹号，它还没有弹药。选「采矿机」，我们先开采赤铜矿。",
+      "alert": false
+    },
+    "passIronPlace": {
+      "title": "",
+      "caption": "部署{unit}",
+      "text": "点击「橙色的赤铜矿」，放下采矿机。",
+      "alert": false
+    },
+    "passAmmo": {
+      "title": "建造弹药厂",
+      "caption": "选择{unit}",
+      "text": "光有矿石还不能开火。选择「弹药厂」，把赤铜矿加工成子弹。",
+      "alert": false
+    },
+    "passAmmoPlace": {
+      "title": "",
+      "caption": "部署{unit}",
+      "text": "点击矿机和核心之间的「空地」，建一座弹药厂。",
+      "alert": false
+    },
+    "supply": {
+      "title": "全线供弹",
+      "caption": "核心弹药库",
+      "text": "第一批弹药入库了！核心会把「弹药」自动分配给所有使用实弹的防御塔。现在来检查机枪塔的升级费用。",
+      "alert": false
+    },
+    "estimate": {
+      "title": "检查升级费用",
+      "caption": "选中机枪塔",
+      "text": "点一下刚才建好的「机枪塔」，在设备面板里查看升级费用。",
+      "alert": false
+    },
+    "price": {
+      "title": "",
+      "caption": "升级机枪塔",
+      "text": "点一下底部的「升至 Lv.{next}」，看看我们还缺多少材料。",
+      "alert": false
+    },
+    "shortage": {
+      "title": "合金不足",
+      "caption": "合金不足",
+      "text": "升级要「{cost} 合金」，仓库只剩 {stock}。我调来了一批建材，刚好够建矿机和合金炉。我们自己炼合金。",
+      "alert": false
+    },
+    "passTitanium": {
+      "title": "开采钛金矿",
+      "caption": "选择{unit}",
+      "text": "选择「采矿机」。这次要开采炼制合金的钛金矿。",
+      "alert": false
+    },
+    "passTitaniumPlace": {
+      "title": "",
+      "caption": "部署{unit}",
+      "text": "点击金黄色的「钛金矿」，放下第二台采矿机。",
+      "alert": false
+    },
+    "passFoundry": {
+      "title": "建造合金炉",
+      "caption": "选择{unit}",
+      "text": "有钛金矿了。选「合金炉」，用它把矿石炼成合金。",
+      "alert": false
+    },
+    "passFoundryPlace": {
+      "title": "",
+      "caption": "部署{unit}",
+      "text": "点击钛金矿机旁的「空地」，建一座合金炉。",
+      "alert": false
+    },
+    "forged": {
+      "title": "合金到位",
+      "caption": "合金入库",
+      "text": "有合金了！「建造设施和防御塔、升级设备、修复核心」都要用到它。现在可以给机枪塔升级了。",
+      "alert": false
+    },
+    "upgrade": {
+      "title": "升级机枪塔",
+      "caption": "选中机枪塔",
+      "text": "点选「机枪塔」，用刚炼好的合金加强火力。",
+      "alert": false
+    },
+    "upgradeButton": {
+      "title": "",
+      "caption": "升级机枪塔",
+      "text": "点击「升至 Lv.{next}」。升级会占用施工时间，完工后才能开火。",
+      "alert": false
+    },
+    "passReady": {
+      "title": "迎战第一波",
+      "caption": "",
+      "text": "机枪塔已升到 2 级。北面岩壁留下了一条「笔直的通道」，虫群会从这里直冲核心。准备好就迎战！",
+      "alert": false
+    },
+    "passWave1": {
+      "title": "扼守直道",
+      "caption": "",
+      "text": "它们沿着「直道」逼近。敌人一旦进入射程，机枪塔就会自动开火。",
+      "alert": false
+    },
+    "passBeacon": {
+      "title": "侦察北侧雾区",
+      "caption": "选择{unit}",
+      "text": "第一波守住了，指挥官！虫群是从北侧的雾里冲出来的。选「视野塔」，我们去找出虫巢的位置。",
+      "alert": false
+    },
+    "passBeaconPlace": {
+      "title": "",
+      "caption": "部署{unit}",
+      "text": "点击北侧雾边的「高亮空地」。视野塔能驱散周围的迷雾，让我们看清虫群从哪里来。",
+      "alert": false
+    },
+    "located": {
+      "title": "锁定虫巢",
+      "caption": "北侧虫巢",
+      "text": "找到虫巢了！看，它正对着两排岩石的缺口。下一波有「{count} 只」敌人。我们可以用「防护墙」堵住这两处缺口，逼它们绕路。",
+      "alert": false
+    },
+    "locatedOne": {
+      "title": "锁定虫巢",
+      "caption": "北侧虫巢",
+      "text": "虫巢就在北面。下一波有「{count} 只」敌人。堵住剩下的缺口，让它们绕路。",
+      "alert": false
+    },
+    "locatedBoth": {
+      "title": "锁定虫巢",
+      "caption": "北侧虫巢",
+      "text": "虫巢就在北面。下一波有「{count} 只」敌人，两道防护墙正好挡住了它们的去路。",
+      "alert": false
+    },
+    "passWall": {
+      "title": "封住岩隙",
+      "caption": "选择{unit}",
+      "text": "选「防护墙」，先堵靠近虫巢的缺口，再堵靠近核心的缺口。留意红色路线的变化。",
+      "alert": false
+    },
+    "passWallPlace": {
+      "title": "",
+      "caption": "封住缺口",
+      "text": "先点「靠近虫巢」的那排岩石正中的缺口，筑起第一段墙。留意红线怎么变。",
+      "alert": false
+    },
+    "passWallTwo": {
+      "title": "封住岩隙",
+      "caption": "选择{unit}",
+      "text": "选「防护墙」，封住靠近核心的最后一处缺口。",
+      "alert": false
+    },
+    "passWallTwoPlace": {
+      "title": "",
+      "caption": "封住缺口",
+      "text": "再封住「靠近核心」的缺口。两排岩石的外侧各有一条通道，虫群可以绕行。",
+      "alert": false
+    },
+    "passDetour": {
+      "title": "防线成形",
+      "caption": "",
+      "text": "两处缺口都堵住了！路线从「{direct} 格」延长到「{detour} 格」。虫群要绕过两排岩石，我们有更充足的时间开火了。",
+      "alert": false
+    },
+    "passWave2": {
+      "title": "迂回拦截",
+      "caption": "",
+      "text": "虫群被迫穿过整条岩廊。它们绕路的这段时间，机枪塔可以多打好几轮。",
+      "alert": false
+    },
+    "elite": {
+      "title": "高威胁目标",
+      "caption": "选中机枪塔",
+      "text": "最后一波发现高威胁目标，精英「巢母」！点选机枪塔，升到 {tier} 级，解锁第一次特化。",
+      "alert": true
+    },
+    "reselect": {
+      "title": "选择首次特化",
+      "caption": "选中机枪塔",
+      "text": "精英「巢母」正在逼近。点选机枪塔，给它装上特化。",
+      "alert": true
+    },
+    "specialize": {
+      "title": "选择首次特化",
+      "caption": "选择一项特化",
+      "text": "两种特化都能迎战巢母。「{burst}」增加每轮弹数，「{pierce}」缩短射击间隔。选一项装上吧。",
+      "alert": false
+    },
+    "passLast": {
+      "title": "迎战巢母",
+      "caption": "",
+      "text": "特化已就绪！北部虫巢传来一阵强烈的震动。指挥官，准备迎战最后一波！",
+      "alert": true
+    },
+    "passWave3": {
+      "title": "迎战巢母",
+      "caption": "",
+      "text": "「巢母」现身了！它的甲壳能抵挡部分子弹。看看新装上的特化能发挥多大作用。",
+      "alert": true
+    },
+    "passComplete": {
+      "title": "北隘守住了",
+      "caption": "",
+      "text": "巢母已被击退，北隘安全了！指挥官，今天的基础训练到此结束。",
+      "alert": false
+    },
+    "rangeIron": {
+      "title": "开采赤铜矿",
+      "caption": "选择{unit}",
+      "text": "指挥官，欢迎来到双脊峡谷。先选「采矿机」，让我们给防线备好弹药。",
+      "alert": false
+    },
+    "rangeIronPlace": {
+      "title": "",
+      "caption": "部署{unit}",
+      "text": "点击核心左侧的「赤铜矿」，部署采矿机。",
+      "alert": false
+    },
+    "rangeAmmo": {
+      "title": "建造弹药厂",
+      "caption": "选择{unit}",
+      "text": "选择「弹药厂」，把刚采出的赤铜矿制成弹药。",
+      "alert": false
+    },
+    "rangeAmmoPlace": {
+      "title": "",
+      "caption": "部署{unit}",
+      "text": "把弹药厂放在矿机和核心之间的「高亮空地」。",
+      "alert": false
+    },
+    "rangeGun": {
+      "title": "部署机枪塔",
+      "caption": "选择{unit}",
+      "text": "弹药已入库！选「机枪塔」，它的实弹能对虫群造成物理伤害。",
+      "alert": false
+    },
+    "rangeGunPlace": {
+      "title": "",
+      "caption": "部署{unit}",
+      "text": "在峡谷右侧的「高亮空地」部署机枪塔，守住直道。",
+      "alert": false
+    },
+    "rangeReady": {
+      "title": "迎战先锋",
+      "caption": "",
+      "text": "第一队是没有抗性的「噬铁虫」。观察机枪塔的短点射，看看它们能跑多远。",
+      "alert": false
+    },
+    "rangeWave1": {
+      "title": "迎击先锋",
+      "caption": "查看敌人情报",
+      "text": "点右侧带「红色叹号」的噬铁虫头像，查看它的特性和抗性。",
+      "alert": false
+    },
+    "armor": {
+      "title": "重甲来袭",
+      "caption": "",
+      "text": "接下来是「重甲虫」！三面银盾代表高物抗，子弹很难打穿它的外壳。我们得用电弧绕过这层甲。",
+      "alert": true
+    },
+    "rangeCrystal": {
+      "title": "开采蓝晶矿",
+      "caption": "选择{unit}",
+      "text": "电弧塔需要电能。选「采矿机」，这次去采集发光的蓝晶矿。",
+      "alert": false
+    },
+    "rangeCrystalPlace": {
+      "title": "",
+      "caption": "部署{unit}",
+      "text": "点击核心右侧的「蓝晶矿」，部署第二台采矿机。",
+      "alert": false
+    },
+    "rangePower": {
+      "title": "建造发电站",
+      "caption": "选择{unit}",
+      "text": "选「发电站」，把蓝晶矿转化成电能。",
+      "alert": false
+    },
+    "rangePowerPlace": {
+      "title": "",
+      "caption": "部署{unit}",
+      "text": "点击蓝晶矿机旁的「高亮空地」，建造发电站。",
+      "alert": false
+    },
+    "rangeArc": {
+      "title": "部署电弧塔",
+      "caption": "选择{unit}",
+      "text": "电能已入库。选「电弧塔」，用法术伤害对付这批重甲虫。",
+      "alert": false
+    },
+    "rangeArcPlace": {
+      "title": "",
+      "caption": "部署{unit}",
+      "text": "把电弧塔放在机枪塔对面，两座塔就能同时攻击峡谷中的目标。",
+      "alert": false
+    },
+    "rangeDetour": {
+      "title": "迎战重甲虫",
+      "caption": "",
+      "text": "电弧塔已接入电网。重甲虫的「法抗为零」，这次让它们尝尝放电的滋味！",
+      "alert": false
+    },
+    "rangeWave2": {
+      "title": "击穿重甲",
+      "caption": "",
+      "text": "厚甲能挡住子弹，电弧却能直击甲壳之下。银盾越多，换用「法术火力」就越有效。",
+      "alert": false
+    },
+    "types": {
+      "title": "识别双抗",
+      "caption": "",
+      "text": "记住这两组搭配。「机枪塔、榴弹炮」消耗弹药，造成物理伤害。「电弧塔、磁轨炮」消耗电能，造成法术伤害。",
+      "alert": false
+    },
+    "rangeMortar": {
+      "title": "部署榴弹炮",
+      "caption": "选择{unit}",
+      "text": "大群敌人来了！「疾行兽」有三面蓝盾，法抗很高。选「榴弹炮」，用物理爆炸成片消灭它们。",
+      "alert": false
+    },
+    "rangeMortarPlace": {
+      "title": "",
+      "caption": "部署{unit}",
+      "text": "点击右侧空地部署「榴弹炮」，让爆炸覆盖密集的虫群。",
+      "alert": false
+    },
+    "rangeRail": {
+      "title": "部署磁轨炮",
+      "caption": "选择{unit}",
+      "text": "队伍里还有重甲虫。选「磁轨炮」，一道法术射束就能贯穿一整列敌人。",
+      "alert": false
+    },
+    "rangeRailPlace": {
+      "title": "",
+      "caption": "部署{unit}",
+      "text": "点击核心前的空地部署「磁轨炮」，让它沿着峡谷纵向开火。",
+      "alert": false
+    },
+    "rangeLast": {
+      "title": "混合虫潮",
+      "caption": "",
+      "text": "银盾挡实弹，蓝盾挡法术。让榴弹覆盖成群的疾行兽，再用磁轨炮贯穿重甲虫。指挥官，准备迎敌！",
+      "alert": true
+    },
+    "rangeWave3": {
+      "title": "交叉火力",
+      "caption": "",
+      "text": "疾行兽有「三面蓝盾」。满血时它能扛住一发磁轨炮，榴弹却能一炮打掉一群！",
+      "alert": false
+    },
+    "rangeComplete": {
+      "title": "峡谷已肃清",
+      "caption": "",
+      "text": "峡谷守住了！两次训练都已完成。指挥官，您可以前往「灰烬盆地」接管防线了。",
+      "alert": false
+    }
+  },
+  "controls": {
+    "pause": {
+      "key": "Space",
+      "label": "空格",
+      "group": "战斗",
+      "name": "战术暂停"
+    },
+    "speed": {
+      "key": "T",
+      "label": "T",
+      "group": "战斗",
+      "name": "切换倍速"
+    },
+    "startWave": {
+      "key": "Enter",
+      "label": "Enter",
+      "group": "战斗",
+      "name": "提前迎敌"
+    },
+    "pulse": {
+      "key": "Z",
+      "label": "Z",
+      "group": "战斗",
+      "name": "轨道打击"
+    },
+    "paths": {
+      "key": "V",
+      "label": "V",
+      "group": "战斗",
+      "name": "显示路线"
+    },
+    "upgrade": {
+      "key": "U",
+      "label": "U",
+      "group": "建造",
+      "name": "升级选中建筑"
+    },
+    "recycle": {
+      "key": "Delete",
+      "label": "Del",
+      "group": "建造",
+      "name": "拆除选中建筑"
+    },
+    "sell": {
+      "key": "X",
+      "label": "X",
+      "group": "建造",
+      "name": "拆除建筑或管线"
+    },
+    "pipeLayer": {
+      "key": "P",
+      "label": "P",
+      "group": "建造",
+      "name": "切换地下管线"
+    },
+    "dockToggle": {
+      "key": "J",
+      "label": "J",
+      "group": "建造",
+      "name": "收起或展开设施"
+    },
+    "pitch": {
+      "key": "R",
+      "label": "R",
+      "group": "镜头",
+      "name": "切换俯角或管线拐角"
+    },
+    "home": {
+      "key": "F",
+      "label": "F",
+      "group": "镜头",
+      "name": "回到基地"
+    },
+    "topView": {
+      "key": "Y",
+      "label": "Y",
+      "group": "镜头",
+      "name": "垂直俯视或恢复倾角"
+    },
+    "overview": {
+      "key": "B",
+      "label": "B",
+      "group": "镜头",
+      "name": "全局视角"
+    },
+    "cinema": {
+      "key": "C",
+      "label": "C",
+      "group": "镜头",
+      "name": "观战模式"
+    },
+    "pauseGrid": {
+      "key": "G",
+      "label": "G",
+      "group": "界面",
+      "name": "切换网格"
+    },
+    "sound": {
+      "key": "M",
+      "label": "M",
+      "group": "界面",
+      "name": "切换音效"
+    },
+    "help": {
+      "key": "H",
+      "label": "H",
+      "group": "界面",
+      "name": "指挥手册"
+    }
+  },
+  "notices": {
+    "saveCorrupt": {
+      "kind": "warn",
+      "duration": 4600,
+      "text": "本地战役无法读取，请先检查浏览器站点数据。"
+    },
+    "courseCorrupt": {
+      "kind": "warn",
+      "duration": 4600,
+      "text": "教学存档无法读取，可以重新进入{stage}。"
+    },
+    "saveDisabled": {
+      "kind": "warn",
+      "duration": 5000,
+      "text": "本地存储不可用，本次进度不会保存。"
+    },
+    "saveFailed": {
+      "kind": "warn",
+      "duration": 4000,
+      "text": "存档写入失败，请检查本地存储。"
+    },
+    "emptyRoute": {
+      "kind": "info",
+      "duration": 2300,
+      "text": "这里没有可拆的管线"
+    },
+    "existingRoute": {
+      "kind": "info",
+      "duration": 2300,
+      "text": "管段已铺设，无需重复施工"
+    },
+    "rawRoute": {
+      "kind": "warn",
+      "duration": 3000,
+      "text": "核心只收成品，请把矿机接到{plant}"
+    },
+    "feedRoute": {
+      "kind": "success",
+      "duration": 2050,
+      "text": "原料已接通　·　再点核心铺设回传管"
+    },
+    "pipeBuilt": {
+      "kind": "success",
+      "duration": 1450,
+      "text": "铺设 {length} 段管线　−{amount} 合金"
+    },
+    "pipeRemoved": {
+      "kind": "success",
+      "duration": 1450,
+      "text": "拆除 {length} 段管线　+{amount} 合金"
+    },
+    "beacon": {
+      "kind": "success",
+      "duration": 2300,
+      "text": "视野塔上线　·　已扩展探索范围"
+    },
+    "fog": {
+      "kind": "info",
+      "duration": 2300,
+      "text": "在亮区边缘放置视野塔来探索此处"
+    },
+    "skipped": {
+      "kind": "warn",
+      "duration": 2300,
+      "text": "已跳过 {count} 格　·　{reason}"
+    },
+    "detour": {
+      "kind": "success",
+      "duration": 1600,
+      "text": "进攻路线延长 {steps} 格"
+    },
+    "retry": {
+      "kind": "info",
+      "duration": 2300,
+      "text": "已返回第 {wave} 波开战前"
+    },
+    "fullscreen": {
+      "kind": "warn",
+      "duration": 2300,
+      "text": "当前浏览器不支持全屏"
+    },
+    "cargo": {
+      "kind": "success",
+      "duration": 2300,
+      "text": "{item}容量 +{amount}"
+    },
+    "demolish": {
+      "kind": "success",
+      "duration": 1300,
+      "text": "地块已清理　·　可部署设施"
+    },
+    "construction": {
+      "kind": "info",
+      "duration": 1250,
+      "text": "开始升级　·　施工 {seconds} 秒"
+    },
+    "promoted": {
+      "kind": "success",
+      "duration": 1450,
+      "text": "{unit} 击杀晋升 Lv.{level}"
+    },
+    "upgraded": {
+      "kind": "success",
+      "duration": 1450,
+      "text": "{unit} 已升至 Lv.{level}"
+    },
+    "specialize": {
+      "kind": "success",
+      "duration": 1750,
+      "text": "已装配　·　{skill}"
+    },
+    "discover": {
+      "kind": "warn",
+      "duration": 4100,
+      "text": "发现{dir}部虫巢 {code}　·　第 {wave} 波激活"
+    },
+    "collect": {
+      "kind": "success",
+      "duration": 3200,
+      "text": "矩阵核心 +1　合金 +{metal}　弹药 +{ammo}"
+    },
+    "warning": {
+      "kind": "warn",
+      "duration": 2200,
+      "text": "距第 {wave} 波入侵还有 {seconds} 秒"
+    },
+    "early": {
+      "kind": "success",
+      "duration": 2300,
+      "text": "提前迎敌　·　合金 +{amount}"
+    },
+    "undefended": {
+      "kind": "warn",
+      "duration": 2300,
+      "text": "第 {wave} 波来袭　·　尚未部署防御塔"
+    },
+    "incoming": {
+      "kind": "warn",
+      "duration": 1700,
+      "text": "第 {wave} 波虫群来袭"
+    },
+    "perfect": {
+      "kind": "success",
+      "duration": 3300,
+      "text": "第 {wave} 波完美防守　+{amount} 合金"
+    },
+    "clear": {
+      "kind": "success",
+      "duration": 3300,
+      "text": "第 {wave} 波已击退　+{amount} 合金"
+    },
+    "hitCore": {
+      "kind": "warn",
+      "duration": 1800,
+      "text": "核心受到攻击，请增援防线"
+    },
+    "repair": {
+      "kind": "success",
+      "duration": 2300,
+      "text": "核心装甲已修复"
+    },
+    "sell": {
+      "kind": "success",
+      "duration": 1450,
+      "text": "拆除回收　合金 +{amount}"
+    }
+  },
+  "levels": [
+    {
+      "steps": 0,
+      "seconds": 2,
+      "xp": 30
+    },
+    {
+      "steps": 2,
+      "seconds": 3.2,
+      "xp": 60
+    },
+    {
+      "steps": 4,
+      "seconds": 4.8,
+      "xp": 90
+    },
+    {
+      "steps": 5.666666666666667,
+      "seconds": 6.4,
+      "xp": 120
+    },
+    {
+      "steps": 7.333333333333334,
+      "seconds": 8.4,
+      "xp": 150
+    },
+    {
+      "steps": 9,
+      "seconds": 10.6,
+      "xp": 180
+    },
+    {
+      "steps": 10.25,
+      "seconds": 12.4,
+      "xp": 210
+    },
+    {
+      "steps": 11.5,
+      "seconds": 14.4,
+      "xp": 240
+    },
+    {
+      "steps": 12.75,
+      "seconds": 16.5,
+      "xp": 270
+    },
+    {
+      "steps": 14,
+      "seconds": 18.8,
+      "xp": 300
+    }
+  ],
+  "skills": {
+    "burst": {
+      "name": "五连速射",
+      "color": "#ffba55",
+      "desc": "每轮连射从 3 发增至 5 发。"
+    },
+    "pierce": {
+      "name": "钢化弹链",
+      "color": "#81dfff",
+      "desc": "射击间隔缩短 38%。"
+    },
+    "ricochet": {
+      "name": "磁性弹跳",
+      "color": "#9dffe0",
+      "desc": "跳向 2 格内另一目标，造成 75% 伤害。"
+    },
+    "rotor": {
+      "name": "钨芯穿甲",
+      "color": "#ff8368",
+      "desc": "每发子弹无视目标 20% 的护甲。"
+    },
+    "grenade": {
+      "name": "高爆弹头",
+      "color": "#ff9950",
+      "desc": "子弹在命中处爆炸，1.25 格内追加 45% 伤害。"
+    },
+    "execute": {
+      "name": "弱点追猎",
+      "color": "#e8a0ff",
+      "desc": "目标生命 ≤ 50% 时，主弹增伤 20%，对精英和首领增伤 50%。"
+    },
+    "fuse": {
+      "name": "广域引信",
+      "color": "#ffcb69",
+      "desc": "射击间隔缩短 32%，主炮爆炸半径扩大至 2.35 格。"
+    },
+    "chamber": {
+      "name": "高压炮膛",
+      "color": "#ff8055",
+      "desc": "炮弹伤害提高 45%，也强化后续子弹药。"
+    },
+    "stasis": {
+      "name": "燃烧重弹",
+      "color": "#ff8538",
+      "desc": "燃烧 3 秒，每秒造成 15% 法术伤害。再次命中只刷新时长。"
+    },
+    "echo": {
+      "name": "二次引爆",
+      "color": "#ff9385",
+      "desc": "0.45 秒后在原处再爆炸，造成 60% 伤害。"
+    },
+    "cluster": {
+      "name": "蜂巢集束",
+      "color": "#ffd156",
+      "desc": "主炮落地时向两侧各投一枚小弹，造成 65% 伤害。"
+    },
+    "siege": {
+      "name": "破城重炮",
+      "color": "#ff8057",
+      "desc": "攻击力提高 50%，炮弹无视目标 30% 的护甲。"
+    },
+    "frost": {
+      "name": "高压拦截",
+      "color": "#82eeff",
+      "desc": "与攻击范围内其他电弧塔之间生成一条电弧线，经过电弧线的敌人移动速度降低60%，每秒造成相当于两端电弧塔攻击力20%的法术伤害。"
+    },
+    "chain": {
+      "name": "三极连锁",
+      "color": "#c298ff",
+      "desc": "电弧在 2.15 格内跳跃，最多击中 3 个敌人，每跳保留上次伤害的 90%。"
+    },
+    "reach": {
+      "name": "跨步电压",
+      "color": "#71f6cd",
+      "desc": "攻击范围内所有敌人受到的伤害提高20%，不可叠加。"
+    },
+    "surge": {
+      "name": "过载电容",
+      "color": "#ffc777",
+      "desc": "每攻击3次，下次攻击对范围内所有敌人造成攻击力220%的法术伤害。"
+    },
+    "nova": {
+      "name": "离子风暴",
+      "color": "#72d9ff",
+      "desc": "主目标周围 2 格内追加 85% 范围伤害。"
+    },
+    "twin": {
+      "name": "双相放电",
+      "color": "#eb99ff",
+      "desc": "攻击力 +20%。额外激光每秒造成 80% 伤害，优先锁定精英和首领。"
+    },
+    "wide": {
+      "name": "扩束磁轨",
+      "color": "#85e9ff",
+      "desc": "束宽从 0.98 格增至 1.8 格，攻击力提高 25%。"
+    },
+    "optic": {
+      "name": "远距校准",
+      "color": "#f2b6ff",
+      "desc": "射程增加 2 格，目标越远伤害越高，最高提高 20%。"
+    },
+    "hunter": {
+      "name": "裂甲猎手",
+      "color": "#ffac72",
+      "desc": "命中有护甲的敌人时，攻击力提高到120%，每次削减护甲上限的4%，可叠加至护甲归零。"
+    },
+    "charger": {
+      "name": "超导蓄能",
+      "color": "#73efdb",
+      "desc": "攻击间隔缩短 32%。"
+    },
+    "fork": {
+      "name": "冲压传导",
+      "color": "#a4c6ff",
+      "desc": "增加两条攻击力70%的副射束，主束经过其他设施时，在其位置造成相当于磁轨炮攻击力30%的法术震爆。"
+    },
+    "impact": {
+      "name": "奇点冲击",
+      "color": "#f699ff",
+      "desc": "锁定位置发生半径 2.3 格的爆震，追加 120% 伤害。"
+    },
+    "resonance": {
+      "name": "高效震荡",
+      "color": "#ffd479",
+      "desc": "攻击力提高 10%，命中的敌人眩晕 1 秒。"
+    },
+    "aftershock": {
+      "name": "横波余震",
+      "color": "#85eaff",
+      "desc": "主震 0.2 秒后追加一次余震，对范围内所有敌人造成攻击力 50% 的物理伤害。"
+    },
+    "magma": {
+      "name": "灼热地脉",
+      "color": "#ff8350",
+      "desc": "每攻击 3 次，下次攻击点燃范围内地面 4 秒。区域内敌人每秒受到攻击力 20% 的法术伤害。"
+    },
+    "acid": {
+      "name": "硫酸钻井",
+      "color": "#bbf66e",
+      "desc": "每次攻击向范围内敌人喷射热酸，永久降低 20% 护甲和 20% 法抗，不可叠加。"
+    },
+    "reaper": {
+      "name": "地狱鬼手",
+      "color": "#ff796c",
+      "desc": "攻击力提高 40%。震击后斩杀剩余生命低于上限 12% 的普通敌人。精英和首领免疫斩杀。"
+    },
+    "tunnel": {
+      "name": "量子隧穿",
+      "color": "#85dcff",
+      "desc": "每 20 秒将范围内所有敌人沿原路向后传送 15 格。传送后 5 秒内，双抗结算后受到的伤害提高 20%。"
+    }
+  },
+  "effects": {
+    "burst": {
+      "shots": 5
+    },
+    "pierce": {
+      "interval": 0.62
+    },
+    "ricochet": {
+      "radius": 2,
+      "damage": 0.75
+    },
+    "rotor": {
+      "penetration": 0.2
+    },
+    "grenade": {
+      "radius": 1.25,
+      "damage": 0.45
+    },
+    "execute": {
+      "threshold": 0.5,
+      "damage": 1.2,
+      "elite": 1.5
+    },
+    "fuse": {
+      "interval": 0.68,
+      "radius": 2.35
+    },
+    "chamber": {
+      "damage": 1.45
+    },
+    "stasis": {
+      "duration": 3,
+      "damage": 0.15
+    },
+    "echo": {
+      "delay": 0.45,
+      "damage": 0.6
+    },
+    "cluster": {
+      "distance": 1.25,
+      "radius": 1.55,
+      "damage": 0.65
+    },
+    "siege": {
+      "damage": 1.5,
+      "penetration": 0.3
+    },
+    "frost": {
+      "speed": 0.4,
+      "diameter": 0.6,
+      "damage": 0.2
+    },
+    "chain": {
+      "radius": 2.15,
+      "targets": 3,
+      "damage": 0.9
+    },
+    "reach": {
+      "damage": 1.2
+    },
+    "surge": {
+      "shots": 4,
+      "damage": 2.2
+    },
+    "nova": {
+      "radius": 2,
+      "damage": 0.85
+    },
+    "twin": {
+      "damage": 1.2,
+      "laser": 0.8
+    },
+    "wide": {
+      "width": 1.8,
+      "damage": 1.25
+    },
+    "optic": {
+      "range": 2,
+      "bonus": 0.2
+    },
+    "hunter": {
+      "damage": 1.2,
+      "shred": 0.04
+    },
+    "charger": {
+      "interval": 0.68
+    },
+    "fork": {
+      "distance": 1.06,
+      "damage": 0.7,
+      "radius": 1.5,
+      "blast": 0.3
+    },
+    "impact": {
+      "radius": 2.3,
+      "damage": 1.2
+    },
+    "resonance": {
+      "damage": 1.1,
+      "stun": 1
+    },
+    "aftershock": {
+      "delay": 0.2,
+      "damage": 0.5
+    },
+    "magma": {
+      "shots": 4,
+      "duration": 4,
+      "damage": 0.2
+    },
+    "acid": {
+      "shred": 0.2
+    },
+    "reaper": {
+      "damage": 1.4,
+      "threshold": 0.12
+    },
+    "tunnel": {
+      "interval": 20,
+      "distance": 15,
+      "duration": 5,
+      "damage": 1.2
+    }
+  },
+  "branches": {
+    "gun": [
+      [
+        "burst",
+        "pierce"
+      ],
+      [
+        "ricochet",
+        "rotor"
+      ],
+      [
+        "grenade",
+        "execute"
+      ]
+    ],
+    "mortar": [
+      [
+        "fuse",
+        "chamber"
+      ],
+      [
+        "stasis",
+        "echo"
+      ],
+      [
+        "cluster",
+        "siege"
+      ]
+    ],
+    "arc": [
+      [
+        "frost",
+        "chain"
+      ],
+      [
+        "reach",
+        "surge"
+      ],
+      [
+        "nova",
+        "twin"
+      ]
+    ],
+    "rail": [
+      [
+        "wide",
+        "optic"
+      ],
+      [
+        "hunter",
+        "charger"
+      ],
+      [
+        "fork",
+        "impact"
+      ]
+    ],
+    "quake": [
+      [
+        "resonance",
+        "aftershock"
+      ],
+      [
+        "magma",
+        "acid"
+      ],
+      [
+        "reaper",
+        "tunnel"
+      ]
+    ]
+  },
+  "tiers": [
+    3,
+    6,
+    10
+  ],
+  "stock": {
+    "metal": {
+      "name": "合金",
+      "color": "#daecff",
+      "info": "用于铺管、建造、升级和修复。将钛金矿送入合金炉，或击退敌人获得。"
+    },
+    "iron": {
+      "name": "赤铜矿",
+      "color": "#ff9859",
+      "info": "弹药厂内的赤铜矿总量。用地下管线从橙色矿机送入。"
+    },
+    "crystal": {
+      "name": "蓝晶矿",
+      "color": "#69deff",
+      "info": "各发电站的原料总量。用地下管线送入蓝晶矿。"
+    },
+    "titanium": {
+      "name": "钛金矿",
+      "color": "#ffda60",
+      "info": "合金炉内储存的钛金矿。加工成合金后运回核心。"
+    },
+    "ammo": {
+      "name": "弹药",
+      "color": "#ffd56f",
+      "info": "弹药厂消耗赤铜矿制造。机枪塔、榴弹炮、地震仪和轨道打击共用。"
+    },
+    "power": {
+      "name": "电能",
+      "color": "#60f1d2",
+      "info": "发电站消耗蓝晶矿生产。电弧塔、磁轨炮和轨道打击共用。"
+    }
+  },
+  "ores": {
+    "iron": {
+      "name": "赤铜矿",
+      "color": "#ff9651",
+      "product": "iron",
+      "amount": 2,
+      "cycle": 0.8,
+      "use": "供弹药厂制造弹药"
+    },
+    "crystal": {
+      "name": "蓝晶矿",
+      "color": "#5fddff",
+      "product": "crystal",
+      "amount": 2,
+      "cycle": 0.8,
+      "use": "为发电站提供原料"
+    },
+    "titanium": {
+      "name": "钛金矿",
+      "color": "#ffda60",
+      "product": "titanium",
+      "amount": 2,
+      "cycle": 1.3,
+      "use": "送入合金炉，冶炼建造合金"
+    }
+  },
+  "depotSpace": {
+    "metal": 120,
+    "iron": 80,
+    "crystal": 80,
+    "titanium": 80,
+    "ammo": 120,
+    "power": 200
+  },
+  "capacity": {
+    "metal": 450,
+    "iron": 0,
+    "crystal": 0,
+    "titanium": 0,
+    "ammo": 36,
+    "power": 60
+  },
+  "processors": {
+    "iron": "ammo",
+    "crystal": "power",
+    "titanium": "foundry"
+  },
+  "recipes": {
+    "ammo": {
+      "input": "iron",
+      "output": "ammo",
+      "required": 2,
+      "amount": 12,
+      "cycle": 2,
+      "buffer": 40,
+      "capacity": 84
+    },
+    "power": {
+      "input": "crystal",
+      "output": "power",
+      "required": 2,
+      "amount": 20,
+      "cycle": 2,
+      "buffer": 40,
+      "capacity": 140
+    },
+    "foundry": {
+      "input": "titanium",
+      "output": "metal",
+      "required": 2,
+      "amount": 3,
+      "cycle": 2,
+      "buffer": 40,
+      "capacity": 30
+    }
+  },
+  "units": {
+    "mine": {
+      "name": "采矿机",
+      "group": 0,
+      "cost": 40,
+      "color": "#ffc15d",
+      "detail": "矿石 → 对应工厂",
+      "desc": "放在矿脉上。按 P 铺设地下管线，把矿石送入对应的工厂。"
+    },
+    "ammo": {
+      "name": "弹药厂",
+      "group": 0,
+      "cost": 55,
+      "color": "#ff995c",
+      "input": "iron",
+      "output": "ammo",
+      "amount": 12,
+      "detail": "2 赤铜矿 → 12 弹药",
+      "desc": "为机枪塔、榴弹炮和地震仪制造弹药。缩短原料管线可加快生产。"
+    },
+    "power": {
+      "name": "发电站",
+      "group": 0,
+      "cost": 55,
+      "color": "#69edec",
+      "input": "crystal",
+      "output": "power",
+      "amount": 20,
+      "detail": "2 蓝晶矿 → 20 电能",
+      "desc": "将蓝晶矿转化为电能，为电弧塔、磁轨炮和轨道打击供电。"
+    },
+    "gun": {
+      "name": "机枪塔",
+      "group": 1,
+      "cost": 60,
+      "color": "#ffbe6a",
+      "range": 3.65,
+      "maxLevel": 10,
+      "cycle": 0.86,
+      "damage": 8.5,
+      "resource": "ammo",
+      "consume": 1,
+      "detail": "连射 · 实弹",
+      "desc": "短点射拦截高速目标，适合守住缺口。"
+    },
+    "mortar": {
+      "name": "榴弹炮",
+      "group": 1,
+      "cost": 95,
+      "color": "#ff8456",
+      "range": 5.4,
+      "maxLevel": 10,
+      "cycle": 3,
+      "damage": 54,
+      "resource": "ammo",
+      "consume": 5,
+      "detail": "范围爆破 · 实弹",
+      "desc": "高爆弹覆盖半径 1.65 格，适合轰击弯道上聚集的虫群。"
+    },
+    "arc": {
+      "name": "电弧塔",
+      "group": 1,
+      "cost": 85,
+      "color": "#52eafa",
+      "range": 3.4,
+      "maxLevel": 10,
+      "cycle": 1.1,
+      "damage": 26,
+      "resource": "power",
+      "consume": 6,
+      "detail": "聚焦放电 · 电能",
+      "desc": "聚焦电弧，精准打击逼近防线的敌人。"
+    },
+    "rail": {
+      "name": "磁轨炮",
+      "group": 1,
+      "cost": 125,
+      "color": "#cf9dff",
+      "range": 4.4,
+      "maxLevel": 10,
+      "cycle": 3.5,
+      "damage": 70,
+      "resource": "power",
+      "consume": 12,
+      "detail": "直线穿透 · 电能",
+      "desc": "磁轨射束贯穿重甲和整列目标，沿长直道部署效果最佳。"
+    },
+    "quake": {
+      "name": "地震仪",
+      "group": 1,
+      "cost": 85,
+      "color": "#ffb75d",
+      "range": 3.25,
+      "maxLevel": 10,
+      "cycle": 4,
+      "damage": 40,
+      "resource": "ammo",
+      "consume": 5,
+      "detail": "全向震波 · 实弹",
+      "desc": "每 4 秒震击半径 3.25 格内的全部敌人。每次消耗 5 弹药。"
+    },
+    "wall": {
+      "name": "防护墙",
+      "group": 2,
+      "cost": 5,
+      "color": "#fad591",
+      "detail": "引导虫群绕行",
+      "desc": "拖动预览新的路线，松开铺设，按 Esc 取消。自动跳过封路的格子。仓位充足时拆除全额返还。"
+    },
+    "beacon": {
+      "name": "视野塔",
+      "group": 2,
+      "cost": 40,
+      "color": "#77f1bd",
+      "range": 6.5,
+      "detail": "视野半径 6.5 格",
+      "desc": "沿迷雾边缘接力部署，寻找新矿藏、补给箱和虫巢。"
+    },
+    "foundry": {
+      "name": "合金炉",
+      "group": 0,
+      "cost": 50,
+      "color": "#ffcc65",
+      "input": "titanium",
+      "output": "metal",
+      "amount": 3,
+      "detail": "2 钛金矿 → 3 合金",
+      "desc": "熔炼钛金矿。将合金运回核心，供建造与升级使用。"
+    },
+    "depot": {
+      "name": "扩展仓库",
+      "group": 2,
+      "cost": 30,
+      "color": "#8bffd5",
+      "detail": "专用仓位 · 可调整物资",
+      "desc": "建成后选择一种物资扩容。多座仓库可叠加，核心升级可扩大仓容。"
+    },
+    "charge": {
+      "name": "爆破单元",
+      "group": 2,
+      "cost": 80,
+      "color": "#ff9655",
+      "maxLevel": 1,
+      "detail": "一次性 · 不损伤地下管线",
+      "desc": "清除一格岩石、水域或废墟，腾出部署空间。"
+    },
+    "repair": {
+      "name": "维修站",
+      "group": 2,
+      "cost": 70,
+      "color": "#68ffbd",
+      "range": 4.5,
+      "detail": "半径 4.5 格 · 可修复残骸",
+      "desc": "派出 3 架无人机修复周边设施，每架每秒恢复 2 点生命。可架设在防护墙上。"
+    }
+  },
+  "keys": {
+    "mine": "1",
+    "ammo": "2",
+    "power": "3",
+    "gun": "4",
+    "mortar": "5",
+    "arc": "6",
+    "rail": "7",
+    "quake": "I",
+    "wall": "8",
+    "beacon": "9",
+    "foundry": "0",
+    "depot": "K",
+    "charge": "L",
+    "repair": "N"
+  },
+  "unitHints": {
+    "mine": "点击矿脉部署",
+    "ammo": "接通赤铜矿机 · 3 段内加速",
+    "power": "接通蓝晶矿机 · 3 段内加速",
+    "gun": "对准路线转角 · 按住 Shift 连续建造",
+    "mortar": "覆盖虫群聚集处 · 按住 Shift 连续建造",
+    "arc": "瞄准重甲目标 · 按住 Shift 连续建造",
+    "rail": "沿直路部署 · 按住 Shift 连续建造",
+    "quake": "部署在弯道内侧 · 震击范围内全部目标",
+    "wall": "左键拖动布墙 · 中键平移视野",
+    "beacon": "在已照亮的边缘接力探索",
+    "foundry": "接通钛金矿机 · 3 段内加速",
+    "depot": "建成后选择一种物资扩容",
+    "charge": "选一格岩石、水域或废墟",
+    "repair": "可架在防护墙上 · 半径 4.5 格"
+  },
+  "weapons": {
+    "pulse": {
+      "name": "轨道打击",
+      "damage": 3500,
+      "radius": 2.7,
+      "ammo": 100,
+      "power": 100,
+      "cooldown": 90
+    }
+  },
+  "priorities": {
+    "auto": [
+      "近核心",
+      "优先攻击距离核心最近的敌人"
+    ],
+    "strong": [
+      "高血量",
+      "优先攻击当前生命最高的目标"
+    ],
+    "swift": [
+      "高速",
+      "优先拦截移动速度快的虫群"
+    ],
+    "pack": [
+      "密集",
+      "优先瞄准身边敌人最多的目标"
+    ]
+  },
+  "resistance": [
+    0,
+    25,
+    100,
+    900
+  ],
+  "ranks": {
+    "crawler": "普通",
+    "swift": "普通",
+    "brute": "普通",
+    "swarm": "普通",
+    "queen": "精英",
+    "worm": "精英",
+    "devourer": "首领",
+    "boss": "首领"
+  },
+  "enemies": {
+    "crawler": {
+      "name": "噬铁虫",
+      "hp": 36,
+      "speed": 1.25,
+      "hit": 35,
+      "size": 0.89,
+      "reward": 1,
+      "physical": 0,
+      "magic": 0,
+      "desc": "前锋工虫，沿着最短通道扑向核心。外壳尚未硬化，机枪塔的短点射就能击穿它。"
+    },
+    "swift": {
+      "name": "疾行兽",
+      "hp": 25,
+      "speed": 2.12,
+      "hit": 25,
+      "size": 0.77,
+      "reward": 1,
+      "physical": 0,
+      "magic": 900,
+      "desc": "奔跑时会展开绝缘鳞片，能抵挡大半法术伤害。用机枪塔截击，或让榴弹炮在转角伏击成群的疾行兽。"
+    },
+    "brute": {
+      "name": "重甲虫",
+      "hp": 172,
+      "speed": 1.035,
+      "hit": 70,
+      "size": 1.25,
+      "reward": 3,
+      "physical": 900,
+      "magic": 0,
+      "desc": "厚重的金属甲片能弹开实弹，却很容易导电。用电弧塔集中放电，或让磁轨炮贯穿整列目标。"
+    },
+    "swarm": {
+      "name": "裂群虫",
+      "hp": 17,
+      "speed": 1.68,
+      "hit": 17,
+      "size": 0.65,
+      "reward": 0.45,
+      "physical": 25,
+      "magic": 25,
+      "desc": "体型小，成群涌入时很容易越过单体火力。把它们引入狭道，用榴弹炮覆盖密集区域。"
+    },
+    "queen": {
+      "name": "巢母",
+      "hp": 1275,
+      "speed": 0.84,
+      "hit": 300,
+      "size": 2.15,
+      "reward": 35,
+      "physical": 100,
+      "magic": 25,
+      "desc": "带队进攻的精英，物抗高于法抗，可用电弧减速。让能量塔优先锁定高血量目标。"
+    },
+    "worm": {
+      "name": "沙虫",
+      "hp": 830,
+      "speed": 0.84,
+      "hit": 120,
+      "size": 1.7,
+      "reward": 16,
+      "physical": 0,
+      "magic": 100,
+      "pulse": {
+        "interval": 10,
+        "radius": 1.5,
+        "damage": 20
+      },
+      "desc": "每隔 10 秒震击周围 1.5 格，范围内的设施损失 20 点生命。用实弹拦截它，避免防线遭到连续冲击。"
+    },
+    "devourer": {
+      "name": "巨噬沙虫",
+      "hp": 4000,
+      "speed": 0.34,
+      "hit": 750,
+      "size": 3.12,
+      "reward": 120,
+      "physical": 100,
+      "magic": 100,
+      "pulse": {
+        "interval": 20,
+        "radius": 2,
+        "damage": 60
+      },
+      "desc": "锁定攻击力最高的防御塔，每隔 20 秒震击目标周围 2 格，造成 60 点伤害。它在场时，所有沙虫移动速度提升 15%。"
+    },
+    "boss": {
+      "name": "蚀星暴君",
+      "hp": 3300,
+      "speed": 0.58,
+      "hit": 750,
+      "size": 2.85,
+      "reward": 105,
+      "physical": 900,
+      "magic": 100,
+      "desc": "统率虫潮的巨型首领，能抵挡两类伤害。用能量武器和轨道打击拦截，别让它接近核心。"
+    }
+  },
+  "stages": {
+    "academy": {
+      "id": "academy",
+      "no": "教学 01",
+      "name": "北境隘口",
+      "code": "NORTH PASS",
+      "subtitle": "物资生产 · 迷宫布防",
+      "brief": "守住隘口，建立第一条弹药补给线。",
+      "metal": null,
+      "towers": [
+        "gun",
+        "mortar",
+        "arc",
+        "rail"
+      ],
+      "tactics": [
+        "wall",
+        "beacon",
+        "depot",
+        "charge"
+      ],
+      "required": [
+        "gun",
+        "wall",
+        "beacon"
+      ],
+      "boss": null
+    },
+    "range": {
+      "id": "range",
+      "no": "教学 02",
+      "name": "双脊峡谷",
+      "code": "TWIN RIDGE",
+      "subtitle": "双抗识别 · 交叉火力",
+      "brief": "识别虫群抗性，组织交叉火力。",
+      "metal": 9999,
+      "towers": [
+        "gun",
+        "mortar",
+        "arc",
+        "rail"
+      ],
+      "tactics": [
+        "wall",
+        "beacon",
+        "depot",
+        "charge"
+      ],
+      "required": [
+        "gun",
+        "mortar",
+        "arc",
+        "rail",
+        "wall",
+        "beacon"
+      ],
+      "boss": null
+    },
+    "campaign": {
+      "id": "campaign",
+      "no": "战役 01",
+      "name": "灰烬盆地",
+      "code": "ASH BASIN",
+      "subtitle": "荒原探索 · 核心扩张",
+      "brief": "在灰烬中开采矿脉，封锁进攻路线。",
+      "metal": 415,
+      "towers": [
+        "gun",
+        "mortar",
+        "arc",
+        "rail"
+      ],
+      "tactics": [
+        "wall",
+        "beacon",
+        "depot",
+        "charge"
+      ],
+      "required": [
+        "wall",
+        "beacon"
+      ],
+      "boss": "boss"
+    },
+    "dunes": {
+      "id": "dunes",
+      "no": "战役 02",
+      "name": "赤砂荒原",
+      "code": "RED DUNES",
+      "subtitle": "黄沙侵袭 · 前线抢修",
+      "brief": "沙虫会震毁沿途设施，留意维修覆盖范围。",
+      "metal": 415,
+      "towers": [
+        "gun",
+        "mortar",
+        "arc",
+        "rail"
+      ],
+      "tactics": [
+        "wall",
+        "beacon",
+        "depot",
+        "repair"
+      ],
+      "required": [
+        "wall",
+        "beacon"
+      ],
+      "boss": "devourer"
+    }
+  },
+  "waves": [
+    {
+      "count": 12,
+      "span": 11,
+      "swift": 0,
+      "brute": 0,
+      "swarm": 0,
+      "queens": 0,
+      "worms": 0,
+      "basin": 1,
+      "desert": 1
+    },
+    {
+      "count": 20,
+      "span": 13,
+      "swift": 0.25,
+      "brute": 0,
+      "swarm": 0,
+      "queens": 0,
+      "worms": 0,
+      "basin": 1.08,
+      "desert": 1.11
+    },
+    {
+      "count": 30,
+      "span": 16,
+      "swift": 0.18,
+      "brute": 0.1,
+      "swarm": 0,
+      "queens": 0,
+      "worms": 1,
+      "basin": 1.18,
+      "desert": 1.23
+    },
+    {
+      "count": 38,
+      "span": 17,
+      "swift": 0.35,
+      "brute": 0.08,
+      "swarm": 0,
+      "queens": 0,
+      "worms": 1,
+      "basin": 1.36,
+      "desert": 1.45
+    },
+    {
+      "count": 47,
+      "span": 19,
+      "swift": 0.1,
+      "brute": 0.15,
+      "swarm": 0.2,
+      "queens": 1,
+      "worms": 2,
+      "basin": 1.67,
+      "desert": 1.8
+    },
+    {
+      "count": 65,
+      "span": 18,
+      "swift": 0.16,
+      "brute": 0.06,
+      "swarm": 0.55,
+      "queens": 0,
+      "worms": 2,
+      "basin": 2.28,
+      "desert": 2.5
+    },
+    {
+      "count": 86,
+      "span": 21,
+      "swift": 0.2,
+      "brute": 0.19,
+      "swarm": 0.2,
+      "queens": 0,
+      "worms": 3,
+      "basin": 3.15,
+      "desert": 3.5
+    },
+    {
+      "count": 106,
+      "span": 21,
+      "swift": 0.35,
+      "brute": 0.17,
+      "swarm": 0.22,
+      "queens": 0,
+      "worms": 3,
+      "basin": 4.3,
+      "desert": 4.8
+    },
+    {
+      "count": 150,
+      "span": 22,
+      "swift": 0.24,
+      "brute": 0.13,
+      "swarm": 0.44,
+      "queens": 0,
+      "worms": 4,
+      "basin": 5.35,
+      "desert": 6
+    },
+    {
+      "count": 178,
+      "span": 23,
+      "swift": 0.19,
+      "brute": 0.24,
+      "swarm": 0.29,
+      "queens": 2,
+      "worms": 4,
+      "basin": 8,
+      "desert": 9
+    },
+    {
+      "count": 215,
+      "span": 20,
+      "swift": 0.16,
+      "brute": 0.1,
+      "swarm": 0.65,
+      "queens": 0,
+      "worms": 5,
+      "basin": 11,
+      "desert": 12.5
+    },
+    {
+      "count": 286,
+      "span": 25,
+      "swift": 0.21,
+      "brute": 0.21,
+      "swarm": 0.38,
+      "queens": 0,
+      "worms": 5,
+      "basin": 14,
+      "desert": 16
+    },
+    {
+      "count": 358,
+      "span": 26,
+      "swift": 0.23,
+      "brute": 0.15,
+      "swarm": 0.41,
+      "queens": 0,
+      "worms": 6,
+      "basin": 17.4,
+      "desert": 20
+    },
+    {
+      "count": 468,
+      "span": 27,
+      "swift": 0.18,
+      "brute": 0.19,
+      "swarm": 0.44,
+      "queens": 0,
+      "worms": 6,
+      "basin": 20.7,
+      "desert": 24
+    },
+    {
+      "count": 640,
+      "span": 30,
+      "swift": 0.12,
+      "brute": 0.14,
+      "swarm": 0.56,
+      "queens": 0,
+      "worms": 7,
+      "basin": 23,
+      "desert": 27
+    }
+  ],
+  "nests": {
+    "campaign": [
+      {
+        "x": -13,
+        "z": 0,
+        "start": 1,
+        "dir": "西",
+        "code": "A"
+      },
+      {
+        "x": 1,
+        "z": -14,
+        "start": 4,
+        "dir": "北",
+        "code": "B"
+      },
+      {
+        "x": 15,
+        "z": 3,
+        "start": 7,
+        "dir": "东",
+        "code": "C"
+      },
+      {
+        "x": -5,
+        "z": 15,
+        "start": 10,
+        "dir": "南",
+        "code": "D"
+      }
+    ],
+    "dunes": [
+      {
+        "x": -19,
+        "z": -3,
+        "start": 1,
+        "dir": "西",
+        "code": "A"
+      },
+      {
+        "x": 3,
+        "z": -20,
+        "start": 4,
+        "dir": "北",
+        "code": "B"
+      },
+      {
+        "x": 20,
+        "z": 4,
+        "start": 7,
+        "dir": "东",
+        "code": "C"
+      },
+      {
+        "x": -4,
+        "z": 20,
+        "start": 10,
+        "dir": "南",
+        "code": "D"
+      }
+    ]
+  },
+  "exercises": {
+    "academy": [
+      {
+        "groups": 1,
+        "gap": 0,
+        "hpFactor": 1,
+        "packs": [
+          {
+            "type": "crawler",
+            "at": 0,
+            "count": 6,
+            "interval": 1.06,
+            "offset": 0,
+            "spread": 0
+          }
+        ]
+      },
+      {
+        "groups": 1,
+        "gap": 0,
+        "hpFactor": 1,
+        "packs": [
+          {
+            "type": "crawler",
+            "at": 0,
+            "count": 16,
+            "interval": 0.62,
+            "offset": 0,
+            "spread": 0.17
+          }
+        ]
+      },
+      {
+        "groups": 1,
+        "gap": 0,
+        "hpFactor": 0.21,
+        "packs": [
+          {
+            "type": "queen",
+            "at": 0,
+            "count": 1,
+            "interval": 0,
+            "offset": 0,
+            "spread": 0
+          }
+        ]
+      }
+    ],
+    "range": [
+      {
+        "groups": 1,
+        "gap": 0,
+        "hpFactor": 1,
+        "packs": [
+          {
+            "type": "crawler",
+            "at": 0,
+            "count": 5,
+            "interval": 1.5,
+            "offset": 0,
+            "spread": 0
+          }
+        ]
+      },
+      {
+        "groups": 1,
+        "gap": 0,
+        "hpFactor": 0.6,
+        "packs": [
+          {
+            "type": "brute",
+            "at": 0,
+            "count": 3,
+            "interval": 3.75,
+            "offset": 0,
+            "spread": 0
+          }
+        ]
+      },
+      {
+        "groups": 5,
+        "gap": 7,
+        "hpFactor": 0.9,
+        "packs": [
+          {
+            "type": "brute",
+            "at": 0,
+            "count": 1,
+            "interval": 0,
+            "offset": -0.12,
+            "spread": 0
+          },
+          {
+            "type": "brute",
+            "at": 0.45,
+            "count": 1,
+            "interval": 0,
+            "offset": 0.12,
+            "spread": 0
+          },
+          {
+            "type": "swift",
+            "at": 0.6,
+            "count": 6,
+            "interval": 0.18,
+            "offset": 0,
+            "spread": 0.22
+          }
+        ]
+      }
+    ]
+  },
+  "terrain": {
+    "ridge": {
+      "name": "玄武岩脊",
+      "desc": "不可建造。引导虫群绕行的天然屏障。"
+    },
+    "pool": {
+      "name": "腐蚀池",
+      "desc": "强腐蚀地表，虫群和建筑都无法通行。"
+    },
+    "ruins": {
+      "name": "旧城残骸",
+      "desc": "塌陷的工业遗址，不可通行或建造。"
+    },
+    "nest": {
+      "name": "虫巢裂隙",
+      "desc": "敌人从裂隙中涌出，只能通过布防阻挡。"
+    },
+    "cache": {
+      "name": "遗落补给箱",
+      "desc": "回收矩阵核心、合金和弹药。"
+    }
+  },
+  "desertTerrain": {
+    "ridge": {
+      "name": "赤岩石柱",
+      "desc": "风化的红色砂岩。可以阻挡虫群。"
+    },
+    "pool": {
+      "name": "绿洲",
+      "desc": "水下遍布流沙，设施和虫群都无法通过。"
+    },
+    "ruins": {
+      "name": "荒废聚落",
+      "desc": "半埋在沙丘中的旧居，不可通行或建造。"
+    },
+    "nest": {
+      "name": "虫巢裂隙",
+      "desc": "敌人从裂隙中涌出，只能通过布防阻挡。"
+    },
+    "cache": {
+      "name": "遗落补给箱",
+      "desc": "回收矩阵核心、合金和弹药。"
+    }
+  },
+  "clearable": [
+    "ridge",
+    "pool",
+    "ruins"
+  ],
+  "maps": {
+    "campaign": {
+      "inner": 4,
+      "outer": 6,
+      "deposits": [
+        "titanium",
+        "iron",
+        "crystal",
+        "iron",
+        "crystal"
+      ],
+      "clusters": 98,
+      "retain": 0.51
+    },
+    "dunes": {
+      "inner": 4,
+      "outer": 6,
+      "deposits": [
+        "titanium",
+        "iron",
+        "crystal",
+        "iron",
+        "crystal"
+      ],
+      "clusters": 77,
+      "retain": 1
+    }
+  },
+  "sites": {
+    "campaign": [
+      {
+        "type": "iron",
+        "x": -4,
+        "z": 3,
+        "keep": true
+      },
+      {
+        "type": "iron",
+        "x": 2,
+        "z": -5,
+        "keep": true
+      },
+      {
+        "type": "iron",
+        "x": -9,
+        "z": -4,
+        "keep": true
+      },
+      {
+        "type": "iron",
+        "x": 7,
+        "z": 8,
+        "keep": true
+      },
+      {
+        "type": "iron",
+        "x": 10,
+        "z": -8,
+        "keep": true
+      },
+      {
+        "type": "iron",
+        "x": -11,
+        "z": 9,
+        "keep": true
+      },
+      {
+        "type": "crystal",
+        "x": 4,
+        "z": 1,
+        "keep": true
+      },
+      {
+        "type": "crystal",
+        "x": -2,
+        "z": -4,
+        "keep": true
+      },
+      {
+        "type": "crystal",
+        "x": 0,
+        "z": 10,
+        "keep": true
+      },
+      {
+        "type": "crystal",
+        "x": -10,
+        "z": 2,
+        "keep": true
+      },
+      {
+        "type": "crystal",
+        "x": 9,
+        "z": -3,
+        "keep": true
+      },
+      {
+        "type": "crystal",
+        "x": -6,
+        "z": -10,
+        "keep": true
+      },
+      {
+        "type": "titanium",
+        "x": 5,
+        "z": -2,
+        "keep": true
+      },
+      {
+        "type": "titanium",
+        "x": -8,
+        "z": 5,
+        "keep": true
+      },
+      {
+        "type": "titanium",
+        "x": 5,
+        "z": -10,
+        "keep": true
+      },
+      {
+        "type": "titanium",
+        "x": 11,
+        "z": 5,
+        "keep": true
+      },
+      {
+        "type": "titanium",
+        "x": -11,
+        "z": -10,
+        "keep": true
+      },
+      {
+        "type": "titanium",
+        "x": 4,
+        "z": 14,
+        "keep": true
+      },
+      {
+        "type": "crystal",
+        "x": -9,
+        "z": -2,
+        "keep": true
+      },
+      {
+        "type": "crystal",
+        "x": -2,
+        "z": -10,
+        "keep": true
+      },
+      {
+        "type": "crystal",
+        "x": 11,
+        "z": 1,
+        "keep": true
+      },
+      {
+        "type": "crystal",
+        "x": -3,
+        "z": 11,
+        "keep": true
+      },
+      {
+        "type": "crystal",
+        "x": 11,
+        "z": -11,
+        "keep": true
+      },
+      {
+        "type": "crystal",
+        "x": -13,
+        "z": 11,
+        "keep": true
+      },
+      {
+        "type": "cache",
+        "x": -7,
+        "z": -4,
+        "keep": true
+      },
+      {
+        "type": "cache",
+        "x": 7,
+        "z": 5,
+        "keep": true
+      },
+      {
+        "type": "cache",
+        "x": -2,
+        "z": 8,
+        "keep": true
+      },
+      {
+        "type": "cache",
+        "x": 10,
+        "z": -2,
+        "keep": true
+      },
+      {
+        "type": "cache",
+        "x": -13,
+        "z": 6,
+        "keep": true
+      },
+      {
+        "type": "cache",
+        "x": -9,
+        "z": -11,
+        "keep": true
+      },
+      {
+        "type": "cache",
+        "x": 11,
+        "z": 12,
+        "keep": true
+      },
+      {
+        "type": "ridge",
+        "x": -6,
+        "z": 1,
+        "keep": false
+      },
+      {
+        "type": "ridge",
+        "x": -6,
+        "z": 2,
+        "keep": true
+      },
+      {
+        "type": "ridge",
+        "x": -7,
+        "z": 2,
+        "keep": true
+      },
+      {
+        "type": "ridge",
+        "x": -7,
+        "z": 3,
+        "keep": false
+      },
+      {
+        "type": "ridge",
+        "x": -8,
+        "z": 3,
+        "keep": true
+      },
+      {
+        "type": "ridge",
+        "x": -7,
+        "z": 4,
+        "keep": true
+      },
+      {
+        "type": "ridge",
+        "x": -4,
+        "z": -4,
+        "keep": false
+      },
+      {
+        "type": "ridge",
+        "x": -5,
+        "z": -4,
+        "keep": true
+      },
+      {
+        "type": "ridge",
+        "x": -5,
+        "z": -5,
+        "keep": true
+      },
+      {
+        "type": "ridge",
+        "x": -6,
+        "z": -5,
+        "keep": true
+      },
+      {
+        "type": "ridge",
+        "x": -4,
+        "z": -5,
+        "keep": false
+      },
+      {
+        "type": "ridge",
+        "x": -3,
+        "z": -6,
+        "keep": false
+      },
+      {
+        "type": "ridge",
+        "x": 1,
+        "z": -7,
+        "keep": false
+      },
+      {
+        "type": "ridge",
+        "x": 2,
+        "z": -7,
+        "keep": true
+      },
+      {
+        "type": "ridge",
+        "x": 3,
+        "z": -7,
+        "keep": true
+      },
+      {
+        "type": "ridge",
+        "x": 4,
+        "z": -7,
+        "keep": true
+      },
+      {
+        "type": "ridge",
+        "x": 3,
+        "z": -8,
+        "keep": false
+      },
+      {
+        "type": "ridge",
+        "x": 4,
+        "z": -8,
+        "keep": true
+      },
+      {
+        "type": "ridge",
+        "x": 5,
+        "z": -8,
+        "keep": false
+      },
+      {
+        "type": "ridge",
+        "x": 6,
+        "z": 1,
+        "keep": false
+      },
+      {
+        "type": "ridge",
+        "x": 7,
+        "z": 1,
+        "keep": false
+      },
+      {
+        "type": "ridge",
+        "x": 7,
+        "z": 2,
+        "keep": true
+      },
+      {
+        "type": "ridge",
+        "x": 7,
+        "z": 3,
+        "keep": false
+      },
+      {
+        "type": "ridge",
+        "x": 8,
+        "z": 2,
+        "keep": true
+      },
+      {
+        "type": "ridge",
+        "x": 8,
+        "z": 3,
+        "keep": true
+      },
+      {
+        "type": "ridge",
+        "x": 3,
+        "z": 5,
+        "keep": true
+      },
+      {
+        "type": "ridge",
+        "x": 4,
+        "z": 5,
+        "keep": true
+      },
+      {
+        "type": "ridge",
+        "x": 4,
+        "z": 6,
+        "keep": false
+      },
+      {
+        "type": "ridge",
+        "x": 5,
+        "z": 6,
+        "keep": true
+      },
+      {
+        "type": "ridge",
+        "x": 6,
+        "z": 6,
+        "keep": true
+      },
+      {
+        "type": "ridge",
+        "x": 6,
+        "z": 5,
+        "keep": false
+      },
+      {
+        "type": "ridge",
+        "x": 6,
+        "z": 7,
+        "keep": false
+      },
+      {
+        "type": "ridge",
+        "x": -3,
+        "z": 6,
+        "keep": false
+      },
+      {
+        "type": "ridge",
+        "x": -3,
+        "z": 7,
+        "keep": true
+      },
+      {
+        "type": "ridge",
+        "x": -4,
+        "z": 7,
+        "keep": true
+      },
+      {
+        "type": "ridge",
+        "x": -5,
+        "z": 7,
+        "keep": true
+      },
+      {
+        "type": "ridge",
+        "x": -4,
+        "z": 8,
+        "keep": false
+      },
+      {
+        "type": "ridge",
+        "x": -9,
+        "z": 0,
+        "keep": false
+      },
+      {
+        "type": "ridge",
+        "x": -9,
+        "z": 1,
+        "keep": true
+      },
+      {
+        "type": "ridge",
+        "x": -10,
+        "z": 1,
+        "keep": true
+      },
+      {
+        "type": "ridge",
+        "x": -10,
+        "z": 0,
+        "keep": true
+      },
+      {
+        "type": "ridge",
+        "x": -1,
+        "z": -11,
+        "keep": false
+      },
+      {
+        "type": "ridge",
+        "x": 0,
+        "z": -11,
+        "keep": true
+      },
+      {
+        "type": "ridge",
+        "x": 1,
+        "z": -11,
+        "keep": true
+      },
+      {
+        "type": "ridge",
+        "x": 2,
+        "z": -11,
+        "keep": true
+      },
+      {
+        "type": "ridge",
+        "x": 3,
+        "z": -11,
+        "keep": false
+      },
+      {
+        "type": "ridge",
+        "x": -6,
+        "z": 12,
+        "keep": false
+      },
+      {
+        "type": "ridge",
+        "x": -6,
+        "z": 13,
+        "keep": true
+      },
+      {
+        "type": "ridge",
+        "x": -5,
+        "z": 13,
+        "keep": true
+      },
+      {
+        "type": "ridge",
+        "x": -4,
+        "z": 13,
+        "keep": true
+      },
+      {
+        "type": "ridge",
+        "x": -3,
+        "z": 13,
+        "keep": false
+      },
+      {
+        "type": "ridge",
+        "x": -3,
+        "z": 14,
+        "keep": false
+      },
+      {
+        "type": "ridge",
+        "x": 12,
+        "z": 2,
+        "keep": true
+      },
+      {
+        "type": "ridge",
+        "x": 12,
+        "z": 3,
+        "keep": true
+      },
+      {
+        "type": "ridge",
+        "x": 13,
+        "z": 3,
+        "keep": true
+      },
+      {
+        "type": "ridge",
+        "x": 13,
+        "z": 4,
+        "keep": false
+      },
+      {
+        "type": "ridge",
+        "x": 13,
+        "z": 5,
+        "keep": false
+      },
+      {
+        "type": "pool",
+        "x": 5,
+        "z": -5,
+        "keep": true
+      },
+      {
+        "type": "pool",
+        "x": 5,
+        "z": -6,
+        "keep": false
+      },
+      {
+        "type": "pool",
+        "x": 6,
+        "z": -5,
+        "keep": true
+      },
+      {
+        "type": "pool",
+        "x": 6,
+        "z": -4,
+        "keep": false
+      },
+      {
+        "type": "pool",
+        "x": 7,
+        "z": -5,
+        "keep": true
+      },
+      {
+        "type": "pool",
+        "x": 7,
+        "z": -4,
+        "keep": true
+      },
+      {
+        "type": "pool",
+        "x": 7,
+        "z": -6,
+        "keep": false
+      },
+      {
+        "type": "pool",
+        "x": 8,
+        "z": -4,
+        "keep": false
+      },
+      {
+        "type": "pool",
+        "x": 8,
+        "z": -5,
+        "keep": true
+      },
+      {
+        "type": "pool",
+        "x": -7,
+        "z": 6,
+        "keep": false
+      },
+      {
+        "type": "pool",
+        "x": -8,
+        "z": 6,
+        "keep": false
+      },
+      {
+        "type": "pool",
+        "x": -8,
+        "z": 7,
+        "keep": true
+      },
+      {
+        "type": "pool",
+        "x": -9,
+        "z": 6,
+        "keep": false
+      },
+      {
+        "type": "pool",
+        "x": -9,
+        "z": 7,
+        "keep": true
+      },
+      {
+        "type": "pool",
+        "x": -9,
+        "z": 8,
+        "keep": true
+      },
+      {
+        "type": "pool",
+        "x": -10,
+        "z": 7,
+        "keep": false
+      },
+      {
+        "type": "pool",
+        "x": -10,
+        "z": 8,
+        "keep": true
+      },
+      {
+        "type": "pool",
+        "x": -10,
+        "z": 9,
+        "keep": false
+      },
+      {
+        "type": "ruins",
+        "x": -6,
+        "z": -2,
+        "keep": true
+      },
+      {
+        "type": "ruins",
+        "x": -5,
+        "z": -2,
+        "keep": false
+      },
+      {
+        "type": "ruins",
+        "x": -6,
+        "z": -3,
+        "keep": false
+      },
+      {
+        "type": "ruins",
+        "x": -2,
+        "z": 5,
+        "keep": true
+      },
+      {
+        "type": "ruins",
+        "x": -2,
+        "z": 6,
+        "keep": true
+      },
+      {
+        "type": "ruins",
+        "x": -1,
+        "z": 6,
+        "keep": false
+      },
+      {
+        "type": "ruins",
+        "x": -1,
+        "z": -7,
+        "keep": true
+      },
+      {
+        "type": "ruins",
+        "x": -2,
+        "z": -7,
+        "keep": false
+      },
+      {
+        "type": "ruins",
+        "x": 6,
+        "z": -1,
+        "keep": true
+      },
+      {
+        "type": "ruins",
+        "x": 6,
+        "z": -2,
+        "keep": false
+      },
+      {
+        "type": "ruins",
+        "x": 7,
+        "z": -1,
+        "keep": false
+      }
+    ],
+    "dunes": [
+      {
+        "type": "iron",
+        "x": -4,
+        "z": 3,
+        "keep": true
+      },
+      {
+        "type": "iron",
+        "x": 2,
+        "z": -5,
+        "keep": true
+      },
+      {
+        "type": "iron",
+        "x": -9,
+        "z": -6,
+        "keep": true
+      },
+      {
+        "type": "iron",
+        "x": 9,
+        "z": 8,
+        "keep": true
+      },
+      {
+        "type": "iron",
+        "x": 12,
+        "z": -9,
+        "keep": true
+      },
+      {
+        "type": "iron",
+        "x": -11,
+        "z": 10,
+        "keep": true
+      },
+      {
+        "type": "iron",
+        "x": 18,
+        "z": -4,
+        "keep": true
+      },
+      {
+        "type": "iron",
+        "x": -19,
+        "z": 11,
+        "keep": true
+      },
+      {
+        "type": "iron",
+        "x": -6,
+        "z": 18,
+        "keep": true
+      },
+      {
+        "type": "titanium",
+        "x": 5,
+        "z": -2,
+        "keep": true
+      },
+      {
+        "type": "titanium",
+        "x": -8,
+        "z": 5,
+        "keep": true
+      },
+      {
+        "type": "titanium",
+        "x": 8,
+        "z": -10,
+        "keep": true
+      },
+      {
+        "type": "titanium",
+        "x": 12,
+        "z": 4,
+        "keep": true
+      },
+      {
+        "type": "titanium",
+        "x": -14,
+        "z": -8,
+        "keep": true
+      },
+      {
+        "type": "titanium",
+        "x": 4,
+        "z": 15,
+        "keep": true
+      },
+      {
+        "type": "titanium",
+        "x": 0,
+        "z": -18,
+        "keep": true
+      },
+      {
+        "type": "titanium",
+        "x": 17,
+        "z": 14,
+        "keep": true
+      },
+      {
+        "type": "titanium",
+        "x": -17,
+        "z": 18,
+        "keep": true
+      },
+      {
+        "type": "crystal",
+        "x": 4,
+        "z": 1,
+        "keep": true
+      },
+      {
+        "type": "crystal",
+        "x": -3,
+        "z": -5,
+        "keep": true
+      },
+      {
+        "type": "crystal",
+        "x": -9,
+        "z": -2,
+        "keep": true
+      },
+      {
+        "type": "crystal",
+        "x": -2,
+        "z": 10,
+        "keep": true
+      },
+      {
+        "type": "crystal",
+        "x": 10,
+        "z": -3,
+        "keep": true
+      },
+      {
+        "type": "crystal",
+        "x": -14,
+        "z": 4,
+        "keep": true
+      },
+      {
+        "type": "crystal",
+        "x": 7,
+        "z": 18,
+        "keep": true
+      },
+      {
+        "type": "crystal",
+        "x": -8,
+        "z": -17,
+        "keep": true
+      },
+      {
+        "type": "crystal",
+        "x": 15,
+        "z": -15,
+        "keep": true
+      },
+      {
+        "type": "crystal",
+        "x": -20,
+        "z": -7,
+        "keep": true
+      },
+      {
+        "type": "cache",
+        "x": -8,
+        "z": 2,
+        "keep": true
+      },
+      {
+        "type": "cache",
+        "x": 8,
+        "z": 5,
+        "keep": true
+      },
+      {
+        "type": "cache",
+        "x": -2,
+        "z": 9,
+        "keep": true
+      },
+      {
+        "type": "cache",
+        "x": 3,
+        "z": -8,
+        "keep": true
+      },
+      {
+        "type": "cache",
+        "x": -8,
+        "z": -8,
+        "keep": true
+      },
+      {
+        "type": "cache",
+        "x": 12,
+        "z": -6,
+        "keep": true
+      },
+      {
+        "type": "cache",
+        "x": -16,
+        "z": 7,
+        "keep": true
+      },
+      {
+        "type": "cache",
+        "x": -6,
+        "z": 16,
+        "keep": true
+      },
+      {
+        "type": "cache",
+        "x": 13,
+        "z": 14,
+        "keep": true
+      },
+      {
+        "type": "cache",
+        "x": 2,
+        "z": -17,
+        "keep": true
+      },
+      {
+        "type": "cache",
+        "x": -15,
+        "z": -14,
+        "keep": true
+      },
+      {
+        "type": "cache",
+        "x": 19,
+        "z": -1,
+        "keep": true
+      },
+      {
+        "type": "ridge",
+        "x": -5,
+        "z": 2,
+        "keep": true
+      },
+      {
+        "type": "ridge",
+        "x": -6,
+        "z": 2,
+        "keep": true
+      },
+      {
+        "type": "ridge",
+        "x": -6,
+        "z": 3,
+        "keep": true
+      },
+      {
+        "type": "ridge",
+        "x": -7,
+        "z": 4,
+        "keep": true
+      },
+      {
+        "type": "ridge",
+        "x": -4,
+        "z": -5,
+        "keep": true
+      },
+      {
+        "type": "ridge",
+        "x": -5,
+        "z": -5,
+        "keep": true
+      },
+      {
+        "type": "ridge",
+        "x": 0,
+        "z": -5,
+        "keep": true
+      },
+      {
+        "type": "ridge",
+        "x": 0,
+        "z": -6,
+        "keep": true
+      },
+      {
+        "type": "ridge",
+        "x": 1,
+        "z": -7,
+        "keep": true
+      },
+      {
+        "type": "ridge",
+        "x": 5,
+        "z": 2,
+        "keep": true
+      },
+      {
+        "type": "ridge",
+        "x": 6,
+        "z": 2,
+        "keep": true
+      },
+      {
+        "type": "ridge",
+        "x": 7,
+        "z": 3,
+        "keep": true
+      },
+      {
+        "type": "ridge",
+        "x": 8,
+        "z": 3,
+        "keep": true
+      },
+      {
+        "type": "ridge",
+        "x": -3,
+        "z": 6,
+        "keep": true
+      },
+      {
+        "type": "ridge",
+        "x": -2,
+        "z": 7,
+        "keep": true
+      },
+      {
+        "type": "ridge",
+        "x": -1,
+        "z": 7,
+        "keep": true
+      },
+      {
+        "type": "ridge",
+        "x": 2,
+        "z": 6,
+        "keep": true
+      },
+      {
+        "type": "ridge",
+        "x": 3,
+        "z": 6,
+        "keep": true
+      },
+      {
+        "type": "ridge",
+        "x": 4,
+        "z": 7,
+        "keep": true
+      },
+      {
+        "type": "pool",
+        "x": 4,
+        "z": -4,
+        "keep": true
+      },
+      {
+        "type": "pool",
+        "x": 5,
+        "z": -4,
+        "keep": true
+      },
+      {
+        "type": "pool",
+        "x": 5,
+        "z": -5,
+        "keep": true
+      },
+      {
+        "type": "pool",
+        "x": 6,
+        "z": -5,
+        "keep": true
+      },
+      {
+        "type": "pool",
+        "x": -6,
+        "z": 6,
+        "keep": true
+      },
+      {
+        "type": "pool",
+        "x": -7,
+        "z": 6,
+        "keep": true
+      },
+      {
+        "type": "pool",
+        "x": -7,
+        "z": 7,
+        "keep": true
+      },
+      {
+        "type": "pool",
+        "x": -8,
+        "z": 7,
+        "keep": true
+      },
+      {
+        "type": "pool",
+        "x": 9,
+        "z": 10,
+        "keep": true
+      },
+      {
+        "type": "pool",
+        "x": 10,
+        "z": 10,
+        "keep": true
+      },
+      {
+        "type": "pool",
+        "x": 10,
+        "z": 11,
+        "keep": true
+      },
+      {
+        "type": "pool",
+        "x": 11,
+        "z": 11,
+        "keep": true
+      },
+      {
+        "type": "pool",
+        "x": -12,
+        "z": -7,
+        "keep": true
+      },
+      {
+        "type": "pool",
+        "x": -12,
+        "z": -6,
+        "keep": true
+      },
+      {
+        "type": "pool",
+        "x": -13,
+        "z": -6,
+        "keep": true
+      },
+      {
+        "type": "pool",
+        "x": 4,
+        "z": -13,
+        "keep": true
+      },
+      {
+        "type": "pool",
+        "x": 5,
+        "z": -13,
+        "keep": true
+      },
+      {
+        "type": "pool",
+        "x": 5,
+        "z": -14,
+        "keep": true
+      },
+      {
+        "type": "ruins",
+        "x": -4,
+        "z": -2,
+        "keep": true
+      },
+      {
+        "type": "ruins",
+        "x": -5,
+        "z": -2,
+        "keep": true
+      },
+      {
+        "type": "ruins",
+        "x": -5,
+        "z": -3,
+        "keep": true
+      },
+      {
+        "type": "ruins",
+        "x": 5,
+        "z": 4,
+        "keep": true
+      },
+      {
+        "type": "ruins",
+        "x": 6,
+        "z": 4,
+        "keep": true
+      },
+      {
+        "type": "ruins",
+        "x": 6,
+        "z": 5,
+        "keep": true
+      },
+      {
+        "type": "ruins",
+        "x": -8,
+        "z": -10,
+        "keep": true
+      },
+      {
+        "type": "ruins",
+        "x": -9,
+        "z": -10,
+        "keep": true
+      },
+      {
+        "type": "ruins",
+        "x": -8,
+        "z": -11,
+        "keep": true
+      },
+      {
+        "type": "ruins",
+        "x": 10,
+        "z": 0,
+        "keep": true
+      },
+      {
+        "type": "ruins",
+        "x": 10,
+        "z": 1,
+        "keep": true
+      }
+    ]
+  },
+  "posts": {
+    "academy": {
+      "ridge": [
+        [
+          -4,
+          -4
+        ],
+        [
+          -3,
+          -7
+        ],
+        [
+          -3,
+          -4
+        ],
+        [
+          -2,
+          -7
+        ],
+        [
+          -2,
+          -4
+        ],
+        [
+          -1,
+          -7
+        ],
+        [
+          -1,
+          -4
+        ],
+        [
+          1,
+          -7
+        ],
+        [
+          1,
+          -4
+        ],
+        [
+          2,
+          -7
+        ],
+        [
+          2,
+          -4
+        ],
+        [
+          3,
+          -7
+        ],
+        [
+          3,
+          -4
+        ],
+        [
+          4,
+          -7
+        ]
+      ],
+      "gun": [
+        1,
+        -5
+      ],
+      "iron": [
+        -3,
+        -1
+      ],
+      "ammo": [
+        -2,
+        -1
+      ],
+      "titanium": [
+        -2,
+        -3
+      ],
+      "foundry": [
+        -1,
+        -3
+      ],
+      "crystal": [
+        3,
+        -2
+      ],
+      "beacon": [
+        1,
+        -8
+      ],
+      "gapA": [
+        0,
+        -7
+      ],
+      "gapB": [
+        0,
+        -4
+      ]
+    },
+    "range": {
+      "ridge": [
+        [
+          -4,
+          -3
+        ],
+        [
+          -4,
+          -4
+        ],
+        [
+          -4,
+          -6
+        ],
+        [
+          -4,
+          -7
+        ],
+        [
+          -3,
+          -4
+        ],
+        [
+          -3,
+          -5
+        ],
+        [
+          -3,
+          -7
+        ],
+        [
+          -2,
+          -7
+        ],
+        [
+          4,
+          -3
+        ],
+        [
+          4,
+          -4
+        ],
+        [
+          4,
+          -6
+        ],
+        [
+          4,
+          -7
+        ],
+        [
+          3,
+          -4
+        ],
+        [
+          3,
+          -5
+        ],
+        [
+          3,
+          -7
+        ],
+        [
+          2,
+          -7
+        ]
+      ],
+      "iron": [
+        -3,
+        -1
+      ],
+      "ammo": [
+        -2,
+        -1
+      ],
+      "crystal": [
+        3,
+        -1
+      ],
+      "power": [
+        2,
+        -1
+      ],
+      "gun": [
+        1,
+        -5
+      ],
+      "arc": [
+        -1,
+        -5
+      ],
+      "mortar": [
+        2,
+        -3
+      ],
+      "rail": [
+        -1,
+        -2
+      ]
+    }
+  },
+  "radius": {
+    "campaign": 18,
+    "dunes": 21
+  },
+  "pass": {
+    "left": -4,
+    "right": 4,
+    "top": -14,
+    "bottom": 2
+  },
+  "gate": {
+    "x": 0,
+    "z": -13,
+    "dir": "北",
+    "code": "N",
+    "start": 1
+  },
+  "manual": {
+    "core": {
+      "title": "守住核心",
+      "body": "红线是虫群的进攻路线。按住右键旋转视角，按住中键拖动地图，滚轮缩放。把防御塔放在红线的转角，留出建厂的空地。"
+    },
+    "alloy": {
+      "title": "炼出第一批合金",
+      "body": "在金黄色的钛金矿上放采矿机，旁边建合金炉。按 P 进入地下，依次点矿机、合金炉和核心。再按 P 返回地表。"
+    },
+    "supply": {
+      "title": "给防线供弹",
+      "body": "在赤铜矿上建第二台矿机，接通弹药厂和核心。弹药入库后，机枪塔和榴弹炮就能开火。蓝晶矿送入发电站可为能量塔供电。"
+    },
+    "explore": {
+      "title": "找到虫巢",
+      "body": "在雾边建视野塔，追踪红色虚线的源头。每张战役地图有 14 个补给箱，回收矩阵核心可升级基地。波间有 40 秒整备，按 空格 暂停布阵，按 Enter 提前迎敌，每提前一分钟奖励 50 合金。跳过的时间计入生产、施工和冷却。"
+    },
+    "ore": {
+      "title": "矿石与管线",
+      "body": "矿石储存在对应工厂，成品送回核心后全图共享。原料管线不超过 3 段，生产提速 25%。矿机和工厂的竖井上下两端都能接管。"
+    },
+    "pipeline": {
+      "title": "地下管线",
+      "body": "按 P 铺管，R 换拐角，X 拆管。管道交汇处相通，不同物资可共线。拆管会损失断开线路上的在途货物。"
+    },
+    "stock": {
+      "title": "仓容与运输",
+      "body": "在途货物会预留仓位。核心能装下一整批成品时，工厂才会开工。点击顶部物资，可查各类库存和满负荷消耗。"
+    },
+    "depot": {
+      "title": "扩展仓库",
+      "body": "建成后选择一种物资。多座仓库的容量可叠加，矿石仓位由对应工厂分用。更换物资前留意库存，超出仓容的部分会丢失。"
+    },
+    "headquarters": {
+      "title": "核心基地",
+      "body": "消耗合金和矩阵核心升级，每级仓容增加 40%，生产和攻击提高 1%。战术设施每级增加 100 生命，上限 1000。"
+    },
+    "refit": {
+      "title": "工厂升级",
+      "body": "矿机和工厂最高可比核心高 2 级。可连续点击升级，每次预付一级合金。施工停产，每级耗时为当前等级乘 3 秒，完工后增加 10 生命。三级起每级再增加初始产量的 93%。"
+    },
+    "signals": {
+      "title": "设备指示灯",
+      "body": "黄色叹号表示满仓，红色叹号表示设备无法工作。黄色圆点是手动停机。看到绿色箭头时，点选防御塔安装特化。"
+    },
+    "upgrade": {
+      "title": "升级与特化",
+      "body": "击杀数达到当前等级 × 30 时自动升级。参与攻击的塔各记一次，合金只奖励一次。悬停升级可预览变化，绿框表示收益，红框表示消耗增加。点连续升级或按 U 排队。达到 3、6、10 级时解锁特化，耗电塔每击多耗 2 电能。"
+    },
+    "wall": {
+      "title": "防护墙与迷宫",
+      "body": "按住左键拖动预览，松开铺墙，Esc 取消。封路或占用的格子会自动跳过。按 X 后拖动可连续拆墙，拆墙按空余仓位返还合金。"
+    },
+    "scout": {
+      "title": "探索与补给",
+      "body": "核心视野半径 6.5 格，视野塔探测半径 6.5 格。雾会在视野内散开，地图边线外无法部署。沿雾边接力扩张，找出虫巢，点击补给箱回收矩阵核心、合金和弹药。"
+    },
+    "charge": {
+      "title": "爆破单元",
+      "body": "清除已探明的岩石、水域或废墟，腾出一格空地。爆破单元使用一次后消耗，地下管线保留。"
+    },
+    "service": {
+      "title": "维修站",
+      "body": "可架在防护墙上。3 架无人机在 4.5 格内抢修，每架每秒恢复 2 生命。优先分头维修，多余的无人机支援生命最低的设施。残骸恢复生命后可以重新开火。"
+    },
+    "restore": {
+      "title": "核心抢修",
+      "body": "点选核心，每次最多恢复 200 耐久。首次消耗 100 合金，此后每次多花 50 合金，冷却 20 秒。"
+    },
+    "strike": {
+      "title": "轨道打击",
+      "body": "交战时按 Z，点击视野内的目标。消耗 100 弹药和 100 电能，打击半径 2.7 格，造成 3500 点无视双抗的伤害，冷却 90 秒。"
+    },
+    "players": {
+      "title": "保存与读取",
+      "body": "战局进度会自动保存。打开系统设置，点「手动存档」保留当前战场。点「读取存档」可回到该时刻，或选空位创建新玩家。最多 6 位玩家，关卡和图鉴进度各自独立。"
+    }
+  }
+}

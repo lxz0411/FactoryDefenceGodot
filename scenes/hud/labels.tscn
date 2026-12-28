@@ -1,0 +1,178 @@
+[gd_scene format=3]
+
+[ext_resource type="Theme" path="res://ui/theme/mission.tres" id="1_mission"]
+[ext_resource type="Script" path="res://ui/hud/labels.gd" id="2_labels"]
+[ext_resource type="Shader" path="res://ui/shaders/console.gdshader" id="3_console"]
+[ext_resource type="Texture2D" path="res://assets/hud/icons/shield.png" id="4_shield"]
+[ext_resource type="Font" path="res://ui/theme/bold.tres" id="5_bold"]
+[ext_resource type="Font" path="res://ui/theme/digits.tres" id="6_digits"]
+[ext_resource type="Shader" path="res://ui/shaders/core_rail.gdshader" id="7_core_rail"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_1"]
+shader = ExtResource("3_console")
+shader_parameter/top_color = Color(0.0745098, 0.145098, 0.211765, 0.941176)
+shader_parameter/bottom_color = Color(0.0313725, 0.0901961, 0.14902, 0.909804)
+shader_parameter/bevel = Vector4(0, 0, 0, 0)
+shader_parameter/edge = 1.0
+shader_parameter/sheen = 0.0
+shader_parameter/trim = Color(0.282353, 0.392157, 0.466667, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_2"]
+shader = ExtResource("7_core_rail")
+
+[node name="Labels" type="Control"]
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme = ExtResource("1_mission")
+script = ExtResource("2_labels")
+
+[node name="Names" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Refits" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Gauges" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Indicators" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Core" type="Button" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -100
+offset_top = -206
+offset_right = 100
+offset_bottom = -164
+mouse_filter = 0
+text = ""
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 16
+theme_type_variation = &"Flat"
+
+[node name="Body" type="ColorRect" parent="Core"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(1, 1, 1, 1)
+material = SubResource("ShaderMaterial_1")
+
+[node name="Line" type="ColorRect" parent="Core"]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1
+grow_horizontal = 2
+offset_bottom = 2
+mouse_filter = 2
+color = Color(0.337255, 0.47451, 0.541176, 1)
+
+[node name="Shield" type="TextureRect" parent="Core"]
+layout_mode = 0
+offset_left = 10
+offset_top = 10
+offset_right = 25
+offset_bottom = 25
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("4_shield")
+stretch_mode = 5
+self_modulate = Color(0.439216, 0.917647, 1, 1)
+
+[node name="Label" type="Label" parent="Core"]
+layout_mode = 0
+offset_left = 30
+offset_top = 3
+offset_right = 90
+offset_bottom = 30
+mouse_filter = 2
+text = "核心基地"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("5_bold")
+theme_override_font_sizes/font_size = 12
+theme_override_colors/font_color = Color(0.929412, 0.964706, 1, 1)
+clip_text = true
+
+[node name="Level" type="Label" parent="Core"]
+layout_mode = 0
+offset_left = 89
+offset_top = 4
+offset_right = 125
+offset_bottom = 31
+mouse_filter = 2
+text = "Lv.1"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("6_digits")
+theme_override_font_sizes/font_size = 12
+theme_override_colors/font_color = Color(0.439216, 0.917647, 1, 1)
+clip_text = true
+
+[node name="Health" type="Label" parent="Core"]
+layout_mode = 0
+offset_left = 120
+offset_top = 4
+offset_right = 190
+offset_bottom = 31
+mouse_filter = 2
+text = "1000 / 1000"
+horizontal_alignment = 2
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("6_digits")
+theme_override_font_sizes/font_size = 12
+theme_override_colors/font_color = Color(0.788235, 0.878431, 0.937255, 1)
+clip_text = true
+
+[node name="Meter" type="ColorRect" parent="Core"]
+layout_mode = 0
+offset_left = 10
+offset_top = 30
+offset_right = 190
+offset_bottom = 34
+mouse_filter = 2
+color = Color(1, 1, 1, 1)
+material = SubResource("ShaderMaterial_2")
+
+[node name="Tail" type="Polygon2D" parent="Core"]
+position = Vector2(100, 42)
+color = Color(0.0352941, 0.0901961, 0.14902, 1)
+polygon = PackedVector2Array(-7,0,7,0,0,6)
+
+[connection signal="pressed" from="Core" to="." method="_on_action" binds=["coreAccess"]]

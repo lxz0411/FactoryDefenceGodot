@@ -1,0 +1,231 @@
+[gd_scene format=3]
+
+[ext_resource type="Theme" path="res://ui/theme/mission.tres" id="1_mission"]
+[ext_resource type="Script" path="res://ui/hud/boss_meter.gd" id="2_meter"]
+[ext_resource type="Shader" path="res://ui/shaders/boss_panel.gdshader" id="3_panel"]
+[ext_resource type="Shader" path="res://ui/shaders/segmented_meter.gdshader" id="4_bar"]
+[ext_resource type="Texture2D" path="res://assets/hud/thumb/boss.png" id="5_boss"]
+[ext_resource type="Font" path="res://ui/theme/tiny.tres" id="6_tiny"]
+[ext_resource type="Font" path="res://ui/theme/heading.tres" id="7_heading"]
+[ext_resource type="Font" path="res://ui/theme/sans.tres" id="8_sans"]
+[ext_resource type="Texture2D" path="res://assets/hud/badges/guard.svg" id="9_guard"]
+[ext_resource type="Font" path="res://ui/theme/digits.tres" id="10_digits"]
+
+[sub_resource type="ShaderMaterial" id="Material_panel"]
+resource_local_to_scene = true
+shader = ExtResource("3_panel")
+
+[sub_resource type="ShaderMaterial" id="Material_bar"]
+resource_local_to_scene = true
+shader = ExtResource("4_bar")
+
+[sub_resource type="StyleBoxFlat" id="Track_shadow"]
+bg_color = Color(0.035, 0.019, 0.05, 1)
+expand_margin_top = 1.0
+expand_margin_bottom = 1.0
+expand_margin_left = 1.0
+expand_margin_right = 1.0
+shadow_color = Color(0.95, 0.306, 0.09, 0.38)
+shadow_size = 8
+
+[node name="Boss" type="Control"]
+offset_right = 630
+offset_bottom = 68
+theme = ExtResource("1_mission")
+script = ExtResource("2_meter")
+
+[node name="Body" type="ColorRect" parent="."]
+material = SubResource("Material_panel")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Enemy" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 6
+offset_top = 2
+offset_right = 90
+offset_bottom = 65
+mouse_filter = 2
+texture = ExtResource("5_boss")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Stats" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 96
+offset_top = 13
+offset_right = -22
+offset_bottom = -14
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/separation = 6
+
+[node name="Row" type="HBoxContainer" parent="Stats"]
+layout_mode = 2
+mouse_filter = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 10
+
+[node name="Badge" type="Control" parent="Stats/Row"]
+custom_minimum_size = Vector2(47, 20)
+layout_mode = 2
+mouse_filter = 2
+size_flags_vertical = 4
+
+[node name="Back" type="Polygon2D" parent="Stats/Row/Badge"]
+polygon = PackedVector2Array(4, 0, 47, 0, 43, 20, 0, 20)
+vertex_colors = PackedColorArray(1, 0.82, 0.52, 1, 1, 0.50, 0.32, 1, 1, 0.47, 0.31, 1, 1, 0.78, 0.48, 1)
+antialiased = true
+
+[node name="Title" type="Label" parent="Stats/Row/Badge"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("6_tiny")
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(0.173, 0.047, 0.043, 1)
+text = "BOSS"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Name" type="Label" parent="Stats/Row"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("7_heading")
+theme_override_font_sizes/font_size = 17
+theme_override_colors/font_color = Color(1, 0.949, 0.875, 1)
+theme_override_colors/font_shadow_color = Color(1, 0.395, 0.196, 0.46)
+theme_override_constants/shadow_offset_x = 0
+theme_override_constants/shadow_offset_y = 0
+theme_override_constants/shadow_outline_size = 3
+text = "蚀星暴君"
+vertical_alignment = 1
+
+[node name="Bearing" type="Label" parent="Stats/Row"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("8_sans")
+theme_override_font_sizes/font_size = 12
+theme_override_colors/font_color = Color(1, 0.698, 0.522, 1)
+text = "北侧"
+vertical_alignment = 1
+
+[node name="Resistance" type="HBoxContainer" parent="Stats/Row"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 6
+
+[node name="Physical" type="HBoxContainer" parent="Stats/Row/Resistance"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 1
+
+[node name="Guard1" type="TextureRect" parent="Stats/Row/Resistance/Physical"]
+custom_minimum_size = Vector2(15, 18)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("9_guard")
+expand_mode = 1
+stretch_mode = 5
+self_modulate = Color(0.858824, 0.905882, 0.960784, 1)
+
+[node name="Guard2" type="TextureRect" parent="Stats/Row/Resistance/Physical"]
+custom_minimum_size = Vector2(15, 18)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("9_guard")
+expand_mode = 1
+stretch_mode = 5
+self_modulate = Color(0.858824, 0.905882, 0.960784, 1)
+
+[node name="Guard3" type="TextureRect" parent="Stats/Row/Resistance/Physical"]
+custom_minimum_size = Vector2(15, 18)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("9_guard")
+expand_mode = 1
+stretch_mode = 5
+self_modulate = Color(0.858824, 0.905882, 0.960784, 1)
+
+[node name="Magic" type="HBoxContainer" parent="Stats/Row/Resistance"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 1
+
+[node name="Guard1" type="TextureRect" parent="Stats/Row/Resistance/Magic"]
+custom_minimum_size = Vector2(15, 18)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("9_guard")
+expand_mode = 1
+stretch_mode = 5
+self_modulate = Color(0.321569, 0.741176, 1, 1)
+
+[node name="Guard2" type="TextureRect" parent="Stats/Row/Resistance/Magic"]
+custom_minimum_size = Vector2(15, 18)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("9_guard")
+expand_mode = 1
+stretch_mode = 5
+self_modulate = Color(0.321569, 0.741176, 1, 1)
+
+[node name="Guard3" type="TextureRect" parent="Stats/Row/Resistance/Magic"]
+visible = false
+custom_minimum_size = Vector2(15, 18)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("9_guard")
+expand_mode = 1
+stretch_mode = 5
+self_modulate = Color(0.321569, 0.741176, 1, 1)
+
+[node name="Value" type="Label" parent="Stats/Row"]
+layout_mode = 2
+mouse_filter = 2
+size_flags_horizontal = 3
+theme_override_fonts/font = ExtResource("10_digits")
+theme_override_font_sizes/font_size = 16
+theme_override_colors/font_color = Color(1, 0.949, 0.875, 1)
+text = "75900 / 75900"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="Percent" type="Label" parent="Stats/Row"]
+custom_minimum_size = Vector2(42, 0)
+layout_mode = 2
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("10_digits")
+theme_override_font_sizes/font_size = 16
+theme_override_colors/font_color = Color(1, 0.718, 0.439, 1)
+text = "100%"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="Track" type="ColorRect" parent="Stats"]
+material = SubResource("Material_bar")
+custom_minimum_size = Vector2(0, 12)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Shadow" type="Panel" parent="Stats/Track"]
+show_behind_parent = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+mouse_filter = 2
+theme_override_styles/panel = SubResource("Track_shadow")

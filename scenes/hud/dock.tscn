@@ -1,0 +1,2560 @@
+[gd_scene format=3]
+
+[ext_resource type="Theme" path="res://ui/theme/mission.tres" id="1_mission"]
+[ext_resource type="Script" path="res://ui/hud/dock.gd" id="2_dock"]
+[ext_resource type="Shader" path="res://ui/shaders/console.gdshader" id="3_console"]
+[ext_resource type="Texture2D" path="res://assets/hud/icons/factory.png" id="4_factory"]
+[ext_resource type="Font" path="res://ui/theme/heading.tres" id="5_heading"]
+[ext_resource type="Shader" path="res://ui/shaders/tile.gdshader" id="6_tile"]
+[ext_resource type="Texture2D" path="res://assets/hud/thumb/mine.png" id="7_mine"]
+[ext_resource type="Font" path="res://ui/theme/bold.tres" id="8_bold"]
+[ext_resource type="Texture2D" path="res://assets/hud/stock/metal.png" id="9_metal"]
+[ext_resource type="Font" path="res://ui/theme/digits.tres" id="10_digits"]
+[ext_resource type="StyleBox" path="res://ui/theme/tag.tres" id="11_tag"]
+[ext_resource type="Texture2D" path="res://assets/hud/thumb/ammo.png" id="12_ammo"]
+[ext_resource type="Texture2D" path="res://assets/hud/thumb/power.png" id="13_power"]
+[ext_resource type="Texture2D" path="res://assets/hud/thumb/foundry.png" id="14_foundry"]
+[ext_resource type="Texture2D" path="res://assets/hud/thumb/pipe.png" id="15_pipe"]
+[ext_resource type="Texture2D" path="res://assets/hud/icons/defense.png" id="16_defense"]
+[ext_resource type="Texture2D" path="res://assets/hud/thumb/gun.png" id="17_gun"]
+[ext_resource type="Texture2D" path="res://assets/hud/thumb/mortar.png" id="18_mortar"]
+[ext_resource type="Texture2D" path="res://assets/hud/thumb/arc.png" id="19_arc"]
+[ext_resource type="Texture2D" path="res://assets/hud/thumb/rail.png" id="20_rail"]
+[ext_resource type="Texture2D" path="res://assets/hud/thumb/quake.png" id="20_quake"]
+[ext_resource type="Texture2D" path="res://assets/hud/icons/radar.png" id="21_radar"]
+[ext_resource type="Texture2D" path="res://assets/hud/thumb/wall.png" id="22_wall"]
+[ext_resource type="Texture2D" path="res://assets/hud/thumb/beacon.png" id="23_beacon"]
+[ext_resource type="Texture2D" path="res://assets/hud/thumb/depot.png" id="24_depot"]
+[ext_resource type="Texture2D" path="res://assets/hud/thumb/charge.png" id="25_charge"]
+[ext_resource type="Texture2D" path="res://assets/hud/thumb/repair.png" id="26_repair"]
+[ext_resource type="Texture2D" path="res://assets/hud/icons/surface.png" id="27_surface"]
+[ext_resource type="Font" path="res://ui/theme/tracking.tres" id="28_tracking"]
+[ext_resource type="Texture2D" path="res://assets/hud/icons/down.png" id="29_down"]
+[ext_resource type="Shader" path="res://ui/shaders/equipment_art.gdshader" id="80_art"]
+
+[sub_resource type="ShaderMaterial" id="DockPortrait"]
+shader = ExtResource("80_art")
+shader_parameter/dock = true
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_1"]
+shader = ExtResource("3_console")
+shader_parameter/top_color = Color(0.0313725, 0.0901961, 0.145098, 0.980392)
+shader_parameter/bottom_color = Color(0.0235294, 0.0745098, 0.121569, 0.984314)
+shader_parameter/bevel = Vector4(12, 12, 0, 0)
+shader_parameter/edge = 0.0
+shader_parameter/sheen = 0.0
+shader_parameter/trim = Color(0.258824, 0.4, 0.478431, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_2"]
+shader = ExtResource("6_tile")
+shader_parameter/accent = Color(0.439216, 0.917647, 1, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_3"]
+shader = ExtResource("6_tile")
+shader_parameter/accent = Color(0.439216, 0.917647, 1, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_4"]
+shader = ExtResource("6_tile")
+shader_parameter/accent = Color(0.439216, 0.917647, 1, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_5"]
+shader = ExtResource("6_tile")
+shader_parameter/accent = Color(0.439216, 0.917647, 1, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_6"]
+shader = ExtResource("6_tile")
+shader_parameter/accent = Color(0.439216, 0.917647, 1, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_7"]
+shader = ExtResource("6_tile")
+shader_parameter/accent = Color(1, 0.741176, 0.458824, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_8"]
+shader = ExtResource("6_tile")
+shader_parameter/accent = Color(1, 0.741176, 0.458824, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_9"]
+shader = ExtResource("6_tile")
+shader_parameter/accent = Color(1, 0.741176, 0.458824, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_10"]
+shader = ExtResource("6_tile")
+shader_parameter/accent = Color(1, 0.741176, 0.458824, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_Quake"]
+shader = ExtResource("6_tile")
+shader_parameter/accent = Color(1, 0.741176, 0.458824, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_11"]
+shader = ExtResource("6_tile")
+shader_parameter/accent = Color(0.392157, 0.941176, 0.737255, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_12"]
+shader = ExtResource("6_tile")
+shader_parameter/accent = Color(0.392157, 0.941176, 0.737255, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_13"]
+shader = ExtResource("6_tile")
+shader_parameter/accent = Color(0.392157, 0.941176, 0.737255, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_14"]
+shader = ExtResource("6_tile")
+shader_parameter/accent = Color(0.392157, 0.941176, 0.737255, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_15"]
+shader = ExtResource("6_tile")
+shader_parameter/accent = Color(0.392157, 0.941176, 0.737255, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_16"]
+shader = ExtResource("3_console")
+shader_parameter/top_color = Color(0.0627451, 0.145098, 0.211765, 1)
+shader_parameter/bottom_color = Color(0.0431373, 0.109804, 0.164706, 1)
+shader_parameter/bevel = Vector4(0, 0, 0, 0)
+shader_parameter/edge = 0.0
+shader_parameter/sheen = 0.0
+shader_parameter/trim = Color(0.258824, 0.4, 0.478431, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_17"]
+shader = ExtResource("3_console")
+shader_parameter/top_color = Color(0.0627451, 0.145098, 0.211765, 1)
+shader_parameter/bottom_color = Color(0.0431373, 0.109804, 0.164706, 1)
+shader_parameter/bevel = Vector4(0, 0, 0, 0)
+shader_parameter/edge = 0.0
+shader_parameter/sheen = 0.0
+shader_parameter/trim = Color(0.258824, 0.4, 0.478431, 1)
+
+[node name="Dock" type="Control"]
+offset_right = 945
+offset_bottom = 163
+mouse_filter = 2
+theme = ExtResource("1_mission")
+script = ExtResource("2_dock")
+
+[node name="Tray" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 0
+
+[node name="Base" type="ColorRect" parent="Tray"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(1, 1, 1, 1)
+material = SubResource("ShaderMaterial_1")
+
+[node name="Groups" type="BoxContainer" parent="Tray"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+offset_left = 12
+offset_right = -12
+offset_bottom = -10
+mouse_filter = 2
+alignment = 1
+theme_override_constants/separation = 14
+
+[node name="Industry" type="Control" parent="Tray/Groups"]
+layout_mode = 2
+mouse_filter = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+size_flags_stretch_ratio = 5
+
+[node name="Strip" type="ColorRect" parent="Tray/Groups/Industry"]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1
+grow_horizontal = 2
+offset_bottom = 32
+mouse_filter = 2
+color = Color(0.439216, 0.917647, 1, 0.0745098)
+
+[node name="Rim" type="ColorRect" parent="Tray/Groups/Industry"]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1
+grow_horizontal = 2
+offset_bottom = 2
+mouse_filter = 2
+color = Color(0.439216, 0.917647, 1, 0.72549)
+
+[node name="Icon" type="TextureRect" parent="Tray/Groups/Industry"]
+layout_mode = 0
+offset_left = 7
+offset_top = 8
+offset_right = 25
+offset_bottom = 26
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("4_factory")
+stretch_mode = 5
+self_modulate = Color(0.439216, 0.917647, 1, 1)
+
+[node name="Title" type="Label" parent="Tray/Groups/Industry"]
+layout_mode = 0
+offset_left = 31
+offset_right = 101
+offset_bottom = 32
+mouse_filter = 2
+text = "生产设施"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("5_heading")
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(0.439216, 0.917647, 1, 1)
+clip_text = true
+
+[node name="Line" type="ColorRect" parent="Tray/Groups/Industry"]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1
+grow_horizontal = 2
+offset_left = 97
+offset_top = 16
+offset_right = -7
+offset_bottom = 17
+mouse_filter = 2
+color = Color(0.439216, 0.917647, 1, 0.2)
+
+[node name="Cards" type="HBoxContainer" parent="Tray/Groups/Industry"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+offset_top = 32
+mouse_filter = 2
+theme_override_constants/separation = 3
+
+[node name="Mine" type="Button" parent="Tray/Groups/Industry/Cards"]
+layout_mode = 2
+mouse_filter = 0
+text = ""
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 16
+theme_type_variation = &"Bare"
+size_flags_horizontal = 3
+metadata/tool = "mine"
+metadata/hint = "tool/mine"
+
+[node name="Base" type="ColorRect" parent="Tray/Groups/Industry/Cards/Mine"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(1, 1, 1, 1)
+material = SubResource("ShaderMaterial_2")
+
+[node name="Model" type="TextureRect" parent="Tray/Groups/Industry/Cards/Mine"]
+material = SubResource("DockPortrait")
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1
+grow_horizontal = 2
+offset_left = 2
+offset_top = 12
+offset_right = -2
+offset_bottom = 68
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("7_mine")
+stretch_mode = 5
+
+[node name="Name" type="Label" parent="Tray/Groups/Industry/Cards/Mine"]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1
+grow_horizontal = 2
+offset_top = 72
+offset_bottom = 100
+mouse_filter = 2
+text = "采矿机"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("8_bold")
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.929412, 0.964706, 1, 1)
+clip_text = true
+metadata/catalog_text = "{units.mine.name}"
+
+[node name="Metal" type="TextureRect" parent="Tray/Groups/Industry/Cards/Mine"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -20
+offset_top = 99
+offset_right = -5
+offset_bottom = 114
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("9_metal")
+stretch_mode = 5
+
+[node name="Cost" type="Label" parent="Tray/Groups/Industry/Cards/Mine"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -3
+offset_top = 94
+offset_right = 44
+offset_bottom = 120
+mouse_filter = 2
+text = "40"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("10_digits")
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(0.698039, 0.796078, 0.85098, 1)
+clip_text = true
+metadata/catalog_text = "{units.mine.cost}"
+
+[node name="Key" type="Panel" parent="Tray/Groups/Industry/Cards/Mine"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1
+anchor_right = 1
+offset_left = -23
+offset_top = 3
+offset_right = -3
+offset_bottom = 18
+mouse_filter = 2
+theme_override_styles/panel = ExtResource("11_tag")
+
+[node name="Text" type="Label" parent="Tray/Groups/Industry/Cards/Mine/Key"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+text = "1"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("10_digits")
+theme_override_font_sizes/font_size = 11
+theme_override_colors/font_color = Color(0.768627, 0.85098, 0.909804, 1)
+clip_text = true
+metadata/catalog_text = "{keys.mine}"
+
+[node name="Star" type="Label" parent="Tray/Groups/Industry/Cards/Mine"]
+layout_mode = 0
+offset_left = 5
+offset_right = 23
+offset_bottom = 20
+mouse_filter = 2
+text = "◆"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("10_digits")
+theme_override_font_sizes/font_size = 12
+theme_override_colors/font_color = Color(0.439216, 0.917647, 1, 1)
+clip_text = true
+visible = false
+
+[node name="Ammo" type="Button" parent="Tray/Groups/Industry/Cards"]
+layout_mode = 2
+mouse_filter = 0
+text = ""
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 16
+theme_type_variation = &"Bare"
+size_flags_horizontal = 3
+metadata/tool = "ammo"
+metadata/hint = "tool/ammo"
+
+[node name="Base" type="ColorRect" parent="Tray/Groups/Industry/Cards/Ammo"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(1, 1, 1, 1)
+material = SubResource("ShaderMaterial_3")
+
+[node name="Model" type="TextureRect" parent="Tray/Groups/Industry/Cards/Ammo"]
+material = SubResource("DockPortrait")
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1
+grow_horizontal = 2
+offset_left = 2
+offset_top = 12
+offset_right = -2
+offset_bottom = 68
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("12_ammo")
+stretch_mode = 5
+
+[node name="Name" type="Label" parent="Tray/Groups/Industry/Cards/Ammo"]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1
+grow_horizontal = 2
+offset_top = 72
+offset_bottom = 100
+mouse_filter = 2
+text = "弹药厂"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("8_bold")
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.929412, 0.964706, 1, 1)
+clip_text = true
+metadata/catalog_text = "{units.ammo.name}"
+
+[node name="Metal" type="TextureRect" parent="Tray/Groups/Industry/Cards/Ammo"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -20
+offset_top = 99
+offset_right = -5
+offset_bottom = 114
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("9_metal")
+stretch_mode = 5
+
+[node name="Cost" type="Label" parent="Tray/Groups/Industry/Cards/Ammo"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -3
+offset_top = 94
+offset_right = 44
+offset_bottom = 120
+mouse_filter = 2
+text = "55"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("10_digits")
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(0.698039, 0.796078, 0.85098, 1)
+clip_text = true
+metadata/catalog_text = "{units.ammo.cost}"
+
+[node name="Key" type="Panel" parent="Tray/Groups/Industry/Cards/Ammo"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1
+anchor_right = 1
+offset_left = -23
+offset_top = 3
+offset_right = -3
+offset_bottom = 18
+mouse_filter = 2
+theme_override_styles/panel = ExtResource("11_tag")
+
+[node name="Text" type="Label" parent="Tray/Groups/Industry/Cards/Ammo/Key"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+text = "2"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("10_digits")
+theme_override_font_sizes/font_size = 11
+theme_override_colors/font_color = Color(0.768627, 0.85098, 0.909804, 1)
+clip_text = true
+metadata/catalog_text = "{keys.ammo}"
+
+[node name="Star" type="Label" parent="Tray/Groups/Industry/Cards/Ammo"]
+layout_mode = 0
+offset_left = 5
+offset_right = 23
+offset_bottom = 20
+mouse_filter = 2
+text = "◆"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("10_digits")
+theme_override_font_sizes/font_size = 12
+theme_override_colors/font_color = Color(0.439216, 0.917647, 1, 1)
+clip_text = true
+visible = false
+
+[node name="Power" type="Button" parent="Tray/Groups/Industry/Cards"]
+layout_mode = 2
+mouse_filter = 0
+text = ""
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 16
+theme_type_variation = &"Bare"
+size_flags_horizontal = 3
+metadata/tool = "power"
+metadata/hint = "tool/power"
+
+[node name="Base" type="ColorRect" parent="Tray/Groups/Industry/Cards/Power"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(1, 1, 1, 1)
+material = SubResource("ShaderMaterial_4")
+
+[node name="Model" type="TextureRect" parent="Tray/Groups/Industry/Cards/Power"]
+material = SubResource("DockPortrait")
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1
+grow_horizontal = 2
+offset_left = 2
+offset_top = 12
+offset_right = -2
+offset_bottom = 68
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("13_power")
+stretch_mode = 5
+
+[node name="Name" type="Label" parent="Tray/Groups/Industry/Cards/Power"]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1
+grow_horizontal = 2
+offset_top = 72
+offset_bottom = 100
+mouse_filter = 2
+text = "发电站"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("8_bold")
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.929412, 0.964706, 1, 1)
+clip_text = true
+metadata/catalog_text = "{units.power.name}"
+
+[node name="Metal" type="TextureRect" parent="Tray/Groups/Industry/Cards/Power"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -20
+offset_top = 99
+offset_right = -5
+offset_bottom = 114
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("9_metal")
+stretch_mode = 5
+
+[node name="Cost" type="Label" parent="Tray/Groups/Industry/Cards/Power"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -3
+offset_top = 94
+offset_right = 44
+offset_bottom = 120
+mouse_filter = 2
+text = "55"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("10_digits")
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(0.698039, 0.796078, 0.85098, 1)
+clip_text = true
+metadata/catalog_text = "{units.power.cost}"
+
+[node name="Key" type="Panel" parent="Tray/Groups/Industry/Cards/Power"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1
+anchor_right = 1
+offset_left = -23
+offset_top = 3
+offset_right = -3
+offset_bottom = 18
+mouse_filter = 2
+theme_override_styles/panel = ExtResource("11_tag")
+
+[node name="Text" type="Label" parent="Tray/Groups/Industry/Cards/Power/Key"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+text = "3"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("10_digits")
+theme_override_font_sizes/font_size = 11
+theme_override_colors/font_color = Color(0.768627, 0.85098, 0.909804, 1)
+clip_text = true
+metadata/catalog_text = "{keys.power}"
+
+[node name="Star" type="Label" parent="Tray/Groups/Industry/Cards/Power"]
+layout_mode = 0
+offset_left = 5
+offset_right = 23
+offset_bottom = 20
+mouse_filter = 2
+text = "◆"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("10_digits")
+theme_override_font_sizes/font_size = 12
+theme_override_colors/font_color = Color(0.439216, 0.917647, 1, 1)
+clip_text = true
+visible = false
+
+[node name="Foundry" type="Button" parent="Tray/Groups/Industry/Cards"]
+layout_mode = 2
+mouse_filter = 0
+text = ""
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 16
+theme_type_variation = &"Bare"
+size_flags_horizontal = 3
+metadata/tool = "foundry"
+metadata/hint = "tool/foundry"
+
+[node name="Base" type="ColorRect" parent="Tray/Groups/Industry/Cards/Foundry"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(1, 1, 1, 1)
+material = SubResource("ShaderMaterial_5")
+
+[node name="Model" type="TextureRect" parent="Tray/Groups/Industry/Cards/Foundry"]
+material = SubResource("DockPortrait")
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1
+grow_horizontal = 2
+offset_left = 2
+offset_top = 12
+offset_right = -2
+offset_bottom = 68
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("14_foundry")
+stretch_mode = 5
+
+[node name="Name" type="Label" parent="Tray/Groups/Industry/Cards/Foundry"]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1
+grow_horizontal = 2
+offset_top = 72
+offset_bottom = 100
+mouse_filter = 2
+text = "合金炉"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("8_bold")
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.929412, 0.964706, 1, 1)
+clip_text = true
+metadata/catalog_text = "{units.foundry.name}"
+
+[node name="Metal" type="TextureRect" parent="Tray/Groups/Industry/Cards/Foundry"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -20
+offset_top = 99
+offset_right = -5
+offset_bottom = 114
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("9_metal")
+stretch_mode = 5
+
+[node name="Cost" type="Label" parent="Tray/Groups/Industry/Cards/Foundry"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -3
+offset_top = 94
+offset_right = 44
+offset_bottom = 120
+mouse_filter = 2
+text = "50"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("10_digits")
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(0.698039, 0.796078, 0.85098, 1)
+clip_text = true
+metadata/catalog_text = "{units.foundry.cost}"
+
+[node name="Key" type="Panel" parent="Tray/Groups/Industry/Cards/Foundry"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1
+anchor_right = 1
+offset_left = -23
+offset_top = 3
+offset_right = -3
+offset_bottom = 18
+mouse_filter = 2
+theme_override_styles/panel = ExtResource("11_tag")
+
+[node name="Text" type="Label" parent="Tray/Groups/Industry/Cards/Foundry/Key"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+text = "0"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("10_digits")
+theme_override_font_sizes/font_size = 11
+theme_override_colors/font_color = Color(0.768627, 0.85098, 0.909804, 1)
+clip_text = true
+metadata/catalog_text = "{keys.foundry}"
+
+[node name="Star" type="Label" parent="Tray/Groups/Industry/Cards/Foundry"]
+layout_mode = 0
+offset_left = 5
+offset_right = 23
+offset_bottom = 20
+mouse_filter = 2
+text = "◆"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("10_digits")
+theme_override_font_sizes/font_size = 12
+theme_override_colors/font_color = Color(0.439216, 0.917647, 1, 1)
+clip_text = true
+visible = false
+
+[node name="Pipe" type="Button" parent="Tray/Groups/Industry/Cards"]
+layout_mode = 2
+mouse_filter = 0
+text = ""
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 16
+theme_type_variation = &"Bare"
+size_flags_horizontal = 3
+metadata/tool = "pipe"
+metadata/hint = "tool/pipe"
+
+[node name="Base" type="ColorRect" parent="Tray/Groups/Industry/Cards/Pipe"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(1, 1, 1, 1)
+material = SubResource("ShaderMaterial_6")
+
+[node name="Model" type="TextureRect" parent="Tray/Groups/Industry/Cards/Pipe"]
+material = SubResource("DockPortrait")
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1
+grow_horizontal = 2
+offset_left = 2
+offset_top = 12
+offset_right = -2
+offset_bottom = 68
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("15_pipe")
+stretch_mode = 5
+
+[node name="Name" type="Label" parent="Tray/Groups/Industry/Cards/Pipe"]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1
+grow_horizontal = 2
+offset_top = 72
+offset_bottom = 100
+mouse_filter = 2
+text = "地下管线"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("8_bold")
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.929412, 0.964706, 1, 1)
+clip_text = true
+
+[node name="Metal" type="TextureRect" parent="Tray/Groups/Industry/Cards/Pipe"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -29
+offset_top = 99
+offset_right = -14
+offset_bottom = 114
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("9_metal")
+stretch_mode = 5
+
+[node name="Cost" type="Label" parent="Tray/Groups/Industry/Cards/Pipe"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -12
+offset_top = 94
+offset_right = 35
+offset_bottom = 120
+mouse_filter = 2
+text = "1 / 段"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("10_digits")
+theme_override_font_sizes/font_size = 12
+theme_override_colors/font_color = Color(0.698039, 0.796078, 0.85098, 1)
+clip_text = true
+metadata/catalog_text = "{rules.pipePrice} / 段"
+
+[node name="Key" type="Panel" parent="Tray/Groups/Industry/Cards/Pipe"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1
+anchor_right = 1
+offset_left = -23
+offset_top = 3
+offset_right = -3
+offset_bottom = 18
+mouse_filter = 2
+theme_override_styles/panel = ExtResource("11_tag")
+
+[node name="Text" type="Label" parent="Tray/Groups/Industry/Cards/Pipe/Key"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+text = "P"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("10_digits")
+theme_override_font_sizes/font_size = 11
+theme_override_colors/font_color = Color(0.768627, 0.85098, 0.909804, 1)
+clip_text = true
+metadata/catalog_text = "{controls.pipeLayer.label}"
+
+[node name="Star" type="Label" parent="Tray/Groups/Industry/Cards/Pipe"]
+layout_mode = 0
+offset_left = 5
+offset_right = 23
+offset_bottom = 20
+mouse_filter = 2
+text = "◆"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("10_digits")
+theme_override_font_sizes/font_size = 12
+theme_override_colors/font_color = Color(0.439216, 0.917647, 1, 1)
+clip_text = true
+visible = false
+
+[node name="Frontline" type="HBoxContainer" parent="Tray/Groups"]
+layout_mode = 2
+mouse_filter = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+size_flags_stretch_ratio = 8
+theme_override_constants/separation = 14
+
+[node name="Defense" type="Control" parent="Tray/Groups/Frontline"]
+layout_mode = 2
+mouse_filter = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+size_flags_stretch_ratio = 4
+
+[node name="Strip" type="ColorRect" parent="Tray/Groups/Frontline/Defense"]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1
+grow_horizontal = 2
+offset_bottom = 32
+mouse_filter = 2
+color = Color(1, 0.741176, 0.458824, 0.0745098)
+
+[node name="Rim" type="ColorRect" parent="Tray/Groups/Frontline/Defense"]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1
+grow_horizontal = 2
+offset_bottom = 2
+mouse_filter = 2
+color = Color(1, 0.741176, 0.458824, 0.72549)
+
+[node name="Icon" type="TextureRect" parent="Tray/Groups/Frontline/Defense"]
+layout_mode = 0
+offset_left = 7
+offset_top = 8
+offset_right = 25
+offset_bottom = 26
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("16_defense")
+stretch_mode = 5
+self_modulate = Color(1, 0.741176, 0.458824, 1)
+
+[node name="Title" type="Label" parent="Tray/Groups/Frontline/Defense"]
+layout_mode = 0
+offset_left = 31
+offset_right = 101
+offset_bottom = 32
+mouse_filter = 2
+text = "防御火力"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("5_heading")
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(1, 0.741176, 0.458824, 1)
+clip_text = true
+
+[node name="Line" type="ColorRect" parent="Tray/Groups/Frontline/Defense"]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1
+grow_horizontal = 2
+offset_left = 97
+offset_top = 16
+offset_right = -7
+offset_bottom = 17
+mouse_filter = 2
+color = Color(1, 0.741176, 0.458824, 0.2)
+
+[node name="Cards" type="HBoxContainer" parent="Tray/Groups/Frontline/Defense"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+offset_top = 32
+mouse_filter = 2
+theme_override_constants/separation = 3
+
+[node name="Gun" type="Button" parent="Tray/Groups/Frontline/Defense/Cards"]
+layout_mode = 2
+mouse_filter = 0
+text = ""
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 16
+theme_type_variation = &"Bare"
+size_flags_horizontal = 3
+metadata/tool = "gun"
+metadata/hint = "tool/gun"
+
+[node name="Base" type="ColorRect" parent="Tray/Groups/Frontline/Defense/Cards/Gun"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(1, 1, 1, 1)
+material = SubResource("ShaderMaterial_7")
+
+[node name="Model" type="TextureRect" parent="Tray/Groups/Frontline/Defense/Cards/Gun"]
+material = SubResource("DockPortrait")
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1
+grow_horizontal = 2
+offset_left = 2
+offset_top = 12
+offset_right = -2
+offset_bottom = 68
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("17_gun")
+stretch_mode = 5
+
+[node name="Name" type="Label" parent="Tray/Groups/Frontline/Defense/Cards/Gun"]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1
+grow_horizontal = 2
+offset_top = 72
+offset_bottom = 100
+mouse_filter = 2
+text = "机枪塔"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("8_bold")
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.929412, 0.964706, 1, 1)
+clip_text = true
+metadata/catalog_text = "{units.gun.name}"
+
+[node name="Metal" type="TextureRect" parent="Tray/Groups/Frontline/Defense/Cards/Gun"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -20
+offset_top = 99
+offset_right = -5
+offset_bottom = 114
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("9_metal")
+stretch_mode = 5
+
+[node name="Cost" type="Label" parent="Tray/Groups/Frontline/Defense/Cards/Gun"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -3
+offset_top = 94
+offset_right = 44
+offset_bottom = 120
+mouse_filter = 2
+text = "60"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("10_digits")
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(0.698039, 0.796078, 0.85098, 1)
+clip_text = true
+metadata/catalog_text = "{units.gun.cost}"
+
+[node name="Key" type="Panel" parent="Tray/Groups/Frontline/Defense/Cards/Gun"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1
+anchor_right = 1
+offset_left = -23
+offset_top = 3
+offset_right = -3
+offset_bottom = 18
+mouse_filter = 2
+theme_override_styles/panel = ExtResource("11_tag")
+
+[node name="Text" type="Label" parent="Tray/Groups/Frontline/Defense/Cards/Gun/Key"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+text = "4"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("10_digits")
+theme_override_font_sizes/font_size = 11
+theme_override_colors/font_color = Color(0.768627, 0.85098, 0.909804, 1)
+clip_text = true
+metadata/catalog_text = "{keys.gun}"
+
+[node name="Star" type="Label" parent="Tray/Groups/Frontline/Defense/Cards/Gun"]
+layout_mode = 0
+offset_left = 5
+offset_right = 23
+offset_bottom = 20
+mouse_filter = 2
+text = "◆"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("10_digits")
+theme_override_font_sizes/font_size = 12
+theme_override_colors/font_color = Color(0.439216, 0.917647, 1, 1)
+clip_text = true
+visible = false
+
+[node name="Mortar" type="Button" parent="Tray/Groups/Frontline/Defense/Cards"]
+layout_mode = 2
+mouse_filter = 0
+text = ""
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 16
+theme_type_variation = &"Bare"
+size_flags_horizontal = 3
+metadata/tool = "mortar"
+metadata/hint = "tool/mortar"
+
+[node name="Base" type="ColorRect" parent="Tray/Groups/Frontline/Defense/Cards/Mortar"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(1, 1, 1, 1)
+material = SubResource("ShaderMaterial_8")
+
+[node name="Model" type="TextureRect" parent="Tray/Groups/Frontline/Defense/Cards/Mortar"]
+material = SubResource("DockPortrait")
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1
+grow_horizontal = 2
+offset_left = 2
+offset_top = 12
+offset_right = -2
+offset_bottom = 68
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("18_mortar")
+stretch_mode = 5
+
+[node name="Name" type="Label" parent="Tray/Groups/Frontline/Defense/Cards/Mortar"]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1
+grow_horizontal = 2
+offset_top = 72
+offset_bottom = 100
+mouse_filter = 2
+text = "榴弹炮"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("8_bold")
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.929412, 0.964706, 1, 1)
+clip_text = true
+metadata/catalog_text = "{units.mortar.name}"
+
+[node name="Metal" type="TextureRect" parent="Tray/Groups/Frontline/Defense/Cards/Mortar"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -20
+offset_top = 99
+offset_right = -5
+offset_bottom = 114
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("9_metal")
+stretch_mode = 5
+
+[node name="Cost" type="Label" parent="Tray/Groups/Frontline/Defense/Cards/Mortar"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -3
+offset_top = 94
+offset_right = 44
+offset_bottom = 120
+mouse_filter = 2
+text = "95"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("10_digits")
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(0.698039, 0.796078, 0.85098, 1)
+clip_text = true
+metadata/catalog_text = "{units.mortar.cost}"
+
+[node name="Key" type="Panel" parent="Tray/Groups/Frontline/Defense/Cards/Mortar"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1
+anchor_right = 1
+offset_left = -23
+offset_top = 3
+offset_right = -3
+offset_bottom = 18
+mouse_filter = 2
+theme_override_styles/panel = ExtResource("11_tag")
+
+[node name="Text" type="Label" parent="Tray/Groups/Frontline/Defense/Cards/Mortar/Key"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+text = "5"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("10_digits")
+theme_override_font_sizes/font_size = 11
+theme_override_colors/font_color = Color(0.768627, 0.85098, 0.909804, 1)
+clip_text = true
+metadata/catalog_text = "{keys.mortar}"
+
+[node name="Star" type="Label" parent="Tray/Groups/Frontline/Defense/Cards/Mortar"]
+layout_mode = 0
+offset_left = 5
+offset_right = 23
+offset_bottom = 20
+mouse_filter = 2
+text = "◆"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("10_digits")
+theme_override_font_sizes/font_size = 12
+theme_override_colors/font_color = Color(0.439216, 0.917647, 1, 1)
+clip_text = true
+visible = false
+
+[node name="Arc" type="Button" parent="Tray/Groups/Frontline/Defense/Cards"]
+layout_mode = 2
+mouse_filter = 0
+text = ""
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 16
+theme_type_variation = &"Bare"
+size_flags_horizontal = 3
+metadata/tool = "arc"
+metadata/hint = "tool/arc"
+
+[node name="Base" type="ColorRect" parent="Tray/Groups/Frontline/Defense/Cards/Arc"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(1, 1, 1, 1)
+material = SubResource("ShaderMaterial_9")
+
+[node name="Model" type="TextureRect" parent="Tray/Groups/Frontline/Defense/Cards/Arc"]
+material = SubResource("DockPortrait")
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1
+grow_horizontal = 2
+offset_left = 2
+offset_top = 12
+offset_right = -2
+offset_bottom = 68
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("19_arc")
+stretch_mode = 5
+
+[node name="Name" type="Label" parent="Tray/Groups/Frontline/Defense/Cards/Arc"]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1
+grow_horizontal = 2
+offset_top = 72
+offset_bottom = 100
+mouse_filter = 2
+text = "电弧塔"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("8_bold")
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.929412, 0.964706, 1, 1)
+clip_text = true
+metadata/catalog_text = "{units.arc.name}"
+
+[node name="Metal" type="TextureRect" parent="Tray/Groups/Frontline/Defense/Cards/Arc"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -20
+offset_top = 99
+offset_right = -5
+offset_bottom = 114
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("9_metal")
+stretch_mode = 5
+
+[node name="Cost" type="Label" parent="Tray/Groups/Frontline/Defense/Cards/Arc"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -3
+offset_top = 94
+offset_right = 44
+offset_bottom = 120
+mouse_filter = 2
+text = "85"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("10_digits")
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(0.698039, 0.796078, 0.85098, 1)
+clip_text = true
+metadata/catalog_text = "{units.arc.cost}"
+
+[node name="Key" type="Panel" parent="Tray/Groups/Frontline/Defense/Cards/Arc"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1
+anchor_right = 1
+offset_left = -23
+offset_top = 3
+offset_right = -3
+offset_bottom = 18
+mouse_filter = 2
+theme_override_styles/panel = ExtResource("11_tag")
+
+[node name="Text" type="Label" parent="Tray/Groups/Frontline/Defense/Cards/Arc/Key"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+text = "6"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("10_digits")
+theme_override_font_sizes/font_size = 11
+theme_override_colors/font_color = Color(0.768627, 0.85098, 0.909804, 1)
+clip_text = true
+metadata/catalog_text = "{keys.arc}"
+
+[node name="Star" type="Label" parent="Tray/Groups/Frontline/Defense/Cards/Arc"]
+layout_mode = 0
+offset_left = 5
+offset_right = 23
+offset_bottom = 20
+mouse_filter = 2
+text = "◆"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("10_digits")
+theme_override_font_sizes/font_size = 12
+theme_override_colors/font_color = Color(0.439216, 0.917647, 1, 1)
+clip_text = true
+visible = false
+
+[node name="Rail" type="Button" parent="Tray/Groups/Frontline/Defense/Cards"]
+layout_mode = 2
+mouse_filter = 0
+text = ""
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 16
+theme_type_variation = &"Bare"
+size_flags_horizontal = 3
+metadata/tool = "rail"
+metadata/hint = "tool/rail"
+
+[node name="Base" type="ColorRect" parent="Tray/Groups/Frontline/Defense/Cards/Rail"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(1, 1, 1, 1)
+material = SubResource("ShaderMaterial_10")
+
+[node name="Model" type="TextureRect" parent="Tray/Groups/Frontline/Defense/Cards/Rail"]
+material = SubResource("DockPortrait")
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1
+grow_horizontal = 2
+offset_left = 2
+offset_top = 12
+offset_right = -2
+offset_bottom = 68
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("20_rail")
+stretch_mode = 5
+
+[node name="Name" type="Label" parent="Tray/Groups/Frontline/Defense/Cards/Rail"]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1
+grow_horizontal = 2
+offset_top = 72
+offset_bottom = 100
+mouse_filter = 2
+text = "磁轨炮"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("8_bold")
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.929412, 0.964706, 1, 1)
+clip_text = true
+metadata/catalog_text = "{units.rail.name}"
+
+[node name="Metal" type="TextureRect" parent="Tray/Groups/Frontline/Defense/Cards/Rail"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -20
+offset_top = 99
+offset_right = -5
+offset_bottom = 114
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("9_metal")
+stretch_mode = 5
+
+[node name="Cost" type="Label" parent="Tray/Groups/Frontline/Defense/Cards/Rail"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -3
+offset_top = 94
+offset_right = 44
+offset_bottom = 120
+mouse_filter = 2
+text = "125"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("10_digits")
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(0.698039, 0.796078, 0.85098, 1)
+clip_text = true
+metadata/catalog_text = "{units.rail.cost}"
+
+[node name="Key" type="Panel" parent="Tray/Groups/Frontline/Defense/Cards/Rail"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1
+anchor_right = 1
+offset_left = -23
+offset_top = 3
+offset_right = -3
+offset_bottom = 18
+mouse_filter = 2
+theme_override_styles/panel = ExtResource("11_tag")
+
+[node name="Text" type="Label" parent="Tray/Groups/Frontline/Defense/Cards/Rail/Key"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+text = "7"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("10_digits")
+theme_override_font_sizes/font_size = 11
+theme_override_colors/font_color = Color(0.768627, 0.85098, 0.909804, 1)
+clip_text = true
+metadata/catalog_text = "{keys.rail}"
+
+[node name="Star" type="Label" parent="Tray/Groups/Frontline/Defense/Cards/Rail"]
+layout_mode = 0
+offset_left = 5
+offset_right = 23
+offset_bottom = 20
+mouse_filter = 2
+text = "◆"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("10_digits")
+theme_override_font_sizes/font_size = 12
+theme_override_colors/font_color = Color(0.439216, 0.917647, 1, 1)
+clip_text = true
+visible = false
+
+[node name="Quake" type="Button" parent="Tray/Groups/Frontline/Defense/Cards"]
+layout_mode = 2
+mouse_filter = 0
+text = ""
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 16
+theme_type_variation = &"Bare"
+size_flags_horizontal = 3
+metadata/tool = "quake"
+metadata/hint = "tool/quake"
+
+[node name="Base" type="ColorRect" parent="Tray/Groups/Frontline/Defense/Cards/Quake"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(1, 1, 1, 1)
+material = SubResource("ShaderMaterial_Quake")
+
+[node name="Model" type="TextureRect" parent="Tray/Groups/Frontline/Defense/Cards/Quake"]
+material = SubResource("DockPortrait")
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1
+grow_horizontal = 2
+offset_left = 2
+offset_top = 12
+offset_right = -2
+offset_bottom = 68
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("20_quake")
+stretch_mode = 5
+
+[node name="Name" type="Label" parent="Tray/Groups/Frontline/Defense/Cards/Quake"]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1
+grow_horizontal = 2
+offset_top = 72
+offset_bottom = 100
+mouse_filter = 2
+text = "地震仪"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("8_bold")
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.929412, 0.964706, 1, 1)
+clip_text = true
+metadata/catalog_text = "{units.quake.name}"
+
+[node name="Metal" type="TextureRect" parent="Tray/Groups/Frontline/Defense/Cards/Quake"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -20
+offset_top = 99
+offset_right = -5
+offset_bottom = 114
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("9_metal")
+stretch_mode = 5
+
+[node name="Cost" type="Label" parent="Tray/Groups/Frontline/Defense/Cards/Quake"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -3
+offset_top = 94
+offset_right = 44
+offset_bottom = 120
+mouse_filter = 2
+text = "85"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("10_digits")
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(0.698039, 0.796078, 0.85098, 1)
+clip_text = true
+metadata/catalog_text = "{units.quake.cost}"
+
+[node name="Key" type="Panel" parent="Tray/Groups/Frontline/Defense/Cards/Quake"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1
+anchor_right = 1
+offset_left = -23
+offset_top = 3
+offset_right = -3
+offset_bottom = 18
+mouse_filter = 2
+theme_override_styles/panel = ExtResource("11_tag")
+
+[node name="Text" type="Label" parent="Tray/Groups/Frontline/Defense/Cards/Quake/Key"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+text = "I"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("10_digits")
+theme_override_font_sizes/font_size = 11
+theme_override_colors/font_color = Color(0.768627, 0.85098, 0.909804, 1)
+clip_text = true
+metadata/catalog_text = "{keys.quake}"
+
+[node name="Star" type="Label" parent="Tray/Groups/Frontline/Defense/Cards/Quake"]
+layout_mode = 0
+offset_left = 5
+offset_right = 23
+offset_bottom = 20
+mouse_filter = 2
+text = "◆"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("10_digits")
+theme_override_font_sizes/font_size = 12
+theme_override_colors/font_color = Color(0.439216, 0.917647, 1, 1)
+clip_text = true
+visible = false
+
+[node name="Support" type="Control" parent="Tray/Groups/Frontline"]
+layout_mode = 2
+mouse_filter = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+size_flags_stretch_ratio = 4
+
+[node name="Strip" type="ColorRect" parent="Tray/Groups/Frontline/Support"]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1
+grow_horizontal = 2
+offset_bottom = 32
+mouse_filter = 2
+color = Color(0.392157, 0.941176, 0.737255, 0.0745098)
+
+[node name="Rim" type="ColorRect" parent="Tray/Groups/Frontline/Support"]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1
+grow_horizontal = 2
+offset_bottom = 2
+mouse_filter = 2
+color = Color(0.392157, 0.941176, 0.737255, 0.72549)
+
+[node name="Icon" type="TextureRect" parent="Tray/Groups/Frontline/Support"]
+layout_mode = 0
+offset_left = 7
+offset_top = 8
+offset_right = 25
+offset_bottom = 26
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("21_radar")
+stretch_mode = 5
+self_modulate = Color(0.392157, 0.941176, 0.737255, 1)
+
+[node name="Title" type="Label" parent="Tray/Groups/Frontline/Support"]
+layout_mode = 0
+offset_left = 31
+offset_right = 101
+offset_bottom = 32
+mouse_filter = 2
+text = "战术设施"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("5_heading")
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(0.392157, 0.941176, 0.737255, 1)
+clip_text = true
+
+[node name="Line" type="ColorRect" parent="Tray/Groups/Frontline/Support"]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1
+grow_horizontal = 2
+offset_left = 97
+offset_top = 16
+offset_right = -7
+offset_bottom = 17
+mouse_filter = 2
+color = Color(0.392157, 0.941176, 0.737255, 0.2)
+
+[node name="Cards" type="HBoxContainer" parent="Tray/Groups/Frontline/Support"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+offset_top = 32
+mouse_filter = 2
+theme_override_constants/separation = 3
+
+[node name="Wall" type="Button" parent="Tray/Groups/Frontline/Support/Cards"]
+layout_mode = 2
+mouse_filter = 0
+text = ""
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 16
+theme_type_variation = &"Bare"
+size_flags_horizontal = 3
+metadata/tool = "wall"
+metadata/hint = "tool/wall"
+
+[node name="Base" type="ColorRect" parent="Tray/Groups/Frontline/Support/Cards/Wall"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(1, 1, 1, 1)
+material = SubResource("ShaderMaterial_11")
+
+[node name="Model" type="TextureRect" parent="Tray/Groups/Frontline/Support/Cards/Wall"]
+material = SubResource("DockPortrait")
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1
+grow_horizontal = 2
+offset_left = 2
+offset_top = 12
+offset_right = -2
+offset_bottom = 68
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("22_wall")
+stretch_mode = 5
+
+[node name="Name" type="Label" parent="Tray/Groups/Frontline/Support/Cards/Wall"]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1
+grow_horizontal = 2
+offset_top = 72
+offset_bottom = 100
+mouse_filter = 2
+text = "防护墙"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("8_bold")
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.929412, 0.964706, 1, 1)
+clip_text = true
+metadata/catalog_text = "{units.wall.name}"
+
+[node name="Metal" type="TextureRect" parent="Tray/Groups/Frontline/Support/Cards/Wall"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -20
+offset_top = 99
+offset_right = -5
+offset_bottom = 114
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("9_metal")
+stretch_mode = 5
+
+[node name="Cost" type="Label" parent="Tray/Groups/Frontline/Support/Cards/Wall"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -3
+offset_top = 94
+offset_right = 44
+offset_bottom = 120
+mouse_filter = 2
+text = "5"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("10_digits")
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(0.698039, 0.796078, 0.85098, 1)
+clip_text = true
+metadata/catalog_text = "{units.wall.cost}"
+
+[node name="Key" type="Panel" parent="Tray/Groups/Frontline/Support/Cards/Wall"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1
+anchor_right = 1
+offset_left = -23
+offset_top = 3
+offset_right = -3
+offset_bottom = 18
+mouse_filter = 2
+theme_override_styles/panel = ExtResource("11_tag")
+
+[node name="Text" type="Label" parent="Tray/Groups/Frontline/Support/Cards/Wall/Key"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+text = "8"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("10_digits")
+theme_override_font_sizes/font_size = 11
+theme_override_colors/font_color = Color(0.768627, 0.85098, 0.909804, 1)
+clip_text = true
+metadata/catalog_text = "{keys.wall}"
+
+[node name="Star" type="Label" parent="Tray/Groups/Frontline/Support/Cards/Wall"]
+layout_mode = 0
+offset_left = 5
+offset_right = 23
+offset_bottom = 20
+mouse_filter = 2
+text = "◆"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("10_digits")
+theme_override_font_sizes/font_size = 12
+theme_override_colors/font_color = Color(0.439216, 0.917647, 1, 1)
+clip_text = true
+visible = false
+
+[node name="Beacon" type="Button" parent="Tray/Groups/Frontline/Support/Cards"]
+layout_mode = 2
+mouse_filter = 0
+text = ""
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 16
+theme_type_variation = &"Bare"
+size_flags_horizontal = 3
+metadata/tool = "beacon"
+metadata/hint = "tool/beacon"
+
+[node name="Base" type="ColorRect" parent="Tray/Groups/Frontline/Support/Cards/Beacon"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(1, 1, 1, 1)
+material = SubResource("ShaderMaterial_12")
+
+[node name="Model" type="TextureRect" parent="Tray/Groups/Frontline/Support/Cards/Beacon"]
+material = SubResource("DockPortrait")
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1
+grow_horizontal = 2
+offset_left = 2
+offset_top = 12
+offset_right = -2
+offset_bottom = 68
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("23_beacon")
+stretch_mode = 5
+
+[node name="Name" type="Label" parent="Tray/Groups/Frontline/Support/Cards/Beacon"]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1
+grow_horizontal = 2
+offset_top = 72
+offset_bottom = 100
+mouse_filter = 2
+text = "视野塔"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("8_bold")
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.929412, 0.964706, 1, 1)
+clip_text = true
+metadata/catalog_text = "{units.beacon.name}"
+
+[node name="Metal" type="TextureRect" parent="Tray/Groups/Frontline/Support/Cards/Beacon"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -20
+offset_top = 99
+offset_right = -5
+offset_bottom = 114
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("9_metal")
+stretch_mode = 5
+
+[node name="Cost" type="Label" parent="Tray/Groups/Frontline/Support/Cards/Beacon"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -3
+offset_top = 94
+offset_right = 44
+offset_bottom = 120
+mouse_filter = 2
+text = "40"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("10_digits")
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(0.698039, 0.796078, 0.85098, 1)
+clip_text = true
+metadata/catalog_text = "{units.beacon.cost}"
+
+[node name="Key" type="Panel" parent="Tray/Groups/Frontline/Support/Cards/Beacon"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1
+anchor_right = 1
+offset_left = -23
+offset_top = 3
+offset_right = -3
+offset_bottom = 18
+mouse_filter = 2
+theme_override_styles/panel = ExtResource("11_tag")
+
+[node name="Text" type="Label" parent="Tray/Groups/Frontline/Support/Cards/Beacon/Key"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+text = "9"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("10_digits")
+theme_override_font_sizes/font_size = 11
+theme_override_colors/font_color = Color(0.768627, 0.85098, 0.909804, 1)
+clip_text = true
+metadata/catalog_text = "{keys.beacon}"
+
+[node name="Star" type="Label" parent="Tray/Groups/Frontline/Support/Cards/Beacon"]
+layout_mode = 0
+offset_left = 5
+offset_right = 23
+offset_bottom = 20
+mouse_filter = 2
+text = "◆"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("10_digits")
+theme_override_font_sizes/font_size = 12
+theme_override_colors/font_color = Color(0.439216, 0.917647, 1, 1)
+clip_text = true
+visible = false
+
+[node name="Depot" type="Button" parent="Tray/Groups/Frontline/Support/Cards"]
+layout_mode = 2
+mouse_filter = 0
+text = ""
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 16
+theme_type_variation = &"Bare"
+size_flags_horizontal = 3
+metadata/tool = "depot"
+metadata/hint = "tool/depot"
+
+[node name="Base" type="ColorRect" parent="Tray/Groups/Frontline/Support/Cards/Depot"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(1, 1, 1, 1)
+material = SubResource("ShaderMaterial_13")
+
+[node name="Model" type="TextureRect" parent="Tray/Groups/Frontline/Support/Cards/Depot"]
+material = SubResource("DockPortrait")
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1
+grow_horizontal = 2
+offset_left = 2
+offset_top = 12
+offset_right = -2
+offset_bottom = 68
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("24_depot")
+stretch_mode = 5
+
+[node name="Name" type="Label" parent="Tray/Groups/Frontline/Support/Cards/Depot"]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1
+grow_horizontal = 2
+offset_top = 72
+offset_bottom = 100
+mouse_filter = 2
+text = "扩展仓库"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("8_bold")
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.929412, 0.964706, 1, 1)
+clip_text = true
+metadata/catalog_text = "{units.depot.name}"
+
+[node name="Metal" type="TextureRect" parent="Tray/Groups/Frontline/Support/Cards/Depot"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -20
+offset_top = 99
+offset_right = -5
+offset_bottom = 114
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("9_metal")
+stretch_mode = 5
+
+[node name="Cost" type="Label" parent="Tray/Groups/Frontline/Support/Cards/Depot"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -3
+offset_top = 94
+offset_right = 44
+offset_bottom = 120
+mouse_filter = 2
+text = "30"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("10_digits")
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(0.698039, 0.796078, 0.85098, 1)
+clip_text = true
+metadata/catalog_text = "{units.depot.cost}"
+
+[node name="Key" type="Panel" parent="Tray/Groups/Frontline/Support/Cards/Depot"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1
+anchor_right = 1
+offset_left = -23
+offset_top = 3
+offset_right = -3
+offset_bottom = 18
+mouse_filter = 2
+theme_override_styles/panel = ExtResource("11_tag")
+
+[node name="Text" type="Label" parent="Tray/Groups/Frontline/Support/Cards/Depot/Key"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+text = "K"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("10_digits")
+theme_override_font_sizes/font_size = 11
+theme_override_colors/font_color = Color(0.768627, 0.85098, 0.909804, 1)
+clip_text = true
+metadata/catalog_text = "{keys.depot}"
+
+[node name="Star" type="Label" parent="Tray/Groups/Frontline/Support/Cards/Depot"]
+layout_mode = 0
+offset_left = 5
+offset_right = 23
+offset_bottom = 20
+mouse_filter = 2
+text = "◆"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("10_digits")
+theme_override_font_sizes/font_size = 12
+theme_override_colors/font_color = Color(0.439216, 0.917647, 1, 1)
+clip_text = true
+visible = false
+
+[node name="Charge" type="Button" parent="Tray/Groups/Frontline/Support/Cards"]
+layout_mode = 2
+mouse_filter = 0
+text = ""
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 16
+theme_type_variation = &"Bare"
+size_flags_horizontal = 3
+metadata/tool = "charge"
+metadata/hint = "tool/charge"
+
+[node name="Base" type="ColorRect" parent="Tray/Groups/Frontline/Support/Cards/Charge"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(1, 1, 1, 1)
+material = SubResource("ShaderMaterial_14")
+
+[node name="Model" type="TextureRect" parent="Tray/Groups/Frontline/Support/Cards/Charge"]
+material = SubResource("DockPortrait")
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1
+grow_horizontal = 2
+offset_left = 2
+offset_top = 12
+offset_right = -2
+offset_bottom = 68
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("25_charge")
+stretch_mode = 5
+
+[node name="Name" type="Label" parent="Tray/Groups/Frontline/Support/Cards/Charge"]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1
+grow_horizontal = 2
+offset_top = 72
+offset_bottom = 100
+mouse_filter = 2
+text = "爆破单元"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("8_bold")
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.929412, 0.964706, 1, 1)
+clip_text = true
+metadata/catalog_text = "{units.charge.name}"
+
+[node name="Metal" type="TextureRect" parent="Tray/Groups/Frontline/Support/Cards/Charge"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -20
+offset_top = 99
+offset_right = -5
+offset_bottom = 114
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("9_metal")
+stretch_mode = 5
+
+[node name="Cost" type="Label" parent="Tray/Groups/Frontline/Support/Cards/Charge"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -3
+offset_top = 94
+offset_right = 44
+offset_bottom = 120
+mouse_filter = 2
+text = "80"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("10_digits")
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(0.698039, 0.796078, 0.85098, 1)
+clip_text = true
+metadata/catalog_text = "{units.charge.cost}"
+
+[node name="Key" type="Panel" parent="Tray/Groups/Frontline/Support/Cards/Charge"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1
+anchor_right = 1
+offset_left = -23
+offset_top = 3
+offset_right = -3
+offset_bottom = 18
+mouse_filter = 2
+theme_override_styles/panel = ExtResource("11_tag")
+
+[node name="Text" type="Label" parent="Tray/Groups/Frontline/Support/Cards/Charge/Key"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+text = "L"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("10_digits")
+theme_override_font_sizes/font_size = 11
+theme_override_colors/font_color = Color(0.768627, 0.85098, 0.909804, 1)
+clip_text = true
+metadata/catalog_text = "{keys.charge}"
+
+[node name="Star" type="Label" parent="Tray/Groups/Frontline/Support/Cards/Charge"]
+layout_mode = 0
+offset_left = 5
+offset_right = 23
+offset_bottom = 20
+mouse_filter = 2
+text = "◆"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("10_digits")
+theme_override_font_sizes/font_size = 12
+theme_override_colors/font_color = Color(0.439216, 0.917647, 1, 1)
+clip_text = true
+visible = false
+
+[node name="Repair" type="Button" parent="Tray/Groups/Frontline/Support/Cards"]
+layout_mode = 2
+mouse_filter = 0
+text = ""
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 16
+theme_type_variation = &"Bare"
+size_flags_horizontal = 3
+metadata/tool = "repair"
+metadata/hint = "tool/repair"
+
+[node name="Base" type="ColorRect" parent="Tray/Groups/Frontline/Support/Cards/Repair"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(1, 1, 1, 1)
+material = SubResource("ShaderMaterial_15")
+
+[node name="Model" type="TextureRect" parent="Tray/Groups/Frontline/Support/Cards/Repair"]
+material = SubResource("DockPortrait")
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1
+grow_horizontal = 2
+offset_left = 2
+offset_top = 12
+offset_right = -2
+offset_bottom = 68
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("26_repair")
+stretch_mode = 5
+
+[node name="Name" type="Label" parent="Tray/Groups/Frontline/Support/Cards/Repair"]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1
+grow_horizontal = 2
+offset_top = 72
+offset_bottom = 100
+mouse_filter = 2
+text = "维修站"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("8_bold")
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.929412, 0.964706, 1, 1)
+clip_text = true
+metadata/catalog_text = "{units.repair.name}"
+
+[node name="Metal" type="TextureRect" parent="Tray/Groups/Frontline/Support/Cards/Repair"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -20
+offset_top = 99
+offset_right = -5
+offset_bottom = 114
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("9_metal")
+stretch_mode = 5
+
+[node name="Cost" type="Label" parent="Tray/Groups/Frontline/Support/Cards/Repair"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -3
+offset_top = 94
+offset_right = 44
+offset_bottom = 120
+mouse_filter = 2
+text = "70"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("10_digits")
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(0.698039, 0.796078, 0.85098, 1)
+clip_text = true
+metadata/catalog_text = "{units.repair.cost}"
+
+[node name="Key" type="Panel" parent="Tray/Groups/Frontline/Support/Cards/Repair"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1
+anchor_right = 1
+offset_left = -23
+offset_top = 3
+offset_right = -3
+offset_bottom = 18
+mouse_filter = 2
+theme_override_styles/panel = ExtResource("11_tag")
+
+[node name="Text" type="Label" parent="Tray/Groups/Frontline/Support/Cards/Repair/Key"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+text = "N"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("10_digits")
+theme_override_font_sizes/font_size = 11
+theme_override_colors/font_color = Color(0.768627, 0.85098, 0.909804, 1)
+clip_text = true
+metadata/catalog_text = "{keys.repair}"
+
+[node name="Star" type="Label" parent="Tray/Groups/Frontline/Support/Cards/Repair"]
+layout_mode = 0
+offset_left = 5
+offset_right = 23
+offset_bottom = 20
+mouse_filter = 2
+text = "◆"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("10_digits")
+theme_override_font_sizes/font_size = 12
+theme_override_colors/font_color = Color(0.439216, 0.917647, 1, 1)
+clip_text = true
+visible = false
+
+[node name="Handle" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -132
+offset_top = -30
+offset_right = 132
+mouse_filter = 2
+
+[node name="Surface" type="Button" parent="Handle"]
+layout_mode = 0
+offset_right = 117
+offset_bottom = 30
+mouse_filter = 0
+text = ""
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 16
+theme_type_variation = &"Flat"
+visible = false
+metadata/hint = "surface"
+
+[node name="Body" type="ColorRect" parent="Handle/Surface"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(1, 1, 1, 1)
+material = SubResource("ShaderMaterial_16")
+
+[node name="Edge" type="ColorRect" parent="Handle/Surface"]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1
+grow_horizontal = 2
+offset_bottom = 1
+mouse_filter = 2
+color = Color(0.25098, 0.45098, 0.529412, 1)
+
+[node name="Icon" type="TextureRect" parent="Handle/Surface"]
+layout_mode = 0
+offset_left = 20
+offset_top = 8
+offset_right = 36
+offset_bottom = 24
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("27_surface")
+stretch_mode = 5
+self_modulate = Color(0.439216, 0.917647, 1, 1)
+
+[node name="Label" type="Label" parent="Handle/Surface"]
+layout_mode = 0
+offset_left = 41
+offset_right = 116
+offset_bottom = 30
+mouse_filter = 2
+text = "返回地表"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("28_tracking")
+theme_override_font_sizes/font_size = 12
+theme_override_colors/font_color = Color(0.756863, 0.866667, 0.92549, 1)
+clip_text = true
+
+[node name="Key" type="Panel" parent="Handle/Surface"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1
+anchor_right = 1
+offset_left = -20
+offset_top = -8
+offset_bottom = 7
+mouse_filter = 2
+theme_override_styles/panel = ExtResource("11_tag")
+
+[node name="Text" type="Label" parent="Handle/Surface/Key"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+text = "P"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("10_digits")
+theme_override_font_sizes/font_size = 11
+theme_override_colors/font_color = Color(0.768627, 0.85098, 0.909804, 1)
+clip_text = true
+metadata/catalog_text = "{controls.pipeLayer.label}"
+
+[node name="Toggle" type="Button" parent="Handle"]
+layout_mode = 0
+offset_left = 73.5
+offset_right = 190.5
+offset_bottom = 30
+mouse_filter = 0
+text = ""
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 16
+theme_type_variation = &"Flat"
+visible = true
+metadata/hint = "dockToggle"
+
+[node name="Body" type="ColorRect" parent="Handle/Toggle"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(1, 1, 1, 1)
+material = SubResource("ShaderMaterial_17")
+
+[node name="Edge" type="ColorRect" parent="Handle/Toggle"]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1
+grow_horizontal = 2
+offset_bottom = 1
+mouse_filter = 2
+color = Color(0.25098, 0.45098, 0.529412, 1)
+
+[node name="Icon" type="TextureRect" parent="Handle/Toggle"]
+layout_mode = 0
+offset_left = 20
+offset_top = 8
+offset_right = 36
+offset_bottom = 24
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("29_down")
+stretch_mode = 5
+self_modulate = Color(0.439216, 0.917647, 1, 1)
+
+[node name="Label" type="Label" parent="Handle/Toggle"]
+layout_mode = 0
+offset_left = 41
+offset_right = 116
+offset_bottom = 30
+mouse_filter = 2
+text = "收起设施"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("28_tracking")
+theme_override_font_sizes/font_size = 12
+theme_override_colors/font_color = Color(0.756863, 0.866667, 0.92549, 1)
+clip_text = true
+
+[node name="Key" type="Panel" parent="Handle/Toggle"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1
+anchor_right = 1
+offset_left = -20
+offset_top = -8
+offset_bottom = 7
+mouse_filter = 2
+theme_override_styles/panel = ExtResource("11_tag")
+
+[node name="Text" type="Label" parent="Handle/Toggle/Key"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+text = "J"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("10_digits")
+theme_override_font_sizes/font_size = 11
+theme_override_colors/font_color = Color(0.768627, 0.85098, 0.909804, 1)
+clip_text = true
+metadata/catalog_text = "{controls.dockToggle.label}"
+
+[connection signal="pressed" from="Tray/Groups/Industry/Cards/Mine" to="." method="_on_action" binds=["tool/mine"]]
+[connection signal="pressed" from="Tray/Groups/Industry/Cards/Ammo" to="." method="_on_action" binds=["tool/ammo"]]
+[connection signal="pressed" from="Tray/Groups/Industry/Cards/Power" to="." method="_on_action" binds=["tool/power"]]
+[connection signal="pressed" from="Tray/Groups/Industry/Cards/Foundry" to="." method="_on_action" binds=["tool/foundry"]]
+[connection signal="pressed" from="Tray/Groups/Industry/Cards/Pipe" to="." method="_on_action" binds=["tool/pipe"]]
+[connection signal="pressed" from="Tray/Groups/Frontline/Defense/Cards/Gun" to="." method="_on_action" binds=["tool/gun"]]
+[connection signal="pressed" from="Tray/Groups/Frontline/Defense/Cards/Mortar" to="." method="_on_action" binds=["tool/mortar"]]
+[connection signal="pressed" from="Tray/Groups/Frontline/Defense/Cards/Arc" to="." method="_on_action" binds=["tool/arc"]]
+[connection signal="pressed" from="Tray/Groups/Frontline/Defense/Cards/Rail" to="." method="_on_action" binds=["tool/rail"]]
+[connection signal="pressed" from="Tray/Groups/Frontline/Defense/Cards/Quake" to="." method="_on_action" binds=["tool/quake"]]
+[connection signal="pressed" from="Tray/Groups/Frontline/Support/Cards/Wall" to="." method="_on_action" binds=["tool/wall"]]
+[connection signal="pressed" from="Tray/Groups/Frontline/Support/Cards/Beacon" to="." method="_on_action" binds=["tool/beacon"]]
+[connection signal="pressed" from="Tray/Groups/Frontline/Support/Cards/Depot" to="." method="_on_action" binds=["tool/depot"]]
+[connection signal="pressed" from="Tray/Groups/Frontline/Support/Cards/Charge" to="." method="_on_action" binds=["tool/charge"]]
+[connection signal="pressed" from="Tray/Groups/Frontline/Support/Cards/Repair" to="." method="_on_action" binds=["tool/repair"]]
+[connection signal="pressed" from="Handle/Surface" to="." method="_on_action" binds=["surface"]]
+[connection signal="pressed" from="Handle/Toggle" to="." method="_on_action" binds=["dockToggle"]]

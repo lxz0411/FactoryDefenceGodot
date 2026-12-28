@@ -1,0 +1,1681 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/models/deposit-iron.res" id="1_deposit_iron"]
+[ext_resource type="Material" path="res://render/materials/solid.tres" id="2_solid"]
+[ext_resource type="Material" path="res://render/materials/sun_depth.tres" id="3_sun_depth"]
+[ext_resource type="ArrayMesh" path="res://assets/models/deposit-titanium.res" id="4_deposit_titanium"]
+[ext_resource type="ArrayMesh" path="res://assets/models/deposit-crystal.res" id="5_deposit_crystal"]
+[ext_resource type="ArrayMesh" path="res://assets/models/cache.res" id="6_cache"]
+[ext_resource type="ArrayMesh" path="res://assets/models/dune-ridge1.res" id="7_dune_ridge1"]
+[ext_resource type="ArrayMesh" path="res://assets/models/dune-ridge0.res" id="8_dune_ridge0"]
+[ext_resource type="ArrayMesh" path="res://assets/models/dune-ridge3.res" id="9_dune_ridge3"]
+[ext_resource type="ArrayMesh" path="res://assets/models/dune-ridge5.res" id="10_dune_ridge5"]
+[ext_resource type="ArrayMesh" path="res://assets/models/dune-ridge4.res" id="11_dune_ridge4"]
+[ext_resource type="ArrayMesh" path="res://assets/models/dune-ridge2.res" id="12_dune_ridge2"]
+[ext_resource type="ArrayMesh" path="res://assets/models/dune-pool2.res" id="13_dune_pool2"]
+[ext_resource type="ArrayMesh" path="res://assets/models/dune-pool0.res" id="14_dune_pool0"]
+[ext_resource type="ArrayMesh" path="res://assets/models/dune-pool5.res" id="15_dune_pool5"]
+[ext_resource type="ArrayMesh" path="res://assets/models/dune-pool1.res" id="16_dune_pool1"]
+[ext_resource type="ArrayMesh" path="res://assets/models/dune-pool3.res" id="17_dune_pool3"]
+[ext_resource type="ArrayMesh" path="res://assets/models/dune-pool4.res" id="18_dune_pool4"]
+[ext_resource type="ArrayMesh" path="res://assets/models/dune-ruins2.res" id="19_dune_ruins2"]
+[ext_resource type="ArrayMesh" path="res://assets/models/dune-ruins1.res" id="20_dune_ruins1"]
+[ext_resource type="ArrayMesh" path="res://assets/models/dune-ruins3.res" id="21_dune_ruins3"]
+[ext_resource type="ArrayMesh" path="res://assets/models/dune-ruins5.res" id="22_dune_ruins5"]
+[ext_resource type="ArrayMesh" path="res://assets/models/dune-ruins0.res" id="23_dune_ruins0"]
+[ext_resource type="ArrayMesh" path="res://assets/models/nest.res" id="24_nest"]
+
+[node name="Dunes" type="Node3D"]
+metadata/mode = "dunes"
+
+[node name="Sites" type="Node3D" parent="."]
+
+[node name="Spawns" type="Node3D" parent="."]
+
+[node name="Iron000" type="Node3D" parent="Sites"]
+position = Vector3(-4, 0, 3)
+metadata/terrain = "iron"
+metadata/keep = true
+
+[node name="Model" type="MeshInstance3D" parent="Sites/Iron000"]
+mesh = ExtResource("1_deposit_iron")
+material_override = ExtResource("2_solid")
+cast_shadow = 0
+rotation = Vector3(0, 1.4155296, 0)
+
+[node name="Silhouette" type="MeshInstance3D" parent="Sites/Iron000/Model"]
+mesh = ExtResource("1_deposit_iron")
+material_override = ExtResource("3_sun_depth")
+cast_shadow = 0
+layers = 2
+visible = false
+
+[node name="Iron001" type="Node3D" parent="Sites"]
+position = Vector3(2, 0, -5)
+metadata/terrain = "iron"
+metadata/keep = true
+
+[node name="Model" type="MeshInstance3D" parent="Sites/Iron001"]
+mesh = ExtResource("1_deposit_iron")
+material_override = ExtResource("2_solid")
+cast_shadow = 0
+rotation = Vector3(0, 2.48042, 0)
+
+[node name="Silhouette" type="MeshInstance3D" parent="Sites/Iron001/Model"]
+mesh = ExtResource("1_deposit_iron")
+material_override = ExtResource("3_sun_depth")
+cast_shadow = 0
+layers = 2
+visible = false
+
+[node name="Iron002" type="Node3D" parent="Sites"]
+position = Vector3(-9, 0, -6)
+metadata/terrain = "iron"
+metadata/keep = true
+
+[node name="Model" type="MeshInstance3D" parent="Sites/Iron002"]
+mesh = ExtResource("1_deposit_iron")
+material_override = ExtResource("2_solid")
+cast_shadow = 0
+rotation = Vector3(0, 2.9976233, 0)
+
+[node name="Silhouette" type="MeshInstance3D" parent="Sites/Iron002/Model"]
+mesh = ExtResource("1_deposit_iron")
+material_override = ExtResource("3_sun_depth")
+cast_shadow = 0
+layers = 2
+visible = false
+
+[node name="Iron003" type="Node3D" parent="Sites"]
+position = Vector3(9, 0, 8)
+metadata/terrain = "iron"
+metadata/keep = true
+
+[node name="Model" type="MeshInstance3D" parent="Sites/Iron003"]
+mesh = ExtResource("1_deposit_iron")
+material_override = ExtResource("2_solid")
+cast_shadow = 0
+rotation = Vector3(0, 3.5189527, 0)
+
+[node name="Silhouette" type="MeshInstance3D" parent="Sites/Iron003/Model"]
+mesh = ExtResource("1_deposit_iron")
+material_override = ExtResource("3_sun_depth")
+cast_shadow = 0
+layers = 2
+visible = false
+
+[node name="Iron004" type="Node3D" parent="Sites"]
+position = Vector3(12, 0, -9)
+metadata/terrain = "iron"
+metadata/keep = true
+
+[node name="Model" type="MeshInstance3D" parent="Sites/Iron004"]
+mesh = ExtResource("1_deposit_iron")
+material_override = ExtResource("2_solid")
+cast_shadow = 0
+rotation = Vector3(0, 5.9027652, 0)
+
+[node name="Silhouette" type="MeshInstance3D" parent="Sites/Iron004/Model"]
+mesh = ExtResource("1_deposit_iron")
+material_override = ExtResource("3_sun_depth")
+cast_shadow = 0
+layers = 2
+visible = false
+
+[node name="Iron005" type="Node3D" parent="Sites"]
+position = Vector3(-11, 0, 10)
+metadata/terrain = "iron"
+metadata/keep = true
+
+[node name="Model" type="MeshInstance3D" parent="Sites/Iron005"]
+mesh = ExtResource("1_deposit_iron")
+material_override = ExtResource("2_solid")
+cast_shadow = 0
+rotation = Vector3(0, 5.1127548, 0)
+
+[node name="Silhouette" type="MeshInstance3D" parent="Sites/Iron005/Model"]
+mesh = ExtResource("1_deposit_iron")
+material_override = ExtResource("3_sun_depth")
+cast_shadow = 0
+layers = 2
+visible = false
+
+[node name="Iron006" type="Node3D" parent="Sites"]
+position = Vector3(18, 0, -4)
+metadata/terrain = "iron"
+metadata/keep = true
+
+[node name="Model" type="MeshInstance3D" parent="Sites/Iron006"]
+mesh = ExtResource("1_deposit_iron")
+material_override = ExtResource("2_solid")
+cast_shadow = 0
+rotation = Vector3(0, 1.2638144, 0)
+
+[node name="Silhouette" type="MeshInstance3D" parent="Sites/Iron006/Model"]
+mesh = ExtResource("1_deposit_iron")
+material_override = ExtResource("3_sun_depth")
+cast_shadow = 0
+layers = 2
+visible = false
+
+[node name="Iron007" type="Node3D" parent="Sites"]
+position = Vector3(-19, 0, 11)
+metadata/terrain = "iron"
+metadata/keep = true
+
+[node name="Model" type="MeshInstance3D" parent="Sites/Iron007"]
+mesh = ExtResource("1_deposit_iron")
+material_override = ExtResource("2_solid")
+cast_shadow = 0
+rotation = Vector3(0, 2.2890216, 0)
+
+[node name="Silhouette" type="MeshInstance3D" parent="Sites/Iron007/Model"]
+mesh = ExtResource("1_deposit_iron")
+material_override = ExtResource("3_sun_depth")
+cast_shadow = 0
+layers = 2
+visible = false
+
+[node name="Iron008" type="Node3D" parent="Sites"]
+position = Vector3(-6, 0, 18)
+metadata/terrain = "iron"
+metadata/keep = true
+
+[node name="Model" type="MeshInstance3D" parent="Sites/Iron008"]
+mesh = ExtResource("1_deposit_iron")
+material_override = ExtResource("2_solid")
+cast_shadow = 0
+rotation = Vector3(0, 1.0635146, 0)
+
+[node name="Silhouette" type="MeshInstance3D" parent="Sites/Iron008/Model"]
+mesh = ExtResource("1_deposit_iron")
+material_override = ExtResource("3_sun_depth")
+cast_shadow = 0
+layers = 2
+visible = false
+
+[node name="Titanium009" type="Node3D" parent="Sites"]
+position = Vector3(5, 0, -2)
+metadata/terrain = "titanium"
+metadata/keep = true
+
+[node name="Model" type="MeshInstance3D" parent="Sites/Titanium009"]
+mesh = ExtResource("4_deposit_titanium")
+material_override = ExtResource("2_solid")
+cast_shadow = 0
+rotation = Vector3(0, 5.6177071, 0)
+
+[node name="Silhouette" type="MeshInstance3D" parent="Sites/Titanium009/Model"]
+mesh = ExtResource("4_deposit_titanium")
+material_override = ExtResource("3_sun_depth")
+cast_shadow = 0
+layers = 2
+visible = false
+
+[node name="Titanium010" type="Node3D" parent="Sites"]
+position = Vector3(-8, 0, 5)
+metadata/terrain = "titanium"
+metadata/keep = true
+
+[node name="Model" type="MeshInstance3D" parent="Sites/Titanium010"]
+mesh = ExtResource("4_deposit_titanium")
+material_override = ExtResource("2_solid")
+cast_shadow = 0
+rotation = Vector3(0, 1.4300226, 0)
+
+[node name="Silhouette" type="MeshInstance3D" parent="Sites/Titanium010/Model"]
+mesh = ExtResource("4_deposit_titanium")
+material_override = ExtResource("3_sun_depth")
+cast_shadow = 0
+layers = 2
+visible = false
+
+[node name="Titanium011" type="Node3D" parent="Sites"]
+position = Vector3(8, 0, -10)
+metadata/terrain = "titanium"
+metadata/keep = true
+
+[node name="Model" type="MeshInstance3D" parent="Sites/Titanium011"]
+mesh = ExtResource("4_deposit_titanium")
+material_override = ExtResource("2_solid")
+cast_shadow = 0
+rotation = Vector3(0, 1.9445421, 0)
+
+[node name="Silhouette" type="MeshInstance3D" parent="Sites/Titanium011/Model"]
+mesh = ExtResource("4_deposit_titanium")
+material_override = ExtResource("3_sun_depth")
+cast_shadow = 0
+layers = 2
+visible = false
+
+[node name="Titanium012" type="Node3D" parent="Sites"]
+position = Vector3(12, 0, 4)
+metadata/terrain = "titanium"
+metadata/keep = true
+
+[node name="Model" type="MeshInstance3D" parent="Sites/Titanium012"]
+mesh = ExtResource("4_deposit_titanium")
+material_override = ExtResource("2_solid")
+cast_shadow = 0
+rotation = Vector3(0, 5.888247, 0)
+
+[node name="Silhouette" type="MeshInstance3D" parent="Sites/Titanium012/Model"]
+mesh = ExtResource("4_deposit_titanium")
+material_override = ExtResource("3_sun_depth")
+cast_shadow = 0
+layers = 2
+visible = false
+
+[node name="Titanium013" type="Node3D" parent="Sites"]
+position = Vector3(-14, 0, -8)
+metadata/terrain = "titanium"
+metadata/keep = true
+
+[node name="Model" type="MeshInstance3D" parent="Sites/Titanium013"]
+mesh = ExtResource("4_deposit_titanium")
+material_override = ExtResource("2_solid")
+cast_shadow = 0
+rotation = Vector3(0, 3.5995723, 0)
+
+[node name="Silhouette" type="MeshInstance3D" parent="Sites/Titanium013/Model"]
+mesh = ExtResource("4_deposit_titanium")
+material_override = ExtResource("3_sun_depth")
+cast_shadow = 0
+layers = 2
+visible = false
+
+[node name="Titanium014" type="Node3D" parent="Sites"]
+position = Vector3(4, 0, 15)
+metadata/terrain = "titanium"
+metadata/keep = true
+
+[node name="Model" type="MeshInstance3D" parent="Sites/Titanium014"]
+mesh = ExtResource("4_deposit_titanium")
+material_override = ExtResource("2_solid")
+cast_shadow = 0
+rotation = Vector3(0, 2.9657112, 0)
+
+[node name="Silhouette" type="MeshInstance3D" parent="Sites/Titanium014/Model"]
+mesh = ExtResource("4_deposit_titanium")
+material_override = ExtResource("3_sun_depth")
+cast_shadow = 0
+layers = 2
+visible = false
+
+[node name="Titanium015" type="Node3D" parent="Sites"]
+position = Vector3(0, 0, -18)
+metadata/terrain = "titanium"
+metadata/keep = true
+
+[node name="Model" type="MeshInstance3D" parent="Sites/Titanium015"]
+mesh = ExtResource("4_deposit_titanium")
+material_override = ExtResource("2_solid")
+cast_shadow = 0
+rotation = Vector3(0, 2.3973927, 0)
+
+[node name="Silhouette" type="MeshInstance3D" parent="Sites/Titanium015/Model"]
+mesh = ExtResource("4_deposit_titanium")
+material_override = ExtResource("3_sun_depth")
+cast_shadow = 0
+layers = 2
+visible = false
+
+[node name="Titanium016" type="Node3D" parent="Sites"]
+position = Vector3(17, 0, 14)
+metadata/terrain = "titanium"
+metadata/keep = true
+
+[node name="Model" type="MeshInstance3D" parent="Sites/Titanium016"]
+mesh = ExtResource("4_deposit_titanium")
+material_override = ExtResource("2_solid")
+cast_shadow = 0
+rotation = Vector3(0, 1.0709697, 0)
+
+[node name="Silhouette" type="MeshInstance3D" parent="Sites/Titanium016/Model"]
+mesh = ExtResource("4_deposit_titanium")
+material_override = ExtResource("3_sun_depth")
+cast_shadow = 0
+layers = 2
+visible = false
+
+[node name="Titanium017" type="Node3D" parent="Sites"]
+position = Vector3(-17, 0, 18)
+metadata/terrain = "titanium"
+metadata/keep = true
+
+[node name="Model" type="MeshInstance3D" parent="Sites/Titanium017"]
+mesh = ExtResource("4_deposit_titanium")
+material_override = ExtResource("2_solid")
+cast_shadow = 0
+rotation = Vector3(0, 1.2244764, 0)
+
+[node name="Silhouette" type="MeshInstance3D" parent="Sites/Titanium017/Model"]
+mesh = ExtResource("4_deposit_titanium")
+material_override = ExtResource("3_sun_depth")
+cast_shadow = 0
+layers = 2
+visible = false
+
+[node name="Crystal018" type="Node3D" parent="Sites"]
+position = Vector3(4, 0, 1)
+metadata/terrain = "crystal"
+metadata/keep = true
+
+[node name="Model" type="MeshInstance3D" parent="Sites/Crystal018"]
+mesh = ExtResource("5_deposit_crystal")
+material_override = ExtResource("2_solid")
+cast_shadow = 0
+rotation = Vector3(0, 0.60227803, 0)
+
+[node name="Silhouette" type="MeshInstance3D" parent="Sites/Crystal018/Model"]
+mesh = ExtResource("5_deposit_crystal")
+material_override = ExtResource("3_sun_depth")
+cast_shadow = 0
+layers = 2
+visible = false
+
+[node name="Crystal019" type="Node3D" parent="Sites"]
+position = Vector3(-3, 0, -5)
+metadata/terrain = "crystal"
+metadata/keep = true
+
+[node name="Model" type="MeshInstance3D" parent="Sites/Crystal019"]
+mesh = ExtResource("5_deposit_crystal")
+material_override = ExtResource("2_solid")
+cast_shadow = 0
+rotation = Vector3(0, 0.73508312, 0)
+
+[node name="Silhouette" type="MeshInstance3D" parent="Sites/Crystal019/Model"]
+mesh = ExtResource("5_deposit_crystal")
+material_override = ExtResource("3_sun_depth")
+cast_shadow = 0
+layers = 2
+visible = false
+
+[node name="Crystal020" type="Node3D" parent="Sites"]
+position = Vector3(-9, 0, -2)
+metadata/terrain = "crystal"
+metadata/keep = true
+
+[node name="Model" type="MeshInstance3D" parent="Sites/Crystal020"]
+mesh = ExtResource("5_deposit_crystal")
+material_override = ExtResource("2_solid")
+cast_shadow = 0
+rotation = Vector3(0, 6.2618305, 0)
+
+[node name="Silhouette" type="MeshInstance3D" parent="Sites/Crystal020/Model"]
+mesh = ExtResource("5_deposit_crystal")
+material_override = ExtResource("3_sun_depth")
+cast_shadow = 0
+layers = 2
+visible = false
+
+[node name="Crystal021" type="Node3D" parent="Sites"]
+position = Vector3(-2, 0, 10)
+metadata/terrain = "crystal"
+metadata/keep = true
+
+[node name="Model" type="MeshInstance3D" parent="Sites/Crystal021"]
+mesh = ExtResource("5_deposit_crystal")
+material_override = ExtResource("2_solid")
+cast_shadow = 0
+rotation = Vector3(0, 3.5546087, 0)
+
+[node name="Silhouette" type="MeshInstance3D" parent="Sites/Crystal021/Model"]
+mesh = ExtResource("5_deposit_crystal")
+material_override = ExtResource("3_sun_depth")
+cast_shadow = 0
+layers = 2
+visible = false
+
+[node name="Crystal022" type="Node3D" parent="Sites"]
+position = Vector3(10, 0, -3)
+metadata/terrain = "crystal"
+metadata/keep = true
+
+[node name="Model" type="MeshInstance3D" parent="Sites/Crystal022"]
+mesh = ExtResource("5_deposit_crystal")
+material_override = ExtResource("2_solid")
+cast_shadow = 0
+rotation = Vector3(0, 5.9628553, 0)
+
+[node name="Silhouette" type="MeshInstance3D" parent="Sites/Crystal022/Model"]
+mesh = ExtResource("5_deposit_crystal")
+material_override = ExtResource("3_sun_depth")
+cast_shadow = 0
+layers = 2
+visible = false
+
+[node name="Crystal023" type="Node3D" parent="Sites"]
+position = Vector3(-14, 0, 4)
+metadata/terrain = "crystal"
+metadata/keep = true
+
+[node name="Model" type="MeshInstance3D" parent="Sites/Crystal023"]
+mesh = ExtResource("5_deposit_crystal")
+material_override = ExtResource("2_solid")
+cast_shadow = 0
+rotation = Vector3(0, 1.8830647, 0)
+
+[node name="Silhouette" type="MeshInstance3D" parent="Sites/Crystal023/Model"]
+mesh = ExtResource("5_deposit_crystal")
+material_override = ExtResource("3_sun_depth")
+cast_shadow = 0
+layers = 2
+visible = false
+
+[node name="Crystal024" type="Node3D" parent="Sites"]
+position = Vector3(7, 0, 18)
+metadata/terrain = "crystal"
+metadata/keep = true
+
+[node name="Model" type="MeshInstance3D" parent="Sites/Crystal024"]
+mesh = ExtResource("5_deposit_crystal")
+material_override = ExtResource("2_solid")
+cast_shadow = 0
+rotation = Vector3(0, 1.0474087, 0)
+
+[node name="Silhouette" type="MeshInstance3D" parent="Sites/Crystal024/Model"]
+mesh = ExtResource("5_deposit_crystal")
+material_override = ExtResource("3_sun_depth")
+cast_shadow = 0
+layers = 2
+visible = false
+
+[node name="Crystal025" type="Node3D" parent="Sites"]
+position = Vector3(-8, 0, -17)
+metadata/terrain = "crystal"
+metadata/keep = true
+
+[node name="Model" type="MeshInstance3D" parent="Sites/Crystal025"]
+mesh = ExtResource("5_deposit_crystal")
+material_override = ExtResource("2_solid")
+cast_shadow = 0
+rotation = Vector3(0, 5.113067, 0)
+
+[node name="Silhouette" type="MeshInstance3D" parent="Sites/Crystal025/Model"]
+mesh = ExtResource("5_deposit_crystal")
+material_override = ExtResource("3_sun_depth")
+cast_shadow = 0
+layers = 2
+visible = false
+
+[node name="Crystal026" type="Node3D" parent="Sites"]
+position = Vector3(15, 0, -15)
+metadata/terrain = "crystal"
+metadata/keep = true
+
+[node name="Model" type="MeshInstance3D" parent="Sites/Crystal026"]
+mesh = ExtResource("5_deposit_crystal")
+material_override = ExtResource("2_solid")
+cast_shadow = 0
+rotation = Vector3(0, 1.1446396, 0)
+
+[node name="Silhouette" type="MeshInstance3D" parent="Sites/Crystal026/Model"]
+mesh = ExtResource("5_deposit_crystal")
+material_override = ExtResource("3_sun_depth")
+cast_shadow = 0
+layers = 2
+visible = false
+
+[node name="Crystal027" type="Node3D" parent="Sites"]
+position = Vector3(-20, 0, -7)
+metadata/terrain = "crystal"
+metadata/keep = true
+
+[node name="Model" type="MeshInstance3D" parent="Sites/Crystal027"]
+mesh = ExtResource("5_deposit_crystal")
+material_override = ExtResource("2_solid")
+cast_shadow = 0
+rotation = Vector3(0, 0.691421, 0)
+
+[node name="Silhouette" type="MeshInstance3D" parent="Sites/Crystal027/Model"]
+mesh = ExtResource("5_deposit_crystal")
+material_override = ExtResource("3_sun_depth")
+cast_shadow = 0
+layers = 2
+visible = false
+
+[node name="Cache028" type="Node3D" parent="Sites"]
+position = Vector3(-8, 0, 2)
+metadata/terrain = "cache"
+metadata/keep = true
+
+[node name="Model" type="MeshInstance3D" parent="Sites/Cache028"]
+mesh = ExtResource("6_cache")
+material_override = ExtResource("2_solid")
+cast_shadow = 0
+rotation = Vector3(0, 0.064782476, 0)
+
+[node name="Silhouette" type="MeshInstance3D" parent="Sites/Cache028/Model"]
+mesh = ExtResource("6_cache")
+material_override = ExtResource("3_sun_depth")
+cast_shadow = 0
+layers = 2
+visible = false
+
+[node name="Cache029" type="Node3D" parent="Sites"]
+position = Vector3(8, 0, 5)
+metadata/terrain = "cache"
+metadata/keep = true
+
+[node name="Model" type="MeshInstance3D" parent="Sites/Cache029"]
+mesh = ExtResource("6_cache")
+material_override = ExtResource("2_solid")
+cast_shadow = 0
+rotation = Vector3(0, 0.78629636, 0)
+
+[node name="Silhouette" type="MeshInstance3D" parent="Sites/Cache029/Model"]
+mesh = ExtResource("6_cache")
+material_override = ExtResource("3_sun_depth")
+cast_shadow = 0
+layers = 2
+visible = false
+
+[node name="Cache030" type="Node3D" parent="Sites"]
+position = Vector3(-2, 0, 9)
+metadata/terrain = "cache"
+metadata/keep = true
+
+[node name="Model" type="MeshInstance3D" parent="Sites/Cache030"]
+mesh = ExtResource("6_cache")
+material_override = ExtResource("2_solid")
+cast_shadow = 0
+rotation = Vector3(0, 0.84890625, 0)
+
+[node name="Silhouette" type="MeshInstance3D" parent="Sites/Cache030/Model"]
+mesh = ExtResource("6_cache")
+material_override = ExtResource("3_sun_depth")
+cast_shadow = 0
+layers = 2
+visible = false
+
+[node name="Cache031" type="Node3D" parent="Sites"]
+position = Vector3(3, 0, -8)
+metadata/terrain = "cache"
+metadata/keep = true
+
+[node name="Model" type="MeshInstance3D" parent="Sites/Cache031"]
+mesh = ExtResource("6_cache")
+material_override = ExtResource("2_solid")
+cast_shadow = 0
+rotation = Vector3(0, 0.96956467, 0)
+
+[node name="Silhouette" type="MeshInstance3D" parent="Sites/Cache031/Model"]
+mesh = ExtResource("6_cache")
+material_override = ExtResource("3_sun_depth")
+cast_shadow = 0
+layers = 2
+visible = false
+
+[node name="Cache032" type="Node3D" parent="Sites"]
+position = Vector3(-8, 0, -8)
+metadata/terrain = "cache"
+metadata/keep = true
+
+[node name="Model" type="MeshInstance3D" parent="Sites/Cache032"]
+mesh = ExtResource("6_cache")
+material_override = ExtResource("2_solid")
+cast_shadow = 0
+rotation = Vector3(0, 0.63692219, 0)
+
+[node name="Silhouette" type="MeshInstance3D" parent="Sites/Cache032/Model"]
+mesh = ExtResource("6_cache")
+material_override = ExtResource("3_sun_depth")
+cast_shadow = 0
+layers = 2
+visible = false
+
+[node name="Cache033" type="Node3D" parent="Sites"]
+position = Vector3(12, 0, -6)
+metadata/terrain = "cache"
+metadata/keep = true
+
+[node name="Model" type="MeshInstance3D" parent="Sites/Cache033"]
+mesh = ExtResource("6_cache")
+material_override = ExtResource("2_solid")
+cast_shadow = 0
+rotation = Vector3(0, 1.3669476, 0)
+
+[node name="Silhouette" type="MeshInstance3D" parent="Sites/Cache033/Model"]
+mesh = ExtResource("6_cache")
+material_override = ExtResource("3_sun_depth")
+cast_shadow = 0
+layers = 2
+visible = false
+
+[node name="Cache034" type="Node3D" parent="Sites"]
+position = Vector3(-16, 0, 7)
+metadata/terrain = "cache"
+metadata/keep = true
+
+[node name="Model" type="MeshInstance3D" parent="Sites/Cache034"]
+mesh = ExtResource("6_cache")
+material_override = ExtResource("2_solid")
+cast_shadow = 0
+rotation = Vector3(0, 1.2832385, 0)
+
+[node name="Silhouette" type="MeshInstance3D" parent="Sites/Cache034/Model"]
+mesh = ExtResource("6_cache")
+material_override = ExtResource("3_sun_depth")
+cast_shadow = 0
+layers = 2
+visible = false
+
+[node name="Cache035" type="Node3D" parent="Sites"]
+position = Vector3(-6, 0, 16)
+metadata/terrain = "cache"
+metadata/keep = true
+
+[node name="Model" type="MeshInstance3D" parent="Sites/Cache035"]
+mesh = ExtResource("6_cache")
+material_override = ExtResource("2_solid")
+cast_shadow = 0
+rotation = Vector3(0, 0.66139568, 0)
+
+[node name="Silhouette" type="MeshInstance3D" parent="Sites/Cache035/Model"]
+mesh = ExtResource("6_cache")
+material_override = ExtResource("3_sun_depth")
+cast_shadow = 0
+layers = 2
+visible = false
+
+[node name="Cache036" type="Node3D" parent="Sites"]
+position = Vector3(13, 0, 14)
+metadata/terrain = "cache"
+metadata/keep = true
+
+[node name="Model" type="MeshInstance3D" parent="Sites/Cache036"]
+mesh = ExtResource("6_cache")
+material_override = ExtResource("2_solid")
+cast_shadow = 0
+rotation = Vector3(0, 1.1984459, 0)
+
+[node name="Silhouette" type="MeshInstance3D" parent="Sites/Cache036/Model"]
+mesh = ExtResource("6_cache")
+material_override = ExtResource("3_sun_depth")
+cast_shadow = 0
+layers = 2
+visible = false
+
+[node name="Cache037" type="Node3D" parent="Sites"]
+position = Vector3(2, 0, -17)
+metadata/terrain = "cache"
+metadata/keep = true
+
+[node name="Model" type="MeshInstance3D" parent="Sites/Cache037"]
+mesh = ExtResource("6_cache")
+material_override = ExtResource("2_solid")
+cast_shadow = 0
+rotation = Vector3(0, 0.35189235, 0)
+
+[node name="Silhouette" type="MeshInstance3D" parent="Sites/Cache037/Model"]
+mesh = ExtResource("6_cache")
+material_override = ExtResource("3_sun_depth")
+cast_shadow = 0
+layers = 2
+visible = false
+
+[node name="Cache038" type="Node3D" parent="Sites"]
+position = Vector3(-15, 0, -14)
+metadata/terrain = "cache"
+metadata/keep = true
+
+[node name="Model" type="MeshInstance3D" parent="Sites/Cache038"]
+mesh = ExtResource("6_cache")
+material_override = ExtResource("2_solid")
+cast_shadow = 0
+rotation = Vector3(0, 0.82949228, 0)
+
+[node name="Silhouette" type="MeshInstance3D" parent="Sites/Cache038/Model"]
+mesh = ExtResource("6_cache")
+material_override = ExtResource("3_sun_depth")
+cast_shadow = 0
+layers = 2
+visible = false
+
+[node name="Cache039" type="Node3D" parent="Sites"]
+position = Vector3(19, 0, -1)
+metadata/terrain = "cache"
+metadata/keep = true
+
+[node name="Model" type="MeshInstance3D" parent="Sites/Cache039"]
+mesh = ExtResource("6_cache")
+material_override = ExtResource("2_solid")
+cast_shadow = 0
+rotation = Vector3(0, 1.0713374, 0)
+
+[node name="Silhouette" type="MeshInstance3D" parent="Sites/Cache039/Model"]
+mesh = ExtResource("6_cache")
+material_override = ExtResource("3_sun_depth")
+cast_shadow = 0
+layers = 2
+visible = false
+
+[node name="Ridge040" type="Node3D" parent="Sites"]
+position = Vector3(-5, 0, 2)
+metadata/terrain = "ridge"
+metadata/keep = true
+
+[node name="Model" type="MeshInstance3D" parent="Sites/Ridge040"]
+mesh = ExtResource("7_dune_ridge1")
+material_override = ExtResource("2_solid")
+cast_shadow = 0
+rotation = Vector3(0, 5.6709367, 0)
+
+[node name="Silhouette" type="MeshInstance3D" parent="Sites/Ridge040/Model"]
+mesh = ExtResource("7_dune_ridge1")
+material_override = ExtResource("3_sun_depth")
+cast_shadow = 0
+layers = 2
+visible = false
+
+[node name="Ridge041" type="Node3D" parent="Sites"]
+position = Vector3(-6, 0, 2)
+metadata/terrain = "ridge"
+metadata/keep = true
+
+[node name="Model" type="MeshInstance3D" parent="Sites/Ridge041"]
+mesh = ExtResource("8_dune_ridge0")
+material_override = ExtResource("2_solid")
+cast_shadow = 0
+rotation = Vector3(0, 5.6576132, 0)
+
+[node name="Silhouette" type="MeshInstance3D" parent="Sites/Ridge041/Model"]
+mesh = ExtResource("8_dune_ridge0")
+material_override = ExtResource("3_sun_depth")
+cast_shadow = 0
+layers = 2
+visible = false
+
+[node name="Ridge042" type="Node3D" parent="Sites"]
+position = Vector3(-6, 0, 3)
+metadata/terrain = "ridge"
+metadata/keep = true
+
+[node name="Model" type="MeshInstance3D" parent="Sites/Ridge042"]
+mesh = ExtResource("8_dune_ridge0")
+material_override = ExtResource("2_solid")
+cast_shadow = 0
+rotation = Vector3(0, 5.2798688, 0)
+
+[node name="Silhouette" type="MeshInstance3D" parent="Sites/Ridge042/Model"]
+mesh = ExtResource("8_dune_ridge0")
+material_override = ExtResource("3_sun_depth")
+cast_shadow = 0
+layers = 2
+visible = false
+
+[node name="Ridge043" type="Node3D" parent="Sites"]
+position = Vector3(-7, 0, 4)
+metadata/terrain = "ridge"
+metadata/keep = true
+
+[node name="Model" type="MeshInstance3D" parent="Sites/Ridge043"]
+mesh = ExtResource("9_dune_ridge3")
+material_override = ExtResource("2_solid")
+cast_shadow = 0
+rotation = Vector3(0, 3.4904174, 0)
+
+[node name="Silhouette" type="MeshInstance3D" parent="Sites/Ridge043/Model"]
+mesh = ExtResource("9_dune_ridge3")
+material_override = ExtResource("3_sun_depth")
+cast_shadow = 0
+layers = 2
+visible = false
+
+[node name="Ridge044" type="Node3D" parent="Sites"]
+position = Vector3(-4, 0, -5)
+metadata/terrain = "ridge"
+metadata/keep = true
+
+[node name="Model" type="MeshInstance3D" parent="Sites/Ridge044"]
+mesh = ExtResource("10_dune_ridge5")
+material_override = ExtResource("2_solid")
+cast_shadow = 0
+rotation = Vector3(0, 3.9927103, 0)
+
+[node name="Silhouette" type="MeshInstance3D" parent="Sites/Ridge044/Model"]
+mesh = ExtResource("10_dune_ridge5")
+material_override = ExtResource("3_sun_depth")
+cast_shadow = 0
+layers = 2
+visible = false
+
+[node name="Ridge045" type="Node3D" parent="Sites"]
+position = Vector3(-5, 0, -5)
+metadata/terrain = "ridge"
+metadata/keep = true
+
+[node name="Model" type="MeshInstance3D" parent="Sites/Ridge045"]
+mesh = ExtResource("8_dune_ridge0")
+material_override = ExtResource("2_solid")
+cast_shadow = 0
+rotation = Vector3(0, 2.4897107, 0)
+
+[node name="Silhouette" type="MeshInstance3D" parent="Sites/Ridge045/Model"]
+mesh = ExtResource("8_dune_ridge0")
+material_override = ExtResource("3_sun_depth")
+cast_shadow = 0
+layers = 2
+visible = false
+
+[node name="Ridge046" type="Node3D" parent="Sites"]
+position = Vector3(0, 0, -5)
+metadata/terrain = "ridge"
+metadata/keep = true
+
+[node name="Model" type="MeshInstance3D" parent="Sites/Ridge046"]
+mesh = ExtResource("11_dune_ridge4")
+material_override = ExtResource("2_solid")
+cast_shadow = 0
+rotation = Vector3(0, 5.0305171, 0)
+
+[node name="Silhouette" type="MeshInstance3D" parent="Sites/Ridge046/Model"]
+mesh = ExtResource("11_dune_ridge4")
+material_override = ExtResource("3_sun_depth")
+cast_shadow = 0
+layers = 2
+visible = false
+
+[node name="Ridge047" type="Node3D" parent="Sites"]
+position = Vector3(0, 0, -6)
+metadata/terrain = "ridge"
+metadata/keep = true
+
+[node name="Model" type="MeshInstance3D" parent="Sites/Ridge047"]
+mesh = ExtResource("11_dune_ridge4")
+material_override = ExtResource("2_solid")
+cast_shadow = 0
+rotation = Vector3(0, 2.4779634, 0)
+
+[node name="Silhouette" type="MeshInstance3D" parent="Sites/Ridge047/Model"]
+mesh = ExtResource("11_dune_ridge4")
+material_override = ExtResource("3_sun_depth")
+cast_shadow = 0
+layers = 2
+visible = false
+
+[node name="Ridge048" type="Node3D" parent="Sites"]
+position = Vector3(1, 0, -7)
+metadata/terrain = "ridge"
+metadata/keep = true
+
+[node name="Model" type="MeshInstance3D" parent="Sites/Ridge048"]
+mesh = ExtResource("11_dune_ridge4")
+material_override = ExtResource("2_solid")
+cast_shadow = 0
+rotation = Vector3(0, 1.0014089, 0)
+
+[node name="Silhouette" type="MeshInstance3D" parent="Sites/Ridge048/Model"]
+mesh = ExtResource("11_dune_ridge4")
+material_override = ExtResource("3_sun_depth")
+cast_shadow = 0
+layers = 2
+visible = false
+
+[node name="Ridge049" type="Node3D" parent="Sites"]
+position = Vector3(5, 0, 2)
+metadata/terrain = "ridge"
+metadata/keep = true
+
+[node name="Model" type="MeshInstance3D" parent="Sites/Ridge049"]
+mesh = ExtResource("10_dune_ridge5")
+material_override = ExtResource("2_solid")
+cast_shadow = 0
+rotation = Vector3(0, 3.2771742, 0)
+
+[node name="Silhouette" type="MeshInstance3D" parent="Sites/Ridge049/Model"]
+mesh = ExtResource("10_dune_ridge5")
+material_override = ExtResource("3_sun_depth")
+cast_shadow = 0
+layers = 2
+visible = false
+
+[node name="Ridge050" type="Node3D" parent="Sites"]
+position = Vector3(6, 0, 2)
+metadata/terrain = "ridge"
+metadata/keep = true
+
+[node name="Model" type="MeshInstance3D" parent="Sites/Ridge050"]
+mesh = ExtResource("9_dune_ridge3")
+material_override = ExtResource("2_solid")
+cast_shadow = 0
+rotation = Vector3(0, 3.2517025, 0)
+
+[node name="Silhouette" type="MeshInstance3D" parent="Sites/Ridge050/Model"]
+mesh = ExtResource("9_dune_ridge3")
+material_override = ExtResource("3_sun_depth")
+cast_shadow = 0
+layers = 2
+visible = false
+
+[node name="Ridge051" type="Node3D" parent="Sites"]
+position = Vector3(7, 0, 3)
+metadata/terrain = "ridge"
+metadata/keep = true
+
+[node name="Model" type="MeshInstance3D" parent="Sites/Ridge051"]
+mesh = ExtResource("7_dune_ridge1")
+material_override = ExtResource("2_solid")
+cast_shadow = 0
+rotation = Vector3(0, 4.2042294, 0)
+
+[node name="Silhouette" type="MeshInstance3D" parent="Sites/Ridge051/Model"]
+mesh = ExtResource("7_dune_ridge1")
+material_override = ExtResource("3_sun_depth")
+cast_shadow = 0
+layers = 2
+visible = false
+
+[node name="Ridge052" type="Node3D" parent="Sites"]
+position = Vector3(8, 0, 3)
+metadata/terrain = "ridge"
+metadata/keep = true
+
+[node name="Model" type="MeshInstance3D" parent="Sites/Ridge052"]
+mesh = ExtResource("11_dune_ridge4")
+material_override = ExtResource("2_solid")
+cast_shadow = 0
+rotation = Vector3(0, 2.4382379, 0)
+
+[node name="Silhouette" type="MeshInstance3D" parent="Sites/Ridge052/Model"]
+mesh = ExtResource("11_dune_ridge4")
+material_override = ExtResource("3_sun_depth")
+cast_shadow = 0
+layers = 2
+visible = false
+
+[node name="Ridge053" type="Node3D" parent="Sites"]
+position = Vector3(-3, 0, 6)
+metadata/terrain = "ridge"
+metadata/keep = true
+
+[node name="Model" type="MeshInstance3D" parent="Sites/Ridge053"]
+mesh = ExtResource("12_dune_ridge2")
+material_override = ExtResource("2_solid")
+cast_shadow = 0
+rotation = Vector3(0, 5.282917, 0)
+
+[node name="Silhouette" type="MeshInstance3D" parent="Sites/Ridge053/Model"]
+mesh = ExtResource("12_dune_ridge2")
+material_override = ExtResource("3_sun_depth")
+cast_shadow = 0
+layers = 2
+visible = false
+
+[node name="Ridge054" type="Node3D" parent="Sites"]
+position = Vector3(-2, 0, 7)
+metadata/terrain = "ridge"
+metadata/keep = true
+
+[node name="Model" type="MeshInstance3D" parent="Sites/Ridge054"]
+mesh = ExtResource("7_dune_ridge1")
+material_override = ExtResource("2_solid")
+cast_shadow = 0
+rotation = Vector3(0, 4.2498018, 0)
+
+[node name="Silhouette" type="MeshInstance3D" parent="Sites/Ridge054/Model"]
+mesh = ExtResource("7_dune_ridge1")
+material_override = ExtResource("3_sun_depth")
+cast_shadow = 0
+layers = 2
+visible = false
+
+[node name="Ridge055" type="Node3D" parent="Sites"]
+position = Vector3(-1, 0, 7)
+metadata/terrain = "ridge"
+metadata/keep = true
+
+[node name="Model" type="MeshInstance3D" parent="Sites/Ridge055"]
+mesh = ExtResource("9_dune_ridge3")
+material_override = ExtResource("2_solid")
+cast_shadow = 0
+rotation = Vector3(0, 4.37887, 0)
+
+[node name="Silhouette" type="MeshInstance3D" parent="Sites/Ridge055/Model"]
+mesh = ExtResource("9_dune_ridge3")
+material_override = ExtResource("3_sun_depth")
+cast_shadow = 0
+layers = 2
+visible = false
+
+[node name="Ridge056" type="Node3D" parent="Sites"]
+position = Vector3(2, 0, 6)
+metadata/terrain = "ridge"
+metadata/keep = true
+
+[node name="Model" type="MeshInstance3D" parent="Sites/Ridge056"]
+mesh = ExtResource("12_dune_ridge2")
+material_override = ExtResource("2_solid")
+cast_shadow = 0
+rotation = Vector3(0, 3.0767622, 0)
+
+[node name="Silhouette" type="MeshInstance3D" parent="Sites/Ridge056/Model"]
+mesh = ExtResource("12_dune_ridge2")
+material_override = ExtResource("3_sun_depth")
+cast_shadow = 0
+layers = 2
+visible = false
+
+[node name="Ridge057" type="Node3D" parent="Sites"]
+position = Vector3(3, 0, 6)
+metadata/terrain = "ridge"
+metadata/keep = true
+
+[node name="Model" type="MeshInstance3D" parent="Sites/Ridge057"]
+mesh = ExtResource("8_dune_ridge0")
+material_override = ExtResource("2_solid")
+cast_shadow = 0
+rotation = Vector3(0, 0.88740378, 0)
+
+[node name="Silhouette" type="MeshInstance3D" parent="Sites/Ridge057/Model"]
+mesh = ExtResource("8_dune_ridge0")
+material_override = ExtResource("3_sun_depth")
+cast_shadow = 0
+layers = 2
+visible = false
+
+[node name="Ridge058" type="Node3D" parent="Sites"]
+position = Vector3(4, 0, 7)
+metadata/terrain = "ridge"
+metadata/keep = true
+
+[node name="Model" type="MeshInstance3D" parent="Sites/Ridge058"]
+mesh = ExtResource("10_dune_ridge5")
+material_override = ExtResource("2_solid")
+cast_shadow = 0
+rotation = Vector3(0, 4.2703763, 0)
+
+[node name="Silhouette" type="MeshInstance3D" parent="Sites/Ridge058/Model"]
+mesh = ExtResource("10_dune_ridge5")
+material_override = ExtResource("3_sun_depth")
+cast_shadow = 0
+layers = 2
+visible = false
+
+[node name="Pool059" type="Node3D" parent="Sites"]
+position = Vector3(4, 0, -4)
+metadata/terrain = "pool"
+metadata/keep = true
+
+[node name="Model" type="MeshInstance3D" parent="Sites/Pool059"]
+mesh = ExtResource("13_dune_pool2")
+material_override = ExtResource("2_solid")
+cast_shadow = 0
+rotation = Vector3(0, 1.7576266, 0)
+
+[node name="Silhouette" type="MeshInstance3D" parent="Sites/Pool059/Model"]
+mesh = ExtResource("13_dune_pool2")
+material_override = ExtResource("3_sun_depth")
+cast_shadow = 0
+layers = 2
+visible = false
+
+[node name="Pool060" type="Node3D" parent="Sites"]
+position = Vector3(5, 0, -4)
+metadata/terrain = "pool"
+metadata/keep = true
+
+[node name="Model" type="MeshInstance3D" parent="Sites/Pool060"]
+mesh = ExtResource("14_dune_pool0")
+material_override = ExtResource("2_solid")
+cast_shadow = 0
+rotation = Vector3(0, 4.3277765, 0)
+
+[node name="Silhouette" type="MeshInstance3D" parent="Sites/Pool060/Model"]
+mesh = ExtResource("14_dune_pool0")
+material_override = ExtResource("3_sun_depth")
+cast_shadow = 0
+layers = 2
+visible = false
+
+[node name="Pool061" type="Node3D" parent="Sites"]
+position = Vector3(5, 0, -5)
+metadata/terrain = "pool"
+metadata/keep = true
+
+[node name="Model" type="MeshInstance3D" parent="Sites/Pool061"]
+mesh = ExtResource("15_dune_pool5")
+material_override = ExtResource("2_solid")
+cast_shadow = 0
+rotation = Vector3(0, 2.5726935, 0)
+
+[node name="Silhouette" type="MeshInstance3D" parent="Sites/Pool061/Model"]
+mesh = ExtResource("15_dune_pool5")
+material_override = ExtResource("3_sun_depth")
+cast_shadow = 0
+layers = 2
+visible = false
+
+[node name="Pool062" type="Node3D" parent="Sites"]
+position = Vector3(6, 0, -5)
+metadata/terrain = "pool"
+metadata/keep = true
+
+[node name="Model" type="MeshInstance3D" parent="Sites/Pool062"]
+mesh = ExtResource("13_dune_pool2")
+material_override = ExtResource("2_solid")
+cast_shadow = 0
+rotation = Vector3(0, 4.9543847, 0)
+
+[node name="Silhouette" type="MeshInstance3D" parent="Sites/Pool062/Model"]
+mesh = ExtResource("13_dune_pool2")
+material_override = ExtResource("3_sun_depth")
+cast_shadow = 0
+layers = 2
+visible = false
+
+[node name="Pool063" type="Node3D" parent="Sites"]
+position = Vector3(-6, 0, 6)
+metadata/terrain = "pool"
+metadata/keep = true
+
+[node name="Model" type="MeshInstance3D" parent="Sites/Pool063"]
+mesh = ExtResource("13_dune_pool2")
+material_override = ExtResource("2_solid")
+cast_shadow = 0
+rotation = Vector3(0, 4.3560322, 0)
+
+[node name="Silhouette" type="MeshInstance3D" parent="Sites/Pool063/Model"]
+mesh = ExtResource("13_dune_pool2")
+material_override = ExtResource("3_sun_depth")
+cast_shadow = 0
+layers = 2
+visible = false
+
+[node name="Pool064" type="Node3D" parent="Sites"]
+position = Vector3(-7, 0, 6)
+metadata/terrain = "pool"
+metadata/keep = true
+
+[node name="Model" type="MeshInstance3D" parent="Sites/Pool064"]
+mesh = ExtResource("16_dune_pool1")
+material_override = ExtResource("2_solid")
+cast_shadow = 0
+rotation = Vector3(0, 2.1160494, 0)
+
+[node name="Silhouette" type="MeshInstance3D" parent="Sites/Pool064/Model"]
+mesh = ExtResource("16_dune_pool1")
+material_override = ExtResource("3_sun_depth")
+cast_shadow = 0
+layers = 2
+visible = false
+
+[node name="Pool065" type="Node3D" parent="Sites"]
+position = Vector3(-7, 0, 7)
+metadata/terrain = "pool"
+metadata/keep = true
+
+[node name="Model" type="MeshInstance3D" parent="Sites/Pool065"]
+mesh = ExtResource("17_dune_pool3")
+material_override = ExtResource("2_solid")
+cast_shadow = 0
+rotation = Vector3(0, 6.1826656, 0)
+
+[node name="Silhouette" type="MeshInstance3D" parent="Sites/Pool065/Model"]
+mesh = ExtResource("17_dune_pool3")
+material_override = ExtResource("3_sun_depth")
+cast_shadow = 0
+layers = 2
+visible = false
+
+[node name="Pool066" type="Node3D" parent="Sites"]
+position = Vector3(-8, 0, 7)
+metadata/terrain = "pool"
+metadata/keep = true
+
+[node name="Model" type="MeshInstance3D" parent="Sites/Pool066"]
+mesh = ExtResource("18_dune_pool4")
+material_override = ExtResource("2_solid")
+cast_shadow = 0
+rotation = Vector3(0, 0.92377249, 0)
+
+[node name="Silhouette" type="MeshInstance3D" parent="Sites/Pool066/Model"]
+mesh = ExtResource("18_dune_pool4")
+material_override = ExtResource("3_sun_depth")
+cast_shadow = 0
+layers = 2
+visible = false
+
+[node name="Pool067" type="Node3D" parent="Sites"]
+position = Vector3(9, 0, 10)
+metadata/terrain = "pool"
+metadata/keep = true
+
+[node name="Model" type="MeshInstance3D" parent="Sites/Pool067"]
+mesh = ExtResource("18_dune_pool4")
+material_override = ExtResource("2_solid")
+cast_shadow = 0
+rotation = Vector3(0, 0.70962825, 0)
+
+[node name="Silhouette" type="MeshInstance3D" parent="Sites/Pool067/Model"]
+mesh = ExtResource("18_dune_pool4")
+material_override = ExtResource("3_sun_depth")
+cast_shadow = 0
+layers = 2
+visible = false
+
+[node name="Pool068" type="Node3D" parent="Sites"]
+position = Vector3(10, 0, 10)
+metadata/terrain = "pool"
+metadata/keep = true
+
+[node name="Model" type="MeshInstance3D" parent="Sites/Pool068"]
+mesh = ExtResource("14_dune_pool0")
+material_override = ExtResource("2_solid")
+cast_shadow = 0
+rotation = Vector3(0, 3.8698709, 0)
+
+[node name="Silhouette" type="MeshInstance3D" parent="Sites/Pool068/Model"]
+mesh = ExtResource("14_dune_pool0")
+material_override = ExtResource("3_sun_depth")
+cast_shadow = 0
+layers = 2
+visible = false
+
+[node name="Pool069" type="Node3D" parent="Sites"]
+position = Vector3(10, 0, 11)
+metadata/terrain = "pool"
+metadata/keep = true
+
+[node name="Model" type="MeshInstance3D" parent="Sites/Pool069"]
+mesh = ExtResource("13_dune_pool2")
+material_override = ExtResource("2_solid")
+cast_shadow = 0
+rotation = Vector3(0, 5.3955095, 0)
+
+[node name="Silhouette" type="MeshInstance3D" parent="Sites/Pool069/Model"]
+mesh = ExtResource("13_dune_pool2")
+material_override = ExtResource("3_sun_depth")
+cast_shadow = 0
+layers = 2
+visible = false
+
+[node name="Pool070" type="Node3D" parent="Sites"]
+position = Vector3(11, 0, 11)
+metadata/terrain = "pool"
+metadata/keep = true
+
+[node name="Model" type="MeshInstance3D" parent="Sites/Pool070"]
+mesh = ExtResource("13_dune_pool2")
+material_override = ExtResource("2_solid")
+cast_shadow = 0
+rotation = Vector3(0, 0.60306178, 0)
+
+[node name="Silhouette" type="MeshInstance3D" parent="Sites/Pool070/Model"]
+mesh = ExtResource("13_dune_pool2")
+material_override = ExtResource("3_sun_depth")
+cast_shadow = 0
+layers = 2
+visible = false
+
+[node name="Pool071" type="Node3D" parent="Sites"]
+position = Vector3(-12, 0, -7)
+metadata/terrain = "pool"
+metadata/keep = true
+
+[node name="Model" type="MeshInstance3D" parent="Sites/Pool071"]
+mesh = ExtResource("13_dune_pool2")
+material_override = ExtResource("2_solid")
+cast_shadow = 0
+rotation = Vector3(0, 1.8528584, 0)
+
+[node name="Silhouette" type="MeshInstance3D" parent="Sites/Pool071/Model"]
+mesh = ExtResource("13_dune_pool2")
+material_override = ExtResource("3_sun_depth")
+cast_shadow = 0
+layers = 2
+visible = false
+
+[node name="Pool072" type="Node3D" parent="Sites"]
+position = Vector3(-12, 0, -6)
+metadata/terrain = "pool"
+metadata/keep = true
+
+[node name="Model" type="MeshInstance3D" parent="Sites/Pool072"]
+mesh = ExtResource("13_dune_pool2")
+material_override = ExtResource("2_solid")
+cast_shadow = 0
+rotation = Vector3(0, 4.0804894, 0)
+
+[node name="Silhouette" type="MeshInstance3D" parent="Sites/Pool072/Model"]
+mesh = ExtResource("13_dune_pool2")
+material_override = ExtResource("3_sun_depth")
+cast_shadow = 0
+layers = 2
+visible = false
+
+[node name="Pool073" type="Node3D" parent="Sites"]
+position = Vector3(-13, 0, -6)
+metadata/terrain = "pool"
+metadata/keep = true
+
+[node name="Model" type="MeshInstance3D" parent="Sites/Pool073"]
+mesh = ExtResource("18_dune_pool4")
+material_override = ExtResource("2_solid")
+cast_shadow = 0
+rotation = Vector3(0, 0.8787995, 0)
+
+[node name="Silhouette" type="MeshInstance3D" parent="Sites/Pool073/Model"]
+mesh = ExtResource("18_dune_pool4")
+material_override = ExtResource("3_sun_depth")
+cast_shadow = 0
+layers = 2
+visible = false
+
+[node name="Pool074" type="Node3D" parent="Sites"]
+position = Vector3(4, 0, -13)
+metadata/terrain = "pool"
+metadata/keep = true
+
+[node name="Model" type="MeshInstance3D" parent="Sites/Pool074"]
+mesh = ExtResource("14_dune_pool0")
+material_override = ExtResource("2_solid")
+cast_shadow = 0
+rotation = Vector3(0, 0.61914382, 0)
+
+[node name="Silhouette" type="MeshInstance3D" parent="Sites/Pool074/Model"]
+mesh = ExtResource("14_dune_pool0")
+material_override = ExtResource("3_sun_depth")
+cast_shadow = 0
+layers = 2
+visible = false
+
+[node name="Pool075" type="Node3D" parent="Sites"]
+position = Vector3(5, 0, -13)
+metadata/terrain = "pool"
+metadata/keep = true
+
+[node name="Model" type="MeshInstance3D" parent="Sites/Pool075"]
+mesh = ExtResource("16_dune_pool1")
+material_override = ExtResource("2_solid")
+cast_shadow = 0
+rotation = Vector3(0, 5.5403539, 0)
+
+[node name="Silhouette" type="MeshInstance3D" parent="Sites/Pool075/Model"]
+mesh = ExtResource("16_dune_pool1")
+material_override = ExtResource("3_sun_depth")
+cast_shadow = 0
+layers = 2
+visible = false
+
+[node name="Pool076" type="Node3D" parent="Sites"]
+position = Vector3(5, 0, -14)
+metadata/terrain = "pool"
+metadata/keep = true
+
+[node name="Model" type="MeshInstance3D" parent="Sites/Pool076"]
+mesh = ExtResource("16_dune_pool1")
+material_override = ExtResource("2_solid")
+cast_shadow = 0
+rotation = Vector3(0, 5.8483061, 0)
+
+[node name="Silhouette" type="MeshInstance3D" parent="Sites/Pool076/Model"]
+mesh = ExtResource("16_dune_pool1")
+material_override = ExtResource("3_sun_depth")
+cast_shadow = 0
+layers = 2
+visible = false
+
+[node name="Ruins077" type="Node3D" parent="Sites"]
+position = Vector3(-4, 0, -2)
+metadata/terrain = "ruins"
+metadata/keep = true
+
+[node name="Model" type="MeshInstance3D" parent="Sites/Ruins077"]
+mesh = ExtResource("19_dune_ruins2")
+material_override = ExtResource("2_solid")
+cast_shadow = 0
+rotation = Vector3(0, 3.1415927, 0)
+
+[node name="Silhouette" type="MeshInstance3D" parent="Sites/Ruins077/Model"]
+mesh = ExtResource("19_dune_ruins2")
+material_override = ExtResource("3_sun_depth")
+cast_shadow = 0
+layers = 2
+visible = false
+
+[node name="Ruins078" type="Node3D" parent="Sites"]
+position = Vector3(-5, 0, -2)
+metadata/terrain = "ruins"
+metadata/keep = true
+
+[node name="Model" type="MeshInstance3D" parent="Sites/Ruins078"]
+mesh = ExtResource("19_dune_ruins2")
+material_override = ExtResource("2_solid")
+cast_shadow = 0
+
+[node name="Silhouette" type="MeshInstance3D" parent="Sites/Ruins078/Model"]
+mesh = ExtResource("19_dune_ruins2")
+material_override = ExtResource("3_sun_depth")
+cast_shadow = 0
+layers = 2
+visible = false
+
+[node name="Ruins079" type="Node3D" parent="Sites"]
+position = Vector3(-5, 0, -3)
+metadata/terrain = "ruins"
+metadata/keep = true
+
+[node name="Model" type="MeshInstance3D" parent="Sites/Ruins079"]
+mesh = ExtResource("19_dune_ruins2")
+material_override = ExtResource("2_solid")
+cast_shadow = 0
+rotation = Vector3(0, 4.712389, 0)
+
+[node name="Silhouette" type="MeshInstance3D" parent="Sites/Ruins079/Model"]
+mesh = ExtResource("19_dune_ruins2")
+material_override = ExtResource("3_sun_depth")
+cast_shadow = 0
+layers = 2
+visible = false
+
+[node name="Ruins080" type="Node3D" parent="Sites"]
+position = Vector3(5, 0, 4)
+metadata/terrain = "ruins"
+metadata/keep = true
+
+[node name="Model" type="MeshInstance3D" parent="Sites/Ruins080"]
+mesh = ExtResource("20_dune_ruins1")
+material_override = ExtResource("2_solid")
+cast_shadow = 0
+rotation = Vector3(0, 3.1415927, 0)
+
+[node name="Silhouette" type="MeshInstance3D" parent="Sites/Ruins080/Model"]
+mesh = ExtResource("20_dune_ruins1")
+material_override = ExtResource("3_sun_depth")
+cast_shadow = 0
+layers = 2
+visible = false
+
+[node name="Ruins081" type="Node3D" parent="Sites"]
+position = Vector3(6, 0, 4)
+metadata/terrain = "ruins"
+metadata/keep = true
+
+[node name="Model" type="MeshInstance3D" parent="Sites/Ruins081"]
+mesh = ExtResource("21_dune_ruins3")
+material_override = ExtResource("2_solid")
+cast_shadow = 0
+rotation = Vector3(0, 1.5707963, 0)
+
+[node name="Silhouette" type="MeshInstance3D" parent="Sites/Ruins081/Model"]
+mesh = ExtResource("21_dune_ruins3")
+material_override = ExtResource("3_sun_depth")
+cast_shadow = 0
+layers = 2
+visible = false
+
+[node name="Ruins082" type="Node3D" parent="Sites"]
+position = Vector3(6, 0, 5)
+metadata/terrain = "ruins"
+metadata/keep = true
+
+[node name="Model" type="MeshInstance3D" parent="Sites/Ruins082"]
+mesh = ExtResource("22_dune_ruins5")
+material_override = ExtResource("2_solid")
+cast_shadow = 0
+rotation = Vector3(0, 4.712389, 0)
+
+[node name="Silhouette" type="MeshInstance3D" parent="Sites/Ruins082/Model"]
+mesh = ExtResource("22_dune_ruins5")
+material_override = ExtResource("3_sun_depth")
+cast_shadow = 0
+layers = 2
+visible = false
+
+[node name="Ruins083" type="Node3D" parent="Sites"]
+position = Vector3(-8, 0, -10)
+metadata/terrain = "ruins"
+metadata/keep = true
+
+[node name="Model" type="MeshInstance3D" parent="Sites/Ruins083"]
+mesh = ExtResource("22_dune_ruins5")
+material_override = ExtResource("2_solid")
+cast_shadow = 0
+rotation = Vector3(0, 3.1415927, 0)
+
+[node name="Silhouette" type="MeshInstance3D" parent="Sites/Ruins083/Model"]
+mesh = ExtResource("22_dune_ruins5")
+material_override = ExtResource("3_sun_depth")
+cast_shadow = 0
+layers = 2
+visible = false
+
+[node name="Ruins084" type="Node3D" parent="Sites"]
+position = Vector3(-9, 0, -10)
+metadata/terrain = "ruins"
+metadata/keep = true
+
+[node name="Model" type="MeshInstance3D" parent="Sites/Ruins084"]
+mesh = ExtResource("19_dune_ruins2")
+material_override = ExtResource("2_solid")
+cast_shadow = 0
+rotation = Vector3(0, 3.1415927, 0)
+
+[node name="Silhouette" type="MeshInstance3D" parent="Sites/Ruins084/Model"]
+mesh = ExtResource("19_dune_ruins2")
+material_override = ExtResource("3_sun_depth")
+cast_shadow = 0
+layers = 2
+visible = false
+
+[node name="Ruins085" type="Node3D" parent="Sites"]
+position = Vector3(-8, 0, -11)
+metadata/terrain = "ruins"
+metadata/keep = true
+
+[node name="Model" type="MeshInstance3D" parent="Sites/Ruins085"]
+mesh = ExtResource("23_dune_ruins0")
+material_override = ExtResource("2_solid")
+cast_shadow = 0
+
+[node name="Silhouette" type="MeshInstance3D" parent="Sites/Ruins085/Model"]
+mesh = ExtResource("23_dune_ruins0")
+material_override = ExtResource("3_sun_depth")
+cast_shadow = 0
+layers = 2
+visible = false
+
+[node name="Ruins086" type="Node3D" parent="Sites"]
+position = Vector3(10, 0, 0)
+metadata/terrain = "ruins"
+metadata/keep = true
+
+[node name="Model" type="MeshInstance3D" parent="Sites/Ruins086"]
+mesh = ExtResource("23_dune_ruins0")
+material_override = ExtResource("2_solid")
+cast_shadow = 0
+
+[node name="Silhouette" type="MeshInstance3D" parent="Sites/Ruins086/Model"]
+mesh = ExtResource("23_dune_ruins0")
+material_override = ExtResource("3_sun_depth")
+cast_shadow = 0
+layers = 2
+visible = false
+
+[node name="Ruins087" type="Node3D" parent="Sites"]
+position = Vector3(10, 0, 1)
+metadata/terrain = "ruins"
+metadata/keep = true
+
+[node name="Model" type="MeshInstance3D" parent="Sites/Ruins087"]
+mesh = ExtResource("20_dune_ruins1")
+material_override = ExtResource("2_solid")
+cast_shadow = 0
+
+[node name="Silhouette" type="MeshInstance3D" parent="Sites/Ruins087/Model"]
+mesh = ExtResource("20_dune_ruins1")
+material_override = ExtResource("3_sun_depth")
+cast_shadow = 0
+layers = 2
+visible = false
+
+[node name="A" type="Node3D" parent="Spawns"]
+position = Vector3(-19, 0, -3)
+metadata/terrain = "nest"
+
+[node name="Model" type="MeshInstance3D" parent="Spawns/A"]
+mesh = ExtResource("24_nest")
+material_override = ExtResource("2_solid")
+cast_shadow = 0
+rotation = Vector3(0, 0.29067731, 0)
+
+[node name="Silhouette" type="MeshInstance3D" parent="Spawns/A/Model"]
+mesh = ExtResource("24_nest")
+material_override = ExtResource("3_sun_depth")
+cast_shadow = 0
+layers = 2
+visible = false
+
+[node name="B" type="Node3D" parent="Spawns"]
+position = Vector3(3, 0, -20)
+metadata/terrain = "nest"
+
+[node name="Model" type="MeshInstance3D" parent="Spawns/B"]
+mesh = ExtResource("24_nest")
+material_override = ExtResource("2_solid")
+cast_shadow = 0
+rotation = Vector3(0, 0.48568196, 0)
+
+[node name="Silhouette" type="MeshInstance3D" parent="Spawns/B/Model"]
+mesh = ExtResource("24_nest")
+material_override = ExtResource("3_sun_depth")
+cast_shadow = 0
+layers = 2
+visible = false
+
+[node name="C" type="Node3D" parent="Spawns"]
+position = Vector3(20, 0, 4)
+metadata/terrain = "nest"
+
+[node name="Model" type="MeshInstance3D" parent="Spawns/C"]
+mesh = ExtResource("24_nest")
+material_override = ExtResource("2_solid")
+cast_shadow = 0
+rotation = Vector3(0, 1.0789035, 0)
+
+[node name="Silhouette" type="MeshInstance3D" parent="Spawns/C/Model"]
+mesh = ExtResource("24_nest")
+material_override = ExtResource("3_sun_depth")
+cast_shadow = 0
+layers = 2
+visible = false
+
+[node name="D" type="Node3D" parent="Spawns"]
+position = Vector3(-4, 0, 20)
+metadata/terrain = "nest"
+
+[node name="Model" type="MeshInstance3D" parent="Spawns/D"]
+mesh = ExtResource("24_nest")
+material_override = ExtResource("2_solid")
+cast_shadow = 0
+rotation = Vector3(0, 0.78203773, 0)
+
+[node name="Silhouette" type="MeshInstance3D" parent="Spawns/D/Model"]
+mesh = ExtResource("24_nest")
+material_override = ExtResource("3_sun_depth")
+cast_shadow = 0
+layers = 2
+visible = false

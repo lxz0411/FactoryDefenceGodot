@@ -1,0 +1,4249 @@
+[gd_scene format=3]
+
+[ext_resource type="Theme" path="res://ui/theme/mission.tres" id="1_mission"]
+[ext_resource type="Script" path="res://ui/dialogs/defense.gd" id="2_defense"]
+[ext_resource type="Texture2D" path="res://assets/hud/icons/upgrade.png" id="3_upgrade"]
+[ext_resource type="Font" path="res://ui/theme/bold.tres" id="4_bold"]
+[ext_resource type="Font" path="res://ui/theme/sans.tres" id="5_sans"]
+[ext_resource type="Texture2D" path="res://assets/hud/thumb/gun.png" id="6_gun"]
+[ext_resource type="Texture2D" path="res://assets/hud/stock/ammo.png" id="7_ammo"]
+[ext_resource type="Font" path="res://ui/theme/digits.tres" id="8_digits"]
+[ext_resource type="Font" path="res://ui/theme/din.tres" id="9_din"]
+[ext_resource type="Texture2D" path="res://assets/hud/icons/chevron.png" id="10_chevron"]
+[ext_resource type="Texture2D" path="res://assets/hud/thumb/burst.png" id="11_burst"]
+[ext_resource type="Texture2D" path="res://assets/hud/thumb/pierce.png" id="12_pierce"]
+[ext_resource type="Texture2D" path="res://assets/hud/thumb/ricochet.png" id="13_ricochet"]
+[ext_resource type="Texture2D" path="res://assets/hud/thumb/rotor.png" id="14_rotor"]
+[ext_resource type="Texture2D" path="res://assets/hud/thumb/grenade.png" id="15_grenade"]
+[ext_resource type="Texture2D" path="res://assets/hud/thumb/execute.png" id="16_execute"]
+[ext_resource type="Texture2D" path="res://assets/hud/thumb/mortar.png" id="17_mortar"]
+[ext_resource type="Texture2D" path="res://assets/hud/thumb/fuse.png" id="18_fuse"]
+[ext_resource type="Texture2D" path="res://assets/hud/thumb/chamber.png" id="19_chamber"]
+[ext_resource type="Texture2D" path="res://assets/hud/thumb/stasis.png" id="20_stasis"]
+[ext_resource type="Texture2D" path="res://assets/hud/thumb/echo.png" id="21_echo"]
+[ext_resource type="Texture2D" path="res://assets/hud/thumb/cluster.png" id="22_cluster"]
+[ext_resource type="Texture2D" path="res://assets/hud/thumb/siege.png" id="23_siege"]
+[ext_resource type="Texture2D" path="res://assets/hud/thumb/arc.png" id="24_arc"]
+[ext_resource type="Texture2D" path="res://assets/hud/stock/power.png" id="25_power"]
+[ext_resource type="Texture2D" path="res://assets/hud/thumb/frost.png" id="26_frost"]
+[ext_resource type="Texture2D" path="res://assets/hud/thumb/chain.png" id="27_chain"]
+[ext_resource type="Texture2D" path="res://assets/hud/thumb/reach.png" id="28_reach"]
+[ext_resource type="Texture2D" path="res://assets/hud/thumb/surge.png" id="29_surge"]
+[ext_resource type="Texture2D" path="res://assets/hud/thumb/nova.png" id="30_nova"]
+[ext_resource type="Texture2D" path="res://assets/hud/thumb/twin.png" id="31_twin"]
+[ext_resource type="Texture2D" path="res://assets/hud/thumb/rail.png" id="32_rail"]
+[ext_resource type="Texture2D" path="res://assets/hud/thumb/quake.png" id="32_quake"]
+[ext_resource type="Texture2D" path="res://assets/hud/thumb/wide.png" id="33_wide"]
+[ext_resource type="Texture2D" path="res://assets/hud/thumb/resonance.png" id="33_resonance"]
+[ext_resource type="Texture2D" path="res://assets/hud/thumb/optic.png" id="34_optic"]
+[ext_resource type="Texture2D" path="res://assets/hud/thumb/aftershock.png" id="34_aftershock"]
+[ext_resource type="Texture2D" path="res://assets/hud/thumb/hunter.png" id="35_hunter"]
+[ext_resource type="Texture2D" path="res://assets/hud/thumb/magma.png" id="35_magma"]
+[ext_resource type="Texture2D" path="res://assets/hud/thumb/charger.png" id="36_charger"]
+[ext_resource type="Texture2D" path="res://assets/hud/thumb/acid.png" id="36_acid"]
+[ext_resource type="Texture2D" path="res://assets/hud/thumb/fork.png" id="37_fork"]
+[ext_resource type="Texture2D" path="res://assets/hud/thumb/reaper.png" id="37_reaper"]
+[ext_resource type="Texture2D" path="res://assets/hud/thumb/impact.png" id="38_impact"]
+[ext_resource type="Texture2D" path="res://assets/hud/thumb/tunnel.png" id="38_tunnel"]
+[ext_resource type="Texture2D" path="res://assets/hud/thumb/wall.png" id="39_wall"]
+[ext_resource type="Texture2D" path="res://assets/hud/stock/metal.png" id="40_metal"]
+[ext_resource type="Texture2D" path="res://assets/hud/thumb/beacon.png" id="41_beacon"]
+[ext_resource type="Texture2D" path="res://assets/hud/thumb/charge.png" id="42_charge"]
+[ext_resource type="Texture2D" path="res://assets/hud/thumb/repair.png" id="43_repair"]
+[ext_resource type="Texture2D" path="res://assets/hud/thumb/core.png" id="44_core"]
+[ext_resource type="Texture2D" path="res://assets/hud/icons/bolt.png" id="45_bolt"]
+
+[node name="Defense" type="ScrollContainer"]
+offset_right = 908
+offset_bottom = 605
+mouse_filter = 0
+theme = ExtResource("1_mission")
+script = ExtResource("2_defense")
+horizontal_scroll_mode = 0
+vertical_scroll_mode = 1
+follow_focus = true
+
+[node name="Padding" type="MarginContainer" parent="."]
+layout_mode = 2
+mouse_filter = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/margin_top = 9
+theme_override_constants/margin_left = 27
+theme_override_constants/margin_right = 27
+theme_override_constants/margin_bottom = 23
+
+[node name="Rows" type="VBoxContainer" parent="Padding"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 0
+
+[node name="Upgrade" type="Control" parent="Padding/Rows"]
+layout_mode = 2
+mouse_filter = 2
+custom_minimum_size = Vector2(0, 111)
+size_flags_vertical = 1
+metadata/article = true
+
+[node name="Icon" type="TextureRect" parent="Padding/Rows/Upgrade"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 31
+offset_top = -22
+offset_right = 75
+offset_bottom = 22
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("3_upgrade")
+stretch_mode = 5
+self_modulate = Color(0.439216, 0.917647, 1, 1)
+
+[node name="Words" type="VBoxContainer" parent="Padding/Rows/Upgrade"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+offset_left = 123
+offset_right = -4
+mouse_filter = 2
+alignment = 1
+theme_override_constants/separation = 6
+
+[node name="Head" type="Control" parent="Padding/Rows/Upgrade/Words"]
+layout_mode = 2
+mouse_filter = 2
+custom_minimum_size = Vector2(0, 25)
+
+[node name="Title" type="Label" parent="Padding/Rows/Upgrade/Words/Head"]
+layout_mode = 0
+offset_right = 267
+offset_bottom = 25
+mouse_filter = 2
+text = "升级与特化"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("4_bold")
+theme_override_font_sizes/font_size = 17
+theme_override_colors/font_color = Color(0.929412, 0.964706, 1, 1)
+clip_text = true
+metadata/catalog_text = "{manual.upgrade.title}"
+
+[node name="Text" type="Label" parent="Padding/Rows/Upgrade/Words"]
+layout_mode = 2
+mouse_filter = 2
+text = "击杀数达到当前等级 × 30 时自动升级。参与攻击的塔各记一次，合金只奖励一次。悬停升级可预览变化，绿框表示收益，红框表示消耗增加。点连续升级或按 U 排队。达到 3、6、10 级时解锁特化，耗电塔每击多耗 2 电能。"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("5_sans")
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.729412, 0.811765, 0.866667, 1)
+autowrap_mode = 3
+theme_override_constants/line_spacing = 5
+metadata/catalog_text = "{manual.upgrade.body}"
+
+[node name="Line" type="ColorRect" parent="Padding/Rows/Upgrade"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 1
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+offset_top = -1
+mouse_filter = 2
+color = Color(0.45098, 0.588235, 0.682353, 0.196078)
+
+[node name="Gun" type="Control" parent="Padding/Rows"]
+layout_mode = 2
+mouse_filter = 2
+custom_minimum_size = Vector2(0, 97)
+size_flags_vertical = 1
+metadata/article = true
+
+[node name="Icon" type="TextureRect" parent="Padding/Rows/Gun"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 6
+offset_top = -44
+offset_right = 102
+offset_bottom = 44
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("6_gun")
+stretch_mode = 5
+
+[node name="Words" type="VBoxContainer" parent="Padding/Rows/Gun"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+offset_left = 123
+offset_right = -4
+mouse_filter = 2
+alignment = 1
+theme_override_constants/separation = 6
+
+[node name="Head" type="Control" parent="Padding/Rows/Gun/Words"]
+layout_mode = 2
+mouse_filter = 2
+custom_minimum_size = Vector2(0, 25)
+
+[node name="Title" type="Label" parent="Padding/Rows/Gun/Words/Head"]
+layout_mode = 0
+offset_right = 267
+offset_bottom = 25
+mouse_filter = 2
+text = "机枪塔"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("4_bold")
+theme_override_font_sizes/font_size = 17
+theme_override_colors/font_color = Color(0.929412, 0.964706, 1, 1)
+clip_text = true
+metadata/catalog_text = "{units.gun.name}"
+
+[node name="Goods" type="TextureRect" parent="Padding/Rows/Gun/Words/Head"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1
+anchor_right = 1
+offset_left = -53
+offset_top = 2
+offset_right = -33
+offset_bottom = 22
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("7_ammo")
+stretch_mode = 5
+
+[node name="Price" type="Label" parent="Padding/Rows/Gun/Words/Head"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1
+anchor_right = 1
+offset_left = -28
+offset_right = -3
+offset_bottom = 25
+mouse_filter = 2
+text = "1"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("8_digits")
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.780392, 0.87451, 0.937255, 1)
+clip_text = true
+metadata/catalog_text = "{units.gun.consume}"
+
+[node name="Type" type="Label" parent="Padding/Rows/Gun/Words/Head"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1
+anchor_right = 1
+offset_left = -291
+offset_right = -63
+offset_bottom = 25
+mouse_filter = 2
+text = "物理伤害　·　射程 3.65 格"
+horizontal_alignment = 2
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("9_din")
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.619608, 0.752941, 0.827451, 1)
+clip_text = true
+metadata/catalog_text = "物理伤害　·　射程 {units.gun.range} 格"
+
+[node name="Text" type="Label" parent="Padding/Rows/Gun/Words"]
+layout_mode = 2
+mouse_filter = 2
+text = "短点射拦截高速目标，适合守住缺口。"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("5_sans")
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.729412, 0.811765, 0.866667, 1)
+autowrap_mode = 3
+theme_override_constants/line_spacing = 5
+metadata/catalog_text = "{units.gun.desc}"
+
+[node name="Line" type="ColorRect" parent="Padding/Rows/Gun"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 1
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+offset_top = -1
+mouse_filter = 2
+color = Color(0.45098, 0.588235, 0.682353, 0.196078)
+
+[node name="GunSkills" type="Button" parent="Padding/Rows"]
+layout_mode = 2
+mouse_filter = 0
+text = ""
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 16
+theme_type_variation = &"Flat"
+toggle_mode = true
+custom_minimum_size = Vector2(0, 44)
+visible = false
+
+[node name="Plate" type="ColorRect" parent="Padding/Rows/GunSkills"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.266667, 0.466667, 0.603922, 0.0784314)
+show_behind_parent = true
+
+[node name="Edge" type="ColorRect" parent="Padding/Rows/GunSkills"]
+layout_mode = 0
+offset_right = 2
+offset_bottom = 44
+mouse_filter = 2
+color = Color(0.282353, 0.45098, 0.556863, 1)
+
+[node name="Arrow" type="TextureRect" parent="Padding/Rows/GunSkills"]
+layout_mode = 0
+offset_left = 14
+offset_top = 14
+offset_right = 30
+offset_bottom = 30
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("10_chevron")
+stretch_mode = 5
+pivot_offset = Vector2(8, 8)
+self_modulate = Color(0.439216, 0.917647, 1, 1)
+
+[node name="Name" type="Label" parent="Padding/Rows/GunSkills"]
+layout_mode = 0
+offset_left = 38
+offset_right = 321
+offset_bottom = 44
+mouse_filter = 2
+text = "机枪塔 · 已解锁特化"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("5_sans")
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.439216, 0.917647, 1, 1)
+clip_text = true
+
+[node name="GunTier0" type="VBoxContainer" parent="Padding/Rows"]
+layout_mode = 2
+mouse_filter = 2
+visible = false
+theme_override_constants/separation = 0
+
+[node name="Tier" type="Label" parent="Padding/Rows/GunTier0"]
+layout_mode = 2
+mouse_filter = 2
+text = "   Lv. 3"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("4_bold")
+theme_override_font_sizes/font_size = 15
+theme_override_colors/font_color = Color(1, 0.705882, 0.356863, 1)
+clip_text = true
+custom_minimum_size = Vector2(0, 32)
+
+[node name="BurstEntry" type="Control" parent="Padding/Rows/GunTier0"]
+layout_mode = 2
+mouse_filter = 2
+custom_minimum_size = Vector2(0, 97)
+size_flags_vertical = 1
+metadata/article = true
+
+[node name="Icon" type="TextureRect" parent="Padding/Rows/GunTier0/BurstEntry"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 6
+offset_top = -44
+offset_right = 102
+offset_bottom = 44
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("11_burst")
+stretch_mode = 5
+
+[node name="Words" type="VBoxContainer" parent="Padding/Rows/GunTier0/BurstEntry"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+offset_left = 123
+offset_right = -4
+mouse_filter = 2
+alignment = 1
+theme_override_constants/separation = 6
+
+[node name="Head" type="Control" parent="Padding/Rows/GunTier0/BurstEntry/Words"]
+layout_mode = 2
+mouse_filter = 2
+custom_minimum_size = Vector2(0, 25)
+
+[node name="Title" type="Label" parent="Padding/Rows/GunTier0/BurstEntry/Words/Head"]
+layout_mode = 0
+offset_right = 267
+offset_bottom = 25
+mouse_filter = 2
+text = "五连速射"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("4_bold")
+theme_override_font_sizes/font_size = 17
+theme_override_colors/font_color = Color(0.929412, 0.964706, 1, 1)
+clip_text = true
+metadata/catalog_text = "{skills.burst.name}"
+
+[node name="Text" type="Label" parent="Padding/Rows/GunTier0/BurstEntry/Words"]
+layout_mode = 2
+mouse_filter = 2
+text = "每轮连射从 3 发增至 5 发。"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("5_sans")
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.729412, 0.811765, 0.866667, 1)
+autowrap_mode = 3
+theme_override_constants/line_spacing = 5
+metadata/catalog_text = "{skills.burst.desc}"
+
+[node name="Line" type="ColorRect" parent="Padding/Rows/GunTier0/BurstEntry"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 1
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+offset_top = -1
+mouse_filter = 2
+color = Color(0.45098, 0.588235, 0.682353, 0.196078)
+
+[node name="PierceEntry" type="Control" parent="Padding/Rows/GunTier0"]
+layout_mode = 2
+mouse_filter = 2
+custom_minimum_size = Vector2(0, 97)
+size_flags_vertical = 1
+metadata/article = true
+
+[node name="Icon" type="TextureRect" parent="Padding/Rows/GunTier0/PierceEntry"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 6
+offset_top = -44
+offset_right = 102
+offset_bottom = 44
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("12_pierce")
+stretch_mode = 5
+
+[node name="Words" type="VBoxContainer" parent="Padding/Rows/GunTier0/PierceEntry"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+offset_left = 123
+offset_right = -4
+mouse_filter = 2
+alignment = 1
+theme_override_constants/separation = 6
+
+[node name="Head" type="Control" parent="Padding/Rows/GunTier0/PierceEntry/Words"]
+layout_mode = 2
+mouse_filter = 2
+custom_minimum_size = Vector2(0, 25)
+
+[node name="Title" type="Label" parent="Padding/Rows/GunTier0/PierceEntry/Words/Head"]
+layout_mode = 0
+offset_right = 267
+offset_bottom = 25
+mouse_filter = 2
+text = "钢化弹链"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("4_bold")
+theme_override_font_sizes/font_size = 17
+theme_override_colors/font_color = Color(0.929412, 0.964706, 1, 1)
+clip_text = true
+metadata/catalog_text = "{skills.pierce.name}"
+
+[node name="Text" type="Label" parent="Padding/Rows/GunTier0/PierceEntry/Words"]
+layout_mode = 2
+mouse_filter = 2
+text = "射击间隔缩短 38%。"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("5_sans")
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.729412, 0.811765, 0.866667, 1)
+autowrap_mode = 3
+theme_override_constants/line_spacing = 5
+metadata/catalog_text = "{skills.pierce.desc}"
+
+[node name="Line" type="ColorRect" parent="Padding/Rows/GunTier0/PierceEntry"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 1
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+offset_top = -1
+mouse_filter = 2
+color = Color(0.45098, 0.588235, 0.682353, 0.196078)
+
+[node name="GunTier1" type="VBoxContainer" parent="Padding/Rows"]
+layout_mode = 2
+mouse_filter = 2
+visible = false
+theme_override_constants/separation = 0
+
+[node name="Tier" type="Label" parent="Padding/Rows/GunTier1"]
+layout_mode = 2
+mouse_filter = 2
+text = "   Lv. 6"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("4_bold")
+theme_override_font_sizes/font_size = 15
+theme_override_colors/font_color = Color(1, 0.705882, 0.356863, 1)
+clip_text = true
+custom_minimum_size = Vector2(0, 32)
+
+[node name="RicochetEntry" type="Control" parent="Padding/Rows/GunTier1"]
+layout_mode = 2
+mouse_filter = 2
+custom_minimum_size = Vector2(0, 97)
+size_flags_vertical = 1
+metadata/article = true
+
+[node name="Icon" type="TextureRect" parent="Padding/Rows/GunTier1/RicochetEntry"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 6
+offset_top = -44
+offset_right = 102
+offset_bottom = 44
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("13_ricochet")
+stretch_mode = 5
+
+[node name="Words" type="VBoxContainer" parent="Padding/Rows/GunTier1/RicochetEntry"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+offset_left = 123
+offset_right = -4
+mouse_filter = 2
+alignment = 1
+theme_override_constants/separation = 6
+
+[node name="Head" type="Control" parent="Padding/Rows/GunTier1/RicochetEntry/Words"]
+layout_mode = 2
+mouse_filter = 2
+custom_minimum_size = Vector2(0, 25)
+
+[node name="Title" type="Label" parent="Padding/Rows/GunTier1/RicochetEntry/Words/Head"]
+layout_mode = 0
+offset_right = 267
+offset_bottom = 25
+mouse_filter = 2
+text = "磁性弹跳"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("4_bold")
+theme_override_font_sizes/font_size = 17
+theme_override_colors/font_color = Color(0.929412, 0.964706, 1, 1)
+clip_text = true
+metadata/catalog_text = "{skills.ricochet.name}"
+
+[node name="Text" type="Label" parent="Padding/Rows/GunTier1/RicochetEntry/Words"]
+layout_mode = 2
+mouse_filter = 2
+text = "跳向 2 格内另一目标，造成 75% 伤害。"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("5_sans")
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.729412, 0.811765, 0.866667, 1)
+autowrap_mode = 3
+theme_override_constants/line_spacing = 5
+metadata/catalog_text = "{skills.ricochet.desc}"
+
+[node name="Line" type="ColorRect" parent="Padding/Rows/GunTier1/RicochetEntry"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 1
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+offset_top = -1
+mouse_filter = 2
+color = Color(0.45098, 0.588235, 0.682353, 0.196078)
+
+[node name="RotorEntry" type="Control" parent="Padding/Rows/GunTier1"]
+layout_mode = 2
+mouse_filter = 2
+custom_minimum_size = Vector2(0, 97)
+size_flags_vertical = 1
+metadata/article = true
+
+[node name="Icon" type="TextureRect" parent="Padding/Rows/GunTier1/RotorEntry"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 6
+offset_top = -44
+offset_right = 102
+offset_bottom = 44
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("14_rotor")
+stretch_mode = 5
+
+[node name="Words" type="VBoxContainer" parent="Padding/Rows/GunTier1/RotorEntry"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+offset_left = 123
+offset_right = -4
+mouse_filter = 2
+alignment = 1
+theme_override_constants/separation = 6
+
+[node name="Head" type="Control" parent="Padding/Rows/GunTier1/RotorEntry/Words"]
+layout_mode = 2
+mouse_filter = 2
+custom_minimum_size = Vector2(0, 25)
+
+[node name="Title" type="Label" parent="Padding/Rows/GunTier1/RotorEntry/Words/Head"]
+layout_mode = 0
+offset_right = 267
+offset_bottom = 25
+mouse_filter = 2
+text = "钨芯穿甲"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("4_bold")
+theme_override_font_sizes/font_size = 17
+theme_override_colors/font_color = Color(0.929412, 0.964706, 1, 1)
+clip_text = true
+metadata/catalog_text = "{skills.rotor.name}"
+
+[node name="Text" type="Label" parent="Padding/Rows/GunTier1/RotorEntry/Words"]
+layout_mode = 2
+mouse_filter = 2
+text = "每发子弹无视目标 20% 的护甲。"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("5_sans")
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.729412, 0.811765, 0.866667, 1)
+autowrap_mode = 3
+theme_override_constants/line_spacing = 5
+metadata/catalog_text = "{skills.rotor.desc}"
+
+[node name="Line" type="ColorRect" parent="Padding/Rows/GunTier1/RotorEntry"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 1
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+offset_top = -1
+mouse_filter = 2
+color = Color(0.45098, 0.588235, 0.682353, 0.196078)
+
+[node name="GunTier2" type="VBoxContainer" parent="Padding/Rows"]
+layout_mode = 2
+mouse_filter = 2
+visible = false
+theme_override_constants/separation = 0
+
+[node name="Tier" type="Label" parent="Padding/Rows/GunTier2"]
+layout_mode = 2
+mouse_filter = 2
+text = "   Lv. 10"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("4_bold")
+theme_override_font_sizes/font_size = 15
+theme_override_colors/font_color = Color(1, 0.705882, 0.356863, 1)
+clip_text = true
+custom_minimum_size = Vector2(0, 32)
+
+[node name="GrenadeEntry" type="Control" parent="Padding/Rows/GunTier2"]
+layout_mode = 2
+mouse_filter = 2
+custom_minimum_size = Vector2(0, 97)
+size_flags_vertical = 1
+metadata/article = true
+
+[node name="Icon" type="TextureRect" parent="Padding/Rows/GunTier2/GrenadeEntry"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 6
+offset_top = -44
+offset_right = 102
+offset_bottom = 44
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("15_grenade")
+stretch_mode = 5
+
+[node name="Words" type="VBoxContainer" parent="Padding/Rows/GunTier2/GrenadeEntry"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+offset_left = 123
+offset_right = -4
+mouse_filter = 2
+alignment = 1
+theme_override_constants/separation = 6
+
+[node name="Head" type="Control" parent="Padding/Rows/GunTier2/GrenadeEntry/Words"]
+layout_mode = 2
+mouse_filter = 2
+custom_minimum_size = Vector2(0, 25)
+
+[node name="Title" type="Label" parent="Padding/Rows/GunTier2/GrenadeEntry/Words/Head"]
+layout_mode = 0
+offset_right = 267
+offset_bottom = 25
+mouse_filter = 2
+text = "高爆弹头"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("4_bold")
+theme_override_font_sizes/font_size = 17
+theme_override_colors/font_color = Color(0.929412, 0.964706, 1, 1)
+clip_text = true
+metadata/catalog_text = "{skills.grenade.name}"
+
+[node name="Text" type="Label" parent="Padding/Rows/GunTier2/GrenadeEntry/Words"]
+layout_mode = 2
+mouse_filter = 2
+text = "子弹在命中处爆炸，1.25 格内追加 45% 伤害。"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("5_sans")
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.729412, 0.811765, 0.866667, 1)
+autowrap_mode = 3
+theme_override_constants/line_spacing = 5
+metadata/catalog_text = "{skills.grenade.desc}"
+
+[node name="Line" type="ColorRect" parent="Padding/Rows/GunTier2/GrenadeEntry"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 1
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+offset_top = -1
+mouse_filter = 2
+color = Color(0.45098, 0.588235, 0.682353, 0.196078)
+
+[node name="ExecuteEntry" type="Control" parent="Padding/Rows/GunTier2"]
+layout_mode = 2
+mouse_filter = 2
+custom_minimum_size = Vector2(0, 97)
+size_flags_vertical = 1
+metadata/article = true
+
+[node name="Icon" type="TextureRect" parent="Padding/Rows/GunTier2/ExecuteEntry"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 6
+offset_top = -44
+offset_right = 102
+offset_bottom = 44
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("16_execute")
+stretch_mode = 5
+
+[node name="Words" type="VBoxContainer" parent="Padding/Rows/GunTier2/ExecuteEntry"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+offset_left = 123
+offset_right = -4
+mouse_filter = 2
+alignment = 1
+theme_override_constants/separation = 6
+
+[node name="Head" type="Control" parent="Padding/Rows/GunTier2/ExecuteEntry/Words"]
+layout_mode = 2
+mouse_filter = 2
+custom_minimum_size = Vector2(0, 25)
+
+[node name="Title" type="Label" parent="Padding/Rows/GunTier2/ExecuteEntry/Words/Head"]
+layout_mode = 0
+offset_right = 267
+offset_bottom = 25
+mouse_filter = 2
+text = "弱点追猎"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("4_bold")
+theme_override_font_sizes/font_size = 17
+theme_override_colors/font_color = Color(0.929412, 0.964706, 1, 1)
+clip_text = true
+metadata/catalog_text = "{skills.execute.name}"
+
+[node name="Text" type="Label" parent="Padding/Rows/GunTier2/ExecuteEntry/Words"]
+layout_mode = 2
+mouse_filter = 2
+text = "目标生命 ≤ 50% 时，主弹增伤 20%，对精英和首领增伤 50%。"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("5_sans")
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.729412, 0.811765, 0.866667, 1)
+autowrap_mode = 3
+theme_override_constants/line_spacing = 5
+metadata/catalog_text = "{skills.execute.desc}"
+
+[node name="Line" type="ColorRect" parent="Padding/Rows/GunTier2/ExecuteEntry"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 1
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+offset_top = -1
+mouse_filter = 2
+color = Color(0.45098, 0.588235, 0.682353, 0.196078)
+
+[node name="Mortar" type="Control" parent="Padding/Rows"]
+layout_mode = 2
+mouse_filter = 2
+custom_minimum_size = Vector2(0, 97)
+size_flags_vertical = 1
+metadata/article = true
+
+[node name="Icon" type="TextureRect" parent="Padding/Rows/Mortar"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 6
+offset_top = -44
+offset_right = 102
+offset_bottom = 44
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("17_mortar")
+stretch_mode = 5
+
+[node name="Words" type="VBoxContainer" parent="Padding/Rows/Mortar"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+offset_left = 123
+offset_right = -4
+mouse_filter = 2
+alignment = 1
+theme_override_constants/separation = 6
+
+[node name="Head" type="Control" parent="Padding/Rows/Mortar/Words"]
+layout_mode = 2
+mouse_filter = 2
+custom_minimum_size = Vector2(0, 25)
+
+[node name="Title" type="Label" parent="Padding/Rows/Mortar/Words/Head"]
+layout_mode = 0
+offset_right = 267
+offset_bottom = 25
+mouse_filter = 2
+text = "榴弹炮"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("4_bold")
+theme_override_font_sizes/font_size = 17
+theme_override_colors/font_color = Color(0.929412, 0.964706, 1, 1)
+clip_text = true
+metadata/catalog_text = "{units.mortar.name}"
+
+[node name="Goods" type="TextureRect" parent="Padding/Rows/Mortar/Words/Head"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1
+anchor_right = 1
+offset_left = -53
+offset_top = 2
+offset_right = -33
+offset_bottom = 22
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("7_ammo")
+stretch_mode = 5
+
+[node name="Price" type="Label" parent="Padding/Rows/Mortar/Words/Head"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1
+anchor_right = 1
+offset_left = -28
+offset_right = -3
+offset_bottom = 25
+mouse_filter = 2
+text = "5"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("8_digits")
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.780392, 0.87451, 0.937255, 1)
+clip_text = true
+metadata/catalog_text = "{units.mortar.consume}"
+
+[node name="Type" type="Label" parent="Padding/Rows/Mortar/Words/Head"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1
+anchor_right = 1
+offset_left = -291
+offset_right = -63
+offset_bottom = 25
+mouse_filter = 2
+text = "物理伤害　·　射程 5.4 格"
+horizontal_alignment = 2
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("9_din")
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.619608, 0.752941, 0.827451, 1)
+clip_text = true
+metadata/catalog_text = "物理伤害　·　射程 {units.mortar.range} 格"
+
+[node name="Text" type="Label" parent="Padding/Rows/Mortar/Words"]
+layout_mode = 2
+mouse_filter = 2
+text = "高爆弹覆盖半径 1.65 格，适合轰击弯道上聚集的虫群。"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("5_sans")
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.729412, 0.811765, 0.866667, 1)
+autowrap_mode = 3
+theme_override_constants/line_spacing = 5
+metadata/catalog_text = "{units.mortar.desc}"
+
+[node name="Line" type="ColorRect" parent="Padding/Rows/Mortar"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 1
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+offset_top = -1
+mouse_filter = 2
+color = Color(0.45098, 0.588235, 0.682353, 0.196078)
+
+[node name="MortarSkills" type="Button" parent="Padding/Rows"]
+layout_mode = 2
+mouse_filter = 0
+text = ""
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 16
+theme_type_variation = &"Flat"
+toggle_mode = true
+custom_minimum_size = Vector2(0, 44)
+visible = false
+
+[node name="Plate" type="ColorRect" parent="Padding/Rows/MortarSkills"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.266667, 0.466667, 0.603922, 0.0784314)
+show_behind_parent = true
+
+[node name="Edge" type="ColorRect" parent="Padding/Rows/MortarSkills"]
+layout_mode = 0
+offset_right = 2
+offset_bottom = 44
+mouse_filter = 2
+color = Color(0.282353, 0.45098, 0.556863, 1)
+
+[node name="Arrow" type="TextureRect" parent="Padding/Rows/MortarSkills"]
+layout_mode = 0
+offset_left = 14
+offset_top = 14
+offset_right = 30
+offset_bottom = 30
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("10_chevron")
+stretch_mode = 5
+pivot_offset = Vector2(8, 8)
+self_modulate = Color(0.439216, 0.917647, 1, 1)
+
+[node name="Name" type="Label" parent="Padding/Rows/MortarSkills"]
+layout_mode = 0
+offset_left = 38
+offset_right = 321
+offset_bottom = 44
+mouse_filter = 2
+text = "榴弹炮 · 已解锁特化"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("5_sans")
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.439216, 0.917647, 1, 1)
+clip_text = true
+
+[node name="MortarTier0" type="VBoxContainer" parent="Padding/Rows"]
+layout_mode = 2
+mouse_filter = 2
+visible = false
+theme_override_constants/separation = 0
+
+[node name="Tier" type="Label" parent="Padding/Rows/MortarTier0"]
+layout_mode = 2
+mouse_filter = 2
+text = "   Lv. 3"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("4_bold")
+theme_override_font_sizes/font_size = 15
+theme_override_colors/font_color = Color(1, 0.705882, 0.356863, 1)
+clip_text = true
+custom_minimum_size = Vector2(0, 32)
+
+[node name="FuseEntry" type="Control" parent="Padding/Rows/MortarTier0"]
+layout_mode = 2
+mouse_filter = 2
+custom_minimum_size = Vector2(0, 97)
+size_flags_vertical = 1
+metadata/article = true
+
+[node name="Icon" type="TextureRect" parent="Padding/Rows/MortarTier0/FuseEntry"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 6
+offset_top = -44
+offset_right = 102
+offset_bottom = 44
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("18_fuse")
+stretch_mode = 5
+
+[node name="Words" type="VBoxContainer" parent="Padding/Rows/MortarTier0/FuseEntry"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+offset_left = 123
+offset_right = -4
+mouse_filter = 2
+alignment = 1
+theme_override_constants/separation = 6
+
+[node name="Head" type="Control" parent="Padding/Rows/MortarTier0/FuseEntry/Words"]
+layout_mode = 2
+mouse_filter = 2
+custom_minimum_size = Vector2(0, 25)
+
+[node name="Title" type="Label" parent="Padding/Rows/MortarTier0/FuseEntry/Words/Head"]
+layout_mode = 0
+offset_right = 267
+offset_bottom = 25
+mouse_filter = 2
+text = "广域引信"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("4_bold")
+theme_override_font_sizes/font_size = 17
+theme_override_colors/font_color = Color(0.929412, 0.964706, 1, 1)
+clip_text = true
+metadata/catalog_text = "{skills.fuse.name}"
+
+[node name="Text" type="Label" parent="Padding/Rows/MortarTier0/FuseEntry/Words"]
+layout_mode = 2
+mouse_filter = 2
+text = "射击间隔缩短 32%，主炮爆炸半径扩大至 2.35 格。"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("5_sans")
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.729412, 0.811765, 0.866667, 1)
+autowrap_mode = 3
+theme_override_constants/line_spacing = 5
+metadata/catalog_text = "{skills.fuse.desc}"
+
+[node name="Line" type="ColorRect" parent="Padding/Rows/MortarTier0/FuseEntry"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 1
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+offset_top = -1
+mouse_filter = 2
+color = Color(0.45098, 0.588235, 0.682353, 0.196078)
+
+[node name="ChamberEntry" type="Control" parent="Padding/Rows/MortarTier0"]
+layout_mode = 2
+mouse_filter = 2
+custom_minimum_size = Vector2(0, 97)
+size_flags_vertical = 1
+metadata/article = true
+
+[node name="Icon" type="TextureRect" parent="Padding/Rows/MortarTier0/ChamberEntry"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 6
+offset_top = -44
+offset_right = 102
+offset_bottom = 44
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("19_chamber")
+stretch_mode = 5
+
+[node name="Words" type="VBoxContainer" parent="Padding/Rows/MortarTier0/ChamberEntry"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+offset_left = 123
+offset_right = -4
+mouse_filter = 2
+alignment = 1
+theme_override_constants/separation = 6
+
+[node name="Head" type="Control" parent="Padding/Rows/MortarTier0/ChamberEntry/Words"]
+layout_mode = 2
+mouse_filter = 2
+custom_minimum_size = Vector2(0, 25)
+
+[node name="Title" type="Label" parent="Padding/Rows/MortarTier0/ChamberEntry/Words/Head"]
+layout_mode = 0
+offset_right = 267
+offset_bottom = 25
+mouse_filter = 2
+text = "高压炮膛"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("4_bold")
+theme_override_font_sizes/font_size = 17
+theme_override_colors/font_color = Color(0.929412, 0.964706, 1, 1)
+clip_text = true
+metadata/catalog_text = "{skills.chamber.name}"
+
+[node name="Text" type="Label" parent="Padding/Rows/MortarTier0/ChamberEntry/Words"]
+layout_mode = 2
+mouse_filter = 2
+text = "炮弹伤害提高 45%，也强化后续子弹药。"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("5_sans")
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.729412, 0.811765, 0.866667, 1)
+autowrap_mode = 3
+theme_override_constants/line_spacing = 5
+metadata/catalog_text = "{skills.chamber.desc}"
+
+[node name="Line" type="ColorRect" parent="Padding/Rows/MortarTier0/ChamberEntry"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 1
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+offset_top = -1
+mouse_filter = 2
+color = Color(0.45098, 0.588235, 0.682353, 0.196078)
+
+[node name="MortarTier1" type="VBoxContainer" parent="Padding/Rows"]
+layout_mode = 2
+mouse_filter = 2
+visible = false
+theme_override_constants/separation = 0
+
+[node name="Tier" type="Label" parent="Padding/Rows/MortarTier1"]
+layout_mode = 2
+mouse_filter = 2
+text = "   Lv. 6"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("4_bold")
+theme_override_font_sizes/font_size = 15
+theme_override_colors/font_color = Color(1, 0.705882, 0.356863, 1)
+clip_text = true
+custom_minimum_size = Vector2(0, 32)
+
+[node name="StasisEntry" type="Control" parent="Padding/Rows/MortarTier1"]
+layout_mode = 2
+mouse_filter = 2
+custom_minimum_size = Vector2(0, 97)
+size_flags_vertical = 1
+metadata/article = true
+
+[node name="Icon" type="TextureRect" parent="Padding/Rows/MortarTier1/StasisEntry"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 6
+offset_top = -44
+offset_right = 102
+offset_bottom = 44
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("20_stasis")
+stretch_mode = 5
+
+[node name="Words" type="VBoxContainer" parent="Padding/Rows/MortarTier1/StasisEntry"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+offset_left = 123
+offset_right = -4
+mouse_filter = 2
+alignment = 1
+theme_override_constants/separation = 6
+
+[node name="Head" type="Control" parent="Padding/Rows/MortarTier1/StasisEntry/Words"]
+layout_mode = 2
+mouse_filter = 2
+custom_minimum_size = Vector2(0, 25)
+
+[node name="Title" type="Label" parent="Padding/Rows/MortarTier1/StasisEntry/Words/Head"]
+layout_mode = 0
+offset_right = 267
+offset_bottom = 25
+mouse_filter = 2
+text = "燃烧重弹"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("4_bold")
+theme_override_font_sizes/font_size = 17
+theme_override_colors/font_color = Color(0.929412, 0.964706, 1, 1)
+clip_text = true
+metadata/catalog_text = "{skills.stasis.name}"
+
+[node name="Text" type="Label" parent="Padding/Rows/MortarTier1/StasisEntry/Words"]
+layout_mode = 2
+mouse_filter = 2
+text = "燃烧 3 秒，每秒造成 15% 法术伤害。再次命中只刷新时长。"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("5_sans")
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.729412, 0.811765, 0.866667, 1)
+autowrap_mode = 3
+theme_override_constants/line_spacing = 5
+metadata/catalog_text = "{skills.stasis.desc}"
+
+[node name="Line" type="ColorRect" parent="Padding/Rows/MortarTier1/StasisEntry"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 1
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+offset_top = -1
+mouse_filter = 2
+color = Color(0.45098, 0.588235, 0.682353, 0.196078)
+
+[node name="EchoEntry" type="Control" parent="Padding/Rows/MortarTier1"]
+layout_mode = 2
+mouse_filter = 2
+custom_minimum_size = Vector2(0, 97)
+size_flags_vertical = 1
+metadata/article = true
+
+[node name="Icon" type="TextureRect" parent="Padding/Rows/MortarTier1/EchoEntry"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 6
+offset_top = -44
+offset_right = 102
+offset_bottom = 44
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("21_echo")
+stretch_mode = 5
+
+[node name="Words" type="VBoxContainer" parent="Padding/Rows/MortarTier1/EchoEntry"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+offset_left = 123
+offset_right = -4
+mouse_filter = 2
+alignment = 1
+theme_override_constants/separation = 6
+
+[node name="Head" type="Control" parent="Padding/Rows/MortarTier1/EchoEntry/Words"]
+layout_mode = 2
+mouse_filter = 2
+custom_minimum_size = Vector2(0, 25)
+
+[node name="Title" type="Label" parent="Padding/Rows/MortarTier1/EchoEntry/Words/Head"]
+layout_mode = 0
+offset_right = 267
+offset_bottom = 25
+mouse_filter = 2
+text = "二次引爆"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("4_bold")
+theme_override_font_sizes/font_size = 17
+theme_override_colors/font_color = Color(0.929412, 0.964706, 1, 1)
+clip_text = true
+metadata/catalog_text = "{skills.echo.name}"
+
+[node name="Text" type="Label" parent="Padding/Rows/MortarTier1/EchoEntry/Words"]
+layout_mode = 2
+mouse_filter = 2
+text = "0.45 秒后在原处再爆炸，造成 60% 伤害。"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("5_sans")
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.729412, 0.811765, 0.866667, 1)
+autowrap_mode = 3
+theme_override_constants/line_spacing = 5
+metadata/catalog_text = "{skills.echo.desc}"
+
+[node name="Line" type="ColorRect" parent="Padding/Rows/MortarTier1/EchoEntry"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 1
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+offset_top = -1
+mouse_filter = 2
+color = Color(0.45098, 0.588235, 0.682353, 0.196078)
+
+[node name="MortarTier2" type="VBoxContainer" parent="Padding/Rows"]
+layout_mode = 2
+mouse_filter = 2
+visible = false
+theme_override_constants/separation = 0
+
+[node name="Tier" type="Label" parent="Padding/Rows/MortarTier2"]
+layout_mode = 2
+mouse_filter = 2
+text = "   Lv. 10"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("4_bold")
+theme_override_font_sizes/font_size = 15
+theme_override_colors/font_color = Color(1, 0.705882, 0.356863, 1)
+clip_text = true
+custom_minimum_size = Vector2(0, 32)
+
+[node name="ClusterEntry" type="Control" parent="Padding/Rows/MortarTier2"]
+layout_mode = 2
+mouse_filter = 2
+custom_minimum_size = Vector2(0, 97)
+size_flags_vertical = 1
+metadata/article = true
+
+[node name="Icon" type="TextureRect" parent="Padding/Rows/MortarTier2/ClusterEntry"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 6
+offset_top = -44
+offset_right = 102
+offset_bottom = 44
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("22_cluster")
+stretch_mode = 5
+
+[node name="Words" type="VBoxContainer" parent="Padding/Rows/MortarTier2/ClusterEntry"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+offset_left = 123
+offset_right = -4
+mouse_filter = 2
+alignment = 1
+theme_override_constants/separation = 6
+
+[node name="Head" type="Control" parent="Padding/Rows/MortarTier2/ClusterEntry/Words"]
+layout_mode = 2
+mouse_filter = 2
+custom_minimum_size = Vector2(0, 25)
+
+[node name="Title" type="Label" parent="Padding/Rows/MortarTier2/ClusterEntry/Words/Head"]
+layout_mode = 0
+offset_right = 267
+offset_bottom = 25
+mouse_filter = 2
+text = "蜂巢集束"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("4_bold")
+theme_override_font_sizes/font_size = 17
+theme_override_colors/font_color = Color(0.929412, 0.964706, 1, 1)
+clip_text = true
+metadata/catalog_text = "{skills.cluster.name}"
+
+[node name="Text" type="Label" parent="Padding/Rows/MortarTier2/ClusterEntry/Words"]
+layout_mode = 2
+mouse_filter = 2
+text = "主炮落地时向两侧各投一枚小弹，造成 65% 伤害。"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("5_sans")
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.729412, 0.811765, 0.866667, 1)
+autowrap_mode = 3
+theme_override_constants/line_spacing = 5
+metadata/catalog_text = "{skills.cluster.desc}"
+
+[node name="Line" type="ColorRect" parent="Padding/Rows/MortarTier2/ClusterEntry"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 1
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+offset_top = -1
+mouse_filter = 2
+color = Color(0.45098, 0.588235, 0.682353, 0.196078)
+
+[node name="SiegeEntry" type="Control" parent="Padding/Rows/MortarTier2"]
+layout_mode = 2
+mouse_filter = 2
+custom_minimum_size = Vector2(0, 97)
+size_flags_vertical = 1
+metadata/article = true
+
+[node name="Icon" type="TextureRect" parent="Padding/Rows/MortarTier2/SiegeEntry"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 6
+offset_top = -44
+offset_right = 102
+offset_bottom = 44
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("23_siege")
+stretch_mode = 5
+
+[node name="Words" type="VBoxContainer" parent="Padding/Rows/MortarTier2/SiegeEntry"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+offset_left = 123
+offset_right = -4
+mouse_filter = 2
+alignment = 1
+theme_override_constants/separation = 6
+
+[node name="Head" type="Control" parent="Padding/Rows/MortarTier2/SiegeEntry/Words"]
+layout_mode = 2
+mouse_filter = 2
+custom_minimum_size = Vector2(0, 25)
+
+[node name="Title" type="Label" parent="Padding/Rows/MortarTier2/SiegeEntry/Words/Head"]
+layout_mode = 0
+offset_right = 267
+offset_bottom = 25
+mouse_filter = 2
+text = "破城重炮"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("4_bold")
+theme_override_font_sizes/font_size = 17
+theme_override_colors/font_color = Color(0.929412, 0.964706, 1, 1)
+clip_text = true
+metadata/catalog_text = "{skills.siege.name}"
+
+[node name="Text" type="Label" parent="Padding/Rows/MortarTier2/SiegeEntry/Words"]
+layout_mode = 2
+mouse_filter = 2
+text = "攻击力提高 50%，炮弹无视目标 30% 的护甲。"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("5_sans")
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.729412, 0.811765, 0.866667, 1)
+autowrap_mode = 3
+theme_override_constants/line_spacing = 5
+metadata/catalog_text = "{skills.siege.desc}"
+
+[node name="Line" type="ColorRect" parent="Padding/Rows/MortarTier2/SiegeEntry"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 1
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+offset_top = -1
+mouse_filter = 2
+color = Color(0.45098, 0.588235, 0.682353, 0.196078)
+
+[node name="Arc" type="Control" parent="Padding/Rows"]
+layout_mode = 2
+mouse_filter = 2
+custom_minimum_size = Vector2(0, 97)
+size_flags_vertical = 1
+metadata/article = true
+
+[node name="Icon" type="TextureRect" parent="Padding/Rows/Arc"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 6
+offset_top = -44
+offset_right = 102
+offset_bottom = 44
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("24_arc")
+stretch_mode = 5
+
+[node name="Words" type="VBoxContainer" parent="Padding/Rows/Arc"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+offset_left = 123
+offset_right = -4
+mouse_filter = 2
+alignment = 1
+theme_override_constants/separation = 6
+
+[node name="Head" type="Control" parent="Padding/Rows/Arc/Words"]
+layout_mode = 2
+mouse_filter = 2
+custom_minimum_size = Vector2(0, 25)
+
+[node name="Title" type="Label" parent="Padding/Rows/Arc/Words/Head"]
+layout_mode = 0
+offset_right = 267
+offset_bottom = 25
+mouse_filter = 2
+text = "电弧塔"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("4_bold")
+theme_override_font_sizes/font_size = 17
+theme_override_colors/font_color = Color(0.929412, 0.964706, 1, 1)
+clip_text = true
+metadata/catalog_text = "{units.arc.name}"
+
+[node name="Goods" type="TextureRect" parent="Padding/Rows/Arc/Words/Head"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1
+anchor_right = 1
+offset_left = -53
+offset_top = 2
+offset_right = -33
+offset_bottom = 22
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("25_power")
+stretch_mode = 5
+
+[node name="Price" type="Label" parent="Padding/Rows/Arc/Words/Head"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1
+anchor_right = 1
+offset_left = -28
+offset_right = -3
+offset_bottom = 25
+mouse_filter = 2
+text = "6"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("8_digits")
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.780392, 0.87451, 0.937255, 1)
+clip_text = true
+metadata/catalog_text = "{units.arc.consume}"
+
+[node name="Type" type="Label" parent="Padding/Rows/Arc/Words/Head"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1
+anchor_right = 1
+offset_left = -291
+offset_right = -63
+offset_bottom = 25
+mouse_filter = 2
+text = "法术伤害　·　射程 3.4 格"
+horizontal_alignment = 2
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("9_din")
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.619608, 0.752941, 0.827451, 1)
+clip_text = true
+metadata/catalog_text = "法术伤害　·　射程 {units.arc.range} 格"
+
+[node name="Text" type="Label" parent="Padding/Rows/Arc/Words"]
+layout_mode = 2
+mouse_filter = 2
+text = "聚焦电弧，精准打击逼近防线的敌人。"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("5_sans")
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.729412, 0.811765, 0.866667, 1)
+autowrap_mode = 3
+theme_override_constants/line_spacing = 5
+metadata/catalog_text = "{units.arc.desc}"
+
+[node name="Line" type="ColorRect" parent="Padding/Rows/Arc"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 1
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+offset_top = -1
+mouse_filter = 2
+color = Color(0.45098, 0.588235, 0.682353, 0.196078)
+
+[node name="ArcSkills" type="Button" parent="Padding/Rows"]
+layout_mode = 2
+mouse_filter = 0
+text = ""
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 16
+theme_type_variation = &"Flat"
+toggle_mode = true
+custom_minimum_size = Vector2(0, 44)
+visible = false
+
+[node name="Plate" type="ColorRect" parent="Padding/Rows/ArcSkills"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.266667, 0.466667, 0.603922, 0.0784314)
+show_behind_parent = true
+
+[node name="Edge" type="ColorRect" parent="Padding/Rows/ArcSkills"]
+layout_mode = 0
+offset_right = 2
+offset_bottom = 44
+mouse_filter = 2
+color = Color(0.282353, 0.45098, 0.556863, 1)
+
+[node name="Arrow" type="TextureRect" parent="Padding/Rows/ArcSkills"]
+layout_mode = 0
+offset_left = 14
+offset_top = 14
+offset_right = 30
+offset_bottom = 30
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("10_chevron")
+stretch_mode = 5
+pivot_offset = Vector2(8, 8)
+self_modulate = Color(0.439216, 0.917647, 1, 1)
+
+[node name="Name" type="Label" parent="Padding/Rows/ArcSkills"]
+layout_mode = 0
+offset_left = 38
+offset_right = 321
+offset_bottom = 44
+mouse_filter = 2
+text = "电弧塔 · 已解锁特化"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("5_sans")
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.439216, 0.917647, 1, 1)
+clip_text = true
+
+[node name="ArcTier0" type="VBoxContainer" parent="Padding/Rows"]
+layout_mode = 2
+mouse_filter = 2
+visible = false
+theme_override_constants/separation = 0
+
+[node name="Tier" type="Label" parent="Padding/Rows/ArcTier0"]
+layout_mode = 2
+mouse_filter = 2
+text = "   Lv. 3"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("4_bold")
+theme_override_font_sizes/font_size = 15
+theme_override_colors/font_color = Color(1, 0.705882, 0.356863, 1)
+clip_text = true
+custom_minimum_size = Vector2(0, 32)
+
+[node name="FrostEntry" type="Control" parent="Padding/Rows/ArcTier0"]
+layout_mode = 2
+mouse_filter = 2
+custom_minimum_size = Vector2(0, 97)
+size_flags_vertical = 1
+metadata/article = true
+
+[node name="Icon" type="TextureRect" parent="Padding/Rows/ArcTier0/FrostEntry"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 6
+offset_top = -44
+offset_right = 102
+offset_bottom = 44
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("26_frost")
+stretch_mode = 5
+
+[node name="Words" type="VBoxContainer" parent="Padding/Rows/ArcTier0/FrostEntry"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+offset_left = 123
+offset_right = -4
+mouse_filter = 2
+alignment = 1
+theme_override_constants/separation = 6
+
+[node name="Head" type="Control" parent="Padding/Rows/ArcTier0/FrostEntry/Words"]
+layout_mode = 2
+mouse_filter = 2
+custom_minimum_size = Vector2(0, 25)
+
+[node name="Title" type="Label" parent="Padding/Rows/ArcTier0/FrostEntry/Words/Head"]
+layout_mode = 0
+offset_right = 267
+offset_bottom = 25
+mouse_filter = 2
+text = "高压拦截"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("4_bold")
+theme_override_font_sizes/font_size = 17
+theme_override_colors/font_color = Color(0.929412, 0.964706, 1, 1)
+clip_text = true
+metadata/catalog_text = "{skills.frost.name}"
+
+[node name="Text" type="Label" parent="Padding/Rows/ArcTier0/FrostEntry/Words"]
+layout_mode = 2
+mouse_filter = 2
+text = "与攻击范围内其他电弧塔之间生成一条电弧线，经过电弧线的敌人移动速度降低60%，每秒造成相当于两端电弧塔攻击力20%的法术伤害。"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("5_sans")
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.729412, 0.811765, 0.866667, 1)
+autowrap_mode = 3
+theme_override_constants/line_spacing = 5
+metadata/catalog_text = "{skills.frost.desc}"
+
+[node name="Line" type="ColorRect" parent="Padding/Rows/ArcTier0/FrostEntry"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 1
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+offset_top = -1
+mouse_filter = 2
+color = Color(0.45098, 0.588235, 0.682353, 0.196078)
+
+[node name="ChainEntry" type="Control" parent="Padding/Rows/ArcTier0"]
+layout_mode = 2
+mouse_filter = 2
+custom_minimum_size = Vector2(0, 97)
+size_flags_vertical = 1
+metadata/article = true
+
+[node name="Icon" type="TextureRect" parent="Padding/Rows/ArcTier0/ChainEntry"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 6
+offset_top = -44
+offset_right = 102
+offset_bottom = 44
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("27_chain")
+stretch_mode = 5
+
+[node name="Words" type="VBoxContainer" parent="Padding/Rows/ArcTier0/ChainEntry"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+offset_left = 123
+offset_right = -4
+mouse_filter = 2
+alignment = 1
+theme_override_constants/separation = 6
+
+[node name="Head" type="Control" parent="Padding/Rows/ArcTier0/ChainEntry/Words"]
+layout_mode = 2
+mouse_filter = 2
+custom_minimum_size = Vector2(0, 25)
+
+[node name="Title" type="Label" parent="Padding/Rows/ArcTier0/ChainEntry/Words/Head"]
+layout_mode = 0
+offset_right = 267
+offset_bottom = 25
+mouse_filter = 2
+text = "三极连锁"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("4_bold")
+theme_override_font_sizes/font_size = 17
+theme_override_colors/font_color = Color(0.929412, 0.964706, 1, 1)
+clip_text = true
+metadata/catalog_text = "{skills.chain.name}"
+
+[node name="Text" type="Label" parent="Padding/Rows/ArcTier0/ChainEntry/Words"]
+layout_mode = 2
+mouse_filter = 2
+text = "电弧在 2.15 格内跳跃，最多击中 3 个敌人，每跳保留上次伤害的 90%。"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("5_sans")
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.729412, 0.811765, 0.866667, 1)
+autowrap_mode = 3
+theme_override_constants/line_spacing = 5
+metadata/catalog_text = "{skills.chain.desc}"
+
+[node name="Line" type="ColorRect" parent="Padding/Rows/ArcTier0/ChainEntry"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 1
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+offset_top = -1
+mouse_filter = 2
+color = Color(0.45098, 0.588235, 0.682353, 0.196078)
+
+[node name="ArcTier1" type="VBoxContainer" parent="Padding/Rows"]
+layout_mode = 2
+mouse_filter = 2
+visible = false
+theme_override_constants/separation = 0
+
+[node name="Tier" type="Label" parent="Padding/Rows/ArcTier1"]
+layout_mode = 2
+mouse_filter = 2
+text = "   Lv. 6"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("4_bold")
+theme_override_font_sizes/font_size = 15
+theme_override_colors/font_color = Color(1, 0.705882, 0.356863, 1)
+clip_text = true
+custom_minimum_size = Vector2(0, 32)
+
+[node name="ReachEntry" type="Control" parent="Padding/Rows/ArcTier1"]
+layout_mode = 2
+mouse_filter = 2
+custom_minimum_size = Vector2(0, 97)
+size_flags_vertical = 1
+metadata/article = true
+
+[node name="Icon" type="TextureRect" parent="Padding/Rows/ArcTier1/ReachEntry"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 6
+offset_top = -44
+offset_right = 102
+offset_bottom = 44
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("28_reach")
+stretch_mode = 5
+
+[node name="Words" type="VBoxContainer" parent="Padding/Rows/ArcTier1/ReachEntry"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+offset_left = 123
+offset_right = -4
+mouse_filter = 2
+alignment = 1
+theme_override_constants/separation = 6
+
+[node name="Head" type="Control" parent="Padding/Rows/ArcTier1/ReachEntry/Words"]
+layout_mode = 2
+mouse_filter = 2
+custom_minimum_size = Vector2(0, 25)
+
+[node name="Title" type="Label" parent="Padding/Rows/ArcTier1/ReachEntry/Words/Head"]
+layout_mode = 0
+offset_right = 267
+offset_bottom = 25
+mouse_filter = 2
+text = "跨步电压"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("4_bold")
+theme_override_font_sizes/font_size = 17
+theme_override_colors/font_color = Color(0.929412, 0.964706, 1, 1)
+clip_text = true
+metadata/catalog_text = "{skills.reach.name}"
+
+[node name="Text" type="Label" parent="Padding/Rows/ArcTier1/ReachEntry/Words"]
+layout_mode = 2
+mouse_filter = 2
+text = "攻击范围内所有敌人受到的伤害提高20%，不可叠加。"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("5_sans")
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.729412, 0.811765, 0.866667, 1)
+autowrap_mode = 3
+theme_override_constants/line_spacing = 5
+metadata/catalog_text = "{skills.reach.desc}"
+
+[node name="Line" type="ColorRect" parent="Padding/Rows/ArcTier1/ReachEntry"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 1
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+offset_top = -1
+mouse_filter = 2
+color = Color(0.45098, 0.588235, 0.682353, 0.196078)
+
+[node name="SurgeEntry" type="Control" parent="Padding/Rows/ArcTier1"]
+layout_mode = 2
+mouse_filter = 2
+custom_minimum_size = Vector2(0, 97)
+size_flags_vertical = 1
+metadata/article = true
+
+[node name="Icon" type="TextureRect" parent="Padding/Rows/ArcTier1/SurgeEntry"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 6
+offset_top = -44
+offset_right = 102
+offset_bottom = 44
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("29_surge")
+stretch_mode = 5
+
+[node name="Words" type="VBoxContainer" parent="Padding/Rows/ArcTier1/SurgeEntry"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+offset_left = 123
+offset_right = -4
+mouse_filter = 2
+alignment = 1
+theme_override_constants/separation = 6
+
+[node name="Head" type="Control" parent="Padding/Rows/ArcTier1/SurgeEntry/Words"]
+layout_mode = 2
+mouse_filter = 2
+custom_minimum_size = Vector2(0, 25)
+
+[node name="Title" type="Label" parent="Padding/Rows/ArcTier1/SurgeEntry/Words/Head"]
+layout_mode = 0
+offset_right = 267
+offset_bottom = 25
+mouse_filter = 2
+text = "过载电容"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("4_bold")
+theme_override_font_sizes/font_size = 17
+theme_override_colors/font_color = Color(0.929412, 0.964706, 1, 1)
+clip_text = true
+metadata/catalog_text = "{skills.surge.name}"
+
+[node name="Text" type="Label" parent="Padding/Rows/ArcTier1/SurgeEntry/Words"]
+layout_mode = 2
+mouse_filter = 2
+text = "每攻击3次，下次攻击对范围内所有敌人造成攻击力220%的法术伤害。"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("5_sans")
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.729412, 0.811765, 0.866667, 1)
+autowrap_mode = 3
+theme_override_constants/line_spacing = 5
+metadata/catalog_text = "{skills.surge.desc}"
+
+[node name="Line" type="ColorRect" parent="Padding/Rows/ArcTier1/SurgeEntry"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 1
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+offset_top = -1
+mouse_filter = 2
+color = Color(0.45098, 0.588235, 0.682353, 0.196078)
+
+[node name="ArcTier2" type="VBoxContainer" parent="Padding/Rows"]
+layout_mode = 2
+mouse_filter = 2
+visible = false
+theme_override_constants/separation = 0
+
+[node name="Tier" type="Label" parent="Padding/Rows/ArcTier2"]
+layout_mode = 2
+mouse_filter = 2
+text = "   Lv. 10"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("4_bold")
+theme_override_font_sizes/font_size = 15
+theme_override_colors/font_color = Color(1, 0.705882, 0.356863, 1)
+clip_text = true
+custom_minimum_size = Vector2(0, 32)
+
+[node name="NovaEntry" type="Control" parent="Padding/Rows/ArcTier2"]
+layout_mode = 2
+mouse_filter = 2
+custom_minimum_size = Vector2(0, 97)
+size_flags_vertical = 1
+metadata/article = true
+
+[node name="Icon" type="TextureRect" parent="Padding/Rows/ArcTier2/NovaEntry"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 6
+offset_top = -44
+offset_right = 102
+offset_bottom = 44
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("30_nova")
+stretch_mode = 5
+
+[node name="Words" type="VBoxContainer" parent="Padding/Rows/ArcTier2/NovaEntry"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+offset_left = 123
+offset_right = -4
+mouse_filter = 2
+alignment = 1
+theme_override_constants/separation = 6
+
+[node name="Head" type="Control" parent="Padding/Rows/ArcTier2/NovaEntry/Words"]
+layout_mode = 2
+mouse_filter = 2
+custom_minimum_size = Vector2(0, 25)
+
+[node name="Title" type="Label" parent="Padding/Rows/ArcTier2/NovaEntry/Words/Head"]
+layout_mode = 0
+offset_right = 267
+offset_bottom = 25
+mouse_filter = 2
+text = "离子风暴"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("4_bold")
+theme_override_font_sizes/font_size = 17
+theme_override_colors/font_color = Color(0.929412, 0.964706, 1, 1)
+clip_text = true
+metadata/catalog_text = "{skills.nova.name}"
+
+[node name="Text" type="Label" parent="Padding/Rows/ArcTier2/NovaEntry/Words"]
+layout_mode = 2
+mouse_filter = 2
+text = "主目标周围 2 格内追加 85% 范围伤害。"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("5_sans")
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.729412, 0.811765, 0.866667, 1)
+autowrap_mode = 3
+theme_override_constants/line_spacing = 5
+metadata/catalog_text = "{skills.nova.desc}"
+
+[node name="Line" type="ColorRect" parent="Padding/Rows/ArcTier2/NovaEntry"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 1
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+offset_top = -1
+mouse_filter = 2
+color = Color(0.45098, 0.588235, 0.682353, 0.196078)
+
+[node name="TwinEntry" type="Control" parent="Padding/Rows/ArcTier2"]
+layout_mode = 2
+mouse_filter = 2
+custom_minimum_size = Vector2(0, 97)
+size_flags_vertical = 1
+metadata/article = true
+
+[node name="Icon" type="TextureRect" parent="Padding/Rows/ArcTier2/TwinEntry"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 6
+offset_top = -44
+offset_right = 102
+offset_bottom = 44
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("31_twin")
+stretch_mode = 5
+
+[node name="Words" type="VBoxContainer" parent="Padding/Rows/ArcTier2/TwinEntry"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+offset_left = 123
+offset_right = -4
+mouse_filter = 2
+alignment = 1
+theme_override_constants/separation = 6
+
+[node name="Head" type="Control" parent="Padding/Rows/ArcTier2/TwinEntry/Words"]
+layout_mode = 2
+mouse_filter = 2
+custom_minimum_size = Vector2(0, 25)
+
+[node name="Title" type="Label" parent="Padding/Rows/ArcTier2/TwinEntry/Words/Head"]
+layout_mode = 0
+offset_right = 267
+offset_bottom = 25
+mouse_filter = 2
+text = "双相放电"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("4_bold")
+theme_override_font_sizes/font_size = 17
+theme_override_colors/font_color = Color(0.929412, 0.964706, 1, 1)
+clip_text = true
+metadata/catalog_text = "{skills.twin.name}"
+
+[node name="Text" type="Label" parent="Padding/Rows/ArcTier2/TwinEntry/Words"]
+layout_mode = 2
+mouse_filter = 2
+text = "攻击力 +20%。额外激光每秒造成 80% 伤害，优先锁定精英和首领。"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("5_sans")
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.729412, 0.811765, 0.866667, 1)
+autowrap_mode = 3
+theme_override_constants/line_spacing = 5
+metadata/catalog_text = "{skills.twin.desc}"
+
+[node name="Line" type="ColorRect" parent="Padding/Rows/ArcTier2/TwinEntry"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 1
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+offset_top = -1
+mouse_filter = 2
+color = Color(0.45098, 0.588235, 0.682353, 0.196078)
+
+[node name="Rail" type="Control" parent="Padding/Rows"]
+layout_mode = 2
+mouse_filter = 2
+custom_minimum_size = Vector2(0, 97)
+size_flags_vertical = 1
+metadata/article = true
+
+[node name="Icon" type="TextureRect" parent="Padding/Rows/Rail"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 6
+offset_top = -44
+offset_right = 102
+offset_bottom = 44
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("32_rail")
+stretch_mode = 5
+
+[node name="Words" type="VBoxContainer" parent="Padding/Rows/Rail"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+offset_left = 123
+offset_right = -4
+mouse_filter = 2
+alignment = 1
+theme_override_constants/separation = 6
+
+[node name="Head" type="Control" parent="Padding/Rows/Rail/Words"]
+layout_mode = 2
+mouse_filter = 2
+custom_minimum_size = Vector2(0, 25)
+
+[node name="Title" type="Label" parent="Padding/Rows/Rail/Words/Head"]
+layout_mode = 0
+offset_right = 267
+offset_bottom = 25
+mouse_filter = 2
+text = "磁轨炮"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("4_bold")
+theme_override_font_sizes/font_size = 17
+theme_override_colors/font_color = Color(0.929412, 0.964706, 1, 1)
+clip_text = true
+metadata/catalog_text = "{units.rail.name}"
+
+[node name="Goods" type="TextureRect" parent="Padding/Rows/Rail/Words/Head"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1
+anchor_right = 1
+offset_left = -53
+offset_top = 2
+offset_right = -33
+offset_bottom = 22
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("25_power")
+stretch_mode = 5
+
+[node name="Price" type="Label" parent="Padding/Rows/Rail/Words/Head"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1
+anchor_right = 1
+offset_left = -28
+offset_right = -3
+offset_bottom = 25
+mouse_filter = 2
+text = "12"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("8_digits")
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.780392, 0.87451, 0.937255, 1)
+clip_text = true
+metadata/catalog_text = "{units.rail.consume}"
+
+[node name="Type" type="Label" parent="Padding/Rows/Rail/Words/Head"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1
+anchor_right = 1
+offset_left = -291
+offset_right = -63
+offset_bottom = 25
+mouse_filter = 2
+text = "法术伤害　·　射程 4.4 格"
+horizontal_alignment = 2
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("9_din")
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.619608, 0.752941, 0.827451, 1)
+clip_text = true
+metadata/catalog_text = "法术伤害　·　射程 {units.rail.range} 格"
+
+[node name="Text" type="Label" parent="Padding/Rows/Rail/Words"]
+layout_mode = 2
+mouse_filter = 2
+text = "磁轨射束贯穿重甲和整列目标，沿长直道部署效果最佳。"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("5_sans")
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.729412, 0.811765, 0.866667, 1)
+autowrap_mode = 3
+theme_override_constants/line_spacing = 5
+metadata/catalog_text = "{units.rail.desc}"
+
+[node name="Line" type="ColorRect" parent="Padding/Rows/Rail"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 1
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+offset_top = -1
+mouse_filter = 2
+color = Color(0.45098, 0.588235, 0.682353, 0.196078)
+
+[node name="RailSkills" type="Button" parent="Padding/Rows"]
+layout_mode = 2
+mouse_filter = 0
+text = ""
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 16
+theme_type_variation = &"Flat"
+toggle_mode = true
+custom_minimum_size = Vector2(0, 44)
+visible = false
+
+[node name="Plate" type="ColorRect" parent="Padding/Rows/RailSkills"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.266667, 0.466667, 0.603922, 0.0784314)
+show_behind_parent = true
+
+[node name="Edge" type="ColorRect" parent="Padding/Rows/RailSkills"]
+layout_mode = 0
+offset_right = 2
+offset_bottom = 44
+mouse_filter = 2
+color = Color(0.282353, 0.45098, 0.556863, 1)
+
+[node name="Arrow" type="TextureRect" parent="Padding/Rows/RailSkills"]
+layout_mode = 0
+offset_left = 14
+offset_top = 14
+offset_right = 30
+offset_bottom = 30
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("10_chevron")
+stretch_mode = 5
+pivot_offset = Vector2(8, 8)
+self_modulate = Color(0.439216, 0.917647, 1, 1)
+
+[node name="Name" type="Label" parent="Padding/Rows/RailSkills"]
+layout_mode = 0
+offset_left = 38
+offset_right = 321
+offset_bottom = 44
+mouse_filter = 2
+text = "磁轨炮 · 已解锁特化"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("5_sans")
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.439216, 0.917647, 1, 1)
+clip_text = true
+
+[node name="RailTier0" type="VBoxContainer" parent="Padding/Rows"]
+layout_mode = 2
+mouse_filter = 2
+visible = false
+theme_override_constants/separation = 0
+
+[node name="Tier" type="Label" parent="Padding/Rows/RailTier0"]
+layout_mode = 2
+mouse_filter = 2
+text = "   Lv. 3"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("4_bold")
+theme_override_font_sizes/font_size = 15
+theme_override_colors/font_color = Color(1, 0.705882, 0.356863, 1)
+clip_text = true
+custom_minimum_size = Vector2(0, 32)
+
+[node name="WideEntry" type="Control" parent="Padding/Rows/RailTier0"]
+layout_mode = 2
+mouse_filter = 2
+custom_minimum_size = Vector2(0, 97)
+size_flags_vertical = 1
+metadata/article = true
+
+[node name="Icon" type="TextureRect" parent="Padding/Rows/RailTier0/WideEntry"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 6
+offset_top = -44
+offset_right = 102
+offset_bottom = 44
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("33_wide")
+stretch_mode = 5
+
+[node name="Words" type="VBoxContainer" parent="Padding/Rows/RailTier0/WideEntry"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+offset_left = 123
+offset_right = -4
+mouse_filter = 2
+alignment = 1
+theme_override_constants/separation = 6
+
+[node name="Head" type="Control" parent="Padding/Rows/RailTier0/WideEntry/Words"]
+layout_mode = 2
+mouse_filter = 2
+custom_minimum_size = Vector2(0, 25)
+
+[node name="Title" type="Label" parent="Padding/Rows/RailTier0/WideEntry/Words/Head"]
+layout_mode = 0
+offset_right = 267
+offset_bottom = 25
+mouse_filter = 2
+text = "扩束磁轨"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("4_bold")
+theme_override_font_sizes/font_size = 17
+theme_override_colors/font_color = Color(0.929412, 0.964706, 1, 1)
+clip_text = true
+metadata/catalog_text = "{skills.wide.name}"
+
+[node name="Text" type="Label" parent="Padding/Rows/RailTier0/WideEntry/Words"]
+layout_mode = 2
+mouse_filter = 2
+text = "束宽从 0.98 格增至 1.8 格，攻击力提高 25%。"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("5_sans")
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.729412, 0.811765, 0.866667, 1)
+autowrap_mode = 3
+theme_override_constants/line_spacing = 5
+metadata/catalog_text = "{skills.wide.desc}"
+
+[node name="Line" type="ColorRect" parent="Padding/Rows/RailTier0/WideEntry"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 1
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+offset_top = -1
+mouse_filter = 2
+color = Color(0.45098, 0.588235, 0.682353, 0.196078)
+
+[node name="OpticEntry" type="Control" parent="Padding/Rows/RailTier0"]
+layout_mode = 2
+mouse_filter = 2
+custom_minimum_size = Vector2(0, 97)
+size_flags_vertical = 1
+metadata/article = true
+
+[node name="Icon" type="TextureRect" parent="Padding/Rows/RailTier0/OpticEntry"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 6
+offset_top = -44
+offset_right = 102
+offset_bottom = 44
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("34_optic")
+stretch_mode = 5
+
+[node name="Words" type="VBoxContainer" parent="Padding/Rows/RailTier0/OpticEntry"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+offset_left = 123
+offset_right = -4
+mouse_filter = 2
+alignment = 1
+theme_override_constants/separation = 6
+
+[node name="Head" type="Control" parent="Padding/Rows/RailTier0/OpticEntry/Words"]
+layout_mode = 2
+mouse_filter = 2
+custom_minimum_size = Vector2(0, 25)
+
+[node name="Title" type="Label" parent="Padding/Rows/RailTier0/OpticEntry/Words/Head"]
+layout_mode = 0
+offset_right = 267
+offset_bottom = 25
+mouse_filter = 2
+text = "远距校准"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("4_bold")
+theme_override_font_sizes/font_size = 17
+theme_override_colors/font_color = Color(0.929412, 0.964706, 1, 1)
+clip_text = true
+metadata/catalog_text = "{skills.optic.name}"
+
+[node name="Text" type="Label" parent="Padding/Rows/RailTier0/OpticEntry/Words"]
+layout_mode = 2
+mouse_filter = 2
+text = "射程增加 2 格，目标越远伤害越高，最高提高 20%。"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("5_sans")
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.729412, 0.811765, 0.866667, 1)
+autowrap_mode = 3
+theme_override_constants/line_spacing = 5
+metadata/catalog_text = "{skills.optic.desc}"
+
+[node name="Line" type="ColorRect" parent="Padding/Rows/RailTier0/OpticEntry"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 1
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+offset_top = -1
+mouse_filter = 2
+color = Color(0.45098, 0.588235, 0.682353, 0.196078)
+
+[node name="RailTier1" type="VBoxContainer" parent="Padding/Rows"]
+layout_mode = 2
+mouse_filter = 2
+visible = false
+theme_override_constants/separation = 0
+
+[node name="Tier" type="Label" parent="Padding/Rows/RailTier1"]
+layout_mode = 2
+mouse_filter = 2
+text = "   Lv. 6"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("4_bold")
+theme_override_font_sizes/font_size = 15
+theme_override_colors/font_color = Color(1, 0.705882, 0.356863, 1)
+clip_text = true
+custom_minimum_size = Vector2(0, 32)
+
+[node name="HunterEntry" type="Control" parent="Padding/Rows/RailTier1"]
+layout_mode = 2
+mouse_filter = 2
+custom_minimum_size = Vector2(0, 97)
+size_flags_vertical = 1
+metadata/article = true
+
+[node name="Icon" type="TextureRect" parent="Padding/Rows/RailTier1/HunterEntry"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 6
+offset_top = -44
+offset_right = 102
+offset_bottom = 44
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("35_hunter")
+stretch_mode = 5
+
+[node name="Words" type="VBoxContainer" parent="Padding/Rows/RailTier1/HunterEntry"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+offset_left = 123
+offset_right = -4
+mouse_filter = 2
+alignment = 1
+theme_override_constants/separation = 6
+
+[node name="Head" type="Control" parent="Padding/Rows/RailTier1/HunterEntry/Words"]
+layout_mode = 2
+mouse_filter = 2
+custom_minimum_size = Vector2(0, 25)
+
+[node name="Title" type="Label" parent="Padding/Rows/RailTier1/HunterEntry/Words/Head"]
+layout_mode = 0
+offset_right = 267
+offset_bottom = 25
+mouse_filter = 2
+text = "裂甲猎手"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("4_bold")
+theme_override_font_sizes/font_size = 17
+theme_override_colors/font_color = Color(0.929412, 0.964706, 1, 1)
+clip_text = true
+metadata/catalog_text = "{skills.hunter.name}"
+
+[node name="Text" type="Label" parent="Padding/Rows/RailTier1/HunterEntry/Words"]
+layout_mode = 2
+mouse_filter = 2
+text = "命中有护甲的敌人时，攻击力提高到120%，每次削减护甲上限的4%，可叠加至护甲归零。"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("5_sans")
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.729412, 0.811765, 0.866667, 1)
+autowrap_mode = 3
+theme_override_constants/line_spacing = 5
+metadata/catalog_text = "{skills.hunter.desc}"
+
+[node name="Line" type="ColorRect" parent="Padding/Rows/RailTier1/HunterEntry"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 1
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+offset_top = -1
+mouse_filter = 2
+color = Color(0.45098, 0.588235, 0.682353, 0.196078)
+
+[node name="ChargerEntry" type="Control" parent="Padding/Rows/RailTier1"]
+layout_mode = 2
+mouse_filter = 2
+custom_minimum_size = Vector2(0, 97)
+size_flags_vertical = 1
+metadata/article = true
+
+[node name="Icon" type="TextureRect" parent="Padding/Rows/RailTier1/ChargerEntry"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 6
+offset_top = -44
+offset_right = 102
+offset_bottom = 44
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("36_charger")
+stretch_mode = 5
+
+[node name="Words" type="VBoxContainer" parent="Padding/Rows/RailTier1/ChargerEntry"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+offset_left = 123
+offset_right = -4
+mouse_filter = 2
+alignment = 1
+theme_override_constants/separation = 6
+
+[node name="Head" type="Control" parent="Padding/Rows/RailTier1/ChargerEntry/Words"]
+layout_mode = 2
+mouse_filter = 2
+custom_minimum_size = Vector2(0, 25)
+
+[node name="Title" type="Label" parent="Padding/Rows/RailTier1/ChargerEntry/Words/Head"]
+layout_mode = 0
+offset_right = 267
+offset_bottom = 25
+mouse_filter = 2
+text = "超导蓄能"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("4_bold")
+theme_override_font_sizes/font_size = 17
+theme_override_colors/font_color = Color(0.929412, 0.964706, 1, 1)
+clip_text = true
+metadata/catalog_text = "{skills.charger.name}"
+
+[node name="Text" type="Label" parent="Padding/Rows/RailTier1/ChargerEntry/Words"]
+layout_mode = 2
+mouse_filter = 2
+text = "攻击间隔缩短 32%。"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("5_sans")
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.729412, 0.811765, 0.866667, 1)
+autowrap_mode = 3
+theme_override_constants/line_spacing = 5
+metadata/catalog_text = "{skills.charger.desc}"
+
+[node name="Line" type="ColorRect" parent="Padding/Rows/RailTier1/ChargerEntry"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 1
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+offset_top = -1
+mouse_filter = 2
+color = Color(0.45098, 0.588235, 0.682353, 0.196078)
+
+[node name="RailTier2" type="VBoxContainer" parent="Padding/Rows"]
+layout_mode = 2
+mouse_filter = 2
+visible = false
+theme_override_constants/separation = 0
+
+[node name="Tier" type="Label" parent="Padding/Rows/RailTier2"]
+layout_mode = 2
+mouse_filter = 2
+text = "   Lv. 10"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("4_bold")
+theme_override_font_sizes/font_size = 15
+theme_override_colors/font_color = Color(1, 0.705882, 0.356863, 1)
+clip_text = true
+custom_minimum_size = Vector2(0, 32)
+
+[node name="ForkEntry" type="Control" parent="Padding/Rows/RailTier2"]
+layout_mode = 2
+mouse_filter = 2
+custom_minimum_size = Vector2(0, 97)
+size_flags_vertical = 1
+metadata/article = true
+
+[node name="Icon" type="TextureRect" parent="Padding/Rows/RailTier2/ForkEntry"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 6
+offset_top = -44
+offset_right = 102
+offset_bottom = 44
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("37_fork")
+stretch_mode = 5
+
+[node name="Words" type="VBoxContainer" parent="Padding/Rows/RailTier2/ForkEntry"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+offset_left = 123
+offset_right = -4
+mouse_filter = 2
+alignment = 1
+theme_override_constants/separation = 6
+
+[node name="Head" type="Control" parent="Padding/Rows/RailTier2/ForkEntry/Words"]
+layout_mode = 2
+mouse_filter = 2
+custom_minimum_size = Vector2(0, 25)
+
+[node name="Title" type="Label" parent="Padding/Rows/RailTier2/ForkEntry/Words/Head"]
+layout_mode = 0
+offset_right = 267
+offset_bottom = 25
+mouse_filter = 2
+text = "冲压传导"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("4_bold")
+theme_override_font_sizes/font_size = 17
+theme_override_colors/font_color = Color(0.929412, 0.964706, 1, 1)
+clip_text = true
+metadata/catalog_text = "{skills.fork.name}"
+
+[node name="Text" type="Label" parent="Padding/Rows/RailTier2/ForkEntry/Words"]
+layout_mode = 2
+mouse_filter = 2
+text = "增加两条攻击力70%的副射束，主束经过其他设施时，在其位置造成相当于磁轨炮攻击力30%的法术震爆。"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("5_sans")
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.729412, 0.811765, 0.866667, 1)
+autowrap_mode = 3
+theme_override_constants/line_spacing = 5
+metadata/catalog_text = "{skills.fork.desc}"
+
+[node name="Line" type="ColorRect" parent="Padding/Rows/RailTier2/ForkEntry"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 1
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+offset_top = -1
+mouse_filter = 2
+color = Color(0.45098, 0.588235, 0.682353, 0.196078)
+
+[node name="ImpactEntry" type="Control" parent="Padding/Rows/RailTier2"]
+layout_mode = 2
+mouse_filter = 2
+custom_minimum_size = Vector2(0, 97)
+size_flags_vertical = 1
+metadata/article = true
+
+[node name="Icon" type="TextureRect" parent="Padding/Rows/RailTier2/ImpactEntry"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 6
+offset_top = -44
+offset_right = 102
+offset_bottom = 44
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("38_impact")
+stretch_mode = 5
+
+[node name="Words" type="VBoxContainer" parent="Padding/Rows/RailTier2/ImpactEntry"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+offset_left = 123
+offset_right = -4
+mouse_filter = 2
+alignment = 1
+theme_override_constants/separation = 6
+
+[node name="Head" type="Control" parent="Padding/Rows/RailTier2/ImpactEntry/Words"]
+layout_mode = 2
+mouse_filter = 2
+custom_minimum_size = Vector2(0, 25)
+
+[node name="Title" type="Label" parent="Padding/Rows/RailTier2/ImpactEntry/Words/Head"]
+layout_mode = 0
+offset_right = 267
+offset_bottom = 25
+mouse_filter = 2
+text = "奇点冲击"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("4_bold")
+theme_override_font_sizes/font_size = 17
+theme_override_colors/font_color = Color(0.929412, 0.964706, 1, 1)
+clip_text = true
+metadata/catalog_text = "{skills.impact.name}"
+
+[node name="Text" type="Label" parent="Padding/Rows/RailTier2/ImpactEntry/Words"]
+layout_mode = 2
+mouse_filter = 2
+text = "锁定位置发生半径 2.3 格的爆震，追加 120% 伤害。"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("5_sans")
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.729412, 0.811765, 0.866667, 1)
+autowrap_mode = 3
+theme_override_constants/line_spacing = 5
+metadata/catalog_text = "{skills.impact.desc}"
+
+[node name="Line" type="ColorRect" parent="Padding/Rows/RailTier2/ImpactEntry"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 1
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+offset_top = -1
+mouse_filter = 2
+color = Color(0.45098, 0.588235, 0.682353, 0.196078)
+
+[node name="Quake" type="Control" parent="Padding/Rows"]
+layout_mode = 2
+mouse_filter = 2
+custom_minimum_size = Vector2(0, 97)
+size_flags_vertical = 1
+metadata/article = true
+
+[node name="Icon" type="TextureRect" parent="Padding/Rows/Quake"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 6
+offset_top = -44
+offset_right = 102
+offset_bottom = 44
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("32_quake")
+stretch_mode = 5
+
+[node name="Words" type="VBoxContainer" parent="Padding/Rows/Quake"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+offset_left = 123
+offset_right = -4
+mouse_filter = 2
+alignment = 1
+theme_override_constants/separation = 6
+
+[node name="Head" type="Control" parent="Padding/Rows/Quake/Words"]
+layout_mode = 2
+mouse_filter = 2
+custom_minimum_size = Vector2(0, 25)
+
+[node name="Title" type="Label" parent="Padding/Rows/Quake/Words/Head"]
+layout_mode = 0
+offset_right = 267
+offset_bottom = 25
+mouse_filter = 2
+text = "地震仪"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("4_bold")
+theme_override_font_sizes/font_size = 17
+theme_override_colors/font_color = Color(0.929412, 0.964706, 1, 1)
+clip_text = true
+metadata/catalog_text = "{units.quake.name}"
+
+[node name="Goods" type="TextureRect" parent="Padding/Rows/Quake/Words/Head"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1
+anchor_right = 1
+offset_left = -53
+offset_top = 2
+offset_right = -33
+offset_bottom = 22
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("7_ammo")
+stretch_mode = 5
+
+[node name="Price" type="Label" parent="Padding/Rows/Quake/Words/Head"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1
+anchor_right = 1
+offset_left = -28
+offset_right = -3
+offset_bottom = 25
+mouse_filter = 2
+text = "5"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("8_digits")
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.780392, 0.87451, 0.937255, 1)
+clip_text = true
+metadata/catalog_text = "{units.quake.consume}"
+
+[node name="Type" type="Label" parent="Padding/Rows/Quake/Words/Head"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1
+anchor_right = 1
+offset_left = -291
+offset_right = -63
+offset_bottom = 25
+mouse_filter = 2
+text = "物理伤害　·　半径 3.25 格"
+horizontal_alignment = 2
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("9_din")
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.619608, 0.752941, 0.827451, 1)
+clip_text = true
+metadata/catalog_text = "物理伤害　·　半径 {units.quake.range} 格"
+
+[node name="Text" type="Label" parent="Padding/Rows/Quake/Words"]
+layout_mode = 2
+mouse_filter = 2
+text = "每 4 秒震击半径 3.25 格内的全部敌人。每次消耗 5 弹药。"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("5_sans")
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.729412, 0.811765, 0.866667, 1)
+autowrap_mode = 3
+theme_override_constants/line_spacing = 5
+metadata/catalog_text = "{units.quake.desc}"
+
+[node name="Line" type="ColorRect" parent="Padding/Rows/Quake"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 1
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+offset_top = -1
+mouse_filter = 2
+color = Color(0.45098, 0.588235, 0.682353, 0.196078)
+
+[node name="QuakeSkills" type="Button" parent="Padding/Rows"]
+layout_mode = 2
+mouse_filter = 0
+text = ""
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 16
+theme_type_variation = &"Flat"
+toggle_mode = true
+custom_minimum_size = Vector2(0, 44)
+visible = false
+
+[node name="Plate" type="ColorRect" parent="Padding/Rows/QuakeSkills"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.266667, 0.466667, 0.603922, 0.0784314)
+show_behind_parent = true
+
+[node name="Edge" type="ColorRect" parent="Padding/Rows/QuakeSkills"]
+layout_mode = 0
+offset_right = 2
+offset_bottom = 44
+mouse_filter = 2
+color = Color(0.282353, 0.45098, 0.556863, 1)
+
+[node name="Arrow" type="TextureRect" parent="Padding/Rows/QuakeSkills"]
+layout_mode = 0
+offset_left = 14
+offset_top = 14
+offset_right = 30
+offset_bottom = 30
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("10_chevron")
+stretch_mode = 5
+pivot_offset = Vector2(8, 8)
+self_modulate = Color(0.439216, 0.917647, 1, 1)
+
+[node name="Name" type="Label" parent="Padding/Rows/QuakeSkills"]
+layout_mode = 0
+offset_left = 38
+offset_right = 321
+offset_bottom = 44
+mouse_filter = 2
+text = "地震仪 · 已解锁特化"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("5_sans")
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.439216, 0.917647, 1, 1)
+clip_text = true
+
+[node name="QuakeTier0" type="VBoxContainer" parent="Padding/Rows"]
+layout_mode = 2
+mouse_filter = 2
+visible = false
+theme_override_constants/separation = 0
+
+[node name="Tier" type="Label" parent="Padding/Rows/QuakeTier0"]
+layout_mode = 2
+mouse_filter = 2
+text = "   Lv. 3"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("4_bold")
+theme_override_font_sizes/font_size = 15
+theme_override_colors/font_color = Color(1, 0.705882, 0.356863, 1)
+clip_text = true
+custom_minimum_size = Vector2(0, 32)
+
+[node name="ResonanceEntry" type="Control" parent="Padding/Rows/QuakeTier0"]
+layout_mode = 2
+mouse_filter = 2
+custom_minimum_size = Vector2(0, 97)
+size_flags_vertical = 1
+metadata/article = true
+
+[node name="Icon" type="TextureRect" parent="Padding/Rows/QuakeTier0/ResonanceEntry"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 6
+offset_top = -44
+offset_right = 102
+offset_bottom = 44
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("33_resonance")
+stretch_mode = 5
+
+[node name="Words" type="VBoxContainer" parent="Padding/Rows/QuakeTier0/ResonanceEntry"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+offset_left = 123
+offset_right = -4
+mouse_filter = 2
+alignment = 1
+theme_override_constants/separation = 6
+
+[node name="Head" type="Control" parent="Padding/Rows/QuakeTier0/ResonanceEntry/Words"]
+layout_mode = 2
+mouse_filter = 2
+custom_minimum_size = Vector2(0, 25)
+
+[node name="Title" type="Label" parent="Padding/Rows/QuakeTier0/ResonanceEntry/Words/Head"]
+layout_mode = 0
+offset_right = 267
+offset_bottom = 25
+mouse_filter = 2
+text = "高效震荡"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("4_bold")
+theme_override_font_sizes/font_size = 17
+theme_override_colors/font_color = Color(0.929412, 0.964706, 1, 1)
+clip_text = true
+metadata/catalog_text = "{skills.resonance.name}"
+
+[node name="Text" type="Label" parent="Padding/Rows/QuakeTier0/ResonanceEntry/Words"]
+layout_mode = 2
+mouse_filter = 2
+text = "攻击力提高 10%，命中的敌人眩晕 1 秒。"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("5_sans")
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.729412, 0.811765, 0.866667, 1)
+autowrap_mode = 3
+theme_override_constants/line_spacing = 5
+metadata/catalog_text = "{skills.resonance.desc}"
+
+[node name="Line" type="ColorRect" parent="Padding/Rows/QuakeTier0/ResonanceEntry"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 1
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+offset_top = -1
+mouse_filter = 2
+color = Color(0.45098, 0.588235, 0.682353, 0.196078)
+
+[node name="AftershockEntry" type="Control" parent="Padding/Rows/QuakeTier0"]
+layout_mode = 2
+mouse_filter = 2
+custom_minimum_size = Vector2(0, 97)
+size_flags_vertical = 1
+metadata/article = true
+
+[node name="Icon" type="TextureRect" parent="Padding/Rows/QuakeTier0/AftershockEntry"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 6
+offset_top = -44
+offset_right = 102
+offset_bottom = 44
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("34_aftershock")
+stretch_mode = 5
+
+[node name="Words" type="VBoxContainer" parent="Padding/Rows/QuakeTier0/AftershockEntry"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+offset_left = 123
+offset_right = -4
+mouse_filter = 2
+alignment = 1
+theme_override_constants/separation = 6
+
+[node name="Head" type="Control" parent="Padding/Rows/QuakeTier0/AftershockEntry/Words"]
+layout_mode = 2
+mouse_filter = 2
+custom_minimum_size = Vector2(0, 25)
+
+[node name="Title" type="Label" parent="Padding/Rows/QuakeTier0/AftershockEntry/Words/Head"]
+layout_mode = 0
+offset_right = 267
+offset_bottom = 25
+mouse_filter = 2
+text = "横波余震"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("4_bold")
+theme_override_font_sizes/font_size = 17
+theme_override_colors/font_color = Color(0.929412, 0.964706, 1, 1)
+clip_text = true
+metadata/catalog_text = "{skills.aftershock.name}"
+
+[node name="Text" type="Label" parent="Padding/Rows/QuakeTier0/AftershockEntry/Words"]
+layout_mode = 2
+mouse_filter = 2
+text = "主震 0.2 秒后追加一次余震，对范围内所有敌人造成攻击力 50% 的物理伤害。"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("5_sans")
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.729412, 0.811765, 0.866667, 1)
+autowrap_mode = 3
+theme_override_constants/line_spacing = 5
+metadata/catalog_text = "{skills.aftershock.desc}"
+
+[node name="Line" type="ColorRect" parent="Padding/Rows/QuakeTier0/AftershockEntry"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 1
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+offset_top = -1
+mouse_filter = 2
+color = Color(0.45098, 0.588235, 0.682353, 0.196078)
+
+[node name="QuakeTier1" type="VBoxContainer" parent="Padding/Rows"]
+layout_mode = 2
+mouse_filter = 2
+visible = false
+theme_override_constants/separation = 0
+
+[node name="Tier" type="Label" parent="Padding/Rows/QuakeTier1"]
+layout_mode = 2
+mouse_filter = 2
+text = "   Lv. 6"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("4_bold")
+theme_override_font_sizes/font_size = 15
+theme_override_colors/font_color = Color(1, 0.705882, 0.356863, 1)
+clip_text = true
+custom_minimum_size = Vector2(0, 32)
+
+[node name="MagmaEntry" type="Control" parent="Padding/Rows/QuakeTier1"]
+layout_mode = 2
+mouse_filter = 2
+custom_minimum_size = Vector2(0, 97)
+size_flags_vertical = 1
+metadata/article = true
+
+[node name="Icon" type="TextureRect" parent="Padding/Rows/QuakeTier1/MagmaEntry"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 6
+offset_top = -44
+offset_right = 102
+offset_bottom = 44
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("35_magma")
+stretch_mode = 5
+
+[node name="Words" type="VBoxContainer" parent="Padding/Rows/QuakeTier1/MagmaEntry"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+offset_left = 123
+offset_right = -4
+mouse_filter = 2
+alignment = 1
+theme_override_constants/separation = 6
+
+[node name="Head" type="Control" parent="Padding/Rows/QuakeTier1/MagmaEntry/Words"]
+layout_mode = 2
+mouse_filter = 2
+custom_minimum_size = Vector2(0, 25)
+
+[node name="Title" type="Label" parent="Padding/Rows/QuakeTier1/MagmaEntry/Words/Head"]
+layout_mode = 0
+offset_right = 267
+offset_bottom = 25
+mouse_filter = 2
+text = "灼热地脉"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("4_bold")
+theme_override_font_sizes/font_size = 17
+theme_override_colors/font_color = Color(0.929412, 0.964706, 1, 1)
+clip_text = true
+metadata/catalog_text = "{skills.magma.name}"
+
+[node name="Text" type="Label" parent="Padding/Rows/QuakeTier1/MagmaEntry/Words"]
+layout_mode = 2
+mouse_filter = 2
+text = "每攻击 3 次，下次攻击点燃范围内地面 4 秒。区域内敌人每秒受到攻击力 20% 的法术伤害。"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("5_sans")
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.729412, 0.811765, 0.866667, 1)
+autowrap_mode = 3
+theme_override_constants/line_spacing = 5
+metadata/catalog_text = "{skills.magma.desc}"
+
+[node name="Line" type="ColorRect" parent="Padding/Rows/QuakeTier1/MagmaEntry"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 1
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+offset_top = -1
+mouse_filter = 2
+color = Color(0.45098, 0.588235, 0.682353, 0.196078)
+
+[node name="AcidEntry" type="Control" parent="Padding/Rows/QuakeTier1"]
+layout_mode = 2
+mouse_filter = 2
+custom_minimum_size = Vector2(0, 97)
+size_flags_vertical = 1
+metadata/article = true
+
+[node name="Icon" type="TextureRect" parent="Padding/Rows/QuakeTier1/AcidEntry"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 6
+offset_top = -44
+offset_right = 102
+offset_bottom = 44
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("36_acid")
+stretch_mode = 5
+
+[node name="Words" type="VBoxContainer" parent="Padding/Rows/QuakeTier1/AcidEntry"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+offset_left = 123
+offset_right = -4
+mouse_filter = 2
+alignment = 1
+theme_override_constants/separation = 6
+
+[node name="Head" type="Control" parent="Padding/Rows/QuakeTier1/AcidEntry/Words"]
+layout_mode = 2
+mouse_filter = 2
+custom_minimum_size = Vector2(0, 25)
+
+[node name="Title" type="Label" parent="Padding/Rows/QuakeTier1/AcidEntry/Words/Head"]
+layout_mode = 0
+offset_right = 267
+offset_bottom = 25
+mouse_filter = 2
+text = "硫酸钻井"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("4_bold")
+theme_override_font_sizes/font_size = 17
+theme_override_colors/font_color = Color(0.929412, 0.964706, 1, 1)
+clip_text = true
+metadata/catalog_text = "{skills.acid.name}"
+
+[node name="Text" type="Label" parent="Padding/Rows/QuakeTier1/AcidEntry/Words"]
+layout_mode = 2
+mouse_filter = 2
+text = "每次攻击向范围内敌人喷射热酸，永久降低 20% 护甲和 20% 法抗，不可叠加。"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("5_sans")
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.729412, 0.811765, 0.866667, 1)
+autowrap_mode = 3
+theme_override_constants/line_spacing = 5
+metadata/catalog_text = "{skills.acid.desc}"
+
+[node name="Line" type="ColorRect" parent="Padding/Rows/QuakeTier1/AcidEntry"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 1
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+offset_top = -1
+mouse_filter = 2
+color = Color(0.45098, 0.588235, 0.682353, 0.196078)
+
+[node name="QuakeTier2" type="VBoxContainer" parent="Padding/Rows"]
+layout_mode = 2
+mouse_filter = 2
+visible = false
+theme_override_constants/separation = 0
+
+[node name="Tier" type="Label" parent="Padding/Rows/QuakeTier2"]
+layout_mode = 2
+mouse_filter = 2
+text = "   Lv. 10"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("4_bold")
+theme_override_font_sizes/font_size = 15
+theme_override_colors/font_color = Color(1, 0.705882, 0.356863, 1)
+clip_text = true
+custom_minimum_size = Vector2(0, 32)
+
+[node name="ReaperEntry" type="Control" parent="Padding/Rows/QuakeTier2"]
+layout_mode = 2
+mouse_filter = 2
+custom_minimum_size = Vector2(0, 97)
+size_flags_vertical = 1
+metadata/article = true
+
+[node name="Icon" type="TextureRect" parent="Padding/Rows/QuakeTier2/ReaperEntry"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 6
+offset_top = -44
+offset_right = 102
+offset_bottom = 44
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("37_reaper")
+stretch_mode = 5
+
+[node name="Words" type="VBoxContainer" parent="Padding/Rows/QuakeTier2/ReaperEntry"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+offset_left = 123
+offset_right = -4
+mouse_filter = 2
+alignment = 1
+theme_override_constants/separation = 6
+
+[node name="Head" type="Control" parent="Padding/Rows/QuakeTier2/ReaperEntry/Words"]
+layout_mode = 2
+mouse_filter = 2
+custom_minimum_size = Vector2(0, 25)
+
+[node name="Title" type="Label" parent="Padding/Rows/QuakeTier2/ReaperEntry/Words/Head"]
+layout_mode = 0
+offset_right = 267
+offset_bottom = 25
+mouse_filter = 2
+text = "地狱鬼手"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("4_bold")
+theme_override_font_sizes/font_size = 17
+theme_override_colors/font_color = Color(0.929412, 0.964706, 1, 1)
+clip_text = true
+metadata/catalog_text = "{skills.reaper.name}"
+
+[node name="Text" type="Label" parent="Padding/Rows/QuakeTier2/ReaperEntry/Words"]
+layout_mode = 2
+mouse_filter = 2
+text = "攻击力提高 40%。震击后斩杀剩余生命低于上限 12% 的普通敌人。精英和首领免疫斩杀。"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("5_sans")
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.729412, 0.811765, 0.866667, 1)
+autowrap_mode = 3
+theme_override_constants/line_spacing = 5
+metadata/catalog_text = "{skills.reaper.desc}"
+
+[node name="Line" type="ColorRect" parent="Padding/Rows/QuakeTier2/ReaperEntry"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 1
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+offset_top = -1
+mouse_filter = 2
+color = Color(0.45098, 0.588235, 0.682353, 0.196078)
+
+[node name="TunnelEntry" type="Control" parent="Padding/Rows/QuakeTier2"]
+layout_mode = 2
+mouse_filter = 2
+custom_minimum_size = Vector2(0, 97)
+size_flags_vertical = 1
+metadata/article = true
+
+[node name="Icon" type="TextureRect" parent="Padding/Rows/QuakeTier2/TunnelEntry"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 6
+offset_top = -44
+offset_right = 102
+offset_bottom = 44
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("38_tunnel")
+stretch_mode = 5
+
+[node name="Words" type="VBoxContainer" parent="Padding/Rows/QuakeTier2/TunnelEntry"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+offset_left = 123
+offset_right = -4
+mouse_filter = 2
+alignment = 1
+theme_override_constants/separation = 6
+
+[node name="Head" type="Control" parent="Padding/Rows/QuakeTier2/TunnelEntry/Words"]
+layout_mode = 2
+mouse_filter = 2
+custom_minimum_size = Vector2(0, 25)
+
+[node name="Title" type="Label" parent="Padding/Rows/QuakeTier2/TunnelEntry/Words/Head"]
+layout_mode = 0
+offset_right = 267
+offset_bottom = 25
+mouse_filter = 2
+text = "量子隧穿"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("4_bold")
+theme_override_font_sizes/font_size = 17
+theme_override_colors/font_color = Color(0.929412, 0.964706, 1, 1)
+clip_text = true
+metadata/catalog_text = "{skills.tunnel.name}"
+
+[node name="Text" type="Label" parent="Padding/Rows/QuakeTier2/TunnelEntry/Words"]
+layout_mode = 2
+mouse_filter = 2
+text = "每 20 秒将范围内所有敌人沿原路向后传送 15 格。传送后 5 秒内，双抗结算后受到的伤害提高 20%。"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("5_sans")
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.729412, 0.811765, 0.866667, 1)
+autowrap_mode = 3
+theme_override_constants/line_spacing = 5
+metadata/catalog_text = "{skills.tunnel.desc}"
+
+[node name="Line" type="ColorRect" parent="Padding/Rows/QuakeTier2/TunnelEntry"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 1
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+offset_top = -1
+mouse_filter = 2
+color = Color(0.45098, 0.588235, 0.682353, 0.196078)
+
+[node name="Wall" type="Control" parent="Padding/Rows"]
+layout_mode = 2
+mouse_filter = 2
+custom_minimum_size = Vector2(0, 111)
+size_flags_vertical = 1
+metadata/article = true
+
+[node name="Icon" type="TextureRect" parent="Padding/Rows/Wall"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 6
+offset_top = -44
+offset_right = 102
+offset_bottom = 44
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("39_wall")
+stretch_mode = 5
+
+[node name="Words" type="VBoxContainer" parent="Padding/Rows/Wall"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+offset_left = 123
+offset_right = -4
+mouse_filter = 2
+alignment = 1
+theme_override_constants/separation = 6
+
+[node name="Head" type="Control" parent="Padding/Rows/Wall/Words"]
+layout_mode = 2
+mouse_filter = 2
+custom_minimum_size = Vector2(0, 25)
+
+[node name="Title" type="Label" parent="Padding/Rows/Wall/Words/Head"]
+layout_mode = 0
+offset_right = 267
+offset_bottom = 25
+mouse_filter = 2
+text = "防护墙与迷宫"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("4_bold")
+theme_override_font_sizes/font_size = 17
+theme_override_colors/font_color = Color(0.929412, 0.964706, 1, 1)
+clip_text = true
+metadata/catalog_text = "{manual.wall.title}"
+
+[node name="Goods" type="TextureRect" parent="Padding/Rows/Wall/Words/Head"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1
+anchor_right = 1
+offset_left = -53
+offset_top = 2
+offset_right = -33
+offset_bottom = 22
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("40_metal")
+stretch_mode = 5
+
+[node name="Price" type="Label" parent="Padding/Rows/Wall/Words/Head"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1
+anchor_right = 1
+offset_left = -28
+offset_right = -3
+offset_bottom = 25
+mouse_filter = 2
+text = "5"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("8_digits")
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.780392, 0.87451, 0.937255, 1)
+clip_text = true
+metadata/catalog_text = "{units.wall.cost}"
+
+[node name="Text" type="Label" parent="Padding/Rows/Wall/Words"]
+layout_mode = 2
+mouse_filter = 2
+text = "按住左键拖动预览，松开铺墙，Esc 取消。封路或占用的格子会自动跳过。按 X 后拖动可连续拆墙，拆墙按空余仓位返还合金。"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("5_sans")
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.729412, 0.811765, 0.866667, 1)
+autowrap_mode = 3
+theme_override_constants/line_spacing = 5
+metadata/catalog_text = "{manual.wall.body}"
+
+[node name="Line" type="ColorRect" parent="Padding/Rows/Wall"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 1
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+offset_top = -1
+mouse_filter = 2
+color = Color(0.45098, 0.588235, 0.682353, 0.196078)
+
+[node name="Scout" type="Control" parent="Padding/Rows"]
+layout_mode = 2
+mouse_filter = 2
+custom_minimum_size = Vector2(0, 111)
+size_flags_vertical = 1
+metadata/article = true
+
+[node name="Icon" type="TextureRect" parent="Padding/Rows/Scout"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 6
+offset_top = -44
+offset_right = 102
+offset_bottom = 44
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("41_beacon")
+stretch_mode = 5
+
+[node name="Words" type="VBoxContainer" parent="Padding/Rows/Scout"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+offset_left = 123
+offset_right = -4
+mouse_filter = 2
+alignment = 1
+theme_override_constants/separation = 6
+
+[node name="Head" type="Control" parent="Padding/Rows/Scout/Words"]
+layout_mode = 2
+mouse_filter = 2
+custom_minimum_size = Vector2(0, 25)
+
+[node name="Title" type="Label" parent="Padding/Rows/Scout/Words/Head"]
+layout_mode = 0
+offset_right = 267
+offset_bottom = 25
+mouse_filter = 2
+text = "探索与补给"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("4_bold")
+theme_override_font_sizes/font_size = 17
+theme_override_colors/font_color = Color(0.929412, 0.964706, 1, 1)
+clip_text = true
+metadata/catalog_text = "{manual.scout.title}"
+
+[node name="Goods" type="TextureRect" parent="Padding/Rows/Scout/Words/Head"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1
+anchor_right = 1
+offset_left = -53
+offset_top = 2
+offset_right = -33
+offset_bottom = 22
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("40_metal")
+stretch_mode = 5
+
+[node name="Price" type="Label" parent="Padding/Rows/Scout/Words/Head"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1
+anchor_right = 1
+offset_left = -28
+offset_right = -3
+offset_bottom = 25
+mouse_filter = 2
+text = "40"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("8_digits")
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.780392, 0.87451, 0.937255, 1)
+clip_text = true
+metadata/catalog_text = "{units.beacon.cost}"
+
+[node name="Text" type="Label" parent="Padding/Rows/Scout/Words"]
+layout_mode = 2
+mouse_filter = 2
+text = "核心视野半径 6.5 格，视野塔探测半径 6.5 格。雾会在视野内散开，地图边线外无法部署。沿雾边接力扩张，找出虫巢，点击补给箱回收矩阵核心、合金和弹药。"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("5_sans")
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.729412, 0.811765, 0.866667, 1)
+autowrap_mode = 3
+theme_override_constants/line_spacing = 5
+metadata/catalog_text = "{manual.scout.body}"
+
+[node name="Line" type="ColorRect" parent="Padding/Rows/Scout"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 1
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+offset_top = -1
+mouse_filter = 2
+color = Color(0.45098, 0.588235, 0.682353, 0.196078)
+
+[node name="Charge" type="Control" parent="Padding/Rows"]
+layout_mode = 2
+mouse_filter = 2
+custom_minimum_size = Vector2(0, 97)
+size_flags_vertical = 1
+metadata/article = true
+
+[node name="Icon" type="TextureRect" parent="Padding/Rows/Charge"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 6
+offset_top = -44
+offset_right = 102
+offset_bottom = 44
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("42_charge")
+stretch_mode = 5
+
+[node name="Words" type="VBoxContainer" parent="Padding/Rows/Charge"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+offset_left = 123
+offset_right = -4
+mouse_filter = 2
+alignment = 1
+theme_override_constants/separation = 6
+
+[node name="Head" type="Control" parent="Padding/Rows/Charge/Words"]
+layout_mode = 2
+mouse_filter = 2
+custom_minimum_size = Vector2(0, 25)
+
+[node name="Title" type="Label" parent="Padding/Rows/Charge/Words/Head"]
+layout_mode = 0
+offset_right = 267
+offset_bottom = 25
+mouse_filter = 2
+text = "爆破单元"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("4_bold")
+theme_override_font_sizes/font_size = 17
+theme_override_colors/font_color = Color(0.929412, 0.964706, 1, 1)
+clip_text = true
+metadata/catalog_text = "{manual.charge.title}"
+
+[node name="Goods" type="TextureRect" parent="Padding/Rows/Charge/Words/Head"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1
+anchor_right = 1
+offset_left = -53
+offset_top = 2
+offset_right = -33
+offset_bottom = 22
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("40_metal")
+stretch_mode = 5
+
+[node name="Price" type="Label" parent="Padding/Rows/Charge/Words/Head"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1
+anchor_right = 1
+offset_left = -28
+offset_right = -3
+offset_bottom = 25
+mouse_filter = 2
+text = "80"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("8_digits")
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.780392, 0.87451, 0.937255, 1)
+clip_text = true
+metadata/catalog_text = "{units.charge.cost}"
+
+[node name="Text" type="Label" parent="Padding/Rows/Charge/Words"]
+layout_mode = 2
+mouse_filter = 2
+text = "清除已探明的岩石、水域或废墟，腾出一格空地。爆破单元使用一次后消耗，地下管线保留。"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("5_sans")
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.729412, 0.811765, 0.866667, 1)
+autowrap_mode = 3
+theme_override_constants/line_spacing = 5
+metadata/catalog_text = "{manual.charge.body}"
+
+[node name="Line" type="ColorRect" parent="Padding/Rows/Charge"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 1
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+offset_top = -1
+mouse_filter = 2
+color = Color(0.45098, 0.588235, 0.682353, 0.196078)
+
+[node name="Service" type="Control" parent="Padding/Rows"]
+layout_mode = 2
+mouse_filter = 2
+custom_minimum_size = Vector2(0, 111)
+size_flags_vertical = 1
+metadata/article = true
+
+[node name="Icon" type="TextureRect" parent="Padding/Rows/Service"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 6
+offset_top = -44
+offset_right = 102
+offset_bottom = 44
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("43_repair")
+stretch_mode = 5
+
+[node name="Words" type="VBoxContainer" parent="Padding/Rows/Service"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+offset_left = 123
+offset_right = -4
+mouse_filter = 2
+alignment = 1
+theme_override_constants/separation = 6
+
+[node name="Head" type="Control" parent="Padding/Rows/Service/Words"]
+layout_mode = 2
+mouse_filter = 2
+custom_minimum_size = Vector2(0, 25)
+
+[node name="Title" type="Label" parent="Padding/Rows/Service/Words/Head"]
+layout_mode = 0
+offset_right = 267
+offset_bottom = 25
+mouse_filter = 2
+text = "维修站"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("4_bold")
+theme_override_font_sizes/font_size = 17
+theme_override_colors/font_color = Color(0.929412, 0.964706, 1, 1)
+clip_text = true
+metadata/catalog_text = "{manual.service.title}"
+
+[node name="Goods" type="TextureRect" parent="Padding/Rows/Service/Words/Head"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1
+anchor_right = 1
+offset_left = -53
+offset_top = 2
+offset_right = -33
+offset_bottom = 22
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("40_metal")
+stretch_mode = 5
+
+[node name="Price" type="Label" parent="Padding/Rows/Service/Words/Head"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1
+anchor_right = 1
+offset_left = -28
+offset_right = -3
+offset_bottom = 25
+mouse_filter = 2
+text = "70"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("8_digits")
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.780392, 0.87451, 0.937255, 1)
+clip_text = true
+metadata/catalog_text = "{units.repair.cost}"
+
+[node name="Text" type="Label" parent="Padding/Rows/Service/Words"]
+layout_mode = 2
+mouse_filter = 2
+text = "可架在防护墙上。3 架无人机在 4.5 格内抢修，每架每秒恢复 2 生命。优先分头维修，多余的无人机支援生命最低的设施。残骸恢复生命后可以重新开火。"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("5_sans")
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.729412, 0.811765, 0.866667, 1)
+autowrap_mode = 3
+theme_override_constants/line_spacing = 5
+metadata/catalog_text = "{manual.service.body}"
+
+[node name="Line" type="ColorRect" parent="Padding/Rows/Service"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 1
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+offset_top = -1
+mouse_filter = 2
+color = Color(0.45098, 0.588235, 0.682353, 0.196078)
+
+[node name="Restore" type="Control" parent="Padding/Rows"]
+layout_mode = 2
+mouse_filter = 2
+custom_minimum_size = Vector2(0, 111)
+size_flags_vertical = 1
+metadata/article = true
+
+[node name="Icon" type="TextureRect" parent="Padding/Rows/Restore"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 6
+offset_top = -44
+offset_right = 102
+offset_bottom = 44
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("44_core")
+stretch_mode = 5
+
+[node name="Words" type="VBoxContainer" parent="Padding/Rows/Restore"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+offset_left = 123
+offset_right = -4
+mouse_filter = 2
+alignment = 1
+theme_override_constants/separation = 6
+
+[node name="Head" type="Control" parent="Padding/Rows/Restore/Words"]
+layout_mode = 2
+mouse_filter = 2
+custom_minimum_size = Vector2(0, 25)
+
+[node name="Title" type="Label" parent="Padding/Rows/Restore/Words/Head"]
+layout_mode = 0
+offset_right = 267
+offset_bottom = 25
+mouse_filter = 2
+text = "核心抢修"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("4_bold")
+theme_override_font_sizes/font_size = 17
+theme_override_colors/font_color = Color(0.929412, 0.964706, 1, 1)
+clip_text = true
+metadata/catalog_text = "{manual.restore.title}"
+
+[node name="Text" type="Label" parent="Padding/Rows/Restore/Words"]
+layout_mode = 2
+mouse_filter = 2
+text = "点选核心，每次最多恢复 200 耐久。首次消耗 100 合金，此后每次多花 50 合金，冷却 20 秒。"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("5_sans")
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.729412, 0.811765, 0.866667, 1)
+autowrap_mode = 3
+theme_override_constants/line_spacing = 5
+metadata/catalog_text = "{manual.restore.body}"
+
+[node name="Line" type="ColorRect" parent="Padding/Rows/Restore"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 1
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+offset_top = -1
+mouse_filter = 2
+color = Color(0.45098, 0.588235, 0.682353, 0.196078)
+
+[node name="Strike" type="Control" parent="Padding/Rows"]
+layout_mode = 2
+mouse_filter = 2
+custom_minimum_size = Vector2(0, 111)
+size_flags_vertical = 1
+metadata/article = true
+
+[node name="Icon" type="TextureRect" parent="Padding/Rows/Strike"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 31
+offset_top = -22
+offset_right = 75
+offset_bottom = 22
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("45_bolt")
+stretch_mode = 5
+self_modulate = Color(0.439216, 0.917647, 1, 1)
+
+[node name="Words" type="VBoxContainer" parent="Padding/Rows/Strike"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+offset_left = 123
+offset_right = -4
+mouse_filter = 2
+alignment = 1
+theme_override_constants/separation = 6
+
+[node name="Head" type="Control" parent="Padding/Rows/Strike/Words"]
+layout_mode = 2
+mouse_filter = 2
+custom_minimum_size = Vector2(0, 25)
+
+[node name="Title" type="Label" parent="Padding/Rows/Strike/Words/Head"]
+layout_mode = 0
+offset_right = 267
+offset_bottom = 25
+mouse_filter = 2
+text = "轨道打击"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("4_bold")
+theme_override_font_sizes/font_size = 17
+theme_override_colors/font_color = Color(0.929412, 0.964706, 1, 1)
+clip_text = true
+metadata/catalog_text = "{manual.strike.title}"
+
+[node name="Text" type="Label" parent="Padding/Rows/Strike/Words"]
+layout_mode = 2
+mouse_filter = 2
+text = "交战时按 Z，点击视野内的目标。消耗 100 弹药和 100 电能，打击半径 2.7 格，造成 3500 点无视双抗的伤害，冷却 90 秒。"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("5_sans")
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.729412, 0.811765, 0.866667, 1)
+autowrap_mode = 3
+theme_override_constants/line_spacing = 5
+metadata/catalog_text = "{manual.strike.body}"
+
+[node name="Line" type="ColorRect" parent="Padding/Rows/Strike"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 1
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+offset_top = -1
+mouse_filter = 2
+color = Color(0.45098, 0.588235, 0.682353, 0.196078)
+
+[connection signal="toggled" from="Padding/Rows/GunSkills" to="." method="_expand" binds=["gun"]]
+[connection signal="toggled" from="Padding/Rows/MortarSkills" to="." method="_expand" binds=["mortar"]]
+[connection signal="toggled" from="Padding/Rows/ArcSkills" to="." method="_expand" binds=["arc"]]
+[connection signal="toggled" from="Padding/Rows/RailSkills" to="." method="_expand" binds=["rail"]]
+[connection signal="toggled" from="Padding/Rows/QuakeSkills" to="." method="_expand" binds=["quake"]]

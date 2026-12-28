@@ -1,0 +1,123 @@
+[gd_scene format=3]
+
+[ext_resource type="Theme" path="res://ui/theme/mission.tres" id="mission"]
+[ext_resource type="Font" path="res://ui/theme/heading.tres" id="heading"]
+[ext_resource type="Font" path="res://ui/theme/bold.tres" id="bold"]
+[ext_resource type="Texture2D" path="res://assets/hud/icons/warning.png" id="warning"]
+[ext_resource type="Script" path="res://ui/dialogs/delete_player.gd" id="script"]
+[ext_resource type="Shader" path="res://ui/shaders/console.gdshader" id="console"]
+
+[sub_resource type="ShaderMaterial" id="Body"]
+shader = ExtResource("console")
+shader_parameter/top_color = Color(0.125, 0.15, 0.20, 1)
+shader_parameter/bottom_color = Color(0.038, 0.081, 0.129, 1)
+shader_parameter/bevel = Vector4(18, 0, 18, 0)
+shader_parameter/edge = 1.3
+shader_parameter/trim = Color(0.54, 0.325, 0.31, 1)
+shader_parameter/sheen = 0.08
+
+[node name="DeletePlayer" type="Control"]
+offset_right = 560
+offset_bottom = 296
+theme = ExtResource("mission")
+script = ExtResource("script")
+
+[node name="Body" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+material = SubResource("Body")
+
+[node name="Accent" type="ColorRect" parent="."]
+offset_left = 18
+offset_right = 187
+offset_bottom = 3
+mouse_filter = 2
+color = Color(1, 0.478, 0.368, 1)
+
+[node name="Warning" type="TextureRect" parent="."]
+offset_left = 30
+offset_top = 26
+offset_right = 60
+offset_bottom = 56
+texture = ExtResource("warning")
+expand_mode = 1
+stretch_mode = 5
+self_modulate = Color(1, 0.55, 0.43, 1)
+mouse_filter = 2
+
+[node name="Question" type="Label" parent="."]
+offset_left = 74
+offset_top = 18
+offset_right = 530
+offset_bottom = 64
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("heading")
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(1, 0.91, 0.86, 1)
+text = "删除 01 号存档？"
+vertical_alignment = 1
+
+[node name="Player" type="Label" parent="."]
+offset_left = 30
+offset_top = 73
+offset_right = 530
+offset_bottom = 105
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("bold")
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(1, 0.68, 0.52, 1)
+text = "玩家 01"
+vertical_alignment = 1
+clip_text = true
+
+[node name="Detail" type="Label" parent="."]
+offset_left = 30
+offset_top = 112
+offset_right = 530
+offset_bottom = 188
+mouse_filter = 2
+theme_override_font_sizes/font_size = 17
+theme_override_colors/font_color = Color(0.84, 0.89, 0.94, 1)
+theme_override_constants/line_spacing = 5
+text = "该玩家的关卡进度、手动存档、图鉴和设置将永久删除。\n其他玩家的存档不受影响。"
+autowrap_mode = 3
+
+[node name="Footer" type="Control" parent="."]
+offset_top = 195
+offset_right = 560
+offset_bottom = 296
+mouse_filter = 2
+
+[node name="Rule" type="ColorRect" parent="Footer"]
+offset_left = 30
+offset_right = 530
+offset_bottom = 1
+mouse_filter = 2
+color = Color(0.34, 0.4, 0.47, 0.55)
+
+[node name="Cancel" type="Button" parent="Footer"]
+offset_left = 30
+offset_top = 22
+offset_right = 273
+offset_bottom = 74
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 17
+text = "取消"
+
+[node name="Confirm" type="Button" parent="Footer"]
+offset_left = 287
+offset_top = 22
+offset_right = 530
+offset_bottom = 74
+mouse_default_cursor_shape = 2
+theme_type_variation = &"Danger"
+theme_override_font_sizes/font_size = 17
+text = "确认删除"
+
+[connection signal="pressed" from="Footer/Cancel" to="." method="_on_action" binds=["dismiss"]]
+[connection signal="pressed" from="Footer/Confirm" to="." method="_on_action" binds=["confirmDeletePlayer"]]

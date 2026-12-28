@@ -1,0 +1,666 @@
+[gd_scene format=3]
+
+[ext_resource type="Theme" path="res://ui/theme/mission.tres" id="1_mission"]
+[ext_resource type="Script" path="res://ui/hud/utilities.gd" id="2_utilities"]
+[ext_resource type="Shader" path="res://ui/shaders/console.gdshader" id="3_console"]
+[ext_resource type="Texture2D" path="res://assets/hud/orbital.png" id="4_orbital"]
+[ext_resource type="Font" path="res://ui/theme/heading.tres" id="5_heading"]
+[ext_resource type="Font" path="res://ui/theme/bold.tres" id="6_bold"]
+[ext_resource type="Texture2D" path="res://assets/hud/stock/ammo.png" id="7_ammo"]
+[ext_resource type="Font" path="res://ui/theme/digits.tres" id="8_digits"]
+[ext_resource type="Texture2D" path="res://assets/hud/stock/power.png" id="9_power"]
+[ext_resource type="StyleBox" path="res://ui/theme/tag.tres" id="10_tag"]
+[ext_resource type="Shader" path="res://ui/shaders/tile.gdshader" id="11_tile"]
+[ext_resource type="Texture2D" path="res://assets/hud/icons/overhead.png" id="12_overhead"]
+[ext_resource type="Font" path="res://ui/theme/sans.tres" id="13_sans"]
+[ext_resource type="Texture2D" path="res://assets/hud/icons/route.png" id="14_route"]
+[ext_resource type="Texture2D" path="res://assets/hud/icons/sell.png" id="15_sell"]
+[ext_resource type="Texture2D" path="res://assets/hud/icons/bend.png" id="16_bend"]
+
+[ext_resource type="Shader" path="res://ui/shaders/orbital_charge.gdshader" id="17_charge"]
+
+[sub_resource type="ShaderMaterial" id="Material_charge"]
+resource_local_to_scene = true
+shader = ExtResource("17_charge")
+
+[sub_resource type="ShaderMaterial" id="Orbital_ready"]
+shader = ExtResource("3_console")
+shader_parameter/top_color = Color(0.098, 0.282, 0.384, 0.95)
+shader_parameter/bottom_color = Color(0.092, 0.238, 0.361, 0.97)
+shader_parameter/right_accent = Color(0.039, 0.118, 0.188, 1)
+shader_parameter/bevel = Vector4(10, 0, 0, 0)
+shader_parameter/edge = 1.0
+shader_parameter/trim = Color(0.353, 0.863, 0.961, 0.78)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_1"]
+shader = ExtResource("3_console")
+shader_parameter/top_color = Color(0.0392157, 0.105882, 0.160784, 0.968627)
+shader_parameter/bottom_color = Color(0.0313725, 0.0862745, 0.141176, 0.960784)
+shader_parameter/bevel = Vector4(10, 0, 0, 0)
+shader_parameter/edge = 1.0
+shader_parameter/sheen = 0.17
+shader_parameter/trim = Color(0.258824, 0.4, 0.478431, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_2"]
+shader = ExtResource("11_tile")
+shader_parameter/accent = Color(0.439216, 0.917647, 1, 1)
+shader_parameter/active = false
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_3"]
+shader = ExtResource("11_tile")
+shader_parameter/accent = Color(0.439216, 0.917647, 1, 1)
+shader_parameter/active = true
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_4"]
+shader = ExtResource("11_tile")
+shader_parameter/accent = Color(1, 0.470588, 0.368627, 1)
+shader_parameter/active = false
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_5"]
+shader = ExtResource("11_tile")
+shader_parameter/accent = Color(0.439216, 0.917647, 1, 1)
+shader_parameter/active = false
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_6"]
+shader = ExtResource("11_tile")
+shader_parameter/accent = Color(1, 0.470588, 0.368627, 1)
+shader_parameter/active = false
+
+[node name="Utilities" type="Control"]
+offset_right = 200
+offset_bottom = 133
+mouse_filter = 2
+theme = ExtResource("1_mission")
+script = ExtResource("2_utilities")
+charged_material = SubResource("Orbital_ready")
+
+[node name="Orbital" type="Button" parent="."]
+layout_mode = 0
+offset_right = 200
+offset_bottom = 70
+mouse_filter = 0
+text = ""
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 16
+theme_type_variation = &"Flat"
+metadata/hint = "tool/pulse"
+
+[node name="Back" type="ColorRect" parent="Orbital"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(1, 1, 1, 1)
+material = SubResource("ShaderMaterial_1")
+
+[node name="Charge" type="ColorRect" parent="Orbital"]
+material = SubResource("Material_charge")
+layout_mode = 0
+offset_left = 11
+offset_top = 8
+offset_right = 64
+offset_bottom = 61
+mouse_filter = 2
+
+[node name="Scope" type="TextureRect" parent="Orbital"]
+layout_mode = 0
+offset_left = 13
+offset_top = 10
+offset_right = 62
+offset_bottom = 59
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("4_orbital")
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="Orbital"]
+layout_mode = 0
+offset_left = 74
+offset_top = 5
+offset_right = 187
+offset_bottom = 41
+mouse_filter = 2
+text = "轨道打击"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("5_heading")
+theme_override_font_sizes/font_size = 16
+theme_override_colors/font_color = Color(0.882353, 0.94902, 1, 1)
+clip_text = true
+metadata/catalog_text = "{weapons.pulse.name}"
+
+[node name="Cooldown" type="Label" parent="Orbital"]
+layout_mode = 0
+offset_left = 74
+offset_top = 35
+offset_right = 190
+offset_bottom = 62
+mouse_filter = 2
+text = "冷却 12 秒"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("6_bold")
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(1, 0.705882, 0.356863, 1)
+clip_text = true
+visible = false
+
+[node name="ammoArt" type="TextureRect" parent="Orbital"]
+layout_mode = 0
+offset_left = 75
+offset_top = 40
+offset_right = 92
+offset_bottom = 56
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("7_ammo")
+stretch_mode = 5
+
+[node name="ammoValue" type="Label" parent="Orbital"]
+layout_mode = 0
+offset_left = 94
+offset_top = 34
+offset_right = 124
+offset_bottom = 63
+mouse_filter = 2
+text = "100"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("8_digits")
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(1, 0.588235, 0.439216, 1)
+clip_text = true
+metadata/catalog_text = "{weapons.pulse.ammo}"
+
+[node name="powerArt" type="TextureRect" parent="Orbital"]
+layout_mode = 0
+offset_left = 125
+offset_top = 40
+offset_right = 142
+offset_bottom = 56
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("9_power")
+stretch_mode = 5
+
+[node name="powerValue" type="Label" parent="Orbital"]
+layout_mode = 0
+offset_left = 144
+offset_top = 34
+offset_right = 174
+offset_bottom = 63
+mouse_filter = 2
+text = "100"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("8_digits")
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(1, 0.588235, 0.439216, 1)
+clip_text = true
+metadata/catalog_text = "{weapons.pulse.power}"
+
+[node name="Key" type="Panel" parent="Orbital"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1
+anchor_right = 1
+offset_left = -23
+offset_top = 3
+offset_right = -3
+offset_bottom = 18
+mouse_filter = 2
+theme_override_styles/panel = ExtResource("10_tag")
+
+[node name="Text" type="Label" parent="Orbital/Key"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+text = "Z"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("8_digits")
+theme_override_font_sizes/font_size = 11
+theme_override_colors/font_color = Color(0.768627, 0.85098, 0.909804, 1)
+clip_text = true
+metadata/catalog_text = "{controls.pulse.label}"
+
+[node name="Lower" type="HBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 1
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+offset_top = -55
+mouse_filter = 2
+alignment = 2
+theme_override_constants/separation = 3
+
+[node name="Top" type="Button" parent="Lower"]
+layout_mode = 2
+mouse_filter = 0
+text = ""
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 16
+theme_type_variation = &"Bare"
+custom_minimum_size = Vector2(58, 55)
+size_flags_horizontal = 3
+visible = true
+metadata/hint = "topView"
+
+[node name="Base" type="ColorRect" parent="Lower/Top"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(1, 1, 1, 1)
+material = SubResource("ShaderMaterial_2")
+
+[node name="Icon" type="TextureRect" parent="Lower/Top"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -10
+offset_top = 6
+offset_right = 10
+offset_bottom = 26
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("12_overhead")
+stretch_mode = 5
+self_modulate = Color(0.811765, 0.92549, 1, 1)
+
+[node name="Label" type="Label" parent="Lower/Top"]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1
+grow_horizontal = 2
+offset_top = 27
+offset_bottom = 51
+mouse_filter = 2
+text = "俯视"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("13_sans")
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(0.776471, 0.862745, 0.905882, 1)
+clip_text = true
+
+[node name="Key" type="Panel" parent="Lower/Top"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1
+anchor_right = 1
+offset_left = -19
+offset_top = 2
+offset_right = -2
+offset_bottom = 15
+mouse_filter = 2
+theme_override_styles/panel = ExtResource("10_tag")
+
+[node name="Text" type="Label" parent="Lower/Top/Key"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+text = "Y"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("8_digits")
+theme_override_font_sizes/font_size = 11
+theme_override_colors/font_color = Color(0.768627, 0.85098, 0.909804, 1)
+clip_text = true
+metadata/catalog_text = "{controls.topView.label}"
+
+[node name="Routes" type="Button" parent="Lower"]
+layout_mode = 2
+mouse_filter = 0
+text = ""
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 16
+theme_type_variation = &"Bare"
+custom_minimum_size = Vector2(58, 55)
+size_flags_horizontal = 3
+visible = true
+metadata/hint = "paths"
+
+[node name="Base" type="ColorRect" parent="Lower/Routes"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(1, 1, 1, 1)
+material = SubResource("ShaderMaterial_3")
+
+[node name="Icon" type="TextureRect" parent="Lower/Routes"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -10
+offset_top = 6
+offset_right = 10
+offset_bottom = 26
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("14_route")
+stretch_mode = 5
+self_modulate = Color(0.811765, 0.92549, 1, 1)
+
+[node name="Label" type="Label" parent="Lower/Routes"]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1
+grow_horizontal = 2
+offset_top = 27
+offset_bottom = 51
+mouse_filter = 2
+text = "路径"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("13_sans")
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(0.776471, 0.862745, 0.905882, 1)
+clip_text = true
+
+[node name="Key" type="Panel" parent="Lower/Routes"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1
+anchor_right = 1
+offset_left = -19
+offset_top = 2
+offset_right = -2
+offset_bottom = 15
+mouse_filter = 2
+theme_override_styles/panel = ExtResource("10_tag")
+
+[node name="Text" type="Label" parent="Lower/Routes/Key"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+text = "V"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("8_digits")
+theme_override_font_sizes/font_size = 11
+theme_override_colors/font_color = Color(0.768627, 0.85098, 0.909804, 1)
+clip_text = true
+metadata/catalog_text = "{controls.paths.label}"
+
+[node name="Dismantle" type="Button" parent="Lower"]
+layout_mode = 2
+mouse_filter = 0
+text = ""
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 16
+theme_type_variation = &"Bare"
+custom_minimum_size = Vector2(58, 55)
+size_flags_horizontal = 3
+visible = true
+metadata/hint = "tool/sell"
+
+[node name="Base" type="ColorRect" parent="Lower/Dismantle"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(1, 1, 1, 1)
+material = SubResource("ShaderMaterial_4")
+
+[node name="Icon" type="TextureRect" parent="Lower/Dismantle"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -10
+offset_top = 6
+offset_right = 10
+offset_bottom = 26
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("15_sell")
+stretch_mode = 5
+self_modulate = Color(0.811765, 0.92549, 1, 1)
+
+[node name="Label" type="Label" parent="Lower/Dismantle"]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1
+grow_horizontal = 2
+offset_top = 27
+offset_bottom = 51
+mouse_filter = 2
+text = "拆除"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("13_sans")
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(0.776471, 0.862745, 0.905882, 1)
+clip_text = true
+
+[node name="Key" type="Panel" parent="Lower/Dismantle"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1
+anchor_right = 1
+offset_left = -19
+offset_top = 2
+offset_right = -2
+offset_bottom = 15
+mouse_filter = 2
+theme_override_styles/panel = ExtResource("10_tag")
+
+[node name="Text" type="Label" parent="Lower/Dismantle/Key"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+text = "X"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("8_digits")
+theme_override_font_sizes/font_size = 11
+theme_override_colors/font_color = Color(0.768627, 0.85098, 0.909804, 1)
+clip_text = true
+metadata/catalog_text = "{controls.sell.label}"
+
+[node name="Bend" type="Button" parent="Lower"]
+layout_mode = 2
+mouse_filter = 0
+text = ""
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 16
+theme_type_variation = &"Bare"
+custom_minimum_size = Vector2(58, 55)
+size_flags_horizontal = 3
+visible = false
+metadata/hint = "pipeBend"
+
+[node name="Base" type="ColorRect" parent="Lower/Bend"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(1, 1, 1, 1)
+material = SubResource("ShaderMaterial_5")
+
+[node name="Icon" type="TextureRect" parent="Lower/Bend"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -10
+offset_top = 6
+offset_right = 10
+offset_bottom = 26
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("16_bend")
+stretch_mode = 5
+self_modulate = Color(0.811765, 0.92549, 1, 1)
+
+[node name="Label" type="Label" parent="Lower/Bend"]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1
+grow_horizontal = 2
+offset_top = 27
+offset_bottom = 51
+mouse_filter = 2
+text = "换拐角"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("13_sans")
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(0.776471, 0.862745, 0.905882, 1)
+clip_text = true
+
+[node name="Key" type="Panel" parent="Lower/Bend"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1
+anchor_right = 1
+offset_left = -19
+offset_top = 2
+offset_right = -2
+offset_bottom = 15
+mouse_filter = 2
+theme_override_styles/panel = ExtResource("10_tag")
+
+[node name="Text" type="Label" parent="Lower/Bend/Key"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+text = "R"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("8_digits")
+theme_override_font_sizes/font_size = 11
+theme_override_colors/font_color = Color(0.768627, 0.85098, 0.909804, 1)
+clip_text = true
+metadata/catalog_text = "{controls.pitch.label}"
+
+[node name="Erase" type="Button" parent="Lower"]
+layout_mode = 2
+mouse_filter = 0
+text = ""
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 16
+theme_type_variation = &"Bare"
+custom_minimum_size = Vector2(58, 55)
+size_flags_horizontal = 3
+visible = false
+metadata/hint = "pipeRemove"
+
+[node name="Base" type="ColorRect" parent="Lower/Erase"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(1, 1, 1, 1)
+material = SubResource("ShaderMaterial_6")
+
+[node name="Icon" type="TextureRect" parent="Lower/Erase"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -10
+offset_top = 6
+offset_right = 10
+offset_bottom = 26
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("15_sell")
+stretch_mode = 5
+self_modulate = Color(0.811765, 0.92549, 1, 1)
+
+[node name="Label" type="Label" parent="Lower/Erase"]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1
+grow_horizontal = 2
+offset_top = 27
+offset_bottom = 51
+mouse_filter = 2
+text = "拆管"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("13_sans")
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(0.776471, 0.862745, 0.905882, 1)
+clip_text = true
+
+[node name="Key" type="Panel" parent="Lower/Erase"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1
+anchor_right = 1
+offset_left = -19
+offset_top = 2
+offset_right = -2
+offset_bottom = 15
+mouse_filter = 2
+theme_override_styles/panel = ExtResource("10_tag")
+
+[node name="Text" type="Label" parent="Lower/Erase/Key"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+text = "X"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("8_digits")
+theme_override_font_sizes/font_size = 11
+theme_override_colors/font_color = Color(0.768627, 0.85098, 0.909804, 1)
+clip_text = true
+metadata/catalog_text = "{controls.sell.label}"
+
+[connection signal="pressed" from="Orbital" to="." method="_on_action" binds=["tool/pulse"]]
+[connection signal="pressed" from="Lower/Top" to="." method="_on_action" binds=["topView"]]
+[connection signal="pressed" from="Lower/Routes" to="." method="_on_action" binds=["paths"]]
+[connection signal="pressed" from="Lower/Dismantle" to="." method="_on_action" binds=["tool/sell"]]
+[connection signal="pressed" from="Lower/Bend" to="." method="_on_action" binds=["pipeBend"]]
+[connection signal="pressed" from="Lower/Erase" to="." method="_on_action" binds=["pipeRemove"]]

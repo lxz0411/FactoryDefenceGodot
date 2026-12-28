@@ -1,0 +1,91 @@
+extends "res://tests/driver.gd"
+
+
+func run():
+	var dialog = app.dialogs
+	var settings = dialog.get_node("Settings")
+	var encounter = dialog.get_node("Encounter")
+	var report = dialog.get_node("Report")
+	var confirm = dialog.get_node("Confirm")
+	key(KEY_ESCAPE)
+	await frames(14)
+	check(dialog.active == settings and settings.visible, "open settings")
+	check(
+		(
+			settings.get_node("Quality").item_count == 3
+			and "精细" in settings.get_node("Quality").get_item_text(1)
+		),
+		"quality menu"
+	)
+	await shot("dialog-settings")
+	tap(settings.get_node("Labels"))
+	check(not m.prefs.labels, "toggle labels")
+	tap(settings.get_node("Grid"))
+	check(not m.prefs.grid, "toggle grid")
+	tap(settings.get_node("Sound"))
+	check(not m.prefs.sound, "mute")
+	click(settings.get_node("Music/Slider").get_global_rect().get_center())
+	check(m.prefs.music == 50, "music slider")
+	key(KEY_TAB)
+	check(settings.is_ancestor_of(root.gui_get_focus_owner()), "Tab focus inside settings")
+	key(KEY_ESCAPE)
+	check(not m.modal, "escape settings")
+	m.profile.grant("campaign")
+	app.replace(Battle.new(712))
+	key(KEY_ESCAPE)
+	await frames(14)
+	await shot("dialog-settings-battle")
+	tap(settings.get_node("Commands/Restart"))
+	await frames(14)
+	check(dialog.active == confirm, "restart confirmation")
+	await shot("dialog-confirm")
+	tap(confirm.get_node("Footer/Cancel"))
+	check(dialog.active == settings, "cancel restart")
+	click(Vector2(80, 80))
+	check(not m.modal, "outside dismiss")
+	for type in ["crawler", "boss"]:
+		app.command("enemy/" + type)
+		await frames(14)
+		check(dialog.active == encounter, "enemy report")
+		var viewer = encounter.get_node("Record")
+		var pos = viewer.get_node("Bay").get_global_rect().get_center()
+		var angle = viewer.angle
+		await shot("dialog-" + type)
+		button(pos, true)
+		move(pos + Vector2(80, 0))
+		button(pos + Vector2(80, 0), false)
+		check(viewer.angle < angle - 0.2, "drag right turns the model to the right")
+		button(pos, true)
+		move(pos - Vector2(80, 0))
+		button(pos - Vector2(80, 0), false)
+		check(is_equal_approx(angle, viewer.angle), "reverse drag restores angle")
+		key(KEY_ESCAPE)
+	var g = m.game
+	g.start_wave()
+	app.consume()
+	g.phase = "defeat"
+	g.hp = 0
+	app.dialog("result")
+	await frames(14)
+	check(dialog.active == report, "defeat report")
+	await shot("dialog-defeat")
+	key(KEY_ESCAPE)
+	check(dialog.active == report, "result remains open")
+	tap(report.get_node("Footer/Retry"))
+	check(m.game.hp == D.rules.coreHP and m.game.phase == "prep" and not m.modal, "retry checkpoint")
+	m.game.phase = "victory"
+	m.game.wave = 15
+	app.dialog("result")
+	await frames(14)
+	await shot("dialog-victory")
+	tap(report.get_node("Footer/Endless"))
+	check(m.game.endless and m.game.phase == "prep" and not m.modal, "continue endless")
+	key(KEY_ESCAPE)
+	await frames(14)
+	tap(settings.get_node("Saves/Save"))
+	check(m.profile.bookmark.mode == "campaign", "save endless progress")
+	tap(settings.get_node("Saves/Load"))
+	await frames(14)
+	check(dialog.active == dialog.get_node("Archive"), "load from campaign")
+	tap(dialog.get_node("Archive/Details/Manual"))
+	check(m.game.endless and not m.modal, "restore endless save")

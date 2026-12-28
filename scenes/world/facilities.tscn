@@ -1,0 +1,741 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/models/ammo.res" id="1_ammo"]
+[ext_resource type="Material" path="res://render/materials/solid.tres" id="2_solid"]
+[ext_resource type="Material" path="res://render/materials/sun_depth.tres" id="3_sun_depth"]
+[ext_resource type="ArrayMesh" path="res://assets/models/arc.res" id="4_arc"]
+[ext_resource type="ArrayMesh" path="res://assets/models/beacon.res" id="5_beacon"]
+[ext_resource type="ArrayMesh" path="res://assets/models/cargo-ammo.res" id="6_cargo_ammo"]
+[ext_resource type="ArrayMesh" path="res://assets/models/cargo-crystal.res" id="7_cargo_crystal"]
+[ext_resource type="ArrayMesh" path="res://assets/models/cargo-iron.res" id="8_cargo_iron"]
+[ext_resource type="ArrayMesh" path="res://assets/models/cargo-metal.res" id="9_cargo_metal"]
+[ext_resource type="ArrayMesh" path="res://assets/models/cargo-power.res" id="10_cargo_power"]
+[ext_resource type="ArrayMesh" path="res://assets/models/cargo-titanium.res" id="11_cargo_titanium"]
+[ext_resource type="ArrayMesh" path="res://assets/models/charge.res" id="12_charge"]
+[ext_resource type="ArrayMesh" path="res://assets/models/depot.res" id="13_depot"]
+[ext_resource type="ArrayMesh" path="res://assets/models/foundry.res" id="14_foundry"]
+[ext_resource type="ArrayMesh" path="res://assets/models/grade10.res" id="15_grade10"]
+[ext_resource type="ArrayMesh" path="res://assets/models/grade2.res" id="16_grade2"]
+[ext_resource type="ArrayMesh" path="res://assets/models/grade3.res" id="17_grade3"]
+[ext_resource type="ArrayMesh" path="res://assets/models/grade4.res" id="18_grade4"]
+[ext_resource type="ArrayMesh" path="res://assets/models/grade5.res" id="19_grade5"]
+[ext_resource type="ArrayMesh" path="res://assets/models/grade6.res" id="20_grade6"]
+[ext_resource type="ArrayMesh" path="res://assets/models/grade7.res" id="21_grade7"]
+[ext_resource type="ArrayMesh" path="res://assets/models/grade8.res" id="22_grade8"]
+[ext_resource type="ArrayMesh" path="res://assets/models/grade9.res" id="23_grade9"]
+[ext_resource type="ArrayMesh" path="res://assets/models/gun.res" id="24_gun"]
+[ext_resource type="ArrayMesh" path="res://assets/models/level2.res" id="25_level2"]
+[ext_resource type="ArrayMesh" path="res://assets/models/level3.res" id="26_level3"]
+[ext_resource type="ArrayMesh" path="res://assets/models/mine-crystal.res" id="27_mine_crystal"]
+[ext_resource type="ArrayMesh" path="res://assets/models/mine-iron.res" id="28_mine_iron"]
+[ext_resource type="ArrayMesh" path="res://assets/models/mine.res" id="29_mine"]
+[ext_resource type="ArrayMesh" path="res://assets/models/mortar.res" id="30_mortar"]
+[ext_resource type="ArrayMesh" path="res://assets/models/power.res" id="31_power"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rail.res" id="32_rail"]
+[ext_resource type="ArrayMesh" path="res://assets/models/repair.res" id="33_repair"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scaffold.res" id="34_scaffold"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wall.res" id="35_wall"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wreck-arc.res" id="36_wreck_arc"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wreck-gun.res" id="37_wreck_gun"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wreck-mortar.res" id="38_wreck_mortar"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wreck-plant.res" id="39_wreck_plant"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wreck-rail.res" id="40_wreck_rail"]
+
+[ext_resource type="ArrayMesh" path="res://assets/models/quake.res" id="mesh_quake"]
+
+[ext_resource type="ArrayMesh" path="res://assets/models/wreck-quake.res" id="mesh_wreck_quake"]
+
+[sub_resource type="MultiMesh" id="MultiMesh_1"]
+resource_local_to_scene = true
+transform_format = 1
+use_colors = false
+mesh = ExtResource("1_ammo")
+custom_aabb = AABB(-25,-4,-25,50,12,50)
+
+[sub_resource type="MultiMesh" id="MultiMesh_2"]
+resource_local_to_scene = true
+transform_format = 1
+use_colors = false
+mesh = ExtResource("4_arc")
+custom_aabb = AABB(-25,-4,-25,50,12,50)
+
+[sub_resource type="MultiMesh" id="MultiMesh_3"]
+resource_local_to_scene = true
+transform_format = 1
+use_colors = false
+mesh = ExtResource("5_beacon")
+custom_aabb = AABB(-25,-4,-25,50,12,50)
+
+[sub_resource type="MultiMesh" id="MultiMesh_4"]
+resource_local_to_scene = true
+transform_format = 1
+use_colors = false
+mesh = ExtResource("6_cargo_ammo")
+custom_aabb = AABB(-25,-4,-25,50,12,50)
+
+[sub_resource type="MultiMesh" id="MultiMesh_5"]
+resource_local_to_scene = true
+transform_format = 1
+use_colors = false
+mesh = ExtResource("7_cargo_crystal")
+custom_aabb = AABB(-25,-4,-25,50,12,50)
+
+[sub_resource type="MultiMesh" id="MultiMesh_6"]
+resource_local_to_scene = true
+transform_format = 1
+use_colors = false
+mesh = ExtResource("8_cargo_iron")
+custom_aabb = AABB(-25,-4,-25,50,12,50)
+
+[sub_resource type="MultiMesh" id="MultiMesh_7"]
+resource_local_to_scene = true
+transform_format = 1
+use_colors = false
+mesh = ExtResource("9_cargo_metal")
+custom_aabb = AABB(-25,-4,-25,50,12,50)
+
+[sub_resource type="MultiMesh" id="MultiMesh_8"]
+resource_local_to_scene = true
+transform_format = 1
+use_colors = false
+mesh = ExtResource("10_cargo_power")
+custom_aabb = AABB(-25,-4,-25,50,12,50)
+
+[sub_resource type="MultiMesh" id="MultiMesh_9"]
+resource_local_to_scene = true
+transform_format = 1
+use_colors = false
+mesh = ExtResource("11_cargo_titanium")
+custom_aabb = AABB(-25,-4,-25,50,12,50)
+
+[sub_resource type="MultiMesh" id="MultiMesh_10"]
+resource_local_to_scene = true
+transform_format = 1
+use_colors = false
+mesh = ExtResource("12_charge")
+custom_aabb = AABB(-25,-4,-25,50,12,50)
+
+[sub_resource type="MultiMesh" id="MultiMesh_11"]
+resource_local_to_scene = true
+transform_format = 1
+use_colors = false
+mesh = ExtResource("13_depot")
+custom_aabb = AABB(-25,-4,-25,50,12,50)
+
+[sub_resource type="MultiMesh" id="MultiMesh_12"]
+resource_local_to_scene = true
+transform_format = 1
+use_colors = false
+mesh = ExtResource("14_foundry")
+custom_aabb = AABB(-25,-4,-25,50,12,50)
+
+[sub_resource type="MultiMesh" id="MultiMesh_13"]
+resource_local_to_scene = true
+transform_format = 1
+use_colors = false
+mesh = ExtResource("15_grade10")
+custom_aabb = AABB(-25,-4,-25,50,12,50)
+
+[sub_resource type="MultiMesh" id="MultiMesh_14"]
+resource_local_to_scene = true
+transform_format = 1
+use_colors = false
+mesh = ExtResource("16_grade2")
+custom_aabb = AABB(-25,-4,-25,50,12,50)
+
+[sub_resource type="MultiMesh" id="MultiMesh_15"]
+resource_local_to_scene = true
+transform_format = 1
+use_colors = false
+mesh = ExtResource("17_grade3")
+custom_aabb = AABB(-25,-4,-25,50,12,50)
+
+[sub_resource type="MultiMesh" id="MultiMesh_16"]
+resource_local_to_scene = true
+transform_format = 1
+use_colors = false
+mesh = ExtResource("18_grade4")
+custom_aabb = AABB(-25,-4,-25,50,12,50)
+
+[sub_resource type="MultiMesh" id="MultiMesh_17"]
+resource_local_to_scene = true
+transform_format = 1
+use_colors = false
+mesh = ExtResource("19_grade5")
+custom_aabb = AABB(-25,-4,-25,50,12,50)
+
+[sub_resource type="MultiMesh" id="MultiMesh_18"]
+resource_local_to_scene = true
+transform_format = 1
+use_colors = false
+mesh = ExtResource("20_grade6")
+custom_aabb = AABB(-25,-4,-25,50,12,50)
+
+[sub_resource type="MultiMesh" id="MultiMesh_19"]
+resource_local_to_scene = true
+transform_format = 1
+use_colors = false
+mesh = ExtResource("21_grade7")
+custom_aabb = AABB(-25,-4,-25,50,12,50)
+
+[sub_resource type="MultiMesh" id="MultiMesh_20"]
+resource_local_to_scene = true
+transform_format = 1
+use_colors = false
+mesh = ExtResource("22_grade8")
+custom_aabb = AABB(-25,-4,-25,50,12,50)
+
+[sub_resource type="MultiMesh" id="MultiMesh_21"]
+resource_local_to_scene = true
+transform_format = 1
+use_colors = false
+mesh = ExtResource("23_grade9")
+custom_aabb = AABB(-25,-4,-25,50,12,50)
+
+[sub_resource type="MultiMesh" id="MultiMesh_22"]
+resource_local_to_scene = true
+transform_format = 1
+use_colors = false
+mesh = ExtResource("24_gun")
+custom_aabb = AABB(-25,-4,-25,50,12,50)
+
+[sub_resource type="MultiMesh" id="MultiMesh_23"]
+resource_local_to_scene = true
+transform_format = 1
+use_colors = false
+mesh = ExtResource("25_level2")
+custom_aabb = AABB(-25,-4,-25,50,12,50)
+
+[sub_resource type="MultiMesh" id="MultiMesh_24"]
+resource_local_to_scene = true
+transform_format = 1
+use_colors = false
+mesh = ExtResource("26_level3")
+custom_aabb = AABB(-25,-4,-25,50,12,50)
+
+[sub_resource type="MultiMesh" id="MultiMesh_25"]
+resource_local_to_scene = true
+transform_format = 1
+use_colors = false
+mesh = ExtResource("27_mine_crystal")
+custom_aabb = AABB(-25,-4,-25,50,12,50)
+
+[sub_resource type="MultiMesh" id="MultiMesh_26"]
+resource_local_to_scene = true
+transform_format = 1
+use_colors = false
+mesh = ExtResource("28_mine_iron")
+custom_aabb = AABB(-25,-4,-25,50,12,50)
+
+[sub_resource type="MultiMesh" id="MultiMesh_27"]
+resource_local_to_scene = true
+transform_format = 1
+use_colors = false
+mesh = ExtResource("29_mine")
+custom_aabb = AABB(-25,-4,-25,50,12,50)
+
+[sub_resource type="MultiMesh" id="MultiMesh_28"]
+resource_local_to_scene = true
+transform_format = 1
+use_colors = false
+mesh = ExtResource("30_mortar")
+custom_aabb = AABB(-25,-4,-25,50,12,50)
+
+[sub_resource type="MultiMesh" id="MultiMesh_29"]
+resource_local_to_scene = true
+transform_format = 1
+use_colors = false
+mesh = ExtResource("31_power")
+custom_aabb = AABB(-25,-4,-25,50,12,50)
+
+[sub_resource type="MultiMesh" id="MultiMesh_30"]
+resource_local_to_scene = true
+transform_format = 1
+use_colors = false
+mesh = ExtResource("32_rail")
+custom_aabb = AABB(-25,-4,-25,50,12,50)
+
+[sub_resource type="MultiMesh" id="MultiMesh_quake"]
+resource_local_to_scene = true
+transform_format = 1
+use_colors = false
+mesh = ExtResource("mesh_quake")
+custom_aabb = AABB(-25,-4,-25,50,12,50)
+
+[sub_resource type="MultiMesh" id="MultiMesh_31"]
+resource_local_to_scene = true
+transform_format = 1
+use_colors = false
+mesh = ExtResource("33_repair")
+custom_aabb = AABB(-25,-4,-25,50,12,50)
+
+[sub_resource type="MultiMesh" id="MultiMesh_32"]
+resource_local_to_scene = true
+transform_format = 1
+use_colors = false
+mesh = ExtResource("34_scaffold")
+custom_aabb = AABB(-25,-4,-25,50,12,50)
+
+[sub_resource type="MultiMesh" id="MultiMesh_33"]
+resource_local_to_scene = true
+transform_format = 1
+use_colors = false
+mesh = ExtResource("35_wall")
+custom_aabb = AABB(-25,-4,-25,50,12,50)
+
+[sub_resource type="MultiMesh" id="MultiMesh_34"]
+resource_local_to_scene = true
+transform_format = 1
+use_colors = false
+mesh = ExtResource("36_wreck_arc")
+custom_aabb = AABB(-25,-4,-25,50,12,50)
+
+[sub_resource type="MultiMesh" id="MultiMesh_35"]
+resource_local_to_scene = true
+transform_format = 1
+use_colors = false
+mesh = ExtResource("37_wreck_gun")
+custom_aabb = AABB(-25,-4,-25,50,12,50)
+
+[sub_resource type="MultiMesh" id="MultiMesh_36"]
+resource_local_to_scene = true
+transform_format = 1
+use_colors = false
+mesh = ExtResource("38_wreck_mortar")
+custom_aabb = AABB(-25,-4,-25,50,12,50)
+
+[sub_resource type="MultiMesh" id="MultiMesh_37"]
+resource_local_to_scene = true
+transform_format = 1
+use_colors = false
+mesh = ExtResource("39_wreck_plant")
+custom_aabb = AABB(-25,-4,-25,50,12,50)
+
+[sub_resource type="MultiMesh" id="MultiMesh_38"]
+resource_local_to_scene = true
+transform_format = 1
+use_colors = false
+mesh = ExtResource("40_wreck_rail")
+custom_aabb = AABB(-25,-4,-25,50,12,50)
+
+[sub_resource type="MultiMesh" id="MultiMesh_wreck_quake"]
+resource_local_to_scene = true
+transform_format = 1
+use_colors = false
+mesh = ExtResource("mesh_wreck_quake")
+custom_aabb = AABB(-25,-4,-25,50,12,50)
+
+[node name="Facilities" type="Node3D"]
+
+[node name="Models" type="Node3D" parent="."]
+
+[node name="Occluders" type="Node3D" parent="."]
+visible = false
+
+[node name="ammo" type="MultiMeshInstance3D" parent="Models"]
+multimesh = SubResource("MultiMesh_1")
+material_override = ExtResource("2_solid")
+layers = 1
+cast_shadow = 0
+
+[node name="ammo" type="MultiMeshInstance3D" parent="Occluders"]
+multimesh = SubResource("MultiMesh_1")
+material_override = ExtResource("3_sun_depth")
+layers = 2
+cast_shadow = 0
+
+[node name="arc" type="MultiMeshInstance3D" parent="Models"]
+multimesh = SubResource("MultiMesh_2")
+material_override = ExtResource("2_solid")
+layers = 1
+cast_shadow = 0
+
+[node name="arc" type="MultiMeshInstance3D" parent="Occluders"]
+multimesh = SubResource("MultiMesh_2")
+material_override = ExtResource("3_sun_depth")
+layers = 2
+cast_shadow = 0
+
+[node name="beacon" type="MultiMeshInstance3D" parent="Models"]
+multimesh = SubResource("MultiMesh_3")
+material_override = ExtResource("2_solid")
+layers = 1
+cast_shadow = 0
+
+[node name="beacon" type="MultiMeshInstance3D" parent="Occluders"]
+multimesh = SubResource("MultiMesh_3")
+material_override = ExtResource("3_sun_depth")
+layers = 2
+cast_shadow = 0
+
+[node name="cargo-ammo" type="MultiMeshInstance3D" parent="Models"]
+multimesh = SubResource("MultiMesh_4")
+material_override = ExtResource("2_solid")
+layers = 1
+cast_shadow = 0
+
+[node name="cargo-ammo" type="MultiMeshInstance3D" parent="Occluders"]
+multimesh = SubResource("MultiMesh_4")
+material_override = ExtResource("3_sun_depth")
+layers = 2
+cast_shadow = 0
+
+[node name="cargo-crystal" type="MultiMeshInstance3D" parent="Models"]
+multimesh = SubResource("MultiMesh_5")
+material_override = ExtResource("2_solid")
+layers = 1
+cast_shadow = 0
+
+[node name="cargo-crystal" type="MultiMeshInstance3D" parent="Occluders"]
+multimesh = SubResource("MultiMesh_5")
+material_override = ExtResource("3_sun_depth")
+layers = 2
+cast_shadow = 0
+
+[node name="cargo-iron" type="MultiMeshInstance3D" parent="Models"]
+multimesh = SubResource("MultiMesh_6")
+material_override = ExtResource("2_solid")
+layers = 1
+cast_shadow = 0
+
+[node name="cargo-iron" type="MultiMeshInstance3D" parent="Occluders"]
+multimesh = SubResource("MultiMesh_6")
+material_override = ExtResource("3_sun_depth")
+layers = 2
+cast_shadow = 0
+
+[node name="cargo-metal" type="MultiMeshInstance3D" parent="Models"]
+multimesh = SubResource("MultiMesh_7")
+material_override = ExtResource("2_solid")
+layers = 1
+cast_shadow = 0
+
+[node name="cargo-metal" type="MultiMeshInstance3D" parent="Occluders"]
+multimesh = SubResource("MultiMesh_7")
+material_override = ExtResource("3_sun_depth")
+layers = 2
+cast_shadow = 0
+
+[node name="cargo-power" type="MultiMeshInstance3D" parent="Models"]
+multimesh = SubResource("MultiMesh_8")
+material_override = ExtResource("2_solid")
+layers = 1
+cast_shadow = 0
+
+[node name="cargo-power" type="MultiMeshInstance3D" parent="Occluders"]
+multimesh = SubResource("MultiMesh_8")
+material_override = ExtResource("3_sun_depth")
+layers = 2
+cast_shadow = 0
+
+[node name="cargo-titanium" type="MultiMeshInstance3D" parent="Models"]
+multimesh = SubResource("MultiMesh_9")
+material_override = ExtResource("2_solid")
+layers = 1
+cast_shadow = 0
+
+[node name="cargo-titanium" type="MultiMeshInstance3D" parent="Occluders"]
+multimesh = SubResource("MultiMesh_9")
+material_override = ExtResource("3_sun_depth")
+layers = 2
+cast_shadow = 0
+
+[node name="charge" type="MultiMeshInstance3D" parent="Models"]
+multimesh = SubResource("MultiMesh_10")
+material_override = ExtResource("2_solid")
+layers = 1
+cast_shadow = 0
+
+[node name="charge" type="MultiMeshInstance3D" parent="Occluders"]
+multimesh = SubResource("MultiMesh_10")
+material_override = ExtResource("3_sun_depth")
+layers = 2
+cast_shadow = 0
+
+[node name="depot" type="MultiMeshInstance3D" parent="Models"]
+multimesh = SubResource("MultiMesh_11")
+material_override = ExtResource("2_solid")
+layers = 1
+cast_shadow = 0
+
+[node name="depot" type="MultiMeshInstance3D" parent="Occluders"]
+multimesh = SubResource("MultiMesh_11")
+material_override = ExtResource("3_sun_depth")
+layers = 2
+cast_shadow = 0
+
+[node name="foundry" type="MultiMeshInstance3D" parent="Models"]
+multimesh = SubResource("MultiMesh_12")
+material_override = ExtResource("2_solid")
+layers = 1
+cast_shadow = 0
+
+[node name="foundry" type="MultiMeshInstance3D" parent="Occluders"]
+multimesh = SubResource("MultiMesh_12")
+material_override = ExtResource("3_sun_depth")
+layers = 2
+cast_shadow = 0
+
+[node name="grade10" type="MultiMeshInstance3D" parent="Models"]
+multimesh = SubResource("MultiMesh_13")
+material_override = ExtResource("2_solid")
+layers = 1
+cast_shadow = 0
+
+[node name="grade2" type="MultiMeshInstance3D" parent="Models"]
+multimesh = SubResource("MultiMesh_14")
+material_override = ExtResource("2_solid")
+layers = 1
+cast_shadow = 0
+
+[node name="grade3" type="MultiMeshInstance3D" parent="Models"]
+multimesh = SubResource("MultiMesh_15")
+material_override = ExtResource("2_solid")
+layers = 1
+cast_shadow = 0
+
+[node name="grade4" type="MultiMeshInstance3D" parent="Models"]
+multimesh = SubResource("MultiMesh_16")
+material_override = ExtResource("2_solid")
+layers = 1
+cast_shadow = 0
+
+[node name="grade5" type="MultiMeshInstance3D" parent="Models"]
+multimesh = SubResource("MultiMesh_17")
+material_override = ExtResource("2_solid")
+layers = 1
+cast_shadow = 0
+
+[node name="grade6" type="MultiMeshInstance3D" parent="Models"]
+multimesh = SubResource("MultiMesh_18")
+material_override = ExtResource("2_solid")
+layers = 1
+cast_shadow = 0
+
+[node name="grade7" type="MultiMeshInstance3D" parent="Models"]
+multimesh = SubResource("MultiMesh_19")
+material_override = ExtResource("2_solid")
+layers = 1
+cast_shadow = 0
+
+[node name="grade8" type="MultiMeshInstance3D" parent="Models"]
+multimesh = SubResource("MultiMesh_20")
+material_override = ExtResource("2_solid")
+layers = 1
+cast_shadow = 0
+
+[node name="grade9" type="MultiMeshInstance3D" parent="Models"]
+multimesh = SubResource("MultiMesh_21")
+material_override = ExtResource("2_solid")
+layers = 1
+cast_shadow = 0
+
+[node name="gun" type="MultiMeshInstance3D" parent="Models"]
+multimesh = SubResource("MultiMesh_22")
+material_override = ExtResource("2_solid")
+layers = 1
+cast_shadow = 0
+
+[node name="gun" type="MultiMeshInstance3D" parent="Occluders"]
+multimesh = SubResource("MultiMesh_22")
+material_override = ExtResource("3_sun_depth")
+layers = 2
+cast_shadow = 0
+
+[node name="level2" type="MultiMeshInstance3D" parent="Models"]
+multimesh = SubResource("MultiMesh_23")
+material_override = ExtResource("2_solid")
+layers = 1
+cast_shadow = 0
+
+[node name="level3" type="MultiMeshInstance3D" parent="Models"]
+multimesh = SubResource("MultiMesh_24")
+material_override = ExtResource("2_solid")
+layers = 1
+cast_shadow = 0
+
+[node name="mine-crystal" type="MultiMeshInstance3D" parent="Models"]
+multimesh = SubResource("MultiMesh_25")
+material_override = ExtResource("2_solid")
+layers = 1
+cast_shadow = 0
+
+[node name="mine-crystal" type="MultiMeshInstance3D" parent="Occluders"]
+multimesh = SubResource("MultiMesh_25")
+material_override = ExtResource("3_sun_depth")
+layers = 2
+cast_shadow = 0
+
+[node name="mine-iron" type="MultiMeshInstance3D" parent="Models"]
+multimesh = SubResource("MultiMesh_26")
+material_override = ExtResource("2_solid")
+layers = 1
+cast_shadow = 0
+
+[node name="mine-iron" type="MultiMeshInstance3D" parent="Occluders"]
+multimesh = SubResource("MultiMesh_26")
+material_override = ExtResource("3_sun_depth")
+layers = 2
+cast_shadow = 0
+
+[node name="mine" type="MultiMeshInstance3D" parent="Models"]
+multimesh = SubResource("MultiMesh_27")
+material_override = ExtResource("2_solid")
+layers = 1
+cast_shadow = 0
+
+[node name="mine" type="MultiMeshInstance3D" parent="Occluders"]
+multimesh = SubResource("MultiMesh_27")
+material_override = ExtResource("3_sun_depth")
+layers = 2
+cast_shadow = 0
+
+[node name="mortar" type="MultiMeshInstance3D" parent="Models"]
+multimesh = SubResource("MultiMesh_28")
+material_override = ExtResource("2_solid")
+layers = 1
+cast_shadow = 0
+
+[node name="mortar" type="MultiMeshInstance3D" parent="Occluders"]
+multimesh = SubResource("MultiMesh_28")
+material_override = ExtResource("3_sun_depth")
+layers = 2
+cast_shadow = 0
+
+[node name="power" type="MultiMeshInstance3D" parent="Models"]
+multimesh = SubResource("MultiMesh_29")
+material_override = ExtResource("2_solid")
+layers = 1
+cast_shadow = 0
+
+[node name="power" type="MultiMeshInstance3D" parent="Occluders"]
+multimesh = SubResource("MultiMesh_29")
+material_override = ExtResource("3_sun_depth")
+layers = 2
+cast_shadow = 0
+
+[node name="rail" type="MultiMeshInstance3D" parent="Models"]
+multimesh = SubResource("MultiMesh_30")
+material_override = ExtResource("2_solid")
+layers = 1
+cast_shadow = 0
+
+[node name="quake" type="MultiMeshInstance3D" parent="Models"]
+multimesh = SubResource("MultiMesh_quake")
+material_override = ExtResource("2_solid")
+layers = 1
+cast_shadow = 0
+
+[node name="rail" type="MultiMeshInstance3D" parent="Occluders"]
+multimesh = SubResource("MultiMesh_30")
+material_override = ExtResource("3_sun_depth")
+layers = 2
+cast_shadow = 0
+
+[node name="quake" type="MultiMeshInstance3D" parent="Occluders"]
+multimesh = SubResource("MultiMesh_quake")
+material_override = ExtResource("3_sun_depth")
+layers = 2
+cast_shadow = 0
+
+[node name="repair" type="MultiMeshInstance3D" parent="Models"]
+multimesh = SubResource("MultiMesh_31")
+material_override = ExtResource("2_solid")
+layers = 1
+cast_shadow = 0
+
+[node name="repair" type="MultiMeshInstance3D" parent="Occluders"]
+multimesh = SubResource("MultiMesh_31")
+material_override = ExtResource("3_sun_depth")
+layers = 2
+cast_shadow = 0
+
+[node name="scaffold" type="MultiMeshInstance3D" parent="Models"]
+multimesh = SubResource("MultiMesh_32")
+material_override = ExtResource("2_solid")
+layers = 1
+cast_shadow = 0
+
+[node name="wall" type="MultiMeshInstance3D" parent="Models"]
+multimesh = SubResource("MultiMesh_33")
+material_override = ExtResource("2_solid")
+layers = 1
+cast_shadow = 0
+
+[node name="wall" type="MultiMeshInstance3D" parent="Occluders"]
+multimesh = SubResource("MultiMesh_33")
+material_override = ExtResource("3_sun_depth")
+layers = 2
+cast_shadow = 0
+
+[node name="wreck-arc" type="MultiMeshInstance3D" parent="Models"]
+multimesh = SubResource("MultiMesh_34")
+material_override = ExtResource("2_solid")
+layers = 1
+cast_shadow = 0
+
+[node name="wreck-arc" type="MultiMeshInstance3D" parent="Occluders"]
+multimesh = SubResource("MultiMesh_34")
+material_override = ExtResource("3_sun_depth")
+layers = 2
+cast_shadow = 0
+
+[node name="wreck-gun" type="MultiMeshInstance3D" parent="Models"]
+multimesh = SubResource("MultiMesh_35")
+material_override = ExtResource("2_solid")
+layers = 1
+cast_shadow = 0
+
+[node name="wreck-gun" type="MultiMeshInstance3D" parent="Occluders"]
+multimesh = SubResource("MultiMesh_35")
+material_override = ExtResource("3_sun_depth")
+layers = 2
+cast_shadow = 0
+
+[node name="wreck-mortar" type="MultiMeshInstance3D" parent="Models"]
+multimesh = SubResource("MultiMesh_36")
+material_override = ExtResource("2_solid")
+layers = 1
+cast_shadow = 0
+
+[node name="wreck-mortar" type="MultiMeshInstance3D" parent="Occluders"]
+multimesh = SubResource("MultiMesh_36")
+material_override = ExtResource("3_sun_depth")
+layers = 2
+cast_shadow = 0
+
+[node name="wreck-plant" type="MultiMeshInstance3D" parent="Models"]
+multimesh = SubResource("MultiMesh_37")
+material_override = ExtResource("2_solid")
+layers = 1
+cast_shadow = 0
+
+[node name="wreck-plant" type="MultiMeshInstance3D" parent="Occluders"]
+multimesh = SubResource("MultiMesh_37")
+material_override = ExtResource("3_sun_depth")
+layers = 2
+cast_shadow = 0
+
+[node name="wreck-rail" type="MultiMeshInstance3D" parent="Models"]
+multimesh = SubResource("MultiMesh_38")
+material_override = ExtResource("2_solid")
+layers = 1
+cast_shadow = 0
+
+[node name="wreck-quake" type="MultiMeshInstance3D" parent="Models"]
+multimesh = SubResource("MultiMesh_wreck_quake")
+material_override = ExtResource("2_solid")
+layers = 1
+cast_shadow = 0
+
+[node name="wreck-rail" type="MultiMeshInstance3D" parent="Occluders"]
+multimesh = SubResource("MultiMesh_38")
+material_override = ExtResource("3_sun_depth")
+layers = 2
+cast_shadow = 0
+
+[node name="wreck-quake" type="MultiMeshInstance3D" parent="Occluders"]
+multimesh = SubResource("MultiMesh_wreck_quake")
+material_override = ExtResource("3_sun_depth")
+layers = 2
+cast_shadow = 0

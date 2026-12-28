@@ -1,0 +1,60 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/units/mine.tscn" id="1_mine"]
+[ext_resource type="PackedScene" path="res://scenes/units/ammo.tscn" id="2_ammo"]
+[ext_resource type="PackedScene" path="res://scenes/units/power.tscn" id="3_power"]
+[ext_resource type="PackedScene" path="res://scenes/units/gun.tscn" id="4_gun"]
+[ext_resource type="PackedScene" path="res://scenes/units/mortar.tscn" id="5_mortar"]
+[ext_resource type="PackedScene" path="res://scenes/units/arc.tscn" id="6_arc"]
+[ext_resource type="PackedScene" path="res://scenes/units/rail.tscn" id="7_rail"]
+[ext_resource type="PackedScene" path="res://scenes/units/quake.tscn" id="14_quake"]
+[ext_resource type="PackedScene" path="res://scenes/units/wall.tscn" id="8_wall"]
+[ext_resource type="PackedScene" path="res://scenes/units/beacon.tscn" id="9_beacon"]
+[ext_resource type="PackedScene" path="res://scenes/units/foundry.tscn" id="10_foundry"]
+[ext_resource type="PackedScene" path="res://scenes/units/depot.tscn" id="11_depot"]
+[ext_resource type="PackedScene" path="res://scenes/units/charge.tscn" id="12_charge"]
+[ext_resource type="PackedScene" path="res://scenes/units/repair.tscn" id="13_repair"]
+
+[node name="Projection" type="Node3D"]
+
+[node name="mine" parent="." instance=ExtResource("1_mine")]
+visible = false
+
+[node name="ammo" parent="." instance=ExtResource("2_ammo")]
+visible = false
+
+[node name="power" parent="." instance=ExtResource("3_power")]
+visible = false
+
+[node name="gun" parent="." instance=ExtResource("4_gun")]
+visible = false
+
+[node name="mortar" parent="." instance=ExtResource("5_mortar")]
+visible = false
+
+[node name="arc" parent="." instance=ExtResource("6_arc")]
+visible = false
+
+[node name="rail" parent="." instance=ExtResource("7_rail")]
+visible = false
+
+[node name="quake" parent="." instance=ExtResource("14_quake")]
+visible = false
+
+[node name="wall" parent="." instance=ExtResource("8_wall")]
+visible = false
+
+[node name="beacon" parent="." instance=ExtResource("9_beacon")]
+visible = false
+
+[node name="foundry" parent="." instance=ExtResource("10_foundry")]
+visible = false
+
+[node name="depot" parent="." instance=ExtResource("11_depot")]
+visible = false
+
+[node name="charge" parent="." instance=ExtResource("12_charge")]
+visible = false
+
+[node name="repair" parent="." instance=ExtResource("13_repair")]
+visible = false

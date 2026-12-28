@@ -1,0 +1,1095 @@
+[gd_scene format=3]
+
+[ext_resource type="Theme" path="res://ui/theme/mission.tres" id="1_mission"]
+[ext_resource type="Shader" path="res://ui/shaders/console.gdshader" id="2_console"]
+[ext_resource type="Texture2D" path="res://assets/hud/thumb/iron.png" id="3_iron"]
+[ext_resource type="Font" path="res://ui/theme/bold.tres" id="4_bold"]
+[ext_resource type="Font" path="res://ui/theme/din.tres" id="5_din"]
+[ext_resource type="Texture2D" path="res://assets/hud/stock/iron.png" id="6_iron"]
+[ext_resource type="Font" path="res://ui/theme/digits.tres" id="7_digits"]
+[ext_resource type="Texture2D" path="res://assets/hud/icons/arrow.png" id="8_arrow"]
+[ext_resource type="Texture2D" path="res://assets/hud/stock/ammo.png" id="9_ammo"]
+[ext_resource type="Texture2D" path="res://assets/hud/thumb/crystal.png" id="10_crystal"]
+[ext_resource type="Texture2D" path="res://assets/hud/stock/crystal.png" id="11_crystal"]
+[ext_resource type="Texture2D" path="res://assets/hud/stock/power.png" id="12_power"]
+[ext_resource type="Texture2D" path="res://assets/hud/thumb/titanium.png" id="13_titanium"]
+[ext_resource type="Texture2D" path="res://assets/hud/stock/titanium.png" id="14_titanium"]
+[ext_resource type="Texture2D" path="res://assets/hud/stock/metal.png" id="15_metal"]
+[ext_resource type="Texture2D" path="res://assets/hud/thumb/mine.png" id="16_mine"]
+[ext_resource type="Font" path="res://ui/theme/sans.tres" id="17_sans"]
+[ext_resource type="Texture2D" path="res://assets/hud/thumb/pipe.png" id="18_pipe"]
+[ext_resource type="Texture2D" path="res://assets/hud/icons/factory.png" id="19_factory"]
+[ext_resource type="Texture2D" path="res://assets/hud/thumb/depot.png" id="20_depot"]
+[ext_resource type="Texture2D" path="res://assets/hud/thumb/core.png" id="21_core"]
+[ext_resource type="Texture2D" path="res://assets/hud/icons/upgrade.png" id="22_upgrade"]
+[ext_resource type="Texture2D" path="res://assets/hud/icons/info.png" id="23_info"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_1"]
+shader = ExtResource("2_console")
+shader_parameter/top_color = Color(1, 0.588235, 0.317647, 0.12549)
+shader_parameter/bottom_color = Color(0.0196078, 0.0627451, 0.109804, 0.270588)
+shader_parameter/bevel = Vector4(0, 0, 0, 0)
+shader_parameter/edge = 0.0
+shader_parameter/sheen = 0.0
+shader_parameter/trim = Color(0.258824, 0.4, 0.478431, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_2"]
+shader = ExtResource("2_console")
+shader_parameter/top_color = Color(0.372549, 0.866667, 1, 0.12549)
+shader_parameter/bottom_color = Color(0.0196078, 0.0627451, 0.109804, 0.270588)
+shader_parameter/bevel = Vector4(0, 0, 0, 0)
+shader_parameter/edge = 0.0
+shader_parameter/sheen = 0.0
+shader_parameter/trim = Color(0.258824, 0.4, 0.478431, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_3"]
+shader = ExtResource("2_console")
+shader_parameter/top_color = Color(1, 0.854902, 0.376471, 0.12549)
+shader_parameter/bottom_color = Color(0.0196078, 0.0627451, 0.109804, 0.270588)
+shader_parameter/bevel = Vector4(0, 0, 0, 0)
+shader_parameter/edge = 0.0
+shader_parameter/sheen = 0.0
+shader_parameter/trim = Color(0.258824, 0.4, 0.478431, 1)
+
+[node name="Logistics" type="ScrollContainer"]
+offset_right = 908
+offset_bottom = 605
+mouse_filter = 0
+theme = ExtResource("1_mission")
+horizontal_scroll_mode = 0
+vertical_scroll_mode = 1
+follow_focus = true
+
+[node name="Padding" type="MarginContainer" parent="."]
+layout_mode = 2
+mouse_filter = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/margin_top = 9
+theme_override_constants/margin_left = 27
+theme_override_constants/margin_right = 27
+theme_override_constants/margin_bottom = 23
+
+[node name="Rows" type="VBoxContainer" parent="Padding"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 0
+
+[node name="Ores" type="Control" parent="Padding/Rows"]
+layout_mode = 2
+mouse_filter = 2
+custom_minimum_size = Vector2(0, 137)
+size_flags_vertical = 1
+
+[node name="Iron" type="Control" parent="Padding/Rows/Ores"]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 0.33333333
+grow_horizontal = 2
+offset_left = 2
+offset_top = 7
+offset_right = -2
+offset_bottom = 131
+mouse_filter = 2
+
+[node name="Base" type="ColorRect" parent="Padding/Rows/Ores/Iron"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(1, 1, 1, 1)
+material = SubResource("ShaderMaterial_1")
+
+[node name="Line" type="ColorRect" parent="Padding/Rows/Ores/Iron"]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1
+grow_horizontal = 2
+offset_bottom = 2
+mouse_filter = 2
+color = Color(1, 0.588235, 0.317647, 1)
+
+[node name="Ore" type="TextureRect" parent="Padding/Rows/Ores/Iron"]
+layout_mode = 0
+offset_left = 3
+offset_top = 10
+offset_right = 119
+offset_bottom = 112
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("3_iron")
+stretch_mode = 5
+
+[node name="Name" type="Label" parent="Padding/Rows/Ores/Iron"]
+layout_mode = 0
+offset_left = 124
+offset_top = 13
+offset_right = 271
+offset_bottom = 44
+mouse_filter = 2
+text = "赤铜矿"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("4_bold")
+theme_override_font_sizes/font_size = 16
+theme_override_colors/font_color = Color(1, 0.588235, 0.317647, 1)
+clip_text = true
+metadata/catalog_text = "{ores.iron.name}"
+
+[node name="Recipe" type="Label" parent="Padding/Rows/Ores/Iron"]
+layout_mode = 0
+offset_left = 124
+offset_top = 45
+offset_right = 271
+offset_bottom = 70
+mouse_filter = 2
+text = "弹药厂 · 2 秒"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("5_din")
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(0.752941, 0.843137, 0.894118, 1)
+clip_text = true
+metadata/catalog_text = "{units.ammo.name} · {recipes.ammo.cycle} 秒"
+
+[node name="Source" type="TextureRect" parent="Padding/Rows/Ores/Iron"]
+layout_mode = 0
+offset_left = 124
+offset_top = 80
+offset_right = 142
+offset_bottom = 98
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("6_iron")
+stretch_mode = 5
+
+[node name="Amount" type="Label" parent="Padding/Rows/Ores/Iron"]
+layout_mode = 0
+offset_left = 146
+offset_top = 74
+offset_right = 170
+offset_bottom = 103
+mouse_filter = 2
+text = "2"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("7_digits")
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.929412, 0.964706, 1, 1)
+clip_text = true
+metadata/catalog_text = "{recipes.ammo.required}"
+
+[node name="Arrow" type="TextureRect" parent="Padding/Rows/Ores/Iron"]
+layout_mode = 0
+offset_left = 164
+offset_top = 81
+offset_right = 180
+offset_bottom = 97
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("8_arrow")
+stretch_mode = 5
+self_modulate = Color(0.607843, 0.709804, 0.784314, 1)
+
+[node name="Item" type="TextureRect" parent="Padding/Rows/Ores/Iron"]
+layout_mode = 0
+offset_left = 185
+offset_top = 80
+offset_right = 203
+offset_bottom = 98
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("9_ammo")
+stretch_mode = 5
+
+[node name="Yield" type="Label" parent="Padding/Rows/Ores/Iron"]
+layout_mode = 0
+offset_left = 208
+offset_top = 74
+offset_right = 282
+offset_bottom = 103
+mouse_filter = 2
+text = "12 弹药"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("7_digits")
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.929412, 0.964706, 1, 1)
+clip_text = true
+metadata/catalog_text = "{recipes.ammo.amount} {stock.ammo.name}"
+
+[node name="Crystal" type="Control" parent="Padding/Rows/Ores"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.33333333
+anchor_right = 0.66666667
+grow_horizontal = 2
+offset_left = 2
+offset_top = 7
+offset_right = -2
+offset_bottom = 131
+mouse_filter = 2
+
+[node name="Base" type="ColorRect" parent="Padding/Rows/Ores/Crystal"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(1, 1, 1, 1)
+material = SubResource("ShaderMaterial_2")
+
+[node name="Line" type="ColorRect" parent="Padding/Rows/Ores/Crystal"]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1
+grow_horizontal = 2
+offset_bottom = 2
+mouse_filter = 2
+color = Color(0.372549, 0.866667, 1, 1)
+
+[node name="Ore" type="TextureRect" parent="Padding/Rows/Ores/Crystal"]
+layout_mode = 0
+offset_left = 3
+offset_top = 10
+offset_right = 119
+offset_bottom = 112
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("10_crystal")
+stretch_mode = 5
+
+[node name="Name" type="Label" parent="Padding/Rows/Ores/Crystal"]
+layout_mode = 0
+offset_left = 124
+offset_top = 13
+offset_right = 271
+offset_bottom = 44
+mouse_filter = 2
+text = "蓝晶矿"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("4_bold")
+theme_override_font_sizes/font_size = 16
+theme_override_colors/font_color = Color(0.372549, 0.866667, 1, 1)
+clip_text = true
+metadata/catalog_text = "{ores.crystal.name}"
+
+[node name="Recipe" type="Label" parent="Padding/Rows/Ores/Crystal"]
+layout_mode = 0
+offset_left = 124
+offset_top = 45
+offset_right = 271
+offset_bottom = 70
+mouse_filter = 2
+text = "发电站 · 2 秒"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("5_din")
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(0.752941, 0.843137, 0.894118, 1)
+clip_text = true
+metadata/catalog_text = "{units.power.name} · {recipes.power.cycle} 秒"
+
+[node name="Source" type="TextureRect" parent="Padding/Rows/Ores/Crystal"]
+layout_mode = 0
+offset_left = 124
+offset_top = 80
+offset_right = 142
+offset_bottom = 98
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("11_crystal")
+stretch_mode = 5
+
+[node name="Amount" type="Label" parent="Padding/Rows/Ores/Crystal"]
+layout_mode = 0
+offset_left = 146
+offset_top = 74
+offset_right = 170
+offset_bottom = 103
+mouse_filter = 2
+text = "2"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("7_digits")
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.929412, 0.964706, 1, 1)
+clip_text = true
+metadata/catalog_text = "{recipes.power.required}"
+
+[node name="Arrow" type="TextureRect" parent="Padding/Rows/Ores/Crystal"]
+layout_mode = 0
+offset_left = 164
+offset_top = 81
+offset_right = 180
+offset_bottom = 97
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("8_arrow")
+stretch_mode = 5
+self_modulate = Color(0.607843, 0.709804, 0.784314, 1)
+
+[node name="Item" type="TextureRect" parent="Padding/Rows/Ores/Crystal"]
+layout_mode = 0
+offset_left = 185
+offset_top = 80
+offset_right = 203
+offset_bottom = 98
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("12_power")
+stretch_mode = 5
+
+[node name="Yield" type="Label" parent="Padding/Rows/Ores/Crystal"]
+layout_mode = 0
+offset_left = 208
+offset_top = 74
+offset_right = 282
+offset_bottom = 103
+mouse_filter = 2
+text = "20 电能"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("7_digits")
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.929412, 0.964706, 1, 1)
+clip_text = true
+metadata/catalog_text = "{recipes.power.amount} {stock.power.name}"
+
+[node name="Titanium" type="Control" parent="Padding/Rows/Ores"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.66666667
+anchor_right = 1
+grow_horizontal = 2
+offset_left = 2
+offset_top = 7
+offset_right = -2
+offset_bottom = 131
+mouse_filter = 2
+
+[node name="Base" type="ColorRect" parent="Padding/Rows/Ores/Titanium"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(1, 1, 1, 1)
+material = SubResource("ShaderMaterial_3")
+
+[node name="Line" type="ColorRect" parent="Padding/Rows/Ores/Titanium"]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1
+grow_horizontal = 2
+offset_bottom = 2
+mouse_filter = 2
+color = Color(1, 0.854902, 0.376471, 1)
+
+[node name="Ore" type="TextureRect" parent="Padding/Rows/Ores/Titanium"]
+layout_mode = 0
+offset_left = 3
+offset_top = 10
+offset_right = 119
+offset_bottom = 112
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("13_titanium")
+stretch_mode = 5
+
+[node name="Name" type="Label" parent="Padding/Rows/Ores/Titanium"]
+layout_mode = 0
+offset_left = 124
+offset_top = 13
+offset_right = 271
+offset_bottom = 44
+mouse_filter = 2
+text = "钛金矿"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("4_bold")
+theme_override_font_sizes/font_size = 16
+theme_override_colors/font_color = Color(1, 0.854902, 0.376471, 1)
+clip_text = true
+metadata/catalog_text = "{ores.titanium.name}"
+
+[node name="Recipe" type="Label" parent="Padding/Rows/Ores/Titanium"]
+layout_mode = 0
+offset_left = 124
+offset_top = 45
+offset_right = 271
+offset_bottom = 70
+mouse_filter = 2
+text = "合金炉 · 2 秒"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("5_din")
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(0.752941, 0.843137, 0.894118, 1)
+clip_text = true
+metadata/catalog_text = "{units.foundry.name} · {recipes.foundry.cycle} 秒"
+
+[node name="Source" type="TextureRect" parent="Padding/Rows/Ores/Titanium"]
+layout_mode = 0
+offset_left = 124
+offset_top = 80
+offset_right = 142
+offset_bottom = 98
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("14_titanium")
+stretch_mode = 5
+
+[node name="Amount" type="Label" parent="Padding/Rows/Ores/Titanium"]
+layout_mode = 0
+offset_left = 146
+offset_top = 74
+offset_right = 170
+offset_bottom = 103
+mouse_filter = 2
+text = "2"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("7_digits")
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.929412, 0.964706, 1, 1)
+clip_text = true
+metadata/catalog_text = "{recipes.foundry.required}"
+
+[node name="Arrow" type="TextureRect" parent="Padding/Rows/Ores/Titanium"]
+layout_mode = 0
+offset_left = 164
+offset_top = 81
+offset_right = 180
+offset_bottom = 97
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("8_arrow")
+stretch_mode = 5
+self_modulate = Color(0.607843, 0.709804, 0.784314, 1)
+
+[node name="Item" type="TextureRect" parent="Padding/Rows/Ores/Titanium"]
+layout_mode = 0
+offset_left = 185
+offset_top = 80
+offset_right = 203
+offset_bottom = 98
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("15_metal")
+stretch_mode = 5
+
+[node name="Yield" type="Label" parent="Padding/Rows/Ores/Titanium"]
+layout_mode = 0
+offset_left = 208
+offset_top = 74
+offset_right = 282
+offset_bottom = 103
+mouse_filter = 2
+text = "3 合金"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("7_digits")
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.929412, 0.964706, 1, 1)
+clip_text = true
+metadata/catalog_text = "{recipes.foundry.amount} {stock.metal.name}"
+
+[node name="Ore" type="Control" parent="Padding/Rows"]
+layout_mode = 2
+mouse_filter = 2
+custom_minimum_size = Vector2(0, 111)
+size_flags_vertical = 1
+metadata/article = true
+
+[node name="Icon" type="TextureRect" parent="Padding/Rows/Ore"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 6
+offset_top = -44
+offset_right = 102
+offset_bottom = 44
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("16_mine")
+stretch_mode = 5
+
+[node name="Words" type="VBoxContainer" parent="Padding/Rows/Ore"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+offset_left = 123
+offset_right = -4
+mouse_filter = 2
+alignment = 1
+theme_override_constants/separation = 6
+
+[node name="Head" type="Control" parent="Padding/Rows/Ore/Words"]
+layout_mode = 2
+mouse_filter = 2
+custom_minimum_size = Vector2(0, 25)
+
+[node name="Title" type="Label" parent="Padding/Rows/Ore/Words/Head"]
+layout_mode = 0
+offset_right = 267
+offset_bottom = 25
+mouse_filter = 2
+text = "矿石与管线"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("4_bold")
+theme_override_font_sizes/font_size = 17
+theme_override_colors/font_color = Color(0.929412, 0.964706, 1, 1)
+clip_text = true
+metadata/catalog_text = "{manual.ore.title}"
+
+[node name="Text" type="Label" parent="Padding/Rows/Ore/Words"]
+layout_mode = 2
+mouse_filter = 2
+text = "矿石储存在对应工厂，成品送回核心后全图共享。原料管线不超过 3 段，生产提速 25%。矿机和工厂的竖井上下两端都能接管。"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("17_sans")
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.729412, 0.811765, 0.866667, 1)
+autowrap_mode = 3
+theme_override_constants/line_spacing = 5
+metadata/catalog_text = "{manual.ore.body}"
+
+[node name="Line" type="ColorRect" parent="Padding/Rows/Ore"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 1
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+offset_top = -1
+mouse_filter = 2
+color = Color(0.45098, 0.588235, 0.682353, 0.196078)
+
+[node name="Pipeline" type="Control" parent="Padding/Rows"]
+layout_mode = 2
+mouse_filter = 2
+custom_minimum_size = Vector2(0, 111)
+size_flags_vertical = 1
+metadata/article = true
+
+[node name="Icon" type="TextureRect" parent="Padding/Rows/Pipeline"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 6
+offset_top = -44
+offset_right = 102
+offset_bottom = 44
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("18_pipe")
+stretch_mode = 5
+
+[node name="Words" type="VBoxContainer" parent="Padding/Rows/Pipeline"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+offset_left = 123
+offset_right = -4
+mouse_filter = 2
+alignment = 1
+theme_override_constants/separation = 6
+
+[node name="Head" type="Control" parent="Padding/Rows/Pipeline/Words"]
+layout_mode = 2
+mouse_filter = 2
+custom_minimum_size = Vector2(0, 25)
+
+[node name="Title" type="Label" parent="Padding/Rows/Pipeline/Words/Head"]
+layout_mode = 0
+offset_right = 267
+offset_bottom = 25
+mouse_filter = 2
+text = "地下管线"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("4_bold")
+theme_override_font_sizes/font_size = 17
+theme_override_colors/font_color = Color(0.929412, 0.964706, 1, 1)
+clip_text = true
+metadata/catalog_text = "{manual.pipeline.title}"
+
+[node name="Price" type="Label" parent="Padding/Rows/Pipeline/Words/Head"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1
+anchor_right = 1
+offset_left = -184
+offset_bottom = 25
+mouse_filter = 2
+text = "1 合金 / 段"
+horizontal_alignment = 2
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("5_din")
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.619608, 0.752941, 0.827451, 1)
+clip_text = true
+metadata/catalog_text = "{rules.pipePrice} 合金 / 段"
+
+[node name="Text" type="Label" parent="Padding/Rows/Pipeline/Words"]
+layout_mode = 2
+mouse_filter = 2
+text = "按 P 铺管，R 换拐角，X 拆管。管道交汇处相通，不同物资可共线。拆管会损失断开线路上的在途货物。"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("17_sans")
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.729412, 0.811765, 0.866667, 1)
+autowrap_mode = 3
+theme_override_constants/line_spacing = 5
+metadata/catalog_text = "{manual.pipeline.body}"
+
+[node name="Line" type="ColorRect" parent="Padding/Rows/Pipeline"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 1
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+offset_top = -1
+mouse_filter = 2
+color = Color(0.45098, 0.588235, 0.682353, 0.196078)
+
+[node name="Stock" type="Control" parent="Padding/Rows"]
+layout_mode = 2
+mouse_filter = 2
+custom_minimum_size = Vector2(0, 111)
+size_flags_vertical = 1
+metadata/article = true
+
+[node name="Icon" type="TextureRect" parent="Padding/Rows/Stock"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 31
+offset_top = -22
+offset_right = 75
+offset_bottom = 22
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("19_factory")
+stretch_mode = 5
+self_modulate = Color(0.439216, 0.917647, 1, 1)
+
+[node name="Words" type="VBoxContainer" parent="Padding/Rows/Stock"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+offset_left = 123
+offset_right = -4
+mouse_filter = 2
+alignment = 1
+theme_override_constants/separation = 6
+
+[node name="Head" type="Control" parent="Padding/Rows/Stock/Words"]
+layout_mode = 2
+mouse_filter = 2
+custom_minimum_size = Vector2(0, 25)
+
+[node name="Title" type="Label" parent="Padding/Rows/Stock/Words/Head"]
+layout_mode = 0
+offset_right = 267
+offset_bottom = 25
+mouse_filter = 2
+text = "仓容与运输"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("4_bold")
+theme_override_font_sizes/font_size = 17
+theme_override_colors/font_color = Color(0.929412, 0.964706, 1, 1)
+clip_text = true
+metadata/catalog_text = "{manual.stock.title}"
+
+[node name="Text" type="Label" parent="Padding/Rows/Stock/Words"]
+layout_mode = 2
+mouse_filter = 2
+text = "在途货物会预留仓位。核心能装下一整批成品时，工厂才会开工。点击顶部物资，可查各类库存和满负荷消耗。"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("17_sans")
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.729412, 0.811765, 0.866667, 1)
+autowrap_mode = 3
+theme_override_constants/line_spacing = 5
+metadata/catalog_text = "{manual.stock.body}"
+
+[node name="Line" type="ColorRect" parent="Padding/Rows/Stock"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 1
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+offset_top = -1
+mouse_filter = 2
+color = Color(0.45098, 0.588235, 0.682353, 0.196078)
+
+[node name="Depot" type="Control" parent="Padding/Rows"]
+layout_mode = 2
+mouse_filter = 2
+custom_minimum_size = Vector2(0, 111)
+size_flags_vertical = 1
+metadata/article = true
+
+[node name="Icon" type="TextureRect" parent="Padding/Rows/Depot"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 6
+offset_top = -44
+offset_right = 102
+offset_bottom = 44
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("20_depot")
+stretch_mode = 5
+
+[node name="Words" type="VBoxContainer" parent="Padding/Rows/Depot"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+offset_left = 123
+offset_right = -4
+mouse_filter = 2
+alignment = 1
+theme_override_constants/separation = 6
+
+[node name="Head" type="Control" parent="Padding/Rows/Depot/Words"]
+layout_mode = 2
+mouse_filter = 2
+custom_minimum_size = Vector2(0, 25)
+
+[node name="Title" type="Label" parent="Padding/Rows/Depot/Words/Head"]
+layout_mode = 0
+offset_right = 267
+offset_bottom = 25
+mouse_filter = 2
+text = "扩展仓库"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("4_bold")
+theme_override_font_sizes/font_size = 17
+theme_override_colors/font_color = Color(0.929412, 0.964706, 1, 1)
+clip_text = true
+metadata/catalog_text = "{manual.depot.title}"
+
+[node name="Goods" type="TextureRect" parent="Padding/Rows/Depot/Words/Head"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1
+anchor_right = 1
+offset_left = -53
+offset_top = 2
+offset_right = -33
+offset_bottom = 22
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("15_metal")
+stretch_mode = 5
+
+[node name="Price" type="Label" parent="Padding/Rows/Depot/Words/Head"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1
+anchor_right = 1
+offset_left = -28
+offset_right = -3
+offset_bottom = 25
+mouse_filter = 2
+text = "30"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("7_digits")
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.780392, 0.87451, 0.937255, 1)
+clip_text = true
+metadata/catalog_text = "{units.depot.cost}"
+
+[node name="Text" type="Label" parent="Padding/Rows/Depot/Words"]
+layout_mode = 2
+mouse_filter = 2
+text = "建成后选择一种物资。多座仓库的容量可叠加，矿石仓位由对应工厂分用。更换物资前留意库存，超出仓容的部分会丢失。"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("17_sans")
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.729412, 0.811765, 0.866667, 1)
+autowrap_mode = 3
+theme_override_constants/line_spacing = 5
+metadata/catalog_text = "{manual.depot.body}"
+
+[node name="Line" type="ColorRect" parent="Padding/Rows/Depot"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 1
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+offset_top = -1
+mouse_filter = 2
+color = Color(0.45098, 0.588235, 0.682353, 0.196078)
+
+[node name="Headquarters" type="Control" parent="Padding/Rows"]
+layout_mode = 2
+mouse_filter = 2
+custom_minimum_size = Vector2(0, 111)
+size_flags_vertical = 1
+metadata/article = true
+
+[node name="Icon" type="TextureRect" parent="Padding/Rows/Headquarters"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 6
+offset_top = -44
+offset_right = 102
+offset_bottom = 44
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("21_core")
+stretch_mode = 5
+
+[node name="Words" type="VBoxContainer" parent="Padding/Rows/Headquarters"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+offset_left = 123
+offset_right = -4
+mouse_filter = 2
+alignment = 1
+theme_override_constants/separation = 6
+
+[node name="Head" type="Control" parent="Padding/Rows/Headquarters/Words"]
+layout_mode = 2
+mouse_filter = 2
+custom_minimum_size = Vector2(0, 25)
+
+[node name="Title" type="Label" parent="Padding/Rows/Headquarters/Words/Head"]
+layout_mode = 0
+offset_right = 267
+offset_bottom = 25
+mouse_filter = 2
+text = "核心基地"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("4_bold")
+theme_override_font_sizes/font_size = 17
+theme_override_colors/font_color = Color(0.929412, 0.964706, 1, 1)
+clip_text = true
+metadata/catalog_text = "{manual.headquarters.title}"
+
+[node name="Text" type="Label" parent="Padding/Rows/Headquarters/Words"]
+layout_mode = 2
+mouse_filter = 2
+text = "消耗合金和矩阵核心升级，每级仓容增加 40%，生产和攻击提高 1%。战术设施每级增加 100 生命，上限 1000。"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("17_sans")
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.729412, 0.811765, 0.866667, 1)
+autowrap_mode = 3
+theme_override_constants/line_spacing = 5
+metadata/catalog_text = "{manual.headquarters.body}"
+
+[node name="Line" type="ColorRect" parent="Padding/Rows/Headquarters"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 1
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+offset_top = -1
+mouse_filter = 2
+color = Color(0.45098, 0.588235, 0.682353, 0.196078)
+
+[node name="Refit" type="Control" parent="Padding/Rows"]
+layout_mode = 2
+mouse_filter = 2
+custom_minimum_size = Vector2(0, 111)
+size_flags_vertical = 1
+metadata/article = true
+
+[node name="Icon" type="TextureRect" parent="Padding/Rows/Refit"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 31
+offset_top = -22
+offset_right = 75
+offset_bottom = 22
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("22_upgrade")
+stretch_mode = 5
+self_modulate = Color(0.439216, 0.917647, 1, 1)
+
+[node name="Words" type="VBoxContainer" parent="Padding/Rows/Refit"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+offset_left = 123
+offset_right = -4
+mouse_filter = 2
+alignment = 1
+theme_override_constants/separation = 6
+
+[node name="Head" type="Control" parent="Padding/Rows/Refit/Words"]
+layout_mode = 2
+mouse_filter = 2
+custom_minimum_size = Vector2(0, 25)
+
+[node name="Title" type="Label" parent="Padding/Rows/Refit/Words/Head"]
+layout_mode = 0
+offset_right = 267
+offset_bottom = 25
+mouse_filter = 2
+text = "工厂升级"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("4_bold")
+theme_override_font_sizes/font_size = 17
+theme_override_colors/font_color = Color(0.929412, 0.964706, 1, 1)
+clip_text = true
+metadata/catalog_text = "{manual.refit.title}"
+
+[node name="Text" type="Label" parent="Padding/Rows/Refit/Words"]
+layout_mode = 2
+mouse_filter = 2
+text = "矿机和工厂最高可比核心高 2 级。可连续点击升级，每次预付一级合金。施工停产，每级耗时为当前等级乘 3 秒，完工后增加 10 生命。三级起每级再增加初始产量的 93%。"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("17_sans")
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.729412, 0.811765, 0.866667, 1)
+autowrap_mode = 3
+theme_override_constants/line_spacing = 5
+metadata/catalog_text = "{manual.refit.body}"
+
+[node name="Line" type="ColorRect" parent="Padding/Rows/Refit"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 1
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+offset_top = -1
+mouse_filter = 2
+color = Color(0.45098, 0.588235, 0.682353, 0.196078)
+
+[node name="Signals" type="Control" parent="Padding/Rows"]
+layout_mode = 2
+mouse_filter = 2
+custom_minimum_size = Vector2(0, 111)
+size_flags_vertical = 1
+metadata/article = true
+
+[node name="Icon" type="TextureRect" parent="Padding/Rows/Signals"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 31
+offset_top = -22
+offset_right = 75
+offset_bottom = 22
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("23_info")
+stretch_mode = 5
+self_modulate = Color(0.439216, 0.917647, 1, 1)
+
+[node name="Words" type="VBoxContainer" parent="Padding/Rows/Signals"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+offset_left = 123
+offset_right = -4
+mouse_filter = 2
+alignment = 1
+theme_override_constants/separation = 6
+
+[node name="Head" type="Control" parent="Padding/Rows/Signals/Words"]
+layout_mode = 2
+mouse_filter = 2
+custom_minimum_size = Vector2(0, 25)
+
+[node name="Title" type="Label" parent="Padding/Rows/Signals/Words/Head"]
+layout_mode = 0
+offset_right = 267
+offset_bottom = 25
+mouse_filter = 2
+text = "设备指示灯"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("4_bold")
+theme_override_font_sizes/font_size = 17
+theme_override_colors/font_color = Color(0.929412, 0.964706, 1, 1)
+clip_text = true
+metadata/catalog_text = "{manual.signals.title}"
+
+[node name="Text" type="Label" parent="Padding/Rows/Signals/Words"]
+layout_mode = 2
+mouse_filter = 2
+text = "黄色叹号表示满仓，红色叹号表示设备无法工作。黄色圆点是手动停机。看到绿色箭头时，点选防御塔安装特化。"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("17_sans")
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.729412, 0.811765, 0.866667, 1)
+autowrap_mode = 3
+theme_override_constants/line_spacing = 5
+metadata/catalog_text = "{manual.signals.body}"
+
+[node name="Line" type="ColorRect" parent="Padding/Rows/Signals"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 1
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+offset_top = -1
+mouse_filter = 2
+color = Color(0.45098, 0.588235, 0.682353, 0.196078)

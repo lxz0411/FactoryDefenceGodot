@@ -1,0 +1,1400 @@
+[gd_scene format=3]
+
+[ext_resource type="Theme" path="res://ui/theme/mission.tres" id="1_mission"]
+[ext_resource type="Script" path="res://ui/hud/status_bar.gd" id="2_status_bar"]
+[ext_resource type="Shader" path="res://ui/shaders/console.gdshader" id="3_console"]
+[ext_resource type="Texture2D" path="res://assets/hud/logo.png" id="4_logo"]
+[ext_resource type="Font" path="res://ui/theme/tiny.tres" id="5_tiny"]
+[ext_resource type="Font" path="res://ui/theme/heading.tres" id="6_heading"]
+[ext_resource type="Texture2D" path="res://assets/hud/stock/metal.png" id="7_metal"]
+[ext_resource type="Font" path="res://ui/theme/tracking.tres" id="8_tracking"]
+[ext_resource type="Font" path="res://ui/theme/din.tres" id="9_din"]
+[ext_resource type="Font" path="res://ui/theme/digits.tres" id="10_digits"]
+[ext_resource type="Texture2D" path="res://assets/hud/icons/upgrade.png" id="11_upgrade"]
+[ext_resource type="Texture2D" path="res://assets/hud/stock/iron.png" id="12_iron"]
+[ext_resource type="Texture2D" path="res://assets/hud/stock/crystal.png" id="13_crystal"]
+[ext_resource type="Texture2D" path="res://assets/hud/stock/titanium.png" id="14_titanium"]
+[ext_resource type="Texture2D" path="res://assets/hud/stock/ammo.png" id="15_ammo"]
+[ext_resource type="Texture2D" path="res://assets/hud/stock/power.png" id="16_power"]
+[ext_resource type="Texture2D" path="res://assets/hud/stock/matrix.png" id="17_matrix"]
+[ext_resource type="Texture2D" path="res://assets/hud/icons/pause.png" id="18_pause"]
+[ext_resource type="StyleBox" path="res://ui/theme/tag.tres" id="19_tag"]
+[ext_resource type="Texture2D" path="res://assets/hud/icons/next.png" id="20_next"]
+[ext_resource type="Texture2D" path="res://assets/hud/icons/audio.png" id="21_audio"]
+[ext_resource type="Texture2D" path="res://assets/hud/icons/help.png" id="22_help"]
+[ext_resource type="Texture2D" path="res://assets/hud/icons/gear.png" id="23_gear"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_1"]
+shader = ExtResource("3_console")
+shader_parameter/top_color = Color(0.0235294, 0.0784314, 0.12549, 1)
+shader_parameter/bottom_color = Color(0.0431373, 0.0980392, 0.152941, 0.984314)
+shader_parameter/bevel = Vector4(0, 0, 0, 0)
+shader_parameter/edge = 0.0
+shader_parameter/sheen = 0.032
+shader_parameter/trim = Color(0.258824, 0.4, 0.478431, 1)
+
+[node name="StatusBar" type="Control"]
+offset_right = 1440
+offset_bottom = 74
+mouse_filter = 0
+theme = ExtResource("1_mission")
+script = ExtResource("2_status_bar")
+
+[node name="Face" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(1, 1, 1, 1)
+material = SubResource("ShaderMaterial_1")
+
+[node name="Edge" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 1
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+offset_top = -1
+mouse_filter = 2
+color = Color(0.258824, 0.439216, 0.537255, 0.698039)
+
+[node name="Sector" type="Control" parent="."]
+layout_mode = 0
+offset_right = 217
+offset_bottom = 73
+mouse_filter = 2
+
+[node name="Slant" type="Polygon2D" parent="Sector"]
+color = Color(0.0627451, 0.172549, 0.239216, 1)
+polygon = PackedVector2Array(0,0,216,0,187,73,0,73)
+
+[node name="Logo" type="TextureRect" parent="Sector"]
+layout_mode = 0
+offset_left = 26
+offset_top = 10
+offset_right = 76
+offset_bottom = 63
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("4_logo")
+stretch_mode = 5
+
+[node name="Chapter" type="Label" parent="Sector"]
+layout_mode = 0
+offset_left = 87
+offset_top = 9
+offset_right = 191
+offset_bottom = 33
+mouse_filter = 2
+text = "战役 01"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("5_tiny")
+theme_override_font_sizes/font_size = 12
+theme_override_colors/font_color = Color(0.505882, 0.835294, 0.933333, 1)
+clip_text = true
+
+[node name="Title" type="Label" parent="Sector"]
+layout_mode = 0
+offset_left = 87
+offset_top = 26
+offset_right = 196
+offset_bottom = 61
+mouse_filter = 2
+text = "灰烬盆地"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("6_heading")
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(0.929412, 0.964706, 1, 1)
+clip_text = true
+
+[node name="Inventory" type="HBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1
+grow_horizontal = 2
+offset_left = 220
+offset_right = -299
+offset_bottom = 73
+mouse_filter = 2
+theme_override_constants/separation = 0
+
+[node name="Metal" type="Button" parent="Inventory"]
+layout_mode = 2
+mouse_filter = 0
+text = ""
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 16
+theme_type_variation = &"Flat"
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 1
+metadata/item = "metal"
+metadata/hint = "stock/metal"
+
+[node name="Division" type="ColorRect" parent="Inventory/Metal"]
+layout_mode = 0
+offset_top = 20
+offset_right = 1
+offset_bottom = 51
+mouse_filter = 2
+color = Color(0.313725, 0.470588, 0.552941, 0.388235)
+
+[node name="Image" type="TextureRect" parent="Inventory/Metal"]
+layout_mode = 0
+offset_left = 8
+offset_top = 16
+offset_right = 44
+offset_bottom = 52
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("7_metal")
+stretch_mode = 5
+
+[node name="Title" type="Label" parent="Inventory/Metal"]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1
+grow_horizontal = 2
+offset_left = 52
+offset_top = 10
+offset_bottom = 32
+mouse_filter = 2
+text = "合金"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("8_tracking")
+theme_override_font_sizes/font_size = 12
+theme_override_colors/font_color = Color(0.792157, 0.866667, 0.905882, 1)
+clip_text = true
+metadata/catalog_text = "{stock.metal.name}"
+
+[node name="Rate" type="Label" parent="Inventory/Metal"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1
+anchor_right = 1
+offset_left = -45
+offset_top = 11
+offset_right = -3
+offset_bottom = 32
+mouse_filter = 2
+text = ""
+horizontal_alignment = 2
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("9_din")
+theme_override_font_sizes/font_size = 11
+theme_override_colors/font_color = Color(0.392157, 0.941176, 0.737255, 1)
+clip_text = true
+
+[node name="Figure" type="HBoxContainer" parent="Inventory/Metal"]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1
+grow_horizontal = 2
+offset_left = 52
+offset_top = 28
+offset_right = -2
+offset_bottom = 61
+mouse_filter = 2
+theme_override_constants/separation = 4
+
+[node name="Value" type="Label" parent="Inventory/Metal/Figure"]
+layout_mode = 2
+mouse_filter = 2
+text = "415"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("10_digits")
+theme_override_font_sizes/font_size = 23
+theme_override_colors/font_color = Color(0.929412, 0.964706, 1, 1)
+clip_text = false
+
+[node name="Cap" type="Label" parent="Inventory/Metal/Figure"]
+layout_mode = 2
+mouse_filter = 2
+text = "/ 450"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("10_digits")
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(0.607843, 0.709804, 0.784314, 1)
+clip_text = true
+size_flags_horizontal = 3
+
+[node name="Meter" type="ColorRect" parent="Inventory/Metal"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 1
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+offset_left = 13
+offset_top = -8
+offset_right = -13
+offset_bottom = -6
+mouse_filter = 2
+color = Color(0.137255, 0.227451, 0.294118, 1)
+
+[node name="Fill" type="ColorRect" parent="Inventory/Metal/Meter"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.854902, 0.92549, 1, 1)
+scale = Vector2(0.92, 1)
+
+[node name="Iron" type="Button" parent="Inventory"]
+layout_mode = 2
+mouse_filter = 0
+text = ""
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 16
+theme_type_variation = &"Flat"
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 1
+metadata/item = "iron"
+metadata/hint = "stock/iron"
+
+[node name="Division" type="ColorRect" parent="Inventory/Iron"]
+layout_mode = 0
+offset_top = 20
+offset_right = 1
+offset_bottom = 51
+mouse_filter = 2
+color = Color(0.313725, 0.470588, 0.552941, 0.388235)
+
+[node name="Image" type="TextureRect" parent="Inventory/Iron"]
+layout_mode = 0
+offset_left = 8
+offset_top = 16
+offset_right = 44
+offset_bottom = 52
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("12_iron")
+stretch_mode = 5
+
+[node name="Title" type="Label" parent="Inventory/Iron"]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1
+grow_horizontal = 2
+offset_left = 52
+offset_top = 10
+offset_bottom = 32
+mouse_filter = 2
+text = "赤铜矿"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("8_tracking")
+theme_override_font_sizes/font_size = 12
+theme_override_colors/font_color = Color(0.792157, 0.866667, 0.905882, 1)
+clip_text = true
+metadata/catalog_text = "{stock.iron.name}"
+
+[node name="Rate" type="Label" parent="Inventory/Iron"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1
+anchor_right = 1
+offset_left = -45
+offset_top = 11
+offset_right = -3
+offset_bottom = 32
+mouse_filter = 2
+text = ""
+horizontal_alignment = 2
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("9_din")
+theme_override_font_sizes/font_size = 11
+theme_override_colors/font_color = Color(0.392157, 0.941176, 0.737255, 1)
+clip_text = true
+
+[node name="Figure" type="HBoxContainer" parent="Inventory/Iron"]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1
+grow_horizontal = 2
+offset_left = 52
+offset_top = 28
+offset_right = -2
+offset_bottom = 61
+mouse_filter = 2
+theme_override_constants/separation = 4
+
+[node name="Value" type="Label" parent="Inventory/Iron/Figure"]
+layout_mode = 2
+mouse_filter = 2
+text = "0"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("10_digits")
+theme_override_font_sizes/font_size = 23
+theme_override_colors/font_color = Color(0.929412, 0.964706, 1, 1)
+clip_text = false
+
+[node name="Cap" type="Label" parent="Inventory/Iron/Figure"]
+layout_mode = 2
+mouse_filter = 2
+text = "/ 0"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("10_digits")
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(0.607843, 0.709804, 0.784314, 1)
+clip_text = true
+size_flags_horizontal = 3
+
+[node name="Meter" type="ColorRect" parent="Inventory/Iron"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 1
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+offset_left = 13
+offset_top = -8
+offset_right = -13
+offset_bottom = -6
+mouse_filter = 2
+color = Color(0.137255, 0.227451, 0.294118, 1)
+
+[node name="Fill" type="ColorRect" parent="Inventory/Iron/Meter"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(1, 0.596078, 0.34902, 1)
+scale = Vector2(0, 1)
+
+[node name="Crystal" type="Button" parent="Inventory"]
+layout_mode = 2
+mouse_filter = 0
+text = ""
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 16
+theme_type_variation = &"Flat"
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 1
+metadata/item = "crystal"
+metadata/hint = "stock/crystal"
+
+[node name="Division" type="ColorRect" parent="Inventory/Crystal"]
+layout_mode = 0
+offset_top = 20
+offset_right = 1
+offset_bottom = 51
+mouse_filter = 2
+color = Color(0.313725, 0.470588, 0.552941, 0.388235)
+
+[node name="Image" type="TextureRect" parent="Inventory/Crystal"]
+layout_mode = 0
+offset_left = 8
+offset_top = 16
+offset_right = 44
+offset_bottom = 52
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("13_crystal")
+stretch_mode = 5
+
+[node name="Title" type="Label" parent="Inventory/Crystal"]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1
+grow_horizontal = 2
+offset_left = 52
+offset_top = 10
+offset_bottom = 32
+mouse_filter = 2
+text = "蓝晶矿"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("8_tracking")
+theme_override_font_sizes/font_size = 12
+theme_override_colors/font_color = Color(0.792157, 0.866667, 0.905882, 1)
+clip_text = true
+metadata/catalog_text = "{stock.crystal.name}"
+
+[node name="Rate" type="Label" parent="Inventory/Crystal"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1
+anchor_right = 1
+offset_left = -45
+offset_top = 11
+offset_right = -3
+offset_bottom = 32
+mouse_filter = 2
+text = ""
+horizontal_alignment = 2
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("9_din")
+theme_override_font_sizes/font_size = 11
+theme_override_colors/font_color = Color(0.392157, 0.941176, 0.737255, 1)
+clip_text = true
+
+[node name="Figure" type="HBoxContainer" parent="Inventory/Crystal"]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1
+grow_horizontal = 2
+offset_left = 52
+offset_top = 28
+offset_right = -2
+offset_bottom = 61
+mouse_filter = 2
+theme_override_constants/separation = 4
+
+[node name="Value" type="Label" parent="Inventory/Crystal/Figure"]
+layout_mode = 2
+mouse_filter = 2
+text = "0"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("10_digits")
+theme_override_font_sizes/font_size = 23
+theme_override_colors/font_color = Color(0.929412, 0.964706, 1, 1)
+clip_text = false
+
+[node name="Cap" type="Label" parent="Inventory/Crystal/Figure"]
+layout_mode = 2
+mouse_filter = 2
+text = "/ 0"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("10_digits")
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(0.607843, 0.709804, 0.784314, 1)
+clip_text = true
+size_flags_horizontal = 3
+
+[node name="Meter" type="ColorRect" parent="Inventory/Crystal"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 1
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+offset_left = 13
+offset_top = -8
+offset_right = -13
+offset_bottom = -6
+mouse_filter = 2
+color = Color(0.137255, 0.227451, 0.294118, 1)
+
+[node name="Fill" type="ColorRect" parent="Inventory/Crystal/Meter"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.411765, 0.870588, 1, 1)
+scale = Vector2(0, 1)
+
+[node name="Titanium" type="Button" parent="Inventory"]
+layout_mode = 2
+mouse_filter = 0
+text = ""
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 16
+theme_type_variation = &"Flat"
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 1
+metadata/item = "titanium"
+metadata/hint = "stock/titanium"
+
+[node name="Division" type="ColorRect" parent="Inventory/Titanium"]
+layout_mode = 0
+offset_top = 20
+offset_right = 1
+offset_bottom = 51
+mouse_filter = 2
+color = Color(0.313725, 0.470588, 0.552941, 0.388235)
+
+[node name="Image" type="TextureRect" parent="Inventory/Titanium"]
+layout_mode = 0
+offset_left = 8
+offset_top = 16
+offset_right = 44
+offset_bottom = 52
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("14_titanium")
+stretch_mode = 5
+
+[node name="Title" type="Label" parent="Inventory/Titanium"]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1
+grow_horizontal = 2
+offset_left = 52
+offset_top = 10
+offset_bottom = 32
+mouse_filter = 2
+text = "钛金矿"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("8_tracking")
+theme_override_font_sizes/font_size = 12
+theme_override_colors/font_color = Color(0.792157, 0.866667, 0.905882, 1)
+clip_text = true
+metadata/catalog_text = "{stock.titanium.name}"
+
+[node name="Rate" type="Label" parent="Inventory/Titanium"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1
+anchor_right = 1
+offset_left = -45
+offset_top = 11
+offset_right = -3
+offset_bottom = 32
+mouse_filter = 2
+text = ""
+horizontal_alignment = 2
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("9_din")
+theme_override_font_sizes/font_size = 11
+theme_override_colors/font_color = Color(0.392157, 0.941176, 0.737255, 1)
+clip_text = true
+
+[node name="Figure" type="HBoxContainer" parent="Inventory/Titanium"]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1
+grow_horizontal = 2
+offset_left = 52
+offset_top = 28
+offset_right = -2
+offset_bottom = 61
+mouse_filter = 2
+theme_override_constants/separation = 4
+
+[node name="Value" type="Label" parent="Inventory/Titanium/Figure"]
+layout_mode = 2
+mouse_filter = 2
+text = "0"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("10_digits")
+theme_override_font_sizes/font_size = 23
+theme_override_colors/font_color = Color(0.929412, 0.964706, 1, 1)
+clip_text = false
+
+[node name="Cap" type="Label" parent="Inventory/Titanium/Figure"]
+layout_mode = 2
+mouse_filter = 2
+text = "/ 0"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("10_digits")
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(0.607843, 0.709804, 0.784314, 1)
+clip_text = true
+size_flags_horizontal = 3
+
+[node name="Meter" type="ColorRect" parent="Inventory/Titanium"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 1
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+offset_left = 13
+offset_top = -8
+offset_right = -13
+offset_bottom = -6
+mouse_filter = 2
+color = Color(0.137255, 0.227451, 0.294118, 1)
+
+[node name="Fill" type="ColorRect" parent="Inventory/Titanium/Meter"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(1, 0.854902, 0.376471, 1)
+scale = Vector2(0, 1)
+
+[node name="Ammo" type="Button" parent="Inventory"]
+layout_mode = 2
+mouse_filter = 0
+text = ""
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 16
+theme_type_variation = &"Flat"
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 1
+metadata/item = "ammo"
+metadata/hint = "stock/ammo"
+
+[node name="Division" type="ColorRect" parent="Inventory/Ammo"]
+layout_mode = 0
+offset_top = 20
+offset_right = 1
+offset_bottom = 51
+mouse_filter = 2
+color = Color(0.313725, 0.470588, 0.552941, 0.388235)
+
+[node name="Image" type="TextureRect" parent="Inventory/Ammo"]
+layout_mode = 0
+offset_left = 8
+offset_top = 16
+offset_right = 44
+offset_bottom = 52
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("15_ammo")
+stretch_mode = 5
+
+[node name="Title" type="Label" parent="Inventory/Ammo"]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1
+grow_horizontal = 2
+offset_left = 52
+offset_top = 10
+offset_bottom = 32
+mouse_filter = 2
+text = "弹药"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("8_tracking")
+theme_override_font_sizes/font_size = 12
+theme_override_colors/font_color = Color(0.792157, 0.866667, 0.905882, 1)
+clip_text = true
+metadata/catalog_text = "{stock.ammo.name}"
+
+[node name="Rate" type="Label" parent="Inventory/Ammo"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1
+anchor_right = 1
+offset_left = -45
+offset_top = 11
+offset_right = -3
+offset_bottom = 32
+mouse_filter = 2
+text = ""
+horizontal_alignment = 2
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("9_din")
+theme_override_font_sizes/font_size = 11
+theme_override_colors/font_color = Color(0.392157, 0.941176, 0.737255, 1)
+clip_text = true
+
+[node name="Figure" type="HBoxContainer" parent="Inventory/Ammo"]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1
+grow_horizontal = 2
+offset_left = 52
+offset_top = 28
+offset_right = -2
+offset_bottom = 61
+mouse_filter = 2
+theme_override_constants/separation = 4
+
+[node name="Value" type="Label" parent="Inventory/Ammo/Figure"]
+layout_mode = 2
+mouse_filter = 2
+text = "0"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("10_digits")
+theme_override_font_sizes/font_size = 23
+theme_override_colors/font_color = Color(0.929412, 0.964706, 1, 1)
+clip_text = false
+
+[node name="Cap" type="Label" parent="Inventory/Ammo/Figure"]
+layout_mode = 2
+mouse_filter = 2
+text = "/ 0"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("10_digits")
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(0.607843, 0.709804, 0.784314, 1)
+clip_text = true
+size_flags_horizontal = 3
+
+[node name="Meter" type="ColorRect" parent="Inventory/Ammo"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 1
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+offset_left = 13
+offset_top = -8
+offset_right = -13
+offset_bottom = -6
+mouse_filter = 2
+color = Color(0.137255, 0.227451, 0.294118, 1)
+
+[node name="Fill" type="ColorRect" parent="Inventory/Ammo/Meter"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(1, 0.835294, 0.435294, 1)
+scale = Vector2(0, 1)
+
+[node name="Power" type="Button" parent="Inventory"]
+layout_mode = 2
+mouse_filter = 0
+text = ""
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 16
+theme_type_variation = &"Flat"
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 1
+metadata/item = "power"
+metadata/hint = "stock/power"
+
+[node name="Division" type="ColorRect" parent="Inventory/Power"]
+layout_mode = 0
+offset_top = 20
+offset_right = 1
+offset_bottom = 51
+mouse_filter = 2
+color = Color(0.313725, 0.470588, 0.552941, 0.388235)
+
+[node name="Image" type="TextureRect" parent="Inventory/Power"]
+layout_mode = 0
+offset_left = 8
+offset_top = 16
+offset_right = 44
+offset_bottom = 52
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("16_power")
+stretch_mode = 5
+
+[node name="Title" type="Label" parent="Inventory/Power"]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1
+grow_horizontal = 2
+offset_left = 52
+offset_top = 10
+offset_bottom = 32
+mouse_filter = 2
+text = "电能"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("8_tracking")
+theme_override_font_sizes/font_size = 12
+theme_override_colors/font_color = Color(0.792157, 0.866667, 0.905882, 1)
+clip_text = true
+metadata/catalog_text = "{stock.power.name}"
+
+[node name="Rate" type="Label" parent="Inventory/Power"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1
+anchor_right = 1
+offset_left = -45
+offset_top = 11
+offset_right = -3
+offset_bottom = 32
+mouse_filter = 2
+text = ""
+horizontal_alignment = 2
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("9_din")
+theme_override_font_sizes/font_size = 11
+theme_override_colors/font_color = Color(0.392157, 0.941176, 0.737255, 1)
+clip_text = true
+
+[node name="Figure" type="HBoxContainer" parent="Inventory/Power"]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1
+grow_horizontal = 2
+offset_left = 52
+offset_top = 28
+offset_right = -2
+offset_bottom = 61
+mouse_filter = 2
+theme_override_constants/separation = 4
+
+[node name="Value" type="Label" parent="Inventory/Power/Figure"]
+layout_mode = 2
+mouse_filter = 2
+text = "0"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("10_digits")
+theme_override_font_sizes/font_size = 23
+theme_override_colors/font_color = Color(0.929412, 0.964706, 1, 1)
+clip_text = false
+
+[node name="Cap" type="Label" parent="Inventory/Power/Figure"]
+layout_mode = 2
+mouse_filter = 2
+text = "/ 0"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("10_digits")
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(0.607843, 0.709804, 0.784314, 1)
+clip_text = true
+size_flags_horizontal = 3
+
+[node name="Meter" type="ColorRect" parent="Inventory/Power"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 1
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+offset_left = 13
+offset_top = -8
+offset_right = -13
+offset_bottom = -6
+mouse_filter = 2
+color = Color(0.137255, 0.227451, 0.294118, 1)
+
+[node name="Fill" type="ColorRect" parent="Inventory/Power/Meter"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.376471, 0.945098, 0.823529, 1)
+scale = Vector2(0, 1)
+
+[node name="Matrix" type="Button" parent="Inventory"]
+layout_mode = 2
+mouse_filter = 0
+text = ""
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 16
+theme_type_variation = &"Flat"
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.85
+metadata/item = "matrix"
+metadata/hint = "stock/matrix"
+
+[node name="Tint" type="ColorRect" parent="Inventory/Matrix"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.513725, 0.321569, 0.733333, 0.0627451)
+
+[node name="Division" type="ColorRect" parent="Inventory/Matrix"]
+layout_mode = 0
+offset_top = 20
+offset_right = 1
+offset_bottom = 51
+mouse_filter = 2
+color = Color(0.313725, 0.470588, 0.552941, 0.388235)
+
+[node name="Image" type="TextureRect" parent="Inventory/Matrix"]
+layout_mode = 0
+offset_left = 8
+offset_top = 16
+offset_right = 44
+offset_bottom = 52
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("17_matrix")
+stretch_mode = 5
+
+[node name="Title" type="Label" parent="Inventory/Matrix"]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1
+grow_horizontal = 2
+offset_left = 52
+offset_top = 10
+offset_bottom = 32
+mouse_filter = 2
+text = "矩阵核心"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("8_tracking")
+theme_override_font_sizes/font_size = 12
+theme_override_colors/font_color = Color(0.792157, 0.678431, 0.937255, 1)
+clip_text = true
+
+[node name="Rate" type="Label" parent="Inventory/Matrix"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1
+anchor_right = 1
+offset_left = -45
+offset_top = 11
+offset_right = -3
+offset_bottom = 32
+mouse_filter = 2
+text = ""
+horizontal_alignment = 2
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("9_din")
+theme_override_font_sizes/font_size = 11
+theme_override_colors/font_color = Color(0.392157, 0.941176, 0.737255, 1)
+clip_text = true
+
+[node name="Figure" type="HBoxContainer" parent="Inventory/Matrix"]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1
+grow_horizontal = 2
+offset_left = 52
+offset_top = 28
+offset_right = -2
+offset_bottom = 61
+mouse_filter = 2
+theme_override_constants/separation = 4
+
+[node name="Value" type="Label" parent="Inventory/Matrix/Figure"]
+layout_mode = 2
+mouse_filter = 2
+text = "0"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("10_digits")
+theme_override_font_sizes/font_size = 23
+theme_override_colors/font_color = Color(0.929412, 0.964706, 1, 1)
+clip_text = false
+
+[node name="Cap" type="Label" parent="Inventory/Matrix/Figure"]
+layout_mode = 2
+mouse_filter = 2
+text = " "
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("10_digits")
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(0.607843, 0.709804, 0.784314, 1)
+clip_text = true
+size_flags_horizontal = 3
+
+[node name="Upgrade" type="TextureRect" parent="Inventory/Matrix"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1
+anchor_right = 1
+offset_left = -32
+offset_top = 34
+offset_right = -12
+offset_bottom = 54
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("11_upgrade")
+stretch_mode = 5
+visible = false
+self_modulate = Color(0.35, 1, 0.89, 1)
+
+[node name="Ready" type="ColorRect" parent="Inventory/Matrix"]
+visible = false
+layout_mode = 1
+anchor_top = 1.0
+anchor_bottom = 1.0
+anchor_right = 1.0
+offset_top = -3.0
+mouse_filter = 2
+color = Color(0.737, 0.533, 1, 0.53)
+
+[node name="Actions" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1
+anchor_right = 1
+offset_left = -285
+offset_top = 17
+offset_right = -27
+offset_bottom = 56
+mouse_filter = 2
+
+[node name="GM" type="Button" parent="Actions"]
+visible = false
+layout_mode = 0
+offset_left = -52
+offset_right = -6
+offset_bottom = 39
+mouse_default_cursor_shape = 2
+text = "GM"
+theme_override_fonts/font = ExtResource("6_heading")
+theme_override_font_sizes/font_size = 16
+theme_override_colors/font_color = Color(1, 0.76, 0.4, 1)
+metadata/hint = "gmGrant"
+
+[node name="Indicator" type="ColorRect" parent="Actions/GM"]
+visible = false
+layout_mode = 0
+offset_left = 9
+offset_top = 33
+offset_right = 37
+offset_bottom = 35
+mouse_filter = 2
+color = Color(0.45, 1, 0.74, 1)
+
+[node name="Pause" type="Button" parent="Actions"]
+layout_mode = 0
+offset_right = 39
+offset_bottom = 39
+mouse_filter = 0
+text = ""
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 16
+theme_type_variation = &"Flat"
+metadata/hint = "pause"
+
+[node name="Icon" type="TextureRect" parent="Actions/Pause"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -11
+offset_top = -11
+offset_right = 11
+offset_bottom = 11
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("18_pause")
+stretch_mode = 5
+self_modulate = Color(0.772549, 0.866667, 0.92549, 1)
+
+[node name="Key" type="Panel" parent="Actions/Pause"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1
+anchor_right = 1
+offset_left = -26
+offset_top = -8
+offset_right = -1
+offset_bottom = 8
+mouse_filter = 2
+theme_override_styles/panel = ExtResource("19_tag")
+
+[node name="Text" type="Label" parent="Actions/Pause/Key"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+text = "空格"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("10_digits")
+theme_override_font_sizes/font_size = 11
+theme_override_colors/font_color = Color(0.768627, 0.85098, 0.909804, 1)
+clip_text = true
+metadata/catalog_text = "{controls.pause.label}"
+
+[node name="Speed" type="Button" parent="Actions"]
+layout_mode = 0
+offset_left = 42
+offset_top = 1
+offset_right = 105
+offset_bottom = 38
+mouse_filter = 0
+text = ""
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 16
+theme_type_variation = &"Flat"
+metadata/hint = "speed"
+
+[node name="Back" type="ColorRect" parent="Actions/Speed"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.0627451, 0.184314, 0.258824, 0.901961)
+
+[node name="Line" type="ColorRect" parent="Actions/Speed"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 1
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+offset_top = -2
+mouse_filter = 2
+color = Color(0.192157, 0.372549, 0.454902, 1)
+
+[node name="Value" type="Label" parent="Actions/Speed"]
+layout_mode = 0
+offset_left = 5
+offset_right = 35
+offset_bottom = 36
+mouse_filter = 2
+text = "1×"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("10_digits")
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(0.870588, 0.937255, 0.984314, 1)
+clip_text = true
+
+[node name="Arrows" type="TextureRect" parent="Actions/Speed"]
+layout_mode = 0
+offset_left = 33
+offset_top = 10
+offset_right = 50
+offset_bottom = 27
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("20_next")
+stretch_mode = 5
+self_modulate = Color(0.439216, 0.917647, 1, 1)
+
+[node name="Key" type="Panel" parent="Actions/Speed"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1
+anchor_right = 1
+offset_left = -21
+offset_top = -9
+offset_right = -1
+offset_bottom = 7
+mouse_filter = 2
+theme_override_styles/panel = ExtResource("19_tag")
+
+[node name="Text" type="Label" parent="Actions/Speed/Key"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+text = "T"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("10_digits")
+theme_override_font_sizes/font_size = 11
+theme_override_colors/font_color = Color(0.768627, 0.85098, 0.909804, 1)
+clip_text = true
+metadata/catalog_text = "{controls.speed.label}"
+
+[node name="Sep" type="ColorRect" parent="Actions"]
+layout_mode = 0
+offset_left = 115
+offset_top = 4
+offset_right = 116
+offset_bottom = 35
+mouse_filter = 2
+color = Color(0.286275, 0.4, 0.494118, 0.603922)
+
+[node name="Sound" type="Button" parent="Actions"]
+layout_mode = 0
+offset_left = 127
+offset_right = 166
+offset_bottom = 39
+mouse_filter = 0
+text = ""
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 16
+theme_type_variation = &"Flat"
+metadata/hint = "sound"
+
+[node name="Icon" type="TextureRect" parent="Actions/Sound"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -11
+offset_top = -11
+offset_right = 11
+offset_bottom = 11
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("21_audio")
+stretch_mode = 5
+self_modulate = Color(0.772549, 0.866667, 0.92549, 1)
+
+[node name="Key" type="Panel" parent="Actions/Sound"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1
+anchor_right = 1
+offset_left = -21
+offset_top = -8
+offset_right = -1
+offset_bottom = 8
+mouse_filter = 2
+theme_override_styles/panel = ExtResource("19_tag")
+
+[node name="Text" type="Label" parent="Actions/Sound/Key"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+text = "M"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("10_digits")
+theme_override_font_sizes/font_size = 11
+theme_override_colors/font_color = Color(0.768627, 0.85098, 0.909804, 1)
+clip_text = true
+metadata/catalog_text = "{controls.sound.label}"
+
+[node name="Help" type="Button" parent="Actions"]
+layout_mode = 0
+offset_left = 173
+offset_right = 212
+offset_bottom = 39
+mouse_filter = 0
+text = ""
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 16
+theme_type_variation = &"Flat"
+metadata/hint = "help"
+
+[node name="Icon" type="TextureRect" parent="Actions/Help"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -11
+offset_top = -11
+offset_right = 11
+offset_bottom = 11
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("22_help")
+stretch_mode = 5
+self_modulate = Color(0.772549, 0.866667, 0.92549, 1)
+
+[node name="Key" type="Panel" parent="Actions/Help"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1
+anchor_right = 1
+offset_left = -21
+offset_top = -8
+offset_right = -1
+offset_bottom = 8
+mouse_filter = 2
+theme_override_styles/panel = ExtResource("19_tag")
+
+[node name="Text" type="Label" parent="Actions/Help/Key"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+text = "H"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("10_digits")
+theme_override_font_sizes/font_size = 11
+theme_override_colors/font_color = Color(0.768627, 0.85098, 0.909804, 1)
+clip_text = true
+metadata/catalog_text = "{controls.help.label}"
+
+[node name="Settings" type="Button" parent="Actions"]
+layout_mode = 0
+offset_left = 219
+offset_right = 258
+offset_bottom = 39
+mouse_filter = 0
+text = ""
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 16
+theme_type_variation = &"Flat"
+metadata/hint = "settings"
+
+[node name="Icon" type="TextureRect" parent="Actions/Settings"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -11
+offset_top = -11
+offset_right = 11
+offset_bottom = 11
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("23_gear")
+stretch_mode = 5
+self_modulate = Color(0.772549, 0.866667, 0.92549, 1)
+
+[node name="Key" type="Panel" parent="Actions/Settings"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1
+anchor_right = 1
+offset_left = -26
+offset_top = -8
+offset_right = -1
+offset_bottom = 8
+mouse_filter = 2
+theme_override_styles/panel = ExtResource("19_tag")
+
+[node name="Text" type="Label" parent="Actions/Settings/Key"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+text = "Esc"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("10_digits")
+theme_override_font_sizes/font_size = 11
+theme_override_colors/font_color = Color(0.768627, 0.85098, 0.909804, 1)
+clip_text = true
+
+[connection signal="pressed" from="Inventory/Metal" to="." method="_on_action" binds=["stock/metal"]]
+[connection signal="pressed" from="Inventory/Iron" to="." method="_on_action" binds=["stock/iron"]]
+[connection signal="pressed" from="Inventory/Crystal" to="." method="_on_action" binds=["stock/crystal"]]
+[connection signal="pressed" from="Inventory/Titanium" to="." method="_on_action" binds=["stock/titanium"]]
+[connection signal="pressed" from="Inventory/Ammo" to="." method="_on_action" binds=["stock/ammo"]]
+[connection signal="pressed" from="Inventory/Power" to="." method="_on_action" binds=["stock/power"]]
+[connection signal="pressed" from="Inventory/Matrix" to="." method="_on_action" binds=["coreAccess"]]
+[connection signal="pressed" from="Actions/GM" to="." method="_on_action" binds=["gmGrant"]]
+[connection signal="pressed" from="Actions/Pause" to="." method="_on_action" binds=["pause"]]
+[connection signal="pressed" from="Actions/Speed" to="." method="_on_action" binds=["speed"]]
+[connection signal="pressed" from="Actions/Sound" to="." method="_on_action" binds=["sound"]]
+[connection signal="pressed" from="Actions/Help" to="." method="_on_action" binds=["help"]]
+[connection signal="pressed" from="Actions/Settings" to="." method="_on_action" binds=["settings"]]

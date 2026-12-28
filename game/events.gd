@@ -1,0 +1,102 @@
+## Effects and audio see the same ordered events as the interface.
+## Dismantling a row of walls produces a single total refund.
+extends RefCounted
+const D := preload("res://sim/catalog.gd")
+const Lesson := preload("res://sim/lesson.gd")
+const Read := preload("res://ui/readout.gd")
+var last_hit := -3000
+
+
+func consume(app):
+	var m = app.model
+	var g = m.game
+	if not g.events:
+		return
+	var hud = app.hud
+	Lesson.remember(g)
+	var list = g.drain()
+	app.world.add_effects(list)
+	var refund := 0.0
+	var sold := false
+	var save_orders := false
+	for e in list:
+		app.sound.play(e)
+		match e.kind:
+			"sighting":
+				if g.mode == "academy":
+					continue
+				if not m.profile.contacts.has(e.type):
+					m.profile.encounter(e.type, e.max)
+					app.save_game()
+				if g.mode == "range":
+					m.watch = false
+					app.refresh()
+			"sell":
+				sold = true
+				refund += e.value
+			"cargo":
+				hud.notice("cargo", {"item": D.data.stock[e.key].name, "amount": Read.number(e.amount)})
+			"demolish":
+				hud.notice("demolish")
+			"order":
+				m.watch = false
+				if not (m.underground and g.guide_pending):
+					app.orders.cancel()
+				app.save_game()
+				app.refresh()
+			"construction":
+				hud.notice("construction", {"seconds": Read.number(e.duration)})
+			"upgrade":
+				if not g.teaching and not e.get("batch"):
+					var unit = (
+						"核心基地"
+						if e.i == D.HOME
+						else D.types.get(g.buildings.get(e.i, {}).get("type"), {}).get("name", "设施")
+					)
+					hud.notice(
+						"promoted" if e.get("automatic") else "upgraded", {"unit": unit, "level": e.level}
+					)
+				save_orders = true
+			"specialize":
+				hud.notice("specialize", {"skill": D.data.skills[e.id].name})
+			"discover":
+				if not g.teaching:
+					hud.notice("discover", {"dir": e.nest.dir, "code": e.nest.code, "wave": e.nest.start})
+			"collect":
+				hud.notice("collect", {"metal": Read.number(e.metal), "ammo": Read.number(e.ammo)})
+			"warning":
+				hud.notice("warning", {"wave": g.plan.wave, "seconds": e.seconds})
+			"start":
+				save_orders = true
+				if e.get("reward"):
+					hud.notice("early", {"amount": Read.number(e.reward)})
+				if g.lesson == "battle":
+					app.orders.cancel()
+					app.refresh()
+				else:
+					hud.notice("incoming" if g.guns else "undefended", {"wave": e.wave})
+			"clear":
+				m.speed = 1
+				app.accumulator = 0.0
+				if not g.teaching:
+					hud.notice(
+						"perfect" if e.clean else "clear", {"wave": e.wave, "amount": Read.number(e.reward)}
+					)
+				app.save_game()
+				if not g.teaching and g.ended:
+					app.dialog("result")
+			"defeat":
+				app.save_game()
+				app.dialog("result")
+			"hitCore":
+				var now := Time.get_ticks_msec()
+				if now - last_hit > 2300:
+					hud.notice("hitCore")
+					last_hit = now
+			"repair":
+				hud.notice("repair")
+	# Multiple jobs can finish in a single early launch. Persist their final state once.
+	if save_orders:
+		app.save_game()
+	if sold:
+		hud.notice("sell", {"amount": Read.number(refund)})

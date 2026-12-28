@@ -1,0 +1,8 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://bsaymqad7nmp0"]
+
+[ext_resource type="Shader" uid="uid://ddmgmsmexycou" path="res://render/shaders/fog.gdshader" id="1_fog"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_fog")
+shader_parameter/highBand = 0.0

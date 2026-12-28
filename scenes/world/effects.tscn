@@ -1,0 +1,299 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://render/effects.gd" id="1_effects"]
+[ext_resource type="Shader" path="res://render/shaders/smoke.gdshader" id="2_smoke"]
+[ext_resource type="Texture2D" path="res://assets/data/geology.res" id="3_geology"]
+[ext_resource type="Script" path="res://render/effect_layer.gd" id="4_effect_layer"]
+[ext_resource type="Shader" path="res://render/shaders/radiance.gdshader" id="5_radiance"]
+
+[ext_resource type="Script" path="res://render/plasma_layer.gd" id="6_plasma_layer"]
+[ext_resource type="Shader" path="res://render/shaders/plasma.gdshader" id="7_plasma"]
+
+[ext_resource type="Script" path="res://render/pyro_layer.gd" id="8_pyro_layer"]
+[ext_resource type="Shader" path="res://render/shaders/pyro.gdshader" id="9_pyro"]
+[ext_resource type="Texture3D" path="res://assets/data/vapor.res" id="10_vapor"]
+[ext_resource type="Script" path="res://render/fragments.gd" id="11_fragment"]
+[ext_resource type="Shader" path="res://render/shaders/debris.gdshader" id="12_debris"]
+
+[ext_resource type="Shader" path="res://render/shaders/fault.gdshader" id="13_fault"]
+
+[ext_resource type="PackedScene" path="res://scenes/world/swarm.tscn" id="14_ghost"]
+[ext_resource type="Shader" path="res://render/shaders/phase.gdshader" id="15_phase"]
+
+[sub_resource type="ShaderMaterial" id="Phase"]
+render_priority = 2
+shader = ExtResource("15_phase")
+
+[sub_resource type="QuadMesh" id="QuadMesh_1"]
+size = Vector2(1, 1)
+
+[sub_resource type="ShaderMaterial" id="Bedrock"]
+render_priority = 1
+shader = ExtResource("13_fault")
+shader_parameter/vapor = ExtResource("10_vapor")
+
+[sub_resource type="MultiMesh" id="FaultPool"]
+resource_local_to_scene = true
+transform_format = 1
+use_colors = true
+use_custom_data = true
+mesh = SubResource("QuadMesh_1")
+custom_aabb = AABB(-32,-4,-32,64,28,64)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_2"]
+render_priority = 1
+shader = ExtResource("2_smoke")
+shader_parameter/geology = ExtResource("3_geology")
+
+[sub_resource type="MultiMesh" id="MultiMesh_3"]
+resource_local_to_scene = true
+transform_format = 1
+use_colors = true
+use_custom_data = true
+mesh = SubResource("QuadMesh_1")
+custom_aabb = AABB(-32,-4,-32,64,28,64)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_4"]
+render_priority = 3
+shader = ExtResource("5_radiance")
+shader_parameter/geology = ExtResource("3_geology")
+
+[sub_resource type="MultiMesh" id="MultiMesh_5"]
+resource_local_to_scene = true
+transform_format = 1
+use_colors = true
+use_custom_data = true
+mesh = SubResource("QuadMesh_1")
+custom_aabb = AABB(-32,-4,-32,64,28,64)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_6"]
+render_priority = 4
+shader = ExtResource("2_smoke")
+shader_parameter/geology = ExtResource("3_geology")
+
+[sub_resource type="MultiMesh" id="MultiMesh_7"]
+resource_local_to_scene = true
+transform_format = 1
+use_colors = true
+use_custom_data = true
+mesh = SubResource("QuadMesh_1")
+custom_aabb = AABB(-32,-4,-32,64,28,64)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_8"]
+render_priority = 7
+shader = ExtResource("5_radiance")
+shader_parameter/geology = ExtResource("3_geology")
+
+[sub_resource type="MultiMesh" id="MultiMesh_9"]
+resource_local_to_scene = true
+transform_format = 1
+use_colors = true
+use_custom_data = true
+mesh = SubResource("QuadMesh_1")
+custom_aabb = AABB(-32,-4,-32,64,28,64)
+
+[sub_resource type="ShaderMaterial" id="Energy"]
+render_priority = 3
+shader = ExtResource("7_plasma")
+
+[sub_resource type="MultiMesh" id="EnergyPool"]
+resource_local_to_scene = true
+transform_format = 1
+use_colors = true
+use_custom_data = true
+mesh = SubResource("QuadMesh_1")
+custom_aabb = AABB(-32,-4,-32,64,28,64)
+
+[sub_resource type="ShaderMaterial" id="Fire"]
+render_priority = 2
+shader = ExtResource("9_pyro")
+shader_parameter/vapor = ExtResource("10_vapor")
+
+[sub_resource type="ShaderMaterial" id="Spall"]
+shader = ExtResource("12_debris")
+
+[sub_resource type="PrismMesh" id="Chip"]
+left_to_right = 0.24
+size = Vector3(1,1,1)
+
+[sub_resource type="CylinderMesh" id="Shell"]
+top_radius = 0.38
+bottom_radius = 0.5
+height = 1.0
+radial_segments = 10
+rings = 0
+
+[sub_resource type="MultiMesh" id="PyroPool"]
+resource_local_to_scene = true
+transform_format = 1
+use_colors = true
+use_custom_data = true
+mesh = SubResource("QuadMesh_1")
+custom_aabb = AABB(-32,-4,-32,64,28,64)
+
+[sub_resource type="MultiMesh" id="ShardsPool"]
+resource_local_to_scene = true
+transform_format = 1
+use_colors = true
+use_custom_data = true
+mesh = SubResource("Chip")
+custom_aabb = AABB(-32,-4,-32,64,28,64)
+
+[sub_resource type="MultiMesh" id="BrassPool"]
+resource_local_to_scene = true
+transform_format = 1
+use_colors = true
+use_custom_data = true
+mesh = SubResource("Shell")
+custom_aabb = AABB(-32,-4,-32,64,28,64)
+
+[node name="Effects" type="Node3D"]
+script = ExtResource("1_effects")
+
+[node name="Decals" type="MultiMeshInstance3D" parent="."]
+multimesh = SubResource("MultiMesh_3")
+material_override = SubResource("ShaderMaterial_2")
+cast_shadow = 0
+ignore_occlusion_culling = true
+script = ExtResource("4_effect_layer")
+capacity = 4100
+
+[node name="Faults" type="MultiMeshInstance3D" parent="."]
+multimesh = SubResource("FaultPool")
+material_override = SubResource("Bedrock")
+cast_shadow = 0
+ignore_occlusion_culling = true
+script = ExtResource("4_effect_layer")
+capacity = 128
+
+[node name="Light" type="MultiMeshInstance3D" parent="."]
+multimesh = SubResource("MultiMesh_5")
+material_override = SubResource("ShaderMaterial_4")
+cast_shadow = 0
+ignore_occlusion_culling = true
+script = ExtResource("4_effect_layer")
+capacity = 6500
+
+[node name="Haze" type="MultiMeshInstance3D" parent="."]
+multimesh = SubResource("MultiMesh_7")
+material_override = SubResource("ShaderMaterial_6")
+cast_shadow = 0
+ignore_occlusion_culling = true
+script = ExtResource("4_effect_layer")
+capacity = 1500
+
+[node name="Plasma" type="MultiMeshInstance3D" parent="."]
+multimesh = SubResource("EnergyPool")
+material_override = SubResource("Energy")
+cast_shadow = 0
+ignore_occlusion_culling = true
+script = ExtResource("6_plasma_layer")
+capacity = 2048
+
+[node name="Pyro" type="MultiMeshInstance3D" parent="."]
+multimesh = SubResource("PyroPool")
+material_override = SubResource("Fire")
+cast_shadow = 0
+ignore_occlusion_culling = true
+script = ExtResource("8_pyro_layer")
+capacity = 1536
+
+[node name="Shards" type="MultiMeshInstance3D" parent="."]
+multimesh = SubResource("ShardsPool")
+material_override = SubResource("Spall")
+cast_shadow = 0
+ignore_occlusion_culling = true
+script = ExtResource("11_fragment")
+capacity = 1024
+
+[node name="Brass" type="MultiMeshInstance3D" parent="."]
+multimesh = SubResource("BrassPool")
+material_override = SubResource("Spall")
+cast_shadow = 0
+ignore_occlusion_culling = true
+script = ExtResource("11_fragment")
+capacity = 512
+
+[node name="Signals" type="MultiMeshInstance3D" parent="."]
+multimesh = SubResource("MultiMesh_9")
+material_override = SubResource("ShaderMaterial_8")
+cast_shadow = 0
+ignore_occlusion_culling = true
+script = ExtResource("4_effect_layer")
+capacity = 512
+
+[node name="Departures" parent="." instance=ExtResource("14_ghost")]
+
+[node name="bug-boss" parent="Departures/Models" index="0"]
+material_override = SubResource("Phase")
+
+[node name="bug-brute" parent="Departures/Models" index="1"]
+material_override = SubResource("Phase")
+
+[node name="bug-crawler" parent="Departures/Models" index="2"]
+material_override = SubResource("Phase")
+
+[node name="bug-devourer" parent="Departures/Models" index="3"]
+material_override = SubResource("Phase")
+
+[node name="bug-queen" parent="Departures/Models" index="4"]
+material_override = SubResource("Phase")
+
+[node name="bug-swarm" parent="Departures/Models" index="5"]
+material_override = SubResource("Phase")
+
+[node name="bug-swift" parent="Departures/Models" index="6"]
+material_override = SubResource("Phase")
+
+[node name="bug-worm" parent="Departures/Models" index="7"]
+material_override = SubResource("Phase")
+
+[node name="leg-1boss" parent="Departures/Models" index="8"]
+material_override = SubResource("Phase")
+
+[node name="leg-1brute" parent="Departures/Models" index="9"]
+material_override = SubResource("Phase")
+
+[node name="leg-1crawler" parent="Departures/Models" index="10"]
+material_override = SubResource("Phase")
+
+[node name="leg-1devourer" parent="Departures/Models" index="11"]
+material_override = SubResource("Phase")
+
+[node name="leg-1queen" parent="Departures/Models" index="12"]
+material_override = SubResource("Phase")
+
+[node name="leg-1swarm" parent="Departures/Models" index="13"]
+material_override = SubResource("Phase")
+
+[node name="leg-1swift" parent="Departures/Models" index="14"]
+material_override = SubResource("Phase")
+
+[node name="leg-1worm" parent="Departures/Models" index="15"]
+material_override = SubResource("Phase")
+
+[node name="leg1boss" parent="Departures/Models" index="16"]
+material_override = SubResource("Phase")
+
+[node name="leg1brute" parent="Departures/Models" index="17"]
+material_override = SubResource("Phase")
+
+[node name="leg1crawler" parent="Departures/Models" index="18"]
+material_override = SubResource("Phase")
+
+[node name="leg1devourer" parent="Departures/Models" index="19"]
+material_override = SubResource("Phase")
+
+[node name="leg1queen" parent="Departures/Models" index="20"]
+material_override = SubResource("Phase")
+
+[node name="leg1swarm" parent="Departures/Models" index="21"]
+material_override = SubResource("Phase")
+
+[node name="leg1swift" parent="Departures/Models" index="22"]
+material_override = SubResource("Phase")
+
+[node name="leg1worm" parent="Departures/Models" index="23"]
+material_override = SubResource("Phase")
+
+[editable path="Departures"]

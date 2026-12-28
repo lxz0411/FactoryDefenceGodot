@@ -1,0 +1,177 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://render/conduits.gd" id="1_conduits"]
+[ext_resource type="ArrayMesh" path="res://assets/models/pipe-arrow.res" id="2_pipe_arrow"]
+[ext_resource type="Material" path="res://render/materials/pipe_metal.tres" id="3_pipe_metal"]
+[ext_resource type="ArrayMesh" path="res://assets/models/pipe-bed.res" id="4_pipe_bed"]
+[ext_resource type="ArrayMesh" path="res://assets/models/pipe-cargo.res" id="5_pipe_cargo"]
+[ext_resource type="ArrayMesh" path="res://assets/models/pipe-conduit.res" id="6_pipe_conduit"]
+[ext_resource type="ArrayMesh" path="res://assets/models/pipe-coupling.res" id="7_pipe_coupling"]
+[ext_resource type="ArrayMesh" path="res://assets/models/pipe-marker.res" id="8_pipe_marker"]
+[ext_resource type="ArrayMesh" path="res://assets/models/pipe-plumb.res" id="9_pipe_plumb"]
+[ext_resource type="ArrayMesh" path="res://assets/models/pipe-port.res" id="10_pipe_port"]
+[ext_resource type="ArrayMesh" path="res://assets/models/pipe-preview.res" id="11_pipe_preview"]
+[ext_resource type="ArrayMesh" path="res://assets/models/pipe-shaft.res" id="12_pipe_shaft"]
+[ext_resource type="ArrayMesh" path="res://assets/models/pipe-socket.res" id="13_pipe_socket"]
+[ext_resource type="ArrayMesh" path="res://assets/models/pipe-transfer.res" id="14_pipe_transfer"]
+
+[sub_resource type="MultiMesh" id="MultiMesh_1"]
+resource_local_to_scene = true
+transform_format = 1
+use_colors = true
+mesh = ExtResource("2_pipe_arrow")
+custom_aabb = AABB(-25,-4,-25,50,12,50)
+
+[sub_resource type="MultiMesh" id="MultiMesh_2"]
+resource_local_to_scene = true
+transform_format = 1
+use_colors = false
+mesh = ExtResource("4_pipe_bed")
+custom_aabb = AABB(-25,-4,-25,50,12,50)
+
+[sub_resource type="MultiMesh" id="MultiMesh_3"]
+resource_local_to_scene = true
+transform_format = 1
+use_colors = true
+mesh = ExtResource("5_pipe_cargo")
+custom_aabb = AABB(-25,-4,-25,50,12,50)
+
+[sub_resource type="MultiMesh" id="MultiMesh_4"]
+resource_local_to_scene = true
+transform_format = 1
+use_colors = false
+mesh = ExtResource("6_pipe_conduit")
+custom_aabb = AABB(-25,-4,-25,50,12,50)
+
+[sub_resource type="MultiMesh" id="MultiMesh_5"]
+resource_local_to_scene = true
+transform_format = 1
+use_colors = false
+mesh = ExtResource("7_pipe_coupling")
+custom_aabb = AABB(-25,-4,-25,50,12,50)
+
+[sub_resource type="MultiMesh" id="MultiMesh_6"]
+resource_local_to_scene = true
+transform_format = 1
+use_colors = true
+mesh = ExtResource("8_pipe_marker")
+custom_aabb = AABB(-25,-4,-25,50,12,50)
+
+[sub_resource type="MultiMesh" id="MultiMesh_7"]
+resource_local_to_scene = true
+transform_format = 1
+use_colors = true
+mesh = ExtResource("9_pipe_plumb")
+custom_aabb = AABB(-25,-4,-25,50,12,50)
+
+[sub_resource type="MultiMesh" id="MultiMesh_8"]
+resource_local_to_scene = true
+transform_format = 1
+use_colors = false
+mesh = ExtResource("10_pipe_port")
+custom_aabb = AABB(-25,-4,-25,50,12,50)
+
+[sub_resource type="MultiMesh" id="MultiMesh_9"]
+resource_local_to_scene = true
+transform_format = 1
+use_colors = true
+mesh = ExtResource("11_pipe_preview")
+custom_aabb = AABB(-25,-4,-25,50,12,50)
+
+[sub_resource type="MultiMesh" id="MultiMesh_10"]
+resource_local_to_scene = true
+transform_format = 1
+use_colors = true
+mesh = ExtResource("12_pipe_shaft")
+custom_aabb = AABB(-25,-4,-25,50,12,50)
+
+[sub_resource type="MultiMesh" id="MultiMesh_11"]
+resource_local_to_scene = true
+transform_format = 1
+use_colors = true
+mesh = ExtResource("13_pipe_socket")
+custom_aabb = AABB(-25,-4,-25,50,12,50)
+
+[sub_resource type="MultiMesh" id="MultiMesh_12"]
+resource_local_to_scene = true
+transform_format = 1
+use_colors = true
+mesh = ExtResource("14_pipe_transfer")
+custom_aabb = AABB(-25,-4,-25,50,12,50)
+
+[node name="Conduits" type="Node3D"]
+script = ExtResource("1_conduits")
+
+[node name="Models" type="Node3D" parent="."]
+
+[node name="pipe-arrow" type="MultiMeshInstance3D" parent="Models"]
+multimesh = SubResource("MultiMesh_1")
+material_override = ExtResource("3_pipe_metal")
+layers = 4
+cast_shadow = 0
+
+[node name="pipe-bed" type="MultiMeshInstance3D" parent="Models"]
+multimesh = SubResource("MultiMesh_2")
+material_override = ExtResource("3_pipe_metal")
+layers = 4
+cast_shadow = 0
+
+[node name="pipe-cargo" type="MultiMeshInstance3D" parent="Models"]
+multimesh = SubResource("MultiMesh_3")
+material_override = ExtResource("3_pipe_metal")
+layers = 4
+cast_shadow = 0
+
+[node name="pipe-conduit" type="MultiMeshInstance3D" parent="Models"]
+multimesh = SubResource("MultiMesh_4")
+material_override = ExtResource("3_pipe_metal")
+layers = 4
+cast_shadow = 0
+
+[node name="pipe-coupling" type="MultiMeshInstance3D" parent="Models"]
+multimesh = SubResource("MultiMesh_5")
+material_override = ExtResource("3_pipe_metal")
+layers = 4
+cast_shadow = 0
+
+[node name="pipe-marker" type="MultiMeshInstance3D" parent="Models"]
+multimesh = SubResource("MultiMesh_6")
+material_override = ExtResource("3_pipe_metal")
+layers = 4
+cast_shadow = 0
+
+[node name="pipe-plumb" type="MultiMeshInstance3D" parent="Models"]
+multimesh = SubResource("MultiMesh_7")
+material_override = ExtResource("3_pipe_metal")
+layers = 4
+cast_shadow = 0
+
+[node name="pipe-port" type="MultiMeshInstance3D" parent="Models"]
+multimesh = SubResource("MultiMesh_8")
+material_override = ExtResource("3_pipe_metal")
+layers = 4
+cast_shadow = 0
+
+[node name="pipe-preview" type="MultiMeshInstance3D" parent="Models"]
+multimesh = SubResource("MultiMesh_9")
+material_override = ExtResource("3_pipe_metal")
+layers = 4
+cast_shadow = 0
+
+[node name="pipe-shaft" type="MultiMeshInstance3D" parent="Models"]
+multimesh = SubResource("MultiMesh_10")
+material_override = ExtResource("3_pipe_metal")
+layers = 4
+cast_shadow = 0
+
+[node name="pipe-socket" type="MultiMeshInstance3D" parent="Models"]
+multimesh = SubResource("MultiMesh_11")
+material_override = ExtResource("3_pipe_metal")
+layers = 4
+cast_shadow = 0
+
+[node name="pipe-transfer" type="MultiMeshInstance3D" parent="Models"]
+multimesh = SubResource("MultiMesh_12")
+material_override = ExtResource("3_pipe_metal")
+layers = 4
+cast_shadow = 0

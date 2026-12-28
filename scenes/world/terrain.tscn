@@ -1,0 +1,879 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/models/cache.res" id="1_cache"]
+[ext_resource type="Material" path="res://render/materials/solid.tres" id="2_solid"]
+[ext_resource type="Material" path="res://render/materials/sun_depth.tres" id="3_sun_depth"]
+[ext_resource type="ArrayMesh" path="res://assets/models/debris0.res" id="4_debris0"]
+[ext_resource type="ArrayMesh" path="res://assets/models/debris1.res" id="5_debris1"]
+[ext_resource type="ArrayMesh" path="res://assets/models/debris2.res" id="6_debris2"]
+[ext_resource type="ArrayMesh" path="res://assets/models/debris3.res" id="7_debris3"]
+[ext_resource type="ArrayMesh" path="res://assets/models/debris4.res" id="8_debris4"]
+[ext_resource type="ArrayMesh" path="res://assets/models/debris5.res" id="9_debris5"]
+[ext_resource type="ArrayMesh" path="res://assets/models/deposit-crystal.res" id="10_deposit_crystal"]
+[ext_resource type="ArrayMesh" path="res://assets/models/deposit-iron.res" id="11_deposit_iron"]
+[ext_resource type="ArrayMesh" path="res://assets/models/deposit-titanium.res" id="12_deposit_titanium"]
+[ext_resource type="ArrayMesh" path="res://assets/models/dune-pool0.res" id="13_dune_pool0"]
+[ext_resource type="ArrayMesh" path="res://assets/models/dune-pool1.res" id="14_dune_pool1"]
+[ext_resource type="ArrayMesh" path="res://assets/models/dune-pool2.res" id="15_dune_pool2"]
+[ext_resource type="ArrayMesh" path="res://assets/models/dune-pool3.res" id="16_dune_pool3"]
+[ext_resource type="ArrayMesh" path="res://assets/models/dune-pool4.res" id="17_dune_pool4"]
+[ext_resource type="ArrayMesh" path="res://assets/models/dune-pool5.res" id="18_dune_pool5"]
+[ext_resource type="ArrayMesh" path="res://assets/models/dune-ridge0.res" id="19_dune_ridge0"]
+[ext_resource type="ArrayMesh" path="res://assets/models/dune-ridge1.res" id="20_dune_ridge1"]
+[ext_resource type="ArrayMesh" path="res://assets/models/dune-ridge2.res" id="21_dune_ridge2"]
+[ext_resource type="ArrayMesh" path="res://assets/models/dune-ridge3.res" id="22_dune_ridge3"]
+[ext_resource type="ArrayMesh" path="res://assets/models/dune-ridge4.res" id="23_dune_ridge4"]
+[ext_resource type="ArrayMesh" path="res://assets/models/dune-ridge5.res" id="24_dune_ridge5"]
+[ext_resource type="ArrayMesh" path="res://assets/models/dune-ruins0.res" id="25_dune_ruins0"]
+[ext_resource type="ArrayMesh" path="res://assets/models/dune-ruins1.res" id="26_dune_ruins1"]
+[ext_resource type="ArrayMesh" path="res://assets/models/dune-ruins2.res" id="27_dune_ruins2"]
+[ext_resource type="ArrayMesh" path="res://assets/models/dune-ruins3.res" id="28_dune_ruins3"]
+[ext_resource type="ArrayMesh" path="res://assets/models/dune-ruins4.res" id="29_dune_ruins4"]
+[ext_resource type="ArrayMesh" path="res://assets/models/dune-ruins5.res" id="30_dune_ruins5"]
+[ext_resource type="ArrayMesh" path="res://assets/models/dune-sand0.res" id="31_dune_sand0"]
+[ext_resource type="ArrayMesh" path="res://assets/models/dune-sand1.res" id="32_dune_sand1"]
+[ext_resource type="ArrayMesh" path="res://assets/models/dune-sand2.res" id="33_dune_sand2"]
+[ext_resource type="ArrayMesh" path="res://assets/models/dune-sand3.res" id="34_dune_sand3"]
+[ext_resource type="ArrayMesh" path="res://assets/models/dune-sand4.res" id="35_dune_sand4"]
+[ext_resource type="ArrayMesh" path="res://assets/models/dune-sand5.res" id="36_dune_sand5"]
+[ext_resource type="ArrayMesh" path="res://assets/models/nest.res" id="37_nest"]
+[ext_resource type="ArrayMesh" path="res://assets/models/ridge0.res" id="38_ridge0"]
+[ext_resource type="ArrayMesh" path="res://assets/models/ridge1.res" id="39_ridge1"]
+[ext_resource type="ArrayMesh" path="res://assets/models/ridge2.res" id="40_ridge2"]
+[ext_resource type="ArrayMesh" path="res://assets/models/ridge3.res" id="41_ridge3"]
+[ext_resource type="ArrayMesh" path="res://assets/models/ridge4.res" id="42_ridge4"]
+[ext_resource type="ArrayMesh" path="res://assets/models/ridge5.res" id="43_ridge5"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wreck0.res" id="44_wreck0"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wreck1.res" id="45_wreck1"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wreck2.res" id="46_wreck2"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wreck3.res" id="47_wreck3"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wreck4.res" id="48_wreck4"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wreck5.res" id="49_wreck5"]
+
+[sub_resource type="MultiMesh" id="MultiMesh_1"]
+resource_local_to_scene = true
+transform_format = 1
+use_colors = false
+mesh = ExtResource("1_cache")
+custom_aabb = AABB(-25,-4,-25,50,12,50)
+
+[sub_resource type="MultiMesh" id="MultiMesh_2"]
+resource_local_to_scene = true
+transform_format = 1
+use_colors = false
+mesh = ExtResource("4_debris0")
+custom_aabb = AABB(-25,-4,-25,50,12,50)
+
+[sub_resource type="MultiMesh" id="MultiMesh_3"]
+resource_local_to_scene = true
+transform_format = 1
+use_colors = false
+mesh = ExtResource("5_debris1")
+custom_aabb = AABB(-25,-4,-25,50,12,50)
+
+[sub_resource type="MultiMesh" id="MultiMesh_4"]
+resource_local_to_scene = true
+transform_format = 1
+use_colors = false
+mesh = ExtResource("6_debris2")
+custom_aabb = AABB(-25,-4,-25,50,12,50)
+
+[sub_resource type="MultiMesh" id="MultiMesh_5"]
+resource_local_to_scene = true
+transform_format = 1
+use_colors = false
+mesh = ExtResource("7_debris3")
+custom_aabb = AABB(-25,-4,-25,50,12,50)
+
+[sub_resource type="MultiMesh" id="MultiMesh_6"]
+resource_local_to_scene = true
+transform_format = 1
+use_colors = false
+mesh = ExtResource("8_debris4")
+custom_aabb = AABB(-25,-4,-25,50,12,50)
+
+[sub_resource type="MultiMesh" id="MultiMesh_7"]
+resource_local_to_scene = true
+transform_format = 1
+use_colors = false
+mesh = ExtResource("9_debris5")
+custom_aabb = AABB(-25,-4,-25,50,12,50)
+
+[sub_resource type="MultiMesh" id="MultiMesh_8"]
+resource_local_to_scene = true
+transform_format = 1
+use_colors = false
+mesh = ExtResource("10_deposit_crystal")
+custom_aabb = AABB(-25,-4,-25,50,12,50)
+
+[sub_resource type="MultiMesh" id="MultiMesh_9"]
+resource_local_to_scene = true
+transform_format = 1
+use_colors = false
+mesh = ExtResource("11_deposit_iron")
+custom_aabb = AABB(-25,-4,-25,50,12,50)
+
+[sub_resource type="MultiMesh" id="MultiMesh_10"]
+resource_local_to_scene = true
+transform_format = 1
+use_colors = false
+mesh = ExtResource("12_deposit_titanium")
+custom_aabb = AABB(-25,-4,-25,50,12,50)
+
+[sub_resource type="MultiMesh" id="MultiMesh_11"]
+resource_local_to_scene = true
+transform_format = 1
+use_colors = false
+mesh = ExtResource("13_dune_pool0")
+custom_aabb = AABB(-25,-4,-25,50,12,50)
+
+[sub_resource type="MultiMesh" id="MultiMesh_12"]
+resource_local_to_scene = true
+transform_format = 1
+use_colors = false
+mesh = ExtResource("14_dune_pool1")
+custom_aabb = AABB(-25,-4,-25,50,12,50)
+
+[sub_resource type="MultiMesh" id="MultiMesh_13"]
+resource_local_to_scene = true
+transform_format = 1
+use_colors = false
+mesh = ExtResource("15_dune_pool2")
+custom_aabb = AABB(-25,-4,-25,50,12,50)
+
+[sub_resource type="MultiMesh" id="MultiMesh_14"]
+resource_local_to_scene = true
+transform_format = 1
+use_colors = false
+mesh = ExtResource("16_dune_pool3")
+custom_aabb = AABB(-25,-4,-25,50,12,50)
+
+[sub_resource type="MultiMesh" id="MultiMesh_15"]
+resource_local_to_scene = true
+transform_format = 1
+use_colors = false
+mesh = ExtResource("17_dune_pool4")
+custom_aabb = AABB(-25,-4,-25,50,12,50)
+
+[sub_resource type="MultiMesh" id="MultiMesh_16"]
+resource_local_to_scene = true
+transform_format = 1
+use_colors = false
+mesh = ExtResource("18_dune_pool5")
+custom_aabb = AABB(-25,-4,-25,50,12,50)
+
+[sub_resource type="MultiMesh" id="MultiMesh_17"]
+resource_local_to_scene = true
+transform_format = 1
+use_colors = false
+mesh = ExtResource("19_dune_ridge0")
+custom_aabb = AABB(-25,-4,-25,50,12,50)
+
+[sub_resource type="MultiMesh" id="MultiMesh_18"]
+resource_local_to_scene = true
+transform_format = 1
+use_colors = false
+mesh = ExtResource("20_dune_ridge1")
+custom_aabb = AABB(-25,-4,-25,50,12,50)
+
+[sub_resource type="MultiMesh" id="MultiMesh_19"]
+resource_local_to_scene = true
+transform_format = 1
+use_colors = false
+mesh = ExtResource("21_dune_ridge2")
+custom_aabb = AABB(-25,-4,-25,50,12,50)
+
+[sub_resource type="MultiMesh" id="MultiMesh_20"]
+resource_local_to_scene = true
+transform_format = 1
+use_colors = false
+mesh = ExtResource("22_dune_ridge3")
+custom_aabb = AABB(-25,-4,-25,50,12,50)
+
+[sub_resource type="MultiMesh" id="MultiMesh_21"]
+resource_local_to_scene = true
+transform_format = 1
+use_colors = false
+mesh = ExtResource("23_dune_ridge4")
+custom_aabb = AABB(-25,-4,-25,50,12,50)
+
+[sub_resource type="MultiMesh" id="MultiMesh_22"]
+resource_local_to_scene = true
+transform_format = 1
+use_colors = false
+mesh = ExtResource("24_dune_ridge5")
+custom_aabb = AABB(-25,-4,-25,50,12,50)
+
+[sub_resource type="MultiMesh" id="MultiMesh_23"]
+resource_local_to_scene = true
+transform_format = 1
+use_colors = false
+mesh = ExtResource("25_dune_ruins0")
+custom_aabb = AABB(-25,-4,-25,50,12,50)
+
+[sub_resource type="MultiMesh" id="MultiMesh_24"]
+resource_local_to_scene = true
+transform_format = 1
+use_colors = false
+mesh = ExtResource("26_dune_ruins1")
+custom_aabb = AABB(-25,-4,-25,50,12,50)
+
+[sub_resource type="MultiMesh" id="MultiMesh_25"]
+resource_local_to_scene = true
+transform_format = 1
+use_colors = false
+mesh = ExtResource("27_dune_ruins2")
+custom_aabb = AABB(-25,-4,-25,50,12,50)
+
+[sub_resource type="MultiMesh" id="MultiMesh_26"]
+resource_local_to_scene = true
+transform_format = 1
+use_colors = false
+mesh = ExtResource("28_dune_ruins3")
+custom_aabb = AABB(-25,-4,-25,50,12,50)
+
+[sub_resource type="MultiMesh" id="MultiMesh_27"]
+resource_local_to_scene = true
+transform_format = 1
+use_colors = false
+mesh = ExtResource("29_dune_ruins4")
+custom_aabb = AABB(-25,-4,-25,50,12,50)
+
+[sub_resource type="MultiMesh" id="MultiMesh_28"]
+resource_local_to_scene = true
+transform_format = 1
+use_colors = false
+mesh = ExtResource("30_dune_ruins5")
+custom_aabb = AABB(-25,-4,-25,50,12,50)
+
+[sub_resource type="MultiMesh" id="MultiMesh_29"]
+resource_local_to_scene = true
+transform_format = 1
+use_colors = false
+mesh = ExtResource("31_dune_sand0")
+custom_aabb = AABB(-25,-4,-25,50,12,50)
+
+[sub_resource type="MultiMesh" id="MultiMesh_30"]
+resource_local_to_scene = true
+transform_format = 1
+use_colors = false
+mesh = ExtResource("32_dune_sand1")
+custom_aabb = AABB(-25,-4,-25,50,12,50)
+
+[sub_resource type="MultiMesh" id="MultiMesh_31"]
+resource_local_to_scene = true
+transform_format = 1
+use_colors = false
+mesh = ExtResource("33_dune_sand2")
+custom_aabb = AABB(-25,-4,-25,50,12,50)
+
+[sub_resource type="MultiMesh" id="MultiMesh_32"]
+resource_local_to_scene = true
+transform_format = 1
+use_colors = false
+mesh = ExtResource("34_dune_sand3")
+custom_aabb = AABB(-25,-4,-25,50,12,50)
+
+[sub_resource type="MultiMesh" id="MultiMesh_33"]
+resource_local_to_scene = true
+transform_format = 1
+use_colors = false
+mesh = ExtResource("35_dune_sand4")
+custom_aabb = AABB(-25,-4,-25,50,12,50)
+
+[sub_resource type="MultiMesh" id="MultiMesh_34"]
+resource_local_to_scene = true
+transform_format = 1
+use_colors = false
+mesh = ExtResource("36_dune_sand5")
+custom_aabb = AABB(-25,-4,-25,50,12,50)
+
+[sub_resource type="MultiMesh" id="MultiMesh_35"]
+resource_local_to_scene = true
+transform_format = 1
+use_colors = false
+mesh = ExtResource("37_nest")
+custom_aabb = AABB(-25,-4,-25,50,12,50)
+
+[sub_resource type="MultiMesh" id="MultiMesh_36"]
+resource_local_to_scene = true
+transform_format = 1
+use_colors = false
+mesh = ExtResource("38_ridge0")
+custom_aabb = AABB(-25,-4,-25,50,12,50)
+
+[sub_resource type="MultiMesh" id="MultiMesh_37"]
+resource_local_to_scene = true
+transform_format = 1
+use_colors = false
+mesh = ExtResource("39_ridge1")
+custom_aabb = AABB(-25,-4,-25,50,12,50)
+
+[sub_resource type="MultiMesh" id="MultiMesh_38"]
+resource_local_to_scene = true
+transform_format = 1
+use_colors = false
+mesh = ExtResource("40_ridge2")
+custom_aabb = AABB(-25,-4,-25,50,12,50)
+
+[sub_resource type="MultiMesh" id="MultiMesh_39"]
+resource_local_to_scene = true
+transform_format = 1
+use_colors = false
+mesh = ExtResource("41_ridge3")
+custom_aabb = AABB(-25,-4,-25,50,12,50)
+
+[sub_resource type="MultiMesh" id="MultiMesh_40"]
+resource_local_to_scene = true
+transform_format = 1
+use_colors = false
+mesh = ExtResource("42_ridge4")
+custom_aabb = AABB(-25,-4,-25,50,12,50)
+
+[sub_resource type="MultiMesh" id="MultiMesh_41"]
+resource_local_to_scene = true
+transform_format = 1
+use_colors = false
+mesh = ExtResource("43_ridge5")
+custom_aabb = AABB(-25,-4,-25,50,12,50)
+
+[sub_resource type="MultiMesh" id="MultiMesh_42"]
+resource_local_to_scene = true
+transform_format = 1
+use_colors = false
+mesh = ExtResource("44_wreck0")
+custom_aabb = AABB(-25,-4,-25,50,12,50)
+
+[sub_resource type="MultiMesh" id="MultiMesh_43"]
+resource_local_to_scene = true
+transform_format = 1
+use_colors = false
+mesh = ExtResource("45_wreck1")
+custom_aabb = AABB(-25,-4,-25,50,12,50)
+
+[sub_resource type="MultiMesh" id="MultiMesh_44"]
+resource_local_to_scene = true
+transform_format = 1
+use_colors = false
+mesh = ExtResource("46_wreck2")
+custom_aabb = AABB(-25,-4,-25,50,12,50)
+
+[sub_resource type="MultiMesh" id="MultiMesh_45"]
+resource_local_to_scene = true
+transform_format = 1
+use_colors = false
+mesh = ExtResource("47_wreck3")
+custom_aabb = AABB(-25,-4,-25,50,12,50)
+
+[sub_resource type="MultiMesh" id="MultiMesh_46"]
+resource_local_to_scene = true
+transform_format = 1
+use_colors = false
+mesh = ExtResource("48_wreck4")
+custom_aabb = AABB(-25,-4,-25,50,12,50)
+
+[sub_resource type="MultiMesh" id="MultiMesh_47"]
+resource_local_to_scene = true
+transform_format = 1
+use_colors = false
+mesh = ExtResource("49_wreck5")
+custom_aabb = AABB(-25,-4,-25,50,12,50)
+
+[node name="Terrain" type="Node3D"]
+
+[node name="Models" type="Node3D" parent="."]
+
+[node name="Occluders" type="Node3D" parent="."]
+visible = false
+
+[node name="cache" type="MultiMeshInstance3D" parent="Models"]
+multimesh = SubResource("MultiMesh_1")
+material_override = ExtResource("2_solid")
+layers = 1
+cast_shadow = 0
+
+[node name="cache" type="MultiMeshInstance3D" parent="Occluders"]
+multimesh = SubResource("MultiMesh_1")
+material_override = ExtResource("3_sun_depth")
+layers = 2
+cast_shadow = 0
+
+[node name="debris0" type="MultiMeshInstance3D" parent="Models"]
+multimesh = SubResource("MultiMesh_2")
+material_override = ExtResource("2_solid")
+layers = 1
+cast_shadow = 0
+
+[node name="debris1" type="MultiMeshInstance3D" parent="Models"]
+multimesh = SubResource("MultiMesh_3")
+material_override = ExtResource("2_solid")
+layers = 1
+cast_shadow = 0
+
+[node name="debris2" type="MultiMeshInstance3D" parent="Models"]
+multimesh = SubResource("MultiMesh_4")
+material_override = ExtResource("2_solid")
+layers = 1
+cast_shadow = 0
+
+[node name="debris3" type="MultiMeshInstance3D" parent="Models"]
+multimesh = SubResource("MultiMesh_5")
+material_override = ExtResource("2_solid")
+layers = 1
+cast_shadow = 0
+
+[node name="debris4" type="MultiMeshInstance3D" parent="Models"]
+multimesh = SubResource("MultiMesh_6")
+material_override = ExtResource("2_solid")
+layers = 1
+cast_shadow = 0
+
+[node name="debris5" type="MultiMeshInstance3D" parent="Models"]
+multimesh = SubResource("MultiMesh_7")
+material_override = ExtResource("2_solid")
+layers = 1
+cast_shadow = 0
+
+[node name="deposit-crystal" type="MultiMeshInstance3D" parent="Models"]
+multimesh = SubResource("MultiMesh_8")
+material_override = ExtResource("2_solid")
+layers = 1
+cast_shadow = 0
+
+[node name="deposit-crystal" type="MultiMeshInstance3D" parent="Occluders"]
+multimesh = SubResource("MultiMesh_8")
+material_override = ExtResource("3_sun_depth")
+layers = 2
+cast_shadow = 0
+
+[node name="deposit-iron" type="MultiMeshInstance3D" parent="Models"]
+multimesh = SubResource("MultiMesh_9")
+material_override = ExtResource("2_solid")
+layers = 1
+cast_shadow = 0
+
+[node name="deposit-iron" type="MultiMeshInstance3D" parent="Occluders"]
+multimesh = SubResource("MultiMesh_9")
+material_override = ExtResource("3_sun_depth")
+layers = 2
+cast_shadow = 0
+
+[node name="deposit-titanium" type="MultiMeshInstance3D" parent="Models"]
+multimesh = SubResource("MultiMesh_10")
+material_override = ExtResource("2_solid")
+layers = 1
+cast_shadow = 0
+
+[node name="deposit-titanium" type="MultiMeshInstance3D" parent="Occluders"]
+multimesh = SubResource("MultiMesh_10")
+material_override = ExtResource("3_sun_depth")
+layers = 2
+cast_shadow = 0
+
+[node name="dune-pool0" type="MultiMeshInstance3D" parent="Models"]
+multimesh = SubResource("MultiMesh_11")
+material_override = ExtResource("2_solid")
+layers = 1
+cast_shadow = 0
+
+[node name="dune-pool0" type="MultiMeshInstance3D" parent="Occluders"]
+multimesh = SubResource("MultiMesh_11")
+material_override = ExtResource("3_sun_depth")
+layers = 2
+cast_shadow = 0
+
+[node name="dune-pool1" type="MultiMeshInstance3D" parent="Models"]
+multimesh = SubResource("MultiMesh_12")
+material_override = ExtResource("2_solid")
+layers = 1
+cast_shadow = 0
+
+[node name="dune-pool1" type="MultiMeshInstance3D" parent="Occluders"]
+multimesh = SubResource("MultiMesh_12")
+material_override = ExtResource("3_sun_depth")
+layers = 2
+cast_shadow = 0
+
+[node name="dune-pool2" type="MultiMeshInstance3D" parent="Models"]
+multimesh = SubResource("MultiMesh_13")
+material_override = ExtResource("2_solid")
+layers = 1
+cast_shadow = 0
+
+[node name="dune-pool2" type="MultiMeshInstance3D" parent="Occluders"]
+multimesh = SubResource("MultiMesh_13")
+material_override = ExtResource("3_sun_depth")
+layers = 2
+cast_shadow = 0
+
+[node name="dune-pool3" type="MultiMeshInstance3D" parent="Models"]
+multimesh = SubResource("MultiMesh_14")
+material_override = ExtResource("2_solid")
+layers = 1
+cast_shadow = 0
+
+[node name="dune-pool3" type="MultiMeshInstance3D" parent="Occluders"]
+multimesh = SubResource("MultiMesh_14")
+material_override = ExtResource("3_sun_depth")
+layers = 2
+cast_shadow = 0
+
+[node name="dune-pool4" type="MultiMeshInstance3D" parent="Models"]
+multimesh = SubResource("MultiMesh_15")
+material_override = ExtResource("2_solid")
+layers = 1
+cast_shadow = 0
+
+[node name="dune-pool4" type="MultiMeshInstance3D" parent="Occluders"]
+multimesh = SubResource("MultiMesh_15")
+material_override = ExtResource("3_sun_depth")
+layers = 2
+cast_shadow = 0
+
+[node name="dune-pool5" type="MultiMeshInstance3D" parent="Models"]
+multimesh = SubResource("MultiMesh_16")
+material_override = ExtResource("2_solid")
+layers = 1
+cast_shadow = 0
+
+[node name="dune-pool5" type="MultiMeshInstance3D" parent="Occluders"]
+multimesh = SubResource("MultiMesh_16")
+material_override = ExtResource("3_sun_depth")
+layers = 2
+cast_shadow = 0
+
+[node name="dune-ridge0" type="MultiMeshInstance3D" parent="Models"]
+multimesh = SubResource("MultiMesh_17")
+material_override = ExtResource("2_solid")
+layers = 1
+cast_shadow = 0
+
+[node name="dune-ridge0" type="MultiMeshInstance3D" parent="Occluders"]
+multimesh = SubResource("MultiMesh_17")
+material_override = ExtResource("3_sun_depth")
+layers = 2
+cast_shadow = 0
+
+[node name="dune-ridge1" type="MultiMeshInstance3D" parent="Models"]
+multimesh = SubResource("MultiMesh_18")
+material_override = ExtResource("2_solid")
+layers = 1
+cast_shadow = 0
+
+[node name="dune-ridge1" type="MultiMeshInstance3D" parent="Occluders"]
+multimesh = SubResource("MultiMesh_18")
+material_override = ExtResource("3_sun_depth")
+layers = 2
+cast_shadow = 0
+
+[node name="dune-ridge2" type="MultiMeshInstance3D" parent="Models"]
+multimesh = SubResource("MultiMesh_19")
+material_override = ExtResource("2_solid")
+layers = 1
+cast_shadow = 0
+
+[node name="dune-ridge2" type="MultiMeshInstance3D" parent="Occluders"]
+multimesh = SubResource("MultiMesh_19")
+material_override = ExtResource("3_sun_depth")
+layers = 2
+cast_shadow = 0
+
+[node name="dune-ridge3" type="MultiMeshInstance3D" parent="Models"]
+multimesh = SubResource("MultiMesh_20")
+material_override = ExtResource("2_solid")
+layers = 1
+cast_shadow = 0
+
+[node name="dune-ridge3" type="MultiMeshInstance3D" parent="Occluders"]
+multimesh = SubResource("MultiMesh_20")
+material_override = ExtResource("3_sun_depth")
+layers = 2
+cast_shadow = 0
+
+[node name="dune-ridge4" type="MultiMeshInstance3D" parent="Models"]
+multimesh = SubResource("MultiMesh_21")
+material_override = ExtResource("2_solid")
+layers = 1
+cast_shadow = 0
+
+[node name="dune-ridge4" type="MultiMeshInstance3D" parent="Occluders"]
+multimesh = SubResource("MultiMesh_21")
+material_override = ExtResource("3_sun_depth")
+layers = 2
+cast_shadow = 0
+
+[node name="dune-ridge5" type="MultiMeshInstance3D" parent="Models"]
+multimesh = SubResource("MultiMesh_22")
+material_override = ExtResource("2_solid")
+layers = 1
+cast_shadow = 0
+
+[node name="dune-ridge5" type="MultiMeshInstance3D" parent="Occluders"]
+multimesh = SubResource("MultiMesh_22")
+material_override = ExtResource("3_sun_depth")
+layers = 2
+cast_shadow = 0
+
+[node name="dune-ruins0" type="MultiMeshInstance3D" parent="Models"]
+multimesh = SubResource("MultiMesh_23")
+material_override = ExtResource("2_solid")
+layers = 1
+cast_shadow = 0
+
+[node name="dune-ruins0" type="MultiMeshInstance3D" parent="Occluders"]
+multimesh = SubResource("MultiMesh_23")
+material_override = ExtResource("3_sun_depth")
+layers = 2
+cast_shadow = 0
+
+[node name="dune-ruins1" type="MultiMeshInstance3D" parent="Models"]
+multimesh = SubResource("MultiMesh_24")
+material_override = ExtResource("2_solid")
+layers = 1
+cast_shadow = 0
+
+[node name="dune-ruins1" type="MultiMeshInstance3D" parent="Occluders"]
+multimesh = SubResource("MultiMesh_24")
+material_override = ExtResource("3_sun_depth")
+layers = 2
+cast_shadow = 0
+
+[node name="dune-ruins2" type="MultiMeshInstance3D" parent="Models"]
+multimesh = SubResource("MultiMesh_25")
+material_override = ExtResource("2_solid")
+layers = 1
+cast_shadow = 0
+
+[node name="dune-ruins2" type="MultiMeshInstance3D" parent="Occluders"]
+multimesh = SubResource("MultiMesh_25")
+material_override = ExtResource("3_sun_depth")
+layers = 2
+cast_shadow = 0
+
+[node name="dune-ruins3" type="MultiMeshInstance3D" parent="Models"]
+multimesh = SubResource("MultiMesh_26")
+material_override = ExtResource("2_solid")
+layers = 1
+cast_shadow = 0
+
+[node name="dune-ruins3" type="MultiMeshInstance3D" parent="Occluders"]
+multimesh = SubResource("MultiMesh_26")
+material_override = ExtResource("3_sun_depth")
+layers = 2
+cast_shadow = 0
+
+[node name="dune-ruins4" type="MultiMeshInstance3D" parent="Models"]
+multimesh = SubResource("MultiMesh_27")
+material_override = ExtResource("2_solid")
+layers = 1
+cast_shadow = 0
+
+[node name="dune-ruins4" type="MultiMeshInstance3D" parent="Occluders"]
+multimesh = SubResource("MultiMesh_27")
+material_override = ExtResource("3_sun_depth")
+layers = 2
+cast_shadow = 0
+
+[node name="dune-ruins5" type="MultiMeshInstance3D" parent="Models"]
+multimesh = SubResource("MultiMesh_28")
+material_override = ExtResource("2_solid")
+layers = 1
+cast_shadow = 0
+
+[node name="dune-ruins5" type="MultiMeshInstance3D" parent="Occluders"]
+multimesh = SubResource("MultiMesh_28")
+material_override = ExtResource("3_sun_depth")
+layers = 2
+cast_shadow = 0
+
+[node name="dune-sand0" type="MultiMeshInstance3D" parent="Models"]
+multimesh = SubResource("MultiMesh_29")
+material_override = ExtResource("2_solid")
+layers = 1
+cast_shadow = 0
+
+[node name="dune-sand1" type="MultiMeshInstance3D" parent="Models"]
+multimesh = SubResource("MultiMesh_30")
+material_override = ExtResource("2_solid")
+layers = 1
+cast_shadow = 0
+
+[node name="dune-sand2" type="MultiMeshInstance3D" parent="Models"]
+multimesh = SubResource("MultiMesh_31")
+material_override = ExtResource("2_solid")
+layers = 1
+cast_shadow = 0
+
+[node name="dune-sand3" type="MultiMeshInstance3D" parent="Models"]
+multimesh = SubResource("MultiMesh_32")
+material_override = ExtResource("2_solid")
+layers = 1
+cast_shadow = 0
+
+[node name="dune-sand4" type="MultiMeshInstance3D" parent="Models"]
+multimesh = SubResource("MultiMesh_33")
+material_override = ExtResource("2_solid")
+layers = 1
+cast_shadow = 0
+
+[node name="dune-sand5" type="MultiMeshInstance3D" parent="Models"]
+multimesh = SubResource("MultiMesh_34")
+material_override = ExtResource("2_solid")
+layers = 1
+cast_shadow = 0
+
+[node name="nest" type="MultiMeshInstance3D" parent="Models"]
+multimesh = SubResource("MultiMesh_35")
+material_override = ExtResource("2_solid")
+layers = 1
+cast_shadow = 0
+
+[node name="nest" type="MultiMeshInstance3D" parent="Occluders"]
+multimesh = SubResource("MultiMesh_35")
+material_override = ExtResource("3_sun_depth")
+layers = 2
+cast_shadow = 0
+
+[node name="ridge0" type="MultiMeshInstance3D" parent="Models"]
+multimesh = SubResource("MultiMesh_36")
+material_override = ExtResource("2_solid")
+layers = 1
+cast_shadow = 0
+
+[node name="ridge0" type="MultiMeshInstance3D" parent="Occluders"]
+multimesh = SubResource("MultiMesh_36")
+material_override = ExtResource("3_sun_depth")
+layers = 2
+cast_shadow = 0
+
+[node name="ridge1" type="MultiMeshInstance3D" parent="Models"]
+multimesh = SubResource("MultiMesh_37")
+material_override = ExtResource("2_solid")
+layers = 1
+cast_shadow = 0
+
+[node name="ridge1" type="MultiMeshInstance3D" parent="Occluders"]
+multimesh = SubResource("MultiMesh_37")
+material_override = ExtResource("3_sun_depth")
+layers = 2
+cast_shadow = 0
+
+[node name="ridge2" type="MultiMeshInstance3D" parent="Models"]
+multimesh = SubResource("MultiMesh_38")
+material_override = ExtResource("2_solid")
+layers = 1
+cast_shadow = 0
+
+[node name="ridge2" type="MultiMeshInstance3D" parent="Occluders"]
+multimesh = SubResource("MultiMesh_38")
+material_override = ExtResource("3_sun_depth")
+layers = 2
+cast_shadow = 0
+
+[node name="ridge3" type="MultiMeshInstance3D" parent="Models"]
+multimesh = SubResource("MultiMesh_39")
+material_override = ExtResource("2_solid")
+layers = 1
+cast_shadow = 0
+
+[node name="ridge3" type="MultiMeshInstance3D" parent="Occluders"]
+multimesh = SubResource("MultiMesh_39")
+material_override = ExtResource("3_sun_depth")
+layers = 2
+cast_shadow = 0
+
+[node name="ridge4" type="MultiMeshInstance3D" parent="Models"]
+multimesh = SubResource("MultiMesh_40")
+material_override = ExtResource("2_solid")
+layers = 1
+cast_shadow = 0
+
+[node name="ridge4" type="MultiMeshInstance3D" parent="Occluders"]
+multimesh = SubResource("MultiMesh_40")
+material_override = ExtResource("3_sun_depth")
+layers = 2
+cast_shadow = 0
+
+[node name="ridge5" type="MultiMeshInstance3D" parent="Models"]
+multimesh = SubResource("MultiMesh_41")
+material_override = ExtResource("2_solid")
+layers = 1
+cast_shadow = 0
+
+[node name="ridge5" type="MultiMeshInstance3D" parent="Occluders"]
+multimesh = SubResource("MultiMesh_41")
+material_override = ExtResource("3_sun_depth")
+layers = 2
+cast_shadow = 0
+
+[node name="wreck0" type="MultiMeshInstance3D" parent="Models"]
+multimesh = SubResource("MultiMesh_42")
+material_override = ExtResource("2_solid")
+layers = 1
+cast_shadow = 0
+
+[node name="wreck0" type="MultiMeshInstance3D" parent="Occluders"]
+multimesh = SubResource("MultiMesh_42")
+material_override = ExtResource("3_sun_depth")
+layers = 2
+cast_shadow = 0
+
+[node name="wreck1" type="MultiMeshInstance3D" parent="Models"]
+multimesh = SubResource("MultiMesh_43")
+material_override = ExtResource("2_solid")
+layers = 1
+cast_shadow = 0
+
+[node name="wreck1" type="MultiMeshInstance3D" parent="Occluders"]
+multimesh = SubResource("MultiMesh_43")
+material_override = ExtResource("3_sun_depth")
+layers = 2
+cast_shadow = 0
+
+[node name="wreck2" type="MultiMeshInstance3D" parent="Models"]
+multimesh = SubResource("MultiMesh_44")
+material_override = ExtResource("2_solid")
+layers = 1
+cast_shadow = 0
+
+[node name="wreck2" type="MultiMeshInstance3D" parent="Occluders"]
+multimesh = SubResource("MultiMesh_44")
+material_override = ExtResource("3_sun_depth")
+layers = 2
+cast_shadow = 0
+
+[node name="wreck3" type="MultiMeshInstance3D" parent="Models"]
+multimesh = SubResource("MultiMesh_45")
+material_override = ExtResource("2_solid")
+layers = 1
+cast_shadow = 0
+
+[node name="wreck3" type="MultiMeshInstance3D" parent="Occluders"]
+multimesh = SubResource("MultiMesh_45")
+material_override = ExtResource("3_sun_depth")
+layers = 2
+cast_shadow = 0
+
+[node name="wreck4" type="MultiMeshInstance3D" parent="Models"]
+multimesh = SubResource("MultiMesh_46")
+material_override = ExtResource("2_solid")
+layers = 1
+cast_shadow = 0
+
+[node name="wreck4" type="MultiMeshInstance3D" parent="Occluders"]
+multimesh = SubResource("MultiMesh_46")
+material_override = ExtResource("3_sun_depth")
+layers = 2
+cast_shadow = 0
+
+[node name="wreck5" type="MultiMeshInstance3D" parent="Models"]
+multimesh = SubResource("MultiMesh_47")
+material_override = ExtResource("2_solid")
+layers = 1
+cast_shadow = 0
+
+[node name="wreck5" type="MultiMeshInstance3D" parent="Occluders"]
+multimesh = SubResource("MultiMesh_47")
+material_override = ExtResource("3_sun_depth")
+layers = 2
+cast_shadow = 0

@@ -1,0 +1,14 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/world/battlefield.tscn" id="1_board"]
+[ext_resource type="Material" path="res://render/materials/colour_grade.tres" id="2_grade"]
+
+[node name="WorldInspection" type="Node"]
+
+[node name="Battlefield" parent="." instance=ExtResource("1_board")]
+
+[node name="Grade" type="ColorRect" parent="."]
+material = ExtResource("2_grade")
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2

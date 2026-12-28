@@ -1,0 +1,19 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/models/gun.res" id="1_gun"]
+[ext_resource type="Material" path="res://render/materials/solid.tres" id="2_solid"]
+[ext_resource type="ArrayMesh" path="res://assets/models/gun-top.res" id="3_gun_top"]
+
+[node name="Gun" type="Node3D"]
+metadata/art = "gun"
+
+[node name="Foundation" type="MeshInstance3D" parent="."]
+mesh = ExtResource("1_gun")
+material_override = ExtResource("2_solid")
+cast_shadow = 0
+
+[node name="Head" type="MeshInstance3D" parent="."]
+mesh = ExtResource("3_gun_top")
+material_override = ExtResource("2_solid")
+cast_shadow = 0
+position = Vector3(0, 0.526, 0)

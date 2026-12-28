@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://dqe4swspbngv2"]
+
+[ext_resource type="ArrayMesh" path="res://assets/models/bug-swift.res" id="1_bug_swift"]
+[ext_resource type="Material" path="res://render/materials/specimen.tres" id="2_specimen"]
+[ext_resource type="ArrayMesh" path="res://assets/models/leg1swift.res" id="3_leg1swift"]
+[ext_resource type="ArrayMesh" path="res://assets/models/leg-1swift.res" id="4_leg_1swift"]
+
+[node name="Swift" type="Node3D" unique_id=735038745]
+metadata/species = "swift"
+
+[node name="Body" type="MeshInstance3D" parent="." unique_id=1744653044]
+material_override = ExtResource("2_specimen")
+cast_shadow = 0
+mesh = ExtResource("1_bug_swift")
+
+[node name="Left" type="MeshInstance3D" parent="." unique_id=1708819689]
+material_override = ExtResource("2_specimen")
+cast_shadow = 0
+mesh = ExtResource("3_leg1swift")
+
+[node name="Right" type="MeshInstance3D" parent="." unique_id=1168629055]
+material_override = ExtResource("2_specimen")
+cast_shadow = 0
+mesh = ExtResource("4_leg_1swift")

@@ -1,0 +1,154 @@
+[gd_scene format=3]
+
+[ext_resource type="AudioStream" path="res://assets/audio/arc.wav" id="1_arc"]
+[ext_resource type="AudioStream" path="res://assets/audio/blast.wav" id="2_blast"]
+[ext_resource type="AudioStream" path="res://assets/audio/build.wav" id="3_build"]
+[ext_resource type="AudioStream" path="res://assets/audio/click.wav" id="4_click"]
+[ext_resource type="AudioStream" path="res://assets/audio/click_low.wav" id="5_click_low"]
+[ext_resource type="AudioStream" path="res://assets/audio/defeat.wav" id="6_defeat"]
+[ext_resource type="AudioStream" path="res://assets/audio/detected.wav" id="7_detected"]
+[ext_resource type="AudioStream" path="res://assets/audio/gun.wav" id="8_gun"]
+[ext_resource type="AudioStream" path="res://assets/audio/kill.wav" id="9_kill"]
+[ext_resource type="AudioStream" path="res://assets/audio/mortar.wav" id="10_mortar"]
+[ext_resource type="AudioStream" path="res://assets/audio/notice.wav" id="11_notice"]
+[ext_resource type="AudioStream" path="res://assets/audio/notice_low.wav" id="12_notice_low"]
+[ext_resource type="AudioStream" path="res://assets/audio/orbital.wav" id="13_orbital"]
+[ext_resource type="AudioStream" path="res://assets/audio/pipe.wav" id="14_pipe"]
+[ext_resource type="AudioStream" path="res://assets/audio/rail.wav" id="15_rail"]
+[ext_resource type="AudioStream" path="res://assets/audio/tunnel.wav" id="24_tunnel"]
+[ext_resource type="AudioStream" path="res://assets/audio/shatter.wav" id="23_shatter"]
+[ext_resource type="AudioStream" path="res://assets/audio/aftershock.wav" id="22_aftershock"]
+[ext_resource type="AudioStream" path="res://assets/audio/quake.wav" id="21_quake"]
+[ext_resource type="AudioStream" path="res://assets/audio/specialize.wav" id="72_specialize"]
+[ext_resource type="AudioStream" path="res://assets/audio/warning.wav" id="73_warning"]
+[ext_resource type="AudioStream" path="res://assets/audio/music/menu.ogg" id="music_menu"]
+[ext_resource type="AudioStream" path="res://assets/audio/music/briefing.ogg" id="music_briefing"]
+[ext_resource type="AudioStream" path="res://assets/audio/music/battle.ogg" id="music_battle"]
+[ext_resource type="Script" path="res://game/sound.gd" id="74_sound"]
+
+[node name="Sound" type="Node"]
+script = ExtResource("74_sound")
+
+[node name="Effects" type="Node" parent="."]
+
+[node name="arc" type="AudioStreamPlayer" parent="Effects"]
+stream = ExtResource("1_arc")
+max_polyphony = 12
+bus = &"Effects"
+
+[node name="blast" type="AudioStreamPlayer" parent="Effects"]
+stream = ExtResource("2_blast")
+max_polyphony = 12
+bus = &"Effects"
+
+[node name="build" type="AudioStreamPlayer" parent="Effects"]
+stream = ExtResource("3_build")
+max_polyphony = 12
+bus = &"Effects"
+
+[node name="click" type="AudioStreamPlayer" parent="Effects"]
+stream = ExtResource("4_click")
+max_polyphony = 12
+bus = &"Effects"
+
+[node name="click_low" type="AudioStreamPlayer" parent="Effects"]
+stream = ExtResource("5_click_low")
+max_polyphony = 12
+bus = &"Effects"
+
+[node name="defeat" type="AudioStreamPlayer" parent="Effects"]
+stream = ExtResource("6_defeat")
+max_polyphony = 12
+bus = &"Effects"
+
+[node name="detected" type="AudioStreamPlayer" parent="Effects"]
+stream = ExtResource("7_detected")
+max_polyphony = 12
+bus = &"Effects"
+
+[node name="gun" type="AudioStreamPlayer" parent="Effects"]
+stream = ExtResource("8_gun")
+max_polyphony = 12
+bus = &"Effects"
+
+[node name="kill" type="AudioStreamPlayer" parent="Effects"]
+stream = ExtResource("9_kill")
+max_polyphony = 12
+bus = &"Effects"
+
+[node name="mortar" type="AudioStreamPlayer" parent="Effects"]
+stream = ExtResource("10_mortar")
+max_polyphony = 12
+bus = &"Effects"
+
+[node name="notice" type="AudioStreamPlayer" parent="Effects"]
+stream = ExtResource("11_notice")
+max_polyphony = 12
+bus = &"Effects"
+
+[node name="notice_low" type="AudioStreamPlayer" parent="Effects"]
+stream = ExtResource("12_notice_low")
+max_polyphony = 12
+bus = &"Effects"
+
+[node name="orbital" type="AudioStreamPlayer" parent="Effects"]
+stream = ExtResource("13_orbital")
+max_polyphony = 12
+bus = &"Effects"
+
+[node name="pipe" type="AudioStreamPlayer" parent="Effects"]
+stream = ExtResource("14_pipe")
+max_polyphony = 12
+bus = &"Effects"
+
+[node name="rail" type="AudioStreamPlayer" parent="Effects"]
+stream = ExtResource("15_rail")
+max_polyphony = 12
+bus = &"Effects"
+
+[node name="tunnel" type="AudioStreamPlayer" parent="Effects"]
+stream = ExtResource("24_tunnel")
+max_polyphony = 4
+bus = &"Effects"
+
+[node name="shatter" type="AudioStreamPlayer" parent="Effects"]
+stream = ExtResource("23_shatter")
+max_polyphony = 4
+bus = &"Effects"
+
+[node name="aftershock" type="AudioStreamPlayer" parent="Effects"]
+stream = ExtResource("22_aftershock")
+max_polyphony = 4
+bus = &"Effects"
+
+[node name="quake" type="AudioStreamPlayer" parent="Effects"]
+stream = ExtResource("21_quake")
+max_polyphony = 4
+bus = &"Effects"
+
+[node name="specialize" type="AudioStreamPlayer" parent="Effects"]
+stream = ExtResource("72_specialize")
+max_polyphony = 12
+bus = &"Effects"
+
+[node name="warning" type="AudioStreamPlayer" parent="Effects"]
+stream = ExtResource("73_warning")
+max_polyphony = 12
+bus = &"Effects"
+
+[node name="Score" type="Node" parent="."]
+
+[node name="Menu" type="AudioStreamPlayer" parent="Score"]
+stream = ExtResource("music_menu")
+volume_db = -80.0
+bus = &"Score"
+
+[node name="Briefing" type="AudioStreamPlayer" parent="Score"]
+stream = ExtResource("music_briefing")
+volume_db = -80.0
+bus = &"Score"
+
+[node name="Battle" type="AudioStreamPlayer" parent="Score"]
+stream = ExtResource("music_battle")
+volume_db = -80.0
+bus = &"Score"

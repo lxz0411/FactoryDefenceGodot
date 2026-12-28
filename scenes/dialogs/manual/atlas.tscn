@@ -1,0 +1,1508 @@
+[gd_scene format=3]
+
+[ext_resource type="Theme" path="res://ui/theme/mission.tres" id="1_mission"]
+[ext_resource type="Script" path="res://ui/dialogs/atlas.gd" id="2_atlas"]
+[ext_resource type="Shader" path="res://ui/shaders/console.gdshader" id="3_console"]
+[ext_resource type="Font" path="res://ui/theme/tiny.tres" id="4_tiny"]
+[ext_resource type="Texture2D" path="res://assets/hud/thumb/crawler.png" id="5_crawler"]
+[ext_resource type="Font" path="res://ui/theme/bold.tres" id="6_bold"]
+[ext_resource type="Texture2D" path="res://assets/hud/icons/chevron.png" id="7_chevron"]
+[ext_resource type="Texture2D" path="res://assets/hud/thumb/swift.png" id="8_swift"]
+[ext_resource type="Texture2D" path="res://assets/hud/badges/guard.svg" id="9_guard"]
+[ext_resource type="Texture2D" path="res://assets/hud/thumb/brute.png" id="10_brute"]
+[ext_resource type="Texture2D" path="res://assets/hud/thumb/swarm.png" id="11_swarm"]
+[ext_resource type="Texture2D" path="res://assets/hud/thumb/queen.png" id="12_queen"]
+[ext_resource type="Texture2D" path="res://assets/hud/thumb/worm.png" id="13_worm"]
+[ext_resource type="Texture2D" path="res://assets/hud/thumb/devourer.png" id="14_devourer"]
+[ext_resource type="Texture2D" path="res://assets/hud/thumb/boss.png" id="15_boss"]
+[ext_resource type="PackedScene" path="res://scenes/dialogs/dossier.tscn" id="16_dossier"]
+[ext_resource type="Font" path="res://ui/theme/sans.tres" id="17_sans"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_1"]
+shader = ExtResource("3_console")
+shader_parameter/top_color = Color(0.0705882, 0.188235, 0.266667, 1)
+shader_parameter/bottom_color = Color(0.0666667, 0.156863, 0.219608, 1)
+shader_parameter/bevel = Vector4(0, 0, 0, 0)
+shader_parameter/edge = 0.0
+shader_parameter/sheen = 0.62
+shader_parameter/trim = Color(0.258824, 0.4, 0.478431, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_2"]
+shader = ExtResource("3_console")
+shader_parameter/top_color = Color(0.0705882, 0.188235, 0.266667, 1)
+shader_parameter/bottom_color = Color(0.0666667, 0.156863, 0.219608, 1)
+shader_parameter/bevel = Vector4(0, 0, 0, 0)
+shader_parameter/edge = 0.0
+shader_parameter/sheen = 0.62
+shader_parameter/trim = Color(0.258824, 0.4, 0.478431, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_3"]
+shader = ExtResource("3_console")
+shader_parameter/top_color = Color(0.0705882, 0.188235, 0.266667, 1)
+shader_parameter/bottom_color = Color(0.0666667, 0.156863, 0.219608, 1)
+shader_parameter/bevel = Vector4(0, 0, 0, 0)
+shader_parameter/edge = 0.0
+shader_parameter/sheen = 0.62
+shader_parameter/trim = Color(0.258824, 0.4, 0.478431, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_4"]
+shader = ExtResource("3_console")
+shader_parameter/top_color = Color(0.0705882, 0.188235, 0.266667, 1)
+shader_parameter/bottom_color = Color(0.0666667, 0.156863, 0.219608, 1)
+shader_parameter/bevel = Vector4(0, 0, 0, 0)
+shader_parameter/edge = 0.0
+shader_parameter/sheen = 0.62
+shader_parameter/trim = Color(0.258824, 0.4, 0.478431, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_5"]
+shader = ExtResource("3_console")
+shader_parameter/top_color = Color(0.0705882, 0.188235, 0.266667, 1)
+shader_parameter/bottom_color = Color(0.0666667, 0.156863, 0.219608, 1)
+shader_parameter/bevel = Vector4(0, 0, 0, 0)
+shader_parameter/edge = 0.0
+shader_parameter/sheen = 0.62
+shader_parameter/trim = Color(0.258824, 0.4, 0.478431, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_6"]
+shader = ExtResource("3_console")
+shader_parameter/top_color = Color(0.0705882, 0.188235, 0.266667, 1)
+shader_parameter/bottom_color = Color(0.0666667, 0.156863, 0.219608, 1)
+shader_parameter/bevel = Vector4(0, 0, 0, 0)
+shader_parameter/edge = 0.0
+shader_parameter/sheen = 0.62
+shader_parameter/trim = Color(0.258824, 0.4, 0.478431, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_7"]
+shader = ExtResource("3_console")
+shader_parameter/top_color = Color(0.0705882, 0.188235, 0.266667, 1)
+shader_parameter/bottom_color = Color(0.0666667, 0.156863, 0.219608, 1)
+shader_parameter/bevel = Vector4(0, 0, 0, 0)
+shader_parameter/edge = 0.0
+shader_parameter/sheen = 0.62
+shader_parameter/trim = Color(0.258824, 0.4, 0.478431, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_8"]
+shader = ExtResource("3_console")
+shader_parameter/top_color = Color(0.0705882, 0.188235, 0.266667, 1)
+shader_parameter/bottom_color = Color(0.0666667, 0.156863, 0.219608, 1)
+shader_parameter/bevel = Vector4(0, 0, 0, 0)
+shader_parameter/edge = 0.0
+shader_parameter/sheen = 0.62
+shader_parameter/trim = Color(0.258824, 0.4, 0.478431, 1)
+
+[node name="Atlas" type="Control"]
+offset_right = 908
+offset_bottom = 605
+mouse_filter = 0
+theme = ExtResource("1_mission")
+script = ExtResource("2_atlas")
+
+[node name="Shade" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_bottom = 1
+grow_vertical = 2
+offset_right = 308
+offset_bottom = -46
+mouse_filter = 2
+color = Color(0.0235294, 0.0823529, 0.137255, 1)
+
+[node name="Roster" type="GridContainer" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_bottom = 1
+grow_vertical = 2
+offset_left = 9
+offset_top = 10
+offset_right = 298
+offset_bottom = -54
+mouse_filter = 2
+columns = 1
+theme_override_constants/v_separation = 1
+theme_override_constants/h_separation = 3
+
+[node name="Crawler" type="Button" parent="Roster"]
+layout_mode = 2
+mouse_filter = 0
+text = ""
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 16
+theme_type_variation = &"Flat"
+size_flags_horizontal = 3
+size_flags_vertical = 3
+metadata/species = "crawler"
+
+[node name="Cell" type="ColorRect" parent="Roster/Crawler"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.054902, 0.129412, 0.192157, 1)
+show_behind_parent = true
+
+[node name="Active" type="ColorRect" parent="Roster/Crawler"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(1, 1, 1, 1)
+show_behind_parent = true
+visible = true
+material = SubResource("ShaderMaterial_1")
+
+[node name="Edge" type="ColorRect" parent="Roster/Crawler"]
+layout_mode = 1
+anchors_preset = -1
+anchor_bottom = 1
+grow_vertical = 2
+offset_right = 2
+mouse_filter = 2
+color = Color(0.439216, 0.917647, 1, 1)
+visible = true
+
+[node name="Index" type="Label" parent="Roster/Crawler"]
+layout_mode = 1
+anchors_preset = -1
+anchor_bottom = 1
+grow_vertical = 2
+offset_left = 12
+offset_right = 40
+mouse_filter = 2
+text = "01"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("4_tiny")
+theme_override_font_sizes/font_size = 12
+theme_override_colors/font_color = Color(0.447059, 0.588235, 0.666667, 1)
+clip_text = true
+
+[node name="Model" type="TextureRect" parent="Roster/Crawler"]
+layout_mode = 1
+anchors_preset = -1
+anchor_bottom = 1
+grow_vertical = 2
+offset_left = 32
+offset_top = 2
+offset_right = 104
+offset_bottom = -2
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("5_crawler")
+stretch_mode = 5
+
+[node name="Name" type="Label" parent="Roster/Crawler"]
+layout_mode = 1
+anchors_preset = -1
+anchor_bottom = 1
+grow_vertical = 2
+offset_left = 110
+offset_right = 206
+mouse_filter = 2
+text = "噬铁虫"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("6_bold")
+theme_override_font_sizes/font_size = 15
+theme_override_colors/font_color = Color(0.929412, 0.964706, 1, 1)
+clip_text = true
+
+[node name="Arrow" type="TextureRect" parent="Roster/Crawler"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1
+anchor_top = 0.5
+anchor_right = 1
+anchor_bottom = 0.5
+offset_left = -26
+offset_top = -8
+offset_right = -10
+offset_bottom = 8
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("7_chevron")
+stretch_mode = 5
+visible = true
+self_modulate = Color(0.439216, 0.917647, 1, 1)
+
+[node name="Guards" type="Control" parent="Roster/Crawler"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1
+anchor_top = 0.5
+anchor_right = 1
+anchor_bottom = 0.5
+offset_left = -76
+offset_top = -19
+offset_right = -34
+offset_bottom = 19
+mouse_filter = 2
+
+[node name="PhysicalEmpty" type="ColorRect" parent="Roster/Crawler/Guards"]
+layout_mode = 0
+offset_left = 27
+offset_top = 10
+offset_right = 40
+offset_bottom = 11
+mouse_filter = 2
+color = Color(0.423529, 0.529412, 0.596078, 1)
+
+[node name="MagicEmpty" type="ColorRect" parent="Roster/Crawler/Guards"]
+layout_mode = 0
+offset_left = 27
+offset_top = 28
+offset_right = 40
+offset_bottom = 29
+mouse_filter = 2
+color = Color(0.423529, 0.529412, 0.596078, 1)
+
+[node name="Swift" type="Button" parent="Roster"]
+layout_mode = 2
+mouse_filter = 0
+text = ""
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 16
+theme_type_variation = &"Flat"
+size_flags_horizontal = 3
+size_flags_vertical = 3
+metadata/species = "swift"
+
+[node name="Cell" type="ColorRect" parent="Roster/Swift"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.054902, 0.129412, 0.192157, 1)
+show_behind_parent = true
+
+[node name="Active" type="ColorRect" parent="Roster/Swift"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(1, 1, 1, 1)
+show_behind_parent = true
+visible = false
+material = SubResource("ShaderMaterial_2")
+
+[node name="Edge" type="ColorRect" parent="Roster/Swift"]
+layout_mode = 1
+anchors_preset = -1
+anchor_bottom = 1
+grow_vertical = 2
+offset_right = 2
+mouse_filter = 2
+color = Color(0.439216, 0.917647, 1, 1)
+visible = false
+
+[node name="Index" type="Label" parent="Roster/Swift"]
+layout_mode = 1
+anchors_preset = -1
+anchor_bottom = 1
+grow_vertical = 2
+offset_left = 12
+offset_right = 40
+mouse_filter = 2
+text = "02"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("4_tiny")
+theme_override_font_sizes/font_size = 12
+theme_override_colors/font_color = Color(0.447059, 0.588235, 0.666667, 1)
+clip_text = true
+
+[node name="Model" type="TextureRect" parent="Roster/Swift"]
+layout_mode = 1
+anchors_preset = -1
+anchor_bottom = 1
+grow_vertical = 2
+offset_left = 32
+offset_top = 2
+offset_right = 104
+offset_bottom = -2
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("8_swift")
+stretch_mode = 5
+
+[node name="Name" type="Label" parent="Roster/Swift"]
+layout_mode = 1
+anchors_preset = -1
+anchor_bottom = 1
+grow_vertical = 2
+offset_left = 110
+offset_right = 206
+mouse_filter = 2
+text = "疾行兽"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("6_bold")
+theme_override_font_sizes/font_size = 15
+theme_override_colors/font_color = Color(0.929412, 0.964706, 1, 1)
+clip_text = true
+
+[node name="Arrow" type="TextureRect" parent="Roster/Swift"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1
+anchor_top = 0.5
+anchor_right = 1
+anchor_bottom = 0.5
+offset_left = -26
+offset_top = -8
+offset_right = -10
+offset_bottom = 8
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("7_chevron")
+stretch_mode = 5
+visible = false
+self_modulate = Color(0.439216, 0.917647, 1, 1)
+
+[node name="Guards" type="Control" parent="Roster/Swift"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1
+anchor_top = 0.5
+anchor_right = 1
+anchor_bottom = 0.5
+offset_left = -76
+offset_top = -19
+offset_right = -34
+offset_bottom = 19
+mouse_filter = 2
+
+[node name="PhysicalEmpty" type="ColorRect" parent="Roster/Swift/Guards"]
+layout_mode = 0
+offset_left = 27
+offset_top = 10
+offset_right = 40
+offset_bottom = 11
+mouse_filter = 2
+color = Color(0.423529, 0.529412, 0.596078, 1)
+
+[node name="Magic0" type="TextureRect" parent="Roster/Swift/Guards"]
+layout_mode = 0
+offset_top = 20
+offset_right = 13
+offset_bottom = 36
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("9_guard")
+stretch_mode = 5
+self_modulate = Color(0.321569, 0.741176, 1, 1)
+
+[node name="Magic1" type="TextureRect" parent="Roster/Swift/Guards"]
+layout_mode = 0
+offset_left = 14
+offset_top = 20
+offset_right = 27
+offset_bottom = 36
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("9_guard")
+stretch_mode = 5
+self_modulate = Color(0.321569, 0.741176, 1, 1)
+
+[node name="Magic2" type="TextureRect" parent="Roster/Swift/Guards"]
+layout_mode = 0
+offset_left = 28
+offset_top = 20
+offset_right = 41
+offset_bottom = 36
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("9_guard")
+stretch_mode = 5
+self_modulate = Color(0.321569, 0.741176, 1, 1)
+
+[node name="Brute" type="Button" parent="Roster"]
+layout_mode = 2
+mouse_filter = 0
+text = ""
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 16
+theme_type_variation = &"Flat"
+size_flags_horizontal = 3
+size_flags_vertical = 3
+metadata/species = "brute"
+
+[node name="Cell" type="ColorRect" parent="Roster/Brute"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.054902, 0.129412, 0.192157, 1)
+show_behind_parent = true
+
+[node name="Active" type="ColorRect" parent="Roster/Brute"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(1, 1, 1, 1)
+show_behind_parent = true
+visible = false
+material = SubResource("ShaderMaterial_3")
+
+[node name="Edge" type="ColorRect" parent="Roster/Brute"]
+layout_mode = 1
+anchors_preset = -1
+anchor_bottom = 1
+grow_vertical = 2
+offset_right = 2
+mouse_filter = 2
+color = Color(0.439216, 0.917647, 1, 1)
+visible = false
+
+[node name="Index" type="Label" parent="Roster/Brute"]
+layout_mode = 1
+anchors_preset = -1
+anchor_bottom = 1
+grow_vertical = 2
+offset_left = 12
+offset_right = 40
+mouse_filter = 2
+text = "03"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("4_tiny")
+theme_override_font_sizes/font_size = 12
+theme_override_colors/font_color = Color(0.447059, 0.588235, 0.666667, 1)
+clip_text = true
+
+[node name="Model" type="TextureRect" parent="Roster/Brute"]
+layout_mode = 1
+anchors_preset = -1
+anchor_bottom = 1
+grow_vertical = 2
+offset_left = 32
+offset_top = 2
+offset_right = 104
+offset_bottom = -2
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("10_brute")
+stretch_mode = 5
+
+[node name="Name" type="Label" parent="Roster/Brute"]
+layout_mode = 1
+anchors_preset = -1
+anchor_bottom = 1
+grow_vertical = 2
+offset_left = 110
+offset_right = 206
+mouse_filter = 2
+text = "重甲虫"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("6_bold")
+theme_override_font_sizes/font_size = 15
+theme_override_colors/font_color = Color(0.929412, 0.964706, 1, 1)
+clip_text = true
+
+[node name="Arrow" type="TextureRect" parent="Roster/Brute"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1
+anchor_top = 0.5
+anchor_right = 1
+anchor_bottom = 0.5
+offset_left = -26
+offset_top = -8
+offset_right = -10
+offset_bottom = 8
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("7_chevron")
+stretch_mode = 5
+visible = false
+self_modulate = Color(0.439216, 0.917647, 1, 1)
+
+[node name="Guards" type="Control" parent="Roster/Brute"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1
+anchor_top = 0.5
+anchor_right = 1
+anchor_bottom = 0.5
+offset_left = -76
+offset_top = -19
+offset_right = -34
+offset_bottom = 19
+mouse_filter = 2
+
+[node name="Physical0" type="TextureRect" parent="Roster/Brute/Guards"]
+layout_mode = 0
+offset_top = 2
+offset_right = 13
+offset_bottom = 18
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("9_guard")
+stretch_mode = 5
+self_modulate = Color(0.858824, 0.905882, 0.960784, 1)
+
+[node name="Physical1" type="TextureRect" parent="Roster/Brute/Guards"]
+layout_mode = 0
+offset_left = 14
+offset_top = 2
+offset_right = 27
+offset_bottom = 18
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("9_guard")
+stretch_mode = 5
+self_modulate = Color(0.858824, 0.905882, 0.960784, 1)
+
+[node name="Physical2" type="TextureRect" parent="Roster/Brute/Guards"]
+layout_mode = 0
+offset_left = 28
+offset_top = 2
+offset_right = 41
+offset_bottom = 18
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("9_guard")
+stretch_mode = 5
+self_modulate = Color(0.858824, 0.905882, 0.960784, 1)
+
+[node name="MagicEmpty" type="ColorRect" parent="Roster/Brute/Guards"]
+layout_mode = 0
+offset_left = 27
+offset_top = 28
+offset_right = 40
+offset_bottom = 29
+mouse_filter = 2
+color = Color(0.423529, 0.529412, 0.596078, 1)
+
+[node name="Swarm" type="Button" parent="Roster"]
+layout_mode = 2
+mouse_filter = 0
+text = ""
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 16
+theme_type_variation = &"Flat"
+size_flags_horizontal = 3
+size_flags_vertical = 3
+metadata/species = "swarm"
+
+[node name="Cell" type="ColorRect" parent="Roster/Swarm"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.054902, 0.129412, 0.192157, 1)
+show_behind_parent = true
+
+[node name="Active" type="ColorRect" parent="Roster/Swarm"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(1, 1, 1, 1)
+show_behind_parent = true
+visible = false
+material = SubResource("ShaderMaterial_4")
+
+[node name="Edge" type="ColorRect" parent="Roster/Swarm"]
+layout_mode = 1
+anchors_preset = -1
+anchor_bottom = 1
+grow_vertical = 2
+offset_right = 2
+mouse_filter = 2
+color = Color(0.439216, 0.917647, 1, 1)
+visible = false
+
+[node name="Index" type="Label" parent="Roster/Swarm"]
+layout_mode = 1
+anchors_preset = -1
+anchor_bottom = 1
+grow_vertical = 2
+offset_left = 12
+offset_right = 40
+mouse_filter = 2
+text = "04"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("4_tiny")
+theme_override_font_sizes/font_size = 12
+theme_override_colors/font_color = Color(0.447059, 0.588235, 0.666667, 1)
+clip_text = true
+
+[node name="Model" type="TextureRect" parent="Roster/Swarm"]
+layout_mode = 1
+anchors_preset = -1
+anchor_bottom = 1
+grow_vertical = 2
+offset_left = 32
+offset_top = 2
+offset_right = 104
+offset_bottom = -2
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("11_swarm")
+stretch_mode = 5
+
+[node name="Name" type="Label" parent="Roster/Swarm"]
+layout_mode = 1
+anchors_preset = -1
+anchor_bottom = 1
+grow_vertical = 2
+offset_left = 110
+offset_right = 206
+mouse_filter = 2
+text = "裂群虫"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("6_bold")
+theme_override_font_sizes/font_size = 15
+theme_override_colors/font_color = Color(0.929412, 0.964706, 1, 1)
+clip_text = true
+
+[node name="Arrow" type="TextureRect" parent="Roster/Swarm"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1
+anchor_top = 0.5
+anchor_right = 1
+anchor_bottom = 0.5
+offset_left = -26
+offset_top = -8
+offset_right = -10
+offset_bottom = 8
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("7_chevron")
+stretch_mode = 5
+visible = false
+self_modulate = Color(0.439216, 0.917647, 1, 1)
+
+[node name="Guards" type="Control" parent="Roster/Swarm"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1
+anchor_top = 0.5
+anchor_right = 1
+anchor_bottom = 0.5
+offset_left = -76
+offset_top = -19
+offset_right = -34
+offset_bottom = 19
+mouse_filter = 2
+
+[node name="Physical0" type="TextureRect" parent="Roster/Swarm/Guards"]
+layout_mode = 0
+offset_left = 28
+offset_top = 2
+offset_right = 41
+offset_bottom = 18
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("9_guard")
+stretch_mode = 5
+self_modulate = Color(0.858824, 0.905882, 0.960784, 1)
+
+[node name="Magic0" type="TextureRect" parent="Roster/Swarm/Guards"]
+layout_mode = 0
+offset_left = 28
+offset_top = 20
+offset_right = 41
+offset_bottom = 36
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("9_guard")
+stretch_mode = 5
+self_modulate = Color(0.321569, 0.741176, 1, 1)
+
+[node name="Queen" type="Button" parent="Roster"]
+layout_mode = 2
+mouse_filter = 0
+text = ""
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 16
+theme_type_variation = &"Flat"
+size_flags_horizontal = 3
+size_flags_vertical = 3
+metadata/species = "queen"
+
+[node name="Cell" type="ColorRect" parent="Roster/Queen"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.054902, 0.129412, 0.192157, 1)
+show_behind_parent = true
+
+[node name="Active" type="ColorRect" parent="Roster/Queen"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(1, 1, 1, 1)
+show_behind_parent = true
+visible = false
+material = SubResource("ShaderMaterial_5")
+
+[node name="Edge" type="ColorRect" parent="Roster/Queen"]
+layout_mode = 1
+anchors_preset = -1
+anchor_bottom = 1
+grow_vertical = 2
+offset_right = 2
+mouse_filter = 2
+color = Color(0.439216, 0.917647, 1, 1)
+visible = false
+
+[node name="Index" type="Label" parent="Roster/Queen"]
+layout_mode = 1
+anchors_preset = -1
+anchor_bottom = 1
+grow_vertical = 2
+offset_left = 12
+offset_right = 40
+mouse_filter = 2
+text = "05"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("4_tiny")
+theme_override_font_sizes/font_size = 12
+theme_override_colors/font_color = Color(0.447059, 0.588235, 0.666667, 1)
+clip_text = true
+
+[node name="Model" type="TextureRect" parent="Roster/Queen"]
+layout_mode = 1
+anchors_preset = -1
+anchor_bottom = 1
+grow_vertical = 2
+offset_left = 32
+offset_top = 2
+offset_right = 104
+offset_bottom = -2
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("12_queen")
+stretch_mode = 5
+
+[node name="Name" type="Label" parent="Roster/Queen"]
+layout_mode = 1
+anchors_preset = -1
+anchor_bottom = 1
+grow_vertical = 2
+offset_left = 110
+offset_right = 206
+mouse_filter = 2
+text = "巢母"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("6_bold")
+theme_override_font_sizes/font_size = 15
+theme_override_colors/font_color = Color(0.929412, 0.964706, 1, 1)
+clip_text = true
+
+[node name="Arrow" type="TextureRect" parent="Roster/Queen"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1
+anchor_top = 0.5
+anchor_right = 1
+anchor_bottom = 0.5
+offset_left = -26
+offset_top = -8
+offset_right = -10
+offset_bottom = 8
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("7_chevron")
+stretch_mode = 5
+visible = false
+self_modulate = Color(0.439216, 0.917647, 1, 1)
+
+[node name="Guards" type="Control" parent="Roster/Queen"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1
+anchor_top = 0.5
+anchor_right = 1
+anchor_bottom = 0.5
+offset_left = -76
+offset_top = -19
+offset_right = -34
+offset_bottom = 19
+mouse_filter = 2
+
+[node name="Physical0" type="TextureRect" parent="Roster/Queen/Guards"]
+layout_mode = 0
+offset_left = 14
+offset_top = 2
+offset_right = 27
+offset_bottom = 18
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("9_guard")
+stretch_mode = 5
+self_modulate = Color(0.858824, 0.905882, 0.960784, 1)
+
+[node name="Physical1" type="TextureRect" parent="Roster/Queen/Guards"]
+layout_mode = 0
+offset_left = 28
+offset_top = 2
+offset_right = 41
+offset_bottom = 18
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("9_guard")
+stretch_mode = 5
+self_modulate = Color(0.858824, 0.905882, 0.960784, 1)
+
+[node name="Magic0" type="TextureRect" parent="Roster/Queen/Guards"]
+layout_mode = 0
+offset_left = 28
+offset_top = 20
+offset_right = 41
+offset_bottom = 36
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("9_guard")
+stretch_mode = 5
+self_modulate = Color(0.321569, 0.741176, 1, 1)
+
+[node name="Worm" type="Button" parent="Roster"]
+layout_mode = 2
+mouse_filter = 0
+text = ""
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 16
+theme_type_variation = &"Flat"
+size_flags_horizontal = 3
+size_flags_vertical = 3
+metadata/species = "worm"
+
+[node name="Cell" type="ColorRect" parent="Roster/Worm"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.054902, 0.129412, 0.192157, 1)
+show_behind_parent = true
+
+[node name="Active" type="ColorRect" parent="Roster/Worm"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(1, 1, 1, 1)
+show_behind_parent = true
+visible = false
+material = SubResource("ShaderMaterial_6")
+
+[node name="Edge" type="ColorRect" parent="Roster/Worm"]
+layout_mode = 1
+anchors_preset = -1
+anchor_bottom = 1
+grow_vertical = 2
+offset_right = 2
+mouse_filter = 2
+color = Color(0.439216, 0.917647, 1, 1)
+visible = false
+
+[node name="Index" type="Label" parent="Roster/Worm"]
+layout_mode = 1
+anchors_preset = -1
+anchor_bottom = 1
+grow_vertical = 2
+offset_left = 12
+offset_right = 40
+mouse_filter = 2
+text = "06"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("4_tiny")
+theme_override_font_sizes/font_size = 12
+theme_override_colors/font_color = Color(0.447059, 0.588235, 0.666667, 1)
+clip_text = true
+
+[node name="Model" type="TextureRect" parent="Roster/Worm"]
+layout_mode = 1
+anchors_preset = -1
+anchor_bottom = 1
+grow_vertical = 2
+offset_left = 32
+offset_top = 2
+offset_right = 104
+offset_bottom = -2
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("13_worm")
+stretch_mode = 5
+
+[node name="Name" type="Label" parent="Roster/Worm"]
+layout_mode = 1
+anchors_preset = -1
+anchor_bottom = 1
+grow_vertical = 2
+offset_left = 110
+offset_right = 206
+mouse_filter = 2
+text = "沙虫"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("6_bold")
+theme_override_font_sizes/font_size = 15
+theme_override_colors/font_color = Color(0.929412, 0.964706, 1, 1)
+clip_text = true
+
+[node name="Arrow" type="TextureRect" parent="Roster/Worm"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1
+anchor_top = 0.5
+anchor_right = 1
+anchor_bottom = 0.5
+offset_left = -26
+offset_top = -8
+offset_right = -10
+offset_bottom = 8
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("7_chevron")
+stretch_mode = 5
+visible = false
+self_modulate = Color(0.439216, 0.917647, 1, 1)
+
+[node name="Guards" type="Control" parent="Roster/Worm"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1
+anchor_top = 0.5
+anchor_right = 1
+anchor_bottom = 0.5
+offset_left = -76
+offset_top = -19
+offset_right = -34
+offset_bottom = 19
+mouse_filter = 2
+
+[node name="PhysicalEmpty" type="ColorRect" parent="Roster/Worm/Guards"]
+layout_mode = 0
+offset_left = 27
+offset_top = 10
+offset_right = 40
+offset_bottom = 11
+mouse_filter = 2
+color = Color(0.423529, 0.529412, 0.596078, 1)
+
+[node name="Magic0" type="TextureRect" parent="Roster/Worm/Guards"]
+layout_mode = 0
+offset_left = 14
+offset_top = 20
+offset_right = 27
+offset_bottom = 36
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("9_guard")
+stretch_mode = 5
+self_modulate = Color(0.321569, 0.741176, 1, 1)
+
+[node name="Magic1" type="TextureRect" parent="Roster/Worm/Guards"]
+layout_mode = 0
+offset_left = 28
+offset_top = 20
+offset_right = 41
+offset_bottom = 36
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("9_guard")
+stretch_mode = 5
+self_modulate = Color(0.321569, 0.741176, 1, 1)
+
+[node name="Devourer" type="Button" parent="Roster"]
+layout_mode = 2
+mouse_filter = 0
+text = ""
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 16
+theme_type_variation = &"Flat"
+size_flags_horizontal = 3
+size_flags_vertical = 3
+metadata/species = "devourer"
+
+[node name="Cell" type="ColorRect" parent="Roster/Devourer"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.054902, 0.129412, 0.192157, 1)
+show_behind_parent = true
+
+[node name="Active" type="ColorRect" parent="Roster/Devourer"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(1, 1, 1, 1)
+show_behind_parent = true
+visible = false
+material = SubResource("ShaderMaterial_7")
+
+[node name="Edge" type="ColorRect" parent="Roster/Devourer"]
+layout_mode = 1
+anchors_preset = -1
+anchor_bottom = 1
+grow_vertical = 2
+offset_right = 2
+mouse_filter = 2
+color = Color(0.439216, 0.917647, 1, 1)
+visible = false
+
+[node name="Index" type="Label" parent="Roster/Devourer"]
+layout_mode = 1
+anchors_preset = -1
+anchor_bottom = 1
+grow_vertical = 2
+offset_left = 12
+offset_right = 40
+mouse_filter = 2
+text = "07"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("4_tiny")
+theme_override_font_sizes/font_size = 12
+theme_override_colors/font_color = Color(0.447059, 0.588235, 0.666667, 1)
+clip_text = true
+
+[node name="Model" type="TextureRect" parent="Roster/Devourer"]
+layout_mode = 1
+anchors_preset = -1
+anchor_bottom = 1
+grow_vertical = 2
+offset_left = 32
+offset_top = 2
+offset_right = 104
+offset_bottom = -2
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("14_devourer")
+stretch_mode = 5
+
+[node name="Name" type="Label" parent="Roster/Devourer"]
+layout_mode = 1
+anchors_preset = -1
+anchor_bottom = 1
+grow_vertical = 2
+offset_left = 110
+offset_right = 206
+mouse_filter = 2
+text = "巨噬沙虫"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("6_bold")
+theme_override_font_sizes/font_size = 15
+theme_override_colors/font_color = Color(0.929412, 0.964706, 1, 1)
+clip_text = true
+
+[node name="Arrow" type="TextureRect" parent="Roster/Devourer"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1
+anchor_top = 0.5
+anchor_right = 1
+anchor_bottom = 0.5
+offset_left = -26
+offset_top = -8
+offset_right = -10
+offset_bottom = 8
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("7_chevron")
+stretch_mode = 5
+visible = false
+self_modulate = Color(0.439216, 0.917647, 1, 1)
+
+[node name="Guards" type="Control" parent="Roster/Devourer"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1
+anchor_top = 0.5
+anchor_right = 1
+anchor_bottom = 0.5
+offset_left = -76
+offset_top = -19
+offset_right = -34
+offset_bottom = 19
+mouse_filter = 2
+
+[node name="Physical0" type="TextureRect" parent="Roster/Devourer/Guards"]
+layout_mode = 0
+offset_left = 14
+offset_top = 2
+offset_right = 27
+offset_bottom = 18
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("9_guard")
+stretch_mode = 5
+self_modulate = Color(0.858824, 0.905882, 0.960784, 1)
+
+[node name="Physical1" type="TextureRect" parent="Roster/Devourer/Guards"]
+layout_mode = 0
+offset_left = 28
+offset_top = 2
+offset_right = 41
+offset_bottom = 18
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("9_guard")
+stretch_mode = 5
+self_modulate = Color(0.858824, 0.905882, 0.960784, 1)
+
+[node name="Magic0" type="TextureRect" parent="Roster/Devourer/Guards"]
+layout_mode = 0
+offset_left = 14
+offset_top = 20
+offset_right = 27
+offset_bottom = 36
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("9_guard")
+stretch_mode = 5
+self_modulate = Color(0.321569, 0.741176, 1, 1)
+
+[node name="Magic1" type="TextureRect" parent="Roster/Devourer/Guards"]
+layout_mode = 0
+offset_left = 28
+offset_top = 20
+offset_right = 41
+offset_bottom = 36
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("9_guard")
+stretch_mode = 5
+self_modulate = Color(0.321569, 0.741176, 1, 1)
+
+[node name="Boss" type="Button" parent="Roster"]
+layout_mode = 2
+mouse_filter = 0
+text = ""
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 16
+theme_type_variation = &"Flat"
+size_flags_horizontal = 3
+size_flags_vertical = 3
+metadata/species = "boss"
+
+[node name="Cell" type="ColorRect" parent="Roster/Boss"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.054902, 0.129412, 0.192157, 1)
+show_behind_parent = true
+
+[node name="Active" type="ColorRect" parent="Roster/Boss"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(1, 1, 1, 1)
+show_behind_parent = true
+visible = false
+material = SubResource("ShaderMaterial_8")
+
+[node name="Edge" type="ColorRect" parent="Roster/Boss"]
+layout_mode = 1
+anchors_preset = -1
+anchor_bottom = 1
+grow_vertical = 2
+offset_right = 2
+mouse_filter = 2
+color = Color(0.439216, 0.917647, 1, 1)
+visible = false
+
+[node name="Index" type="Label" parent="Roster/Boss"]
+layout_mode = 1
+anchors_preset = -1
+anchor_bottom = 1
+grow_vertical = 2
+offset_left = 12
+offset_right = 40
+mouse_filter = 2
+text = "08"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("4_tiny")
+theme_override_font_sizes/font_size = 12
+theme_override_colors/font_color = Color(0.447059, 0.588235, 0.666667, 1)
+clip_text = true
+
+[node name="Model" type="TextureRect" parent="Roster/Boss"]
+layout_mode = 1
+anchors_preset = -1
+anchor_bottom = 1
+grow_vertical = 2
+offset_left = 32
+offset_top = 2
+offset_right = 104
+offset_bottom = -2
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("15_boss")
+stretch_mode = 5
+
+[node name="Name" type="Label" parent="Roster/Boss"]
+layout_mode = 1
+anchors_preset = -1
+anchor_bottom = 1
+grow_vertical = 2
+offset_left = 110
+offset_right = 206
+mouse_filter = 2
+text = "蚀星暴君"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("6_bold")
+theme_override_font_sizes/font_size = 15
+theme_override_colors/font_color = Color(0.929412, 0.964706, 1, 1)
+clip_text = true
+
+[node name="Arrow" type="TextureRect" parent="Roster/Boss"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1
+anchor_top = 0.5
+anchor_right = 1
+anchor_bottom = 0.5
+offset_left = -26
+offset_top = -8
+offset_right = -10
+offset_bottom = 8
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("7_chevron")
+stretch_mode = 5
+visible = false
+self_modulate = Color(0.439216, 0.917647, 1, 1)
+
+[node name="Guards" type="Control" parent="Roster/Boss"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1
+anchor_top = 0.5
+anchor_right = 1
+anchor_bottom = 0.5
+offset_left = -76
+offset_top = -19
+offset_right = -34
+offset_bottom = 19
+mouse_filter = 2
+
+[node name="Physical0" type="TextureRect" parent="Roster/Boss/Guards"]
+layout_mode = 0
+offset_top = 2
+offset_right = 13
+offset_bottom = 18
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("9_guard")
+stretch_mode = 5
+self_modulate = Color(0.858824, 0.905882, 0.960784, 1)
+
+[node name="Physical1" type="TextureRect" parent="Roster/Boss/Guards"]
+layout_mode = 0
+offset_left = 14
+offset_top = 2
+offset_right = 27
+offset_bottom = 18
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("9_guard")
+stretch_mode = 5
+self_modulate = Color(0.858824, 0.905882, 0.960784, 1)
+
+[node name="Physical2" type="TextureRect" parent="Roster/Boss/Guards"]
+layout_mode = 0
+offset_left = 28
+offset_top = 2
+offset_right = 41
+offset_bottom = 18
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("9_guard")
+stretch_mode = 5
+self_modulate = Color(0.858824, 0.905882, 0.960784, 1)
+
+[node name="Magic0" type="TextureRect" parent="Roster/Boss/Guards"]
+layout_mode = 0
+offset_left = 14
+offset_top = 20
+offset_right = 27
+offset_bottom = 36
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("9_guard")
+stretch_mode = 5
+self_modulate = Color(0.321569, 0.741176, 1, 1)
+
+[node name="Magic1" type="TextureRect" parent="Roster/Boss/Guards"]
+layout_mode = 0
+offset_left = 28
+offset_top = 20
+offset_right = 41
+offset_bottom = 36
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("9_guard")
+stretch_mode = 5
+self_modulate = Color(0.321569, 0.741176, 1, 1)
+
+[node name="Record" parent="." instance=ExtResource("16_dossier")]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+offset_left = 309
+offset_bottom = -46
+offset_right = 0
+offset_top = 0
+
+[node name="Legend" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 1
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+offset_top = -46
+mouse_filter = 2
+
+[node name="Line" type="ColorRect" parent="Legend"]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1
+grow_horizontal = 2
+offset_bottom = 1
+mouse_filter = 2
+color = Color(0.45098, 0.588235, 0.682353, 0.196078)
+
+[node name="Physical" type="TextureRect" parent="Legend"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -146
+offset_top = 14
+offset_right = -130
+offset_bottom = 33
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("9_guard")
+stretch_mode = 5
+self_modulate = Color(0.858824, 0.905882, 0.960784, 1)
+
+[node name="PhysicalHint" type="Label" parent="Legend"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -123
+offset_right = 9
+offset_bottom = 46
+mouse_filter = 2
+text = "银盾抵挡物理伤害"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("17_sans")
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(0.647059, 0.741176, 0.815686, 1)
+clip_text = true
+
+[node name="Magic" type="TextureRect" parent="Legend"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = 16
+offset_top = 14
+offset_right = 32
+offset_bottom = 33
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("9_guard")
+stretch_mode = 5
+self_modulate = Color(0.321569, 0.741176, 1, 1)
+
+[node name="MagicHint" type="Label" parent="Legend"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = 39
+offset_right = 171
+offset_bottom = 46
+mouse_filter = 2
+text = "蓝盾抵挡法术伤害"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("17_sans")
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(0.647059, 0.741176, 0.815686, 1)
+clip_text = true
+
+[connection signal="pressed" from="Roster/Crawler" to="." method="_on_action" binds=["atlas/crawler"]]
+[connection signal="pressed" from="Roster/Swift" to="." method="_on_action" binds=["atlas/swift"]]
+[connection signal="pressed" from="Roster/Brute" to="." method="_on_action" binds=["atlas/brute"]]
+[connection signal="pressed" from="Roster/Swarm" to="." method="_on_action" binds=["atlas/swarm"]]
+[connection signal="pressed" from="Roster/Queen" to="." method="_on_action" binds=["atlas/queen"]]
+[connection signal="pressed" from="Roster/Worm" to="." method="_on_action" binds=["atlas/worm"]]
+[connection signal="pressed" from="Roster/Devourer" to="." method="_on_action" binds=["atlas/devourer"]]
+[connection signal="pressed" from="Roster/Boss" to="." method="_on_action" binds=["atlas/boss"]]

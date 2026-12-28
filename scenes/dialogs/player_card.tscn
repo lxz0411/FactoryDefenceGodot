@@ -1,0 +1,195 @@
+[gd_scene format=3]
+
+[ext_resource type="Theme" path="res://ui/theme/mission.tres" id="mission"]
+[ext_resource type="Font" path="res://ui/theme/bold.tres" id="bold"]
+[ext_resource type="Font" path="res://ui/theme/heading.tres" id="heading"]
+[ext_resource type="Font" path="res://ui/theme/digits.tres" id="digits"]
+[ext_resource type="Font" path="res://ui/theme/sans.tres" id="regular"]
+
+[node name="PlayerCard" type="Button"]
+custom_minimum_size = Vector2(0, 104)
+offset_right = 401
+offset_bottom = 104
+theme = ExtResource("mission")
+size_flags_horizontal = 3
+toggle_mode = true
+mouse_default_cursor_shape = 2
+
+[node name="Accent" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0
+anchor_top = 0
+anchor_right = 0
+anchor_bottom = 1
+offset_left = 0
+offset_top = 12
+offset_right = 3
+offset_bottom = -12
+mouse_filter = 2
+color = Color(0.39608, 0.87059, 1, 1)
+
+[node name="Index" type="Label" parent="."]
+layout_mode = 0
+offset_left = 12
+offset_top = 0
+offset_right = 65
+offset_bottom = 104
+mouse_filter = 2
+text = "01"
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+theme_override_fonts/font = ExtResource("digits")
+theme_override_font_sizes/font_size = 31
+theme_override_colors/font_color = Color(0.4, 0.8902, 0.94902, 1)
+
+[node name="Rule" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0
+anchor_top = 0
+anchor_right = 0
+anchor_bottom = 1
+offset_left = 73
+offset_top = 18
+offset_right = 74
+offset_bottom = -18
+mouse_filter = 2
+color = Color(0.25882, 0.39216, 0.49804, 0.54902)
+
+[node name="Callsign" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0
+anchor_top = 0
+anchor_right = 1
+anchor_bottom = 0
+offset_left = 91
+offset_top = 8
+offset_right = -98
+offset_bottom = 38
+mouse_filter = 2
+text = "玩家 01"
+horizontal_alignment = 0
+vertical_alignment = 1
+clip_text = true
+theme_override_fonts/font = ExtResource("bold")
+theme_override_font_sizes/font_size = 19
+theme_override_colors/font_color = Color(0.94118, 0.96863, 1, 1)
+
+[node name="Detail" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0
+anchor_top = 0
+anchor_right = 1
+anchor_bottom = 0
+offset_left = 91
+offset_top = 39
+offset_right = -12
+offset_bottom = 64
+mouse_filter = 2
+text = "北境隘口　·　第 1 波"
+horizontal_alignment = 0
+vertical_alignment = 1
+clip_text = true
+theme_override_fonts/font = ExtResource("regular")
+theme_override_font_sizes/font_size = 15
+theme_override_colors/font_color = Color(0.77647, 0.87059, 0.92549, 1)
+
+[node name="Date" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0
+anchor_top = 0
+anchor_right = 1
+anchor_bottom = 0
+offset_left = 91
+offset_top = 66
+offset_right = -105
+offset_bottom = 90
+mouse_filter = 2
+text = "当前进度"
+horizontal_alignment = 0
+vertical_alignment = 1
+clip_text = true
+theme_override_fonts/font = ExtResource("regular")
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(0.55294, 0.68235, 0.76863, 1)
+
+[node name="Status" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1
+anchor_top = 0
+anchor_right = 1
+anchor_bottom = 0
+offset_left = -100
+offset_top = 12
+offset_right = -18
+offset_bottom = 38
+mouse_filter = 2
+text = "当前玩家"
+horizontal_alignment = 2
+vertical_alignment = 1
+clip_text = true
+theme_override_fonts/font = ExtResource("bold")
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.39216, 0.93333, 0.82353, 1)
+
+[node name="Segment0" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1
+anchor_top = 0
+anchor_right = 1
+anchor_bottom = 0
+offset_left = -91
+offset_top = 77
+offset_right = -75
+offset_bottom = 81
+mouse_filter = 2
+color = Color(0.21176, 0.32157, 0.4, 1)
+
+[node name="Segment1" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1
+anchor_top = 0
+anchor_right = 1
+anchor_bottom = 0
+offset_left = -72
+offset_top = 77
+offset_right = -56
+offset_bottom = 81
+mouse_filter = 2
+color = Color(0.21176, 0.32157, 0.4, 1)
+
+[node name="Segment2" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1
+anchor_top = 0
+anchor_right = 1
+anchor_bottom = 0
+offset_left = -53
+offset_top = 77
+offset_right = -37
+offset_bottom = 81
+mouse_filter = 2
+color = Color(0.21176, 0.32157, 0.4, 1)
+
+[node name="Segment3" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1
+anchor_top = 0
+anchor_right = 1
+anchor_bottom = 0
+offset_left = -34
+offset_top = 77
+offset_right = -18
+offset_bottom = 81
+mouse_filter = 2
+color = Color(0.21176, 0.32157, 0.4, 1)

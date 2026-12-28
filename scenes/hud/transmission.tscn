@@ -1,0 +1,444 @@
+[gd_scene format=3]
+
+[ext_resource type="Theme" path="res://ui/theme/mission.tres" id="1_mission"]
+[ext_resource type="Script" path="res://ui/hud/transmission.gd" id="2_transmission"]
+[ext_resource type="Shader" path="res://ui/shaders/focus.gdshader" id="3_focus"]
+[ext_resource type="StyleBox" path="res://ui/theme/tag.tres" id="4_tag"]
+[ext_resource type="Font" path="res://ui/theme/heading.tres" id="5_heading"]
+[ext_resource type="StyleBox" path="res://ui/theme/panel.tres" id="6_panel"]
+[ext_resource type="Texture2D" path="res://assets/hud/icons/arrow.png" id="7_arrow"]
+[ext_resource type="Font" path="res://ui/theme/bold.tres" id="8_bold"]
+[ext_resource type="Shader" path="res://ui/shaders/console.gdshader" id="9_console"]
+[ext_resource type="Texture2D" path="res://assets/hud/officer.png" id="10_officer"]
+[ext_resource type="Font" path="res://ui/theme/tiny.tres" id="11_tiny"]
+[ext_resource type="Font" path="res://ui/theme/sans.tres" id="12_sans"]
+[ext_resource type="Font" path="res://ui/theme/tracking.tres" id="13_tracking"]
+
+[ext_resource type="Texture2D" path="res://assets/hud/officer_eyes.png" id="14_eyes"]
+[ext_resource type="Script" path="res://ui/hud/officer.gd" id="15_face"]
+[ext_resource type="Shader" path="res://ui/shaders/officer_display.gdshader" id="16_raster"]
+
+[sub_resource type="ShaderMaterial" id="Phosphor"]
+shader = ExtResource("16_raster")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_1"]
+shader = ExtResource("3_focus")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_2"]
+shader = ExtResource("9_console")
+shader_parameter/top_color = Color(0.0431373, 0.0980392, 0.145098, 0.996078)
+shader_parameter/bottom_color = Color(0.0313725, 0.0862745, 0.133333, 0.996078)
+shader_parameter/bevel = Vector4(0, 0, 0, 0)
+shader_parameter/edge = 1.0
+shader_parameter/sheen = 0.13
+shader_parameter/trim = Color(0.192157, 0.309804, 0.380392, 1)
+
+[node name="Transmission" type="Control"]
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme = ExtResource("1_mission")
+script = ExtResource("2_transmission")
+
+[node name="Focus" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(1, 1, 1, 1)
+visible = false
+material = SubResource("ShaderMaterial_1")
+
+[node name="Target" type="Control" parent="."]
+layout_mode = 0
+offset_right = 132
+offset_bottom = 34
+mouse_filter = 2
+visible = false
+
+[node name="Body" type="Panel" parent="Target"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = ExtResource("4_tag")
+
+[node name="Rail" type="ColorRect" parent="Target"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 1
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+offset_top = -2
+mouse_filter = 2
+color = Color(0.552941, 1, 0.94902, 1)
+
+[node name="Caption" type="Label" parent="Target"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+text = "选择机枪塔"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("5_heading")
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.552941, 1, 0.94902, 1)
+clip_text = true
+
+[node name="Tip" type="Polygon2D" parent="Target"]
+position = Vector2(66, 34)
+color = Color(0.552941, 1, 0.94902, 1)
+polygon = PackedVector2Array(-7,0,7,0,0,9)
+
+[node name="Indicator" type="Polygon2D" parent="."]
+position = Vector2(648, 701)
+color = Color(1, 0.854902, 0.466667, 1)
+polygon = PackedVector2Array(-8,-9,8,-9,0,0)
+visible = false
+
+[node name="Offscreen" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -218
+offset_top = 110
+offset_right = 218
+offset_bottom = 154
+mouse_filter = 2
+visible = false
+
+[node name="Body" type="Panel" parent="Offscreen"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = ExtResource("6_panel")
+
+[node name="Arrow" type="TextureRect" parent="Offscreen"]
+layout_mode = 0
+offset_left = 13
+offset_top = 10
+offset_right = 37
+offset_bottom = 34
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("7_arrow")
+stretch_mode = 5
+pivot_offset = Vector2(12, 12)
+self_modulate = Color(0.392157, 0.941176, 0.737255, 1)
+
+[node name="Message" type="Label" parent="Offscreen"]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1
+grow_horizontal = 2
+offset_left = 44
+offset_right = -12
+offset_bottom = 44
+mouse_filter = 2
+text = "按住中键拖动地图"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("8_bold")
+theme_override_font_sizes/font_size = 15
+theme_override_colors/font_color = Color(0.392157, 0.941176, 0.737255, 1)
+clip_text = true
+
+[node name="Radio" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 26
+offset_top = -445
+offset_right = 506
+offset_bottom = -256
+mouse_filter = 2
+
+[node name="Base" type="ColorRect" parent="Radio"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(1, 1, 1, 1)
+material = SubResource("ShaderMaterial_2")
+
+[node name="Line" type="ColorRect" parent="Radio"]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1
+grow_horizontal = 2
+offset_bottom = 2
+mouse_filter = 2
+color = Color(1, 0.615686, 0.4, 1)
+
+[node name="Portrait" type="Control" parent="Radio"]
+layout_mode = 1
+anchors_preset = -1
+anchor_bottom = 1
+grow_vertical = 2
+offset_left = 1
+offset_top = 2
+offset_right = 142
+offset_bottom = -1
+mouse_filter = 2
+clip_contents = true
+script = ExtResource("15_face")
+
+[node name="Phosphor" type="ColorRect" parent="Radio/Portrait"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+mouse_filter = 2
+material = SubResource("Phosphor")
+color = Color(0.345, 0.847, 1, 1)
+
+[node name="Officer" type="TextureRect" parent="Radio/Portrait"]
+layout_mode = 0
+offset_top = 30
+offset_right = 141
+offset_bottom = 186
+mouse_filter = 2
+expand_mode = 1
+texture_filter = 4
+texture = ExtResource("10_officer")
+
+[node name="Eyes" type="TextureRect" parent="Radio/Portrait/Officer"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+mouse_filter = 2
+expand_mode = 1
+texture_filter = 6
+texture = ExtResource("14_eyes")
+pivot_offset = Vector2(81.28, 69.67)
+
+[node name="Lids" type="Node2D" parent="Radio/Portrait/Officer"]
+visible = false
+scale = Vector2(0.8294, 0.8294)
+
+[node name="Left" type="Line2D" parent="Radio/Portrait/Officer/Lids"]
+points = PackedVector2Array(67, 81.5, 72, 83.5, 77, 85, 82, 85.4, 87, 85, 92.8, 83.5)
+width = 2.3
+default_color = Color(0.153, 0.11, 0.196, 1)
+begin_cap_mode = 2
+end_cap_mode = 2
+antialiased = true
+
+[node name="Right" type="Line2D" parent="Radio/Portrait/Officer/Lids"]
+points = PackedVector2Array(111, 83.4, 115, 84.8, 120, 85, 125, 83.7, 130, 81)
+width = 2.3
+default_color = Color(0.153, 0.11, 0.196, 1)
+begin_cap_mode = 2
+end_cap_mode = 2
+antialiased = true
+
+[node name="Text" type="Control" parent="Radio"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+offset_left = 157
+offset_right = -17
+mouse_filter = 2
+
+[node name="Callsign" type="Label" parent="Radio/Text"]
+layout_mode = 0
+offset_top = 3
+offset_right = 125
+offset_bottom = 41
+mouse_filter = 2
+text = "岚 · 工程副官"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("5_heading")
+theme_override_font_sizes/font_size = 16
+theme_override_colors/font_color = Color(1, 0.678431, 0.462745, 1)
+clip_text = true
+
+[node name="Sound0" type="ColorRect" parent="Radio/Text"]
+layout_mode = 0
+offset_left = 119
+offset_top = 19.5
+offset_right = 121
+offset_bottom = 24.5
+mouse_filter = 2
+color = Color(1, 0.670588, 0.411765, 1)
+
+[node name="Sound1" type="ColorRect" parent="Radio/Text"]
+layout_mode = 0
+offset_left = 123
+offset_top = 16.5
+offset_right = 125
+offset_bottom = 27.5
+mouse_filter = 2
+color = Color(1, 0.670588, 0.411765, 1)
+
+[node name="Sound2" type="ColorRect" parent="Radio/Text"]
+layout_mode = 0
+offset_left = 127
+offset_top = 14.5
+offset_right = 129
+offset_bottom = 29.5
+mouse_filter = 2
+color = Color(1, 0.670588, 0.411765, 1)
+
+[node name="Sound3" type="ColorRect" parent="Radio/Text"]
+layout_mode = 0
+offset_left = 131
+offset_top = 17.5
+offset_right = 133
+offset_bottom = 26.5
+mouse_filter = 2
+color = Color(1, 0.670588, 0.411765, 1)
+
+[node name="Sound4" type="ColorRect" parent="Radio/Text"]
+layout_mode = 0
+offset_left = 135
+offset_top = 19
+offset_right = 137
+offset_bottom = 25
+mouse_filter = 2
+color = Color(1, 0.670588, 0.411765, 1)
+
+[node name="Wave" type="Label" parent="Radio/Text"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1
+anchor_right = 1
+offset_left = -83
+offset_bottom = 42
+mouse_filter = 2
+text = "第 1 / 3 波"
+horizontal_alignment = 2
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("11_tiny")
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(0.733333, 0.796078, 0.847059, 1)
+clip_text = true
+
+[node name="Step0" type="Polygon2D" parent="Radio/Text"]
+polygon = PackedVector2Array(2,0,15,0,13,6,0,6)
+color = Color(1, 0.705882, 0.356863, 1)
+position = Vector2(-120, 19)
+
+[node name="Step1" type="Polygon2D" parent="Radio/Text"]
+polygon = PackedVector2Array(2,0,15,0,13,6,0,6)
+color = Color(0.168627, 0.25098, 0.313725, 1)
+position = Vector2(-104, 19)
+
+[node name="Step2" type="Polygon2D" parent="Radio/Text"]
+polygon = PackedVector2Array(2,0,15,0,13,6,0,6)
+color = Color(0.168627, 0.25098, 0.313725, 1)
+position = Vector2(-88, 19)
+
+[node name="Edge" type="ColorRect" parent="Radio/Text"]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1
+grow_horizontal = 2
+offset_top = 42
+offset_bottom = 43
+mouse_filter = 2
+color = Color(0.388235, 0.517647, 0.6, 0.301961)
+
+[node name="Content" type="RichTextLabel" parent="Radio/Text"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+offset_top = 52
+offset_bottom = -39
+mouse_filter = 2
+bbcode_enabled = true
+scroll_active = false
+text = "指挥官，我是工程副官岚。北侧雾区侦测到虫群，正向核心逼近！请先选择[color=#ffda77][b]机枪塔[/b][/color]。"
+theme_override_fonts/normal_font = ExtResource("12_sans")
+theme_override_fonts/bold_font = ExtResource("8_bold")
+theme_override_font_sizes/normal_font_size = 16
+theme_override_font_sizes/bold_font_size = 16
+theme_override_constants/line_separation = 4
+theme_override_colors/default_color = Color(0.882353, 0.933333, 0.972549, 1)
+
+[node name="Order" type="Label" parent="Radio/Text"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 1
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+offset_top = -40
+offset_right = -80
+offset_bottom = -3
+mouse_filter = 2
+text = "◇ 守住北隘"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("13_tracking")
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(1, 0.717647, 0.470588, 1)
+clip_text = true
+
+[node name="Advance" type="Button" parent="Radio/Text"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 1
+anchor_bottom = 1
+offset_top = -40
+offset_right = 174
+offset_bottom = -3
+mouse_filter = 0
+text = "▼ 点击空白处继续"
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 14
+theme_type_variation = &"Flat"
+visible = false
+theme_override_colors/font_color = Color(1, 0.74902, 0.47451, 1)
+
+[node name="Return" type="Button" parent="Radio/Text"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1
+anchor_top = 1
+anchor_right = 1
+anchor_bottom = 1
+offset_left = -78
+offset_top = -40
+offset_right = 5
+offset_bottom = -3
+mouse_filter = 0
+text = "←  主界面"
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 13
+theme_type_variation = &"Flat"
+theme_override_colors/font_color = Color(0.662745, 0.752941, 0.819608, 1)
+
+[connection signal="pressed" from="Radio/Text/Advance" to="." method="_on_action" binds=["guideAdvance"]]
+[connection signal="pressed" from="Radio/Text/Return" to="." method="_on_action" binds=["guideSkip"]]

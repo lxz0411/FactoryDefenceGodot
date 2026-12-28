@@ -1,0 +1,19 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/models/beacon.res" id="1_beacon"]
+[ext_resource type="Material" path="res://render/materials/solid.tres" id="2_solid"]
+[ext_resource type="ArrayMesh" path="res://assets/models/beacon-top.res" id="3_beacon_top"]
+
+[node name="Beacon" type="Node3D"]
+metadata/art = "beacon"
+
+[node name="Foundation" type="MeshInstance3D" parent="."]
+mesh = ExtResource("1_beacon")
+material_override = ExtResource("2_solid")
+cast_shadow = 0
+
+[node name="Head" type="MeshInstance3D" parent="."]
+mesh = ExtResource("3_beacon_top")
+material_override = ExtResource("2_solid")
+cast_shadow = 0
+position = Vector3(0, 1.001, 0)

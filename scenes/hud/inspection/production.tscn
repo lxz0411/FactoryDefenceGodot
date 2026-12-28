@@ -1,0 +1,506 @@
+[gd_scene format=3]
+
+[ext_resource type="Theme" path="res://ui/theme/mission.tres" id="1_mission"]
+[ext_resource type="Script" path="res://ui/hud/inspection/production.gd" id="2_production"]
+[ext_resource type="Texture2D" path="res://assets/hud/stock/iron.png" id="3_iron"]
+[ext_resource type="Font" path="res://ui/theme/din.tres" id="4_din"]
+[ext_resource type="Texture2D" path="res://assets/hud/icons/arrow.png" id="5_arrow"]
+[ext_resource type="Texture2D" path="res://assets/hud/stock/ammo.png" id="6_ammo"]
+[ext_resource type="Font" path="res://ui/theme/digits.tres" id="7_digits"]
+[ext_resource type="Font" path="res://ui/theme/sans.tres" id="8_sans"]
+[ext_resource type="PackedScene" path="res://scenes/hud/inspection/upgrade_gain.tscn" id="10_gain"]
+
+[node name="Production" type="VBoxContainer"]
+offset_right = 290
+offset_bottom = 35
+mouse_filter = 2
+theme = ExtResource("1_mission")
+script = ExtResource("2_production")
+custom_minimum_size = Vector2(0, 0)
+theme_override_constants/separation = 0
+
+[node name="Recipe" type="Control" parent="."]
+layout_mode = 2
+mouse_filter = 2
+custom_minimum_size = Vector2(0, 57)
+
+[node name="Panel" type="ColorRect" parent="Recipe"]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1
+grow_horizontal = 2
+offset_top = 9
+offset_bottom = 49
+mouse_filter = 2
+color = Color(0.0980392, 0.2, 0.266667, 0.772549)
+
+[node name="Raw" type="TextureRect" parent="Recipe"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -110
+offset_top = 18
+offset_right = -88
+offset_bottom = 40
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("3_iron")
+stretch_mode = 5
+
+[node name="Input" type="Label" parent="Recipe"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -81
+offset_top = 9
+offset_right = -1
+offset_bottom = 49
+mouse_filter = 2
+text = "2 赤铜矿"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("4_din")
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(0.815686, 0.894118, 0.917647, 1)
+clip_text = true
+
+[node name="Arrow" type="TextureRect" parent="Recipe"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -13
+offset_top = 18
+offset_right = 9
+offset_bottom = 40
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("5_arrow")
+stretch_mode = 5
+self_modulate = Color(0.439216, 0.917647, 1, 1)
+
+[node name="Output" type="TextureRect" parent="Recipe"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = 20
+offset_top = 18
+offset_right = 42
+offset_bottom = 40
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("6_ammo")
+stretch_mode = 5
+
+[node name="Amount" type="Label" parent="Recipe"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = 49
+offset_top = 9
+offset_right = 142
+offset_bottom = 49
+mouse_filter = 2
+text = "12 弹药"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("7_digits")
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.929412, 0.964706, 1, 1)
+clip_text = true
+
+[node name="Reserve" type="Control" parent="."]
+layout_mode = 2
+mouse_filter = 2
+custom_minimum_size = Vector2(0, 27)
+
+[node name="Title" type="Label" parent="Reserve"]
+layout_mode = 1
+anchors_preset = -1
+anchor_bottom = 1
+grow_vertical = 2
+offset_right = 143
+mouse_filter = 2
+text = "厂内赤铜矿"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("8_sans")
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(0.662745, 0.756863, 0.823529, 1)
+clip_text = true
+
+[node name="Right" type="HBoxContainer" parent="Reserve"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+alignment = 2
+theme_override_constants/separation = 5
+
+[node name="Value" type="Label" parent="Reserve/Right"]
+layout_mode = 2
+mouse_filter = 2
+text = "0 / 40　·　在途 0"
+horizontal_alignment = 2
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("7_digits")
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.929412, 0.964706, 1, 1)
+clip_text = false
+
+[node name="Gain" parent="Reserve/Right" instance=ExtResource("10_gain")]
+layout_mode = 2
+
+[node name="Stored" type="Control" parent="."]
+layout_mode = 2
+mouse_filter = 2
+custom_minimum_size = Vector2(0, 27)
+
+[node name="Title" type="Label" parent="Stored"]
+layout_mode = 1
+anchors_preset = -1
+anchor_bottom = 1
+grow_vertical = 2
+offset_right = 143
+mouse_filter = 2
+text = "核心弹药"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("8_sans")
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(0.662745, 0.756863, 0.823529, 1)
+clip_text = true
+
+[node name="Right" type="HBoxContainer" parent="Stored"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+alignment = 2
+theme_override_constants/separation = 5
+
+[node name="Value" type="Label" parent="Stored/Right"]
+layout_mode = 2
+mouse_filter = 2
+text = "0 / 40　·　在途 0"
+horizontal_alignment = 2
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("7_digits")
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.929412, 0.964706, 1, 1)
+clip_text = false
+
+[node name="Gain" parent="Stored/Right" instance=ExtResource("10_gain")]
+layout_mode = 2
+
+[node name="Need" type="Label" parent="."]
+layout_mode = 2
+mouse_filter = 2
+text = "下一批还需腾出 5 格仓位"
+horizontal_alignment = 2
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("8_sans")
+theme_override_font_sizes/font_size = 12
+theme_override_colors/font_color = Color(1, 0.705882, 0.356863, 1)
+clip_text = true
+custom_minimum_size = Vector2(0, 23)
+
+[node name="Efficiency" type="Control" parent="."]
+layout_mode = 2
+mouse_filter = 2
+custom_minimum_size = Vector2(0, 27)
+
+[node name="Title" type="Label" parent="Efficiency"]
+layout_mode = 1
+anchors_preset = -1
+anchor_bottom = 1
+grow_vertical = 2
+offset_right = 143
+mouse_filter = 2
+text = "等级效率"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("8_sans")
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(0.662745, 0.756863, 0.823529, 1)
+clip_text = true
+
+[node name="Right" type="HBoxContainer" parent="Efficiency"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+alignment = 2
+theme_override_constants/separation = 5
+
+[node name="Value" type="Label" parent="Efficiency/Right"]
+layout_mode = 2
+mouse_filter = 2
+text = "1 倍"
+horizontal_alignment = 2
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("7_digits")
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.929412, 0.964706, 1, 1)
+clip_text = false
+
+[node name="Gain" parent="Efficiency/Right" instance=ExtResource("10_gain")]
+layout_mode = 2
+
+[node name="Cycle" type="Control" parent="."]
+layout_mode = 2
+mouse_filter = 2
+custom_minimum_size = Vector2(0, 27)
+
+[node name="Title" type="Label" parent="Cycle"]
+layout_mode = 1
+anchors_preset = -1
+anchor_bottom = 1
+grow_vertical = 2
+offset_right = 143
+mouse_filter = 2
+text = "生产周期"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("8_sans")
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(0.662745, 0.756863, 0.823529, 1)
+clip_text = true
+
+[node name="Right" type="HBoxContainer" parent="Cycle"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+alignment = 2
+theme_override_constants/separation = 5
+
+[node name="Value" type="Label" parent="Cycle/Right"]
+layout_mode = 2
+mouse_filter = 2
+text = "2.00 秒"
+horizontal_alignment = 2
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("7_digits")
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.929412, 0.964706, 1, 1)
+clip_text = false
+
+[node name="Gain" parent="Cycle/Right" instance=ExtResource("10_gain")]
+layout_mode = 2
+
+[node name="Rate" type="Control" parent="."]
+layout_mode = 2
+mouse_filter = 2
+custom_minimum_size = Vector2(0, 27)
+
+[node name="Title" type="Label" parent="Rate"]
+layout_mode = 1
+anchors_preset = -1
+anchor_bottom = 1
+grow_vertical = 2
+offset_right = 143
+mouse_filter = 2
+text = "每分钟产量"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("8_sans")
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(0.662745, 0.756863, 0.823529, 1)
+clip_text = true
+
+[node name="Right" type="HBoxContainer" parent="Rate"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+alignment = 2
+theme_override_constants/separation = 5
+
+[node name="Value" type="Label" parent="Rate/Right"]
+layout_mode = 2
+mouse_filter = 2
+text = "360"
+horizontal_alignment = 2
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("7_digits")
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.929412, 0.964706, 1, 1)
+clip_text = false
+
+[node name="Gain" parent="Rate/Right" instance=ExtResource("10_gain")]
+layout_mode = 2
+
+[node name="Usage" type="Control" parent="."]
+layout_mode = 2
+mouse_filter = 2
+custom_minimum_size = Vector2(0, 27)
+
+[node name="Title" type="Label" parent="Usage"]
+layout_mode = 1
+anchors_preset = -1
+anchor_bottom = 1
+grow_vertical = 2
+offset_right = 143
+mouse_filter = 2
+text = "每分钟耗矿"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("8_sans")
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(0.662745, 0.756863, 0.823529, 1)
+clip_text = true
+
+[node name="Right" type="HBoxContainer" parent="Usage"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+alignment = 2
+theme_override_constants/separation = 5
+
+[node name="Value" type="Label" parent="Usage/Right"]
+layout_mode = 2
+mouse_filter = 2
+text = "360"
+horizontal_alignment = 2
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("7_digits")
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.929412, 0.964706, 1, 1)
+clip_text = false
+
+[node name="Gain" parent="Usage/Right" instance=ExtResource("10_gain")]
+layout_mode = 2
+modulate = Color(1, 0.32, 0.28, 1)
+
+[node name="Destination" type="Control" parent="."]
+layout_mode = 2
+mouse_filter = 2
+custom_minimum_size = Vector2(0, 27)
+
+[node name="Title" type="Label" parent="Destination"]
+layout_mode = 1
+anchors_preset = -1
+anchor_bottom = 1
+grow_vertical = 2
+offset_right = 143
+mouse_filter = 2
+text = "运输终点"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("8_sans")
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(0.662745, 0.756863, 0.823529, 1)
+clip_text = true
+
+[node name="Right" type="HBoxContainer" parent="Destination"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+alignment = 2
+theme_override_constants/separation = 5
+
+[node name="Value" type="Label" parent="Destination/Right"]
+layout_mode = 2
+mouse_filter = 2
+text = "核心基地 · 待铺管"
+horizontal_alignment = 2
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("7_digits")
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.929412, 0.964706, 1, 1)
+clip_text = false
+
+[node name="Boost" type="Control" parent="."]
+layout_mode = 2
+mouse_filter = 2
+custom_minimum_size = Vector2(0, 27)
+
+[node name="Title" type="Label" parent="Boost"]
+layout_mode = 1
+anchors_preset = -1
+anchor_bottom = 1
+grow_vertical = 2
+offset_right = 143
+mouse_filter = 2
+text = "短线加速"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("8_sans")
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(0.662745, 0.756863, 0.823529, 1)
+clip_text = true
+
+[node name="Right" type="HBoxContainer" parent="Boost"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+alignment = 2
+theme_override_constants/separation = 5
+
+[node name="Value" type="Label" parent="Boost/Right"]
+layout_mode = 2
+mouse_filter = 2
+text = "原料管线需 ≤ 3 段"
+horizontal_alignment = 2
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("7_digits")
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.929412, 0.964706, 1, 1)
+clip_text = false
+
+[node name="Progress" type="Control" parent="."]
+layout_mode = 2
+mouse_filter = 2
+custom_minimum_size = Vector2(0, 19)
+
+[node name="Rail" type="ColorRect" parent="Progress"]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1
+grow_horizontal = 2
+offset_top = 8
+offset_bottom = 12
+mouse_filter = 2
+color = Color(0.156863, 0.286275, 0.352941, 1)
+
+[node name="Fill" type="ColorRect" parent="Progress/Rail"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.439216, 0.917647, 1, 1)

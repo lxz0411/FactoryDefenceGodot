@@ -1,0 +1,60 @@
+extends "res://tests/driver.gd"
+
+
+func run():
+	var dialog = app.dialogs
+	var book = dialog.get_node("Manual")
+	key(KEY_H)
+	await frames(14)
+	check(dialog.active == book and m.page == 0, "H opens manual")
+	await shot("book-quick")
+	key(KEY_RIGHT)
+	await frames(5)
+	check(m.page == 1, "Next tab")
+	await shot("book-logistics")
+	tap(book.tabs[2])
+	await frames(4)
+	check(m.page == 2, "Go to deployment tab")
+	await shot("book-defense")
+	tap(book.tabs[3])
+	await frames(5)
+	check(m.page == 3, "Go to roster tab")
+	await shot("book-atlas")
+	for j in D.bugs.size():
+		var type = D.bugs.keys()[j]
+		check(m.atlas == type, "selection " + type)
+		var record = book.get_node("Pages/Atlas/Record")
+		check(record.species == type, "specimen " + type)
+		check(record.models.get_child(j).visible, "mesh " + type)
+		await frames(3)
+		if j in [5, 7]:
+			await shot("book-" + type)
+		key(KEY_DOWN)
+	tap(book.tabs[4])
+	await frames(3)
+	check(m.page == 4, "shortcuts")
+	await shot("book-keys")
+	key(KEY_H)
+	check(not m.modal, "H closes manual")
+	app.profile.grant("campaign")
+	app.profile.slots.campaign = Battle.restore(D.load_json("res://tests/late_basin.json"))
+	tap(app.title.get_node("Operations/Atlas"))
+	await frames(15)
+	check(m.page == 3 and m.modal == "manual", "direct atlas access")
+	tap(book.tabs[2])
+	await frames(3)
+	var rows = book.get_node("Pages/Defense/Padding/Rows")
+	var toggle = rows.get_node("GunSkills")
+	check(toggle.visible, "unlocked specializations visible")
+	if toggle.visible:
+		tap(toggle)
+		await frames(4)
+		check(rows.get_node("GunTier0").visible, "expand specialization list")
+		await shot("book-unlocked")
+	tap(book.tabs[0])
+	await frames(2)
+	check(
+		not book.has_node("Pages/Quick/Padding/Rows/Practice"), "instructions end with normal campaign help"
+	)
+	key(KEY_ESCAPE)
+	check(not m.modal and m.in_menu, "leave manual")

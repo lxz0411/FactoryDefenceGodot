@@ -1,0 +1,567 @@
+[gd_scene format=3]
+
+[ext_resource type="Theme" path="res://ui/theme/mission.tres" id="1_mission"]
+[ext_resource type="Script" path="res://ui/dialogs/quick.gd" id="2_quick"]
+[ext_resource type="Font" path="res://ui/theme/digits.tres" id="3_digits"]
+[ext_resource type="Font" path="res://ui/theme/bold.tres" id="4_bold"]
+[ext_resource type="Font" path="res://ui/theme/sans.tres" id="5_sans"]
+[ext_resource type="Texture2D" path="res://assets/hud/thumb/core.png" id="6_core"]
+[ext_resource type="Texture2D" path="res://assets/hud/thumb/mine.png" id="7_mine"]
+[ext_resource type="Texture2D" path="res://assets/hud/icons/chevron.png" id="8_chevron"]
+[ext_resource type="Texture2D" path="res://assets/hud/thumb/foundry.png" id="9_foundry"]
+[ext_resource type="Texture2D" path="res://assets/hud/thumb/ammo.png" id="10_ammo"]
+[ext_resource type="Texture2D" path="res://assets/hud/thumb/gun.png" id="11_gun"]
+[ext_resource type="Texture2D" path="res://assets/hud/thumb/beacon.png" id="12_beacon"]
+[ext_resource type="Texture2D" path="res://assets/hud/icons/gear.png" id="13_options"]
+[ext_resource type="Texture2D" path="res://assets/hud/icons/save.png" id="14_drive"]
+
+[node name="QuickStart" type="ScrollContainer"]
+offset_right = 908
+offset_bottom = 605
+mouse_filter = 0
+theme = ExtResource("1_mission")
+script = ExtResource("2_quick")
+horizontal_scroll_mode = 0
+vertical_scroll_mode = 1
+follow_focus = true
+
+[node name="Padding" type="MarginContainer" parent="."]
+layout_mode = 2
+mouse_filter = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/margin_top = 9
+theme_override_constants/margin_left = 27
+theme_override_constants/margin_right = 27
+theme_override_constants/margin_bottom = 23
+
+[node name="Rows" type="VBoxContainer" parent="Padding"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 0
+
+[node name="Core" type="Control" parent="Padding/Rows"]
+layout_mode = 2
+mouse_filter = 2
+custom_minimum_size = Vector2(0, 122)
+size_flags_vertical = 3
+
+[node name="Index" type="Label" parent="Padding/Rows/Core"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 7
+offset_top = -29
+offset_right = 78
+offset_bottom = 29
+mouse_filter = 2
+text = "01"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("3_digits")
+theme_override_font_sizes/font_size = 39
+theme_override_colors/font_color = Color(0.439216, 0.917647, 1, 1)
+clip_text = true
+
+[node name="Copy" type="VBoxContainer" parent="Padding/Rows/Core"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+offset_left = 87
+offset_right = -239
+mouse_filter = 2
+alignment = 1
+theme_override_constants/separation = 6
+
+[node name="Title" type="Label" parent="Padding/Rows/Core/Copy"]
+layout_mode = 2
+mouse_filter = 2
+text = "守住核心"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("4_bold")
+theme_override_font_sizes/font_size = 17
+theme_override_colors/font_color = Color(0.929412, 0.964706, 1, 1)
+clip_text = true
+metadata/catalog_text = "{manual.core.title}"
+
+[node name="Text" type="Label" parent="Padding/Rows/Core/Copy"]
+layout_mode = 2
+mouse_filter = 2
+text = "红线是虫群的进攻路线。按住右键旋转视角，按住中键拖动地图，滚轮缩放。把防御塔放在红线的转角，留出建厂的空地。"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("5_sans")
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.729412, 0.811765, 0.866667, 1)
+autowrap_mode = 3
+theme_override_constants/line_spacing = 6
+metadata/catalog_text = "{manual.core.body}"
+
+[node name="Steps" type="HBoxContainer" parent="Padding/Rows/Core"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1
+anchor_top = 0.5
+anchor_right = 1
+anchor_bottom = 0.5
+offset_left = -226
+offset_top = -58
+offset_bottom = 58
+mouse_filter = 2
+alignment = 1
+theme_override_constants/separation = 1
+
+[node name="Unit0" type="TextureRect" parent="Padding/Rows/Core/Steps"]
+layout_mode = 2
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("6_core")
+stretch_mode = 5
+custom_minimum_size = Vector2(110, 0)
+
+[node name="Alloy" type="Control" parent="Padding/Rows"]
+layout_mode = 2
+mouse_filter = 2
+custom_minimum_size = Vector2(0, 122)
+size_flags_vertical = 3
+
+[node name="Rule" type="ColorRect" parent="Padding/Rows/Alloy"]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1
+grow_horizontal = 2
+offset_bottom = 1
+mouse_filter = 2
+color = Color(0.443137, 0.584314, 0.682353, 0.196078)
+
+[node name="Index" type="Label" parent="Padding/Rows/Alloy"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 7
+offset_top = -29
+offset_right = 78
+offset_bottom = 29
+mouse_filter = 2
+text = "02"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("3_digits")
+theme_override_font_sizes/font_size = 39
+theme_override_colors/font_color = Color(0.439216, 0.917647, 1, 1)
+clip_text = true
+
+[node name="Copy" type="VBoxContainer" parent="Padding/Rows/Alloy"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+offset_left = 87
+offset_right = -239
+mouse_filter = 2
+alignment = 1
+theme_override_constants/separation = 6
+
+[node name="Title" type="Label" parent="Padding/Rows/Alloy/Copy"]
+layout_mode = 2
+mouse_filter = 2
+text = "炼出第一批合金"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("4_bold")
+theme_override_font_sizes/font_size = 17
+theme_override_colors/font_color = Color(0.929412, 0.964706, 1, 1)
+clip_text = true
+metadata/catalog_text = "{manual.alloy.title}"
+
+[node name="Text" type="Label" parent="Padding/Rows/Alloy/Copy"]
+layout_mode = 2
+mouse_filter = 2
+text = "在金黄色的钛金矿上放采矿机，旁边建合金炉。按 P 进入地下，依次点矿机、合金炉和核心。再按 P 返回地表。"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("5_sans")
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.729412, 0.811765, 0.866667, 1)
+autowrap_mode = 3
+theme_override_constants/line_spacing = 6
+metadata/catalog_text = "{manual.alloy.body}"
+
+[node name="Steps" type="HBoxContainer" parent="Padding/Rows/Alloy"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1
+anchor_top = 0.5
+anchor_right = 1
+anchor_bottom = 0.5
+offset_left = -226
+offset_top = -58
+offset_bottom = 58
+mouse_filter = 2
+alignment = 1
+theme_override_constants/separation = 1
+
+[node name="Unit0" type="TextureRect" parent="Padding/Rows/Alloy/Steps"]
+layout_mode = 2
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("7_mine")
+stretch_mode = 5
+custom_minimum_size = Vector2(62, 0)
+
+[node name="Arrow1" type="TextureRect" parent="Padding/Rows/Alloy/Steps"]
+layout_mode = 2
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("8_chevron")
+stretch_mode = 5
+custom_minimum_size = Vector2(16, 0)
+self_modulate = Color(0.501961, 0.886275, 0.984314, 1)
+
+[node name="Unit1" type="TextureRect" parent="Padding/Rows/Alloy/Steps"]
+layout_mode = 2
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("9_foundry")
+stretch_mode = 5
+custom_minimum_size = Vector2(62, 0)
+
+[node name="Arrow2" type="TextureRect" parent="Padding/Rows/Alloy/Steps"]
+layout_mode = 2
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("8_chevron")
+stretch_mode = 5
+custom_minimum_size = Vector2(16, 0)
+self_modulate = Color(0.501961, 0.886275, 0.984314, 1)
+
+[node name="Unit2" type="TextureRect" parent="Padding/Rows/Alloy/Steps"]
+layout_mode = 2
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("6_core")
+stretch_mode = 5
+custom_minimum_size = Vector2(62, 0)
+
+[node name="Supply" type="Control" parent="Padding/Rows"]
+layout_mode = 2
+mouse_filter = 2
+custom_minimum_size = Vector2(0, 122)
+size_flags_vertical = 3
+
+[node name="Rule" type="ColorRect" parent="Padding/Rows/Supply"]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1
+grow_horizontal = 2
+offset_bottom = 1
+mouse_filter = 2
+color = Color(0.443137, 0.584314, 0.682353, 0.196078)
+
+[node name="Index" type="Label" parent="Padding/Rows/Supply"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 7
+offset_top = -29
+offset_right = 78
+offset_bottom = 29
+mouse_filter = 2
+text = "03"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("3_digits")
+theme_override_font_sizes/font_size = 39
+theme_override_colors/font_color = Color(0.439216, 0.917647, 1, 1)
+clip_text = true
+
+[node name="Copy" type="VBoxContainer" parent="Padding/Rows/Supply"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+offset_left = 87
+offset_right = -239
+mouse_filter = 2
+alignment = 1
+theme_override_constants/separation = 6
+
+[node name="Title" type="Label" parent="Padding/Rows/Supply/Copy"]
+layout_mode = 2
+mouse_filter = 2
+text = "给防线供弹"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("4_bold")
+theme_override_font_sizes/font_size = 17
+theme_override_colors/font_color = Color(0.929412, 0.964706, 1, 1)
+clip_text = true
+metadata/catalog_text = "{manual.supply.title}"
+
+[node name="Text" type="Label" parent="Padding/Rows/Supply/Copy"]
+layout_mode = 2
+mouse_filter = 2
+text = "在赤铜矿上建第二台矿机，接通弹药厂和核心。弹药入库后，机枪塔和榴弹炮就能开火。蓝晶矿送入发电站可为能量塔供电。"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("5_sans")
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.729412, 0.811765, 0.866667, 1)
+autowrap_mode = 3
+theme_override_constants/line_spacing = 6
+metadata/catalog_text = "{manual.supply.body}"
+
+[node name="Steps" type="HBoxContainer" parent="Padding/Rows/Supply"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1
+anchor_top = 0.5
+anchor_right = 1
+anchor_bottom = 0.5
+offset_left = -226
+offset_top = -58
+offset_bottom = 58
+mouse_filter = 2
+alignment = 1
+theme_override_constants/separation = 1
+
+[node name="Unit0" type="TextureRect" parent="Padding/Rows/Supply/Steps"]
+layout_mode = 2
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("10_ammo")
+stretch_mode = 5
+custom_minimum_size = Vector2(78, 0)
+
+[node name="Arrow1" type="TextureRect" parent="Padding/Rows/Supply/Steps"]
+layout_mode = 2
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("8_chevron")
+stretch_mode = 5
+custom_minimum_size = Vector2(16, 0)
+self_modulate = Color(0.501961, 0.886275, 0.984314, 1)
+
+[node name="Unit1" type="TextureRect" parent="Padding/Rows/Supply/Steps"]
+layout_mode = 2
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("11_gun")
+stretch_mode = 5
+custom_minimum_size = Vector2(78, 0)
+
+[node name="Explore" type="Control" parent="Padding/Rows"]
+layout_mode = 2
+mouse_filter = 2
+custom_minimum_size = Vector2(0, 122)
+size_flags_vertical = 3
+
+[node name="Rule" type="ColorRect" parent="Padding/Rows/Explore"]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1
+grow_horizontal = 2
+offset_bottom = 1
+mouse_filter = 2
+color = Color(0.443137, 0.584314, 0.682353, 0.196078)
+
+[node name="Index" type="Label" parent="Padding/Rows/Explore"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 7
+offset_top = -29
+offset_right = 78
+offset_bottom = 29
+mouse_filter = 2
+text = "04"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("3_digits")
+theme_override_font_sizes/font_size = 39
+theme_override_colors/font_color = Color(0.439216, 0.917647, 1, 1)
+clip_text = true
+
+[node name="Copy" type="VBoxContainer" parent="Padding/Rows/Explore"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+offset_left = 87
+offset_right = -239
+mouse_filter = 2
+alignment = 1
+theme_override_constants/separation = 6
+
+[node name="Title" type="Label" parent="Padding/Rows/Explore/Copy"]
+layout_mode = 2
+mouse_filter = 2
+text = "找到虫巢"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("4_bold")
+theme_override_font_sizes/font_size = 17
+theme_override_colors/font_color = Color(0.929412, 0.964706, 1, 1)
+clip_text = true
+metadata/catalog_text = "{manual.explore.title}"
+
+[node name="Text" type="Label" parent="Padding/Rows/Explore/Copy"]
+layout_mode = 2
+mouse_filter = 2
+text = "在雾边建视野塔，追踪红色虚线的源头。每张战役地图有 14 个补给箱，回收矩阵核心可升级基地。波间有 40 秒整备，按 空格 暂停布阵，按 Enter 提前迎敌，每提前一分钟奖励 50 合金。跳过的时间计入生产、施工和冷却。"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("5_sans")
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.729412, 0.811765, 0.866667, 1)
+autowrap_mode = 3
+theme_override_constants/line_spacing = 6
+metadata/catalog_text = "{manual.explore.body}"
+
+[node name="Steps" type="HBoxContainer" parent="Padding/Rows/Explore"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1
+anchor_top = 0.5
+anchor_right = 1
+anchor_bottom = 0.5
+offset_left = -226
+offset_top = -58
+offset_bottom = 58
+mouse_filter = 2
+alignment = 1
+theme_override_constants/separation = 1
+
+[node name="Unit0" type="TextureRect" parent="Padding/Rows/Explore/Steps"]
+layout_mode = 2
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("12_beacon")
+stretch_mode = 5
+custom_minimum_size = Vector2(110, 0)
+
+[node name="Players" type="Control" parent="Padding/Rows"]
+layout_mode = 2
+mouse_filter = 2
+custom_minimum_size = Vector2(0, 122)
+size_flags_vertical = 3
+
+[node name="Rule" type="ColorRect" parent="Padding/Rows/Players"]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1
+grow_horizontal = 2
+offset_bottom = 1
+mouse_filter = 2
+color = Color(0.443137, 0.584314, 0.682353, 0.196078)
+
+[node name="Index" type="Label" parent="Padding/Rows/Players"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 7
+offset_top = -29
+offset_right = 78
+offset_bottom = 29
+mouse_filter = 2
+text = "05"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("3_digits")
+theme_override_font_sizes/font_size = 39
+theme_override_colors/font_color = Color(0.439216, 0.917647, 1, 1)
+clip_text = true
+
+[node name="Copy" type="VBoxContainer" parent="Padding/Rows/Players"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+offset_left = 87
+offset_right = -239
+mouse_filter = 2
+alignment = 1
+theme_override_constants/separation = 6
+
+[node name="Title" type="Label" parent="Padding/Rows/Players/Copy"]
+layout_mode = 2
+mouse_filter = 2
+text = "保存与读取"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("4_bold")
+theme_override_font_sizes/font_size = 17
+theme_override_colors/font_color = Color(0.929412, 0.964706, 1, 1)
+clip_text = true
+metadata/catalog_text = "{manual.players.title}"
+
+[node name="Text" type="Label" parent="Padding/Rows/Players/Copy"]
+layout_mode = 2
+mouse_filter = 2
+text = "战局进度会自动保存。打开系统设置，点「手动存档」保留当前战场。点「读取存档」可回到该时刻，或选空位创建新玩家。最多 6 位玩家，关卡和图鉴进度各自独立。"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("5_sans")
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.729412, 0.811765, 0.866667, 1)
+autowrap_mode = 3
+theme_override_constants/line_spacing = 6
+metadata/catalog_text = "{manual.players.body}"
+
+[node name="Steps" type="HBoxContainer" parent="Padding/Rows/Players"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1
+anchor_top = 0.5
+anchor_right = 1
+anchor_bottom = 0.5
+offset_left = -226
+offset_top = -58
+offset_bottom = 58
+mouse_filter = 2
+alignment = 1
+theme_override_constants/separation = 14
+
+[node name="Item0" type="TextureRect" parent="Padding/Rows/Players/Steps"]
+layout_mode = 2
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("13_options")
+stretch_mode = 5
+self_modulate = Color(0.52, 0.86, 0.95, 1)
+custom_minimum_size = Vector2(42, 0)
+
+[node name="Item1" type="TextureRect" parent="Padding/Rows/Players/Steps"]
+layout_mode = 2
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("8_chevron")
+stretch_mode = 5
+self_modulate = Color(0.52, 0.86, 0.95, 1)
+custom_minimum_size = Vector2(19, 0)
+
+[node name="Item2" type="TextureRect" parent="Padding/Rows/Players/Steps"]
+layout_mode = 2
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("14_drive")
+stretch_mode = 5
+self_modulate = Color(0.52, 0.86, 0.95, 1)
+custom_minimum_size = Vector2(42, 0)
