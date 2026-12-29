@@ -37,6 +37,7 @@ npm ci --prefix pipeline
 node pipeline/blueprints.mjs
 & $blender --background --factory-startup --threads 4 --python-exit-code 1 --python pipeline/model_foundry.py
 & $godot --headless --path . --script pipeline/pack_meshes.gd
+& $godot --headless --path . --script pipeline/pack_breakup.gd
 & $godot --headless --path . --script pipeline/pack_outskirts.gd
 & $godot --path . --script pipeline/pack_vapor.gd
 & $godot --headless --path . --import
@@ -47,6 +48,7 @@ node pipeline/blueprints.mjs
 - [model_foundry.py](model_foundry.py) 仅在 Blender 后台模式运行。它在 Blender 内建立网格、硬边、自定义法线及材质属性，保存源文件，并从 Blender 网格读回每个面角与原配方比较。游戏的 `(x, y, z)` 对应 Blender 的 `(x, -z, y)`。只有坐标、法线、色彩和发光均相同的顶点才可合并。
 - [assembly_views.py](assembly_views.py) 生成展示页。修改造型请改动配方或建模脚本后重建。直接在 Blender 里移动展示用父对象不会改变游戏资源。重建会覆盖 `AshenOrbit.blend`，请另存个人修改。
 - [pack_meshes.gd](pack_meshes.gd) 把二进制中间数据保存为原生 ArrayMesh 和地质纹理。网格使用 Godot 的正面绕序，`CUSTOM0.xyz` 保存浮点法线，`CUSTOM0.w` 保存发光强度，`COLOR` 保存原始 RGB 色值。模型没有减面或自动生成低面数版本。
+- [pack_breakup.gd](pack_breakup.gd) 读取设施和旋转组件原网格，将同一零件的旋转中心与包围盒对角线写入 [崩毁数据](../assets/data/breakup.res)。更新设施网格、顶点顺序或特化部件后重跑，随后执行 [战损测试](../tests/destruction_fx.gd)。仅战损效果使用该数据，完整模型与选取范围不受影响。
 - [pack_outskirts.gd](pack_outskirts.gd) 使用已打包的岩石与残骸网格烘焙 [边界外景](../scenes/world/outskirts.tscn)，并由 [outskirts_shadows.gd](outskirts_shadows.gd) 写入三种地图轮廓的地表投影。修改外缘分布、模型或地图尺寸后重跑这一步。[边界函数](../render/shaders/playable.gdshaderinc) 确定作战区轮廓。教学两关共用隘口轮廓。[大气脚本](../render/atmosphere.gd) 向四周各扩展 12 格，将连通视野塔在界外的覆盖写入同一张视野图。[视野着色器](../render/shaders/survey.gdshader) 对内外网格统一平滑采样。地面、外景和两层雾共享[查询函数](../render/shaders/border_vision.gdshaderinc)。
 - [pack_vapor.gd](pack_vapor.gd) 将两通道 64³ 雾场打包为 ImageTexture3D。这一步需要图形设备，会短暂启动引擎窗口。没有改雾场时可沿用已打包的 [vapor.res](../assets/data/vapor.res)。
 - [geometry_audit.json](geometry_audit.json) 保存每个零件的面数、顶点数、各通道最大误差和网格摘要。[geometry.gd](../tests/geometry.gd) 重新加载已保存的 Godot 网格，校验顶点、精确法线、发光、颜色和索引。

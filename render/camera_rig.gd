@@ -22,6 +22,10 @@ var transition := {}
 var top_view: bool:
 	get:
 		return pitch == PI / 2
+## The button and a second press follow the destination, even mid-flight.
+var aiming_top: bool:
+	get:
+		return transition.to.pitch == PI / 2 if transition else top_view
 
 
 func _ready():
@@ -111,13 +115,20 @@ func orbit(horizontal: float, vertical: float):
 	update_camera()
 
 
-func toggle_top():
-	if top_view:
-		pitch = last_tilt
-	else:
+func toggle_top(reduced := false):
+	var target := last_tilt if aiming_top else PI / 2
+	if not transition and not top_view:
 		last_tilt = pitch
-		pitch = PI / 2
-	update_camera()
+	_tilt_to(target)
+	if reduced:
+		advance(1.0)
+
+
+## Only interpolate pitch. Panning and zooming stay interactive in both directions.
+func _tilt_to(target: float):
+	transition = (
+		{} if pitch == target else {"from": pose(), "to": {"pitch": target}, "returning": false, "time": 0.0}
+	)
 
 
 func zoom_by(factor: float, point := screen * 0.5):
@@ -186,11 +197,11 @@ func layer_change(below: bool, reduced: bool):
 		if before:
 			return
 		before = transition.to if transition.get("returning") else pose()
+		if transition:
+			before.pitch = transition.to.pitch
 		if before.pitch != PI / 2:
 			last_tilt = before.pitch
-		transition = (
-			{} if top_view else {"from": pose(), "to": {"pitch": PI / 2}, "returning": false, "time": 0.0}
-		)
+		_tilt_to(PI / 2)
 	elif before:
 		transition = (
 			{} if before == pose() else {"from": pose(), "to": before, "returning": true, "time": 0.0}

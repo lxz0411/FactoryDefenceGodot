@@ -58,9 +58,7 @@ func _retire(parent, count: int):
 
 
 static func altitude(b) -> float:
-	var h: float = (
-		0.48 if not D.standing(b) else HEIGHTS.get(b.type, 1) + b.get("skills", []).size() * 0.066
-	)
+	var h: float = HEIGHTS.get(b.type, 1) + b.get("skills", []).size() * 0.066
 	return h + (0.47 if D.standing(b.get("wall")) else 0.0)
 
 
@@ -232,7 +230,7 @@ func _ports(g, m, cue):
 		if (
 			g.guided
 			or not g.seen[b.i]
-			or (b.get("upgrade") and D.standing(b))
+			or b.get("upgrade")
 			or is_same(cue.get("target"), b.i)
 		):
 			continue
@@ -243,9 +241,7 @@ func _ports(g, m, cue):
 		var title = g.ore_name(b.i) + "机" if mine else D.types[b.type].name
 		var ok = b.linked if mine else (b.route and b.fed)
 		var state = "已接通"
-		if not D.standing(b):
-			state = "已摧毁" if b.hp <= 0 else ("待启用" if b.hp >= b.maxHp else "待修满")
-		elif b.off:
+		if b.off:
 			state = "停机"
 		elif not ok:
 			state = ("已供料" if b.route else "待接厂") if mine else ("待供料" if b.route else "待回传")
@@ -254,7 +250,7 @@ func _ports(g, m, cue):
 			b.i,
 			1.27,
 			title + (" · " + state if active else ""),
-			"ff725c" if not D.standing(b) else ("9cb7c9" if b.off else hue)
+			"9cb7c9" if b.off else hue
 		)
 	if not g.teaching and not is_same(cue.get("target"), D.HOME):
 		_pin(D.HOME, 3.23, "核心基地", "83efff")

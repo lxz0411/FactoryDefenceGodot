@@ -41,7 +41,7 @@
 | 副官对白、标题、高亮指令 | [tutorial.csv](tutorial.csv) | 语气可选常规或警报。用「」框选需要强调的词 |
 | 指挥手册 | [manual.csv](manual.csv) | 标题和正文，快捷键与数值可引用其他表 |
 | 系统操作、战斗及镜头快捷键 | [controls.csv](controls.csv) | 按键、分组、名称。设施选取键在 `units.csv` |
-| 操作反馈、发现虫巢和战斗提示 | [notices.csv](notices.csv) | 提示、完成或警报，显示时长单位为毫秒 |
+| 操作反馈、发现虫巢和战斗提示 | [notices.csv](notices.csv) | 提示、完成、警报或战损，显示时长单位为毫秒。战损使用红色消息框和三角感叹号 |
 
 ## 调表时容易混淆的地方
 
@@ -55,7 +55,7 @@
 
 **地震仪**　[特化表](skills.csv) 控制显示名称和说明，[效果表](effects.csv) 的 `resonance`、`aftershock`、`magma`、`acid`、`reaper`、`tunnel` 对应 3A 至 10B。脉冲次数、延迟、燃烧和回溯由 [seismograph.gd](../../sim/seismograph.gd) 结算。调整时间时，可用 [地震仪数值测试](../../tests/seismic.gd) 对照 30 Hz 模拟时钟。
 
-**战斗**　`units.csv` 的伤害是单次命中值。机枪塔有轮内连发，`baseBurst` 是每轮发数，`burstGap` 是轮内间隔。每轮耗时按 1/30 秒模拟步长分别向上取整，详见 [volley_time](../../sim/catalog.gd)。比较持续单体输出时，要用每轮总伤害除以每轮耗时。升级后的成长由 `levels.csv` 的成长进度和 `rules.csv` 中的 `towerGrowth`、`towerCurve` 共同决定。机枪塔和电弧塔的成长部分再乘以 `singleTargetGrowth`，1 级基础值取自 `units.csv`。实弹消耗在 1 级取自设施表，3、6、10 级按弹药表取绝对值。`powerPerTier` 指耗电塔每达到一个特化等级时，单次射击增加的耗电。按已完成等级和 `tiers` 计算，待选或已选技能数都不影响结果。高压拦截的 `diameter` 是圆柱直径，单位为格。
+**战斗**　`units.csv` 的伤害是单次命中值。机枪塔有轮内连发，`baseBurst` 是每轮发数，`burstGap` 是轮内间隔。每轮耗时按 1/30 秒模拟步长分别向上取整，详见 [volley_time](../../sim/catalog.gd)。比较持续单体输出时，要用每轮总伤害除以每轮耗时。升级后的成长由 `levels.csv` 的成长进度和 `rules.csv` 中的 `towerGrowth`、`towerCurve` 共同决定。机枪塔和电弧塔的成长部分再乘以 `singleTargetGrowth`，地震仪的成长部分乘以 `quakeGrowth`。两个倍率都只影响升级增量，1 级基础值取自 `units.csv`。实弹消耗在 1 级取自设施表，3、6、10 级按弹药表取绝对值。`powerPerTier` 指耗电塔每达到一个特化等级时，单次射击增加的耗电。按已完成等级和 `tiers` 计算，待选或已选技能数都不影响结果。高压拦截的 `diameter` 是圆柱直径，单位为格。
 
 **平板配置**　`stages.csv` 的「必选」列包含防护墙与视野塔，两者计入 `rules.csv` 的 `tacticSlots`。推荐战术按槽位顺序给出。修改上限时同步调整两个平板布局的静态槽位、计数与存档迁移测试。
 

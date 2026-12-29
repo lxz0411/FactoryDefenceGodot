@@ -36,7 +36,7 @@ func _inspect_slot(slot):
 	preview.emit(slot.unit)
 
 
-func present(stage: String, metal: int, required: Array, reduced: bool, previews: Texture2D):
+func present(stage: String, metal: int, reduced: bool, previews: Texture2D):
 	var j := D.STAGES.find(stage)
 	var info = D.data.stages[stage]
 	var is_lesson := stage == "academy"
@@ -60,8 +60,6 @@ func present(stage: String, metal: int, required: Array, reduced: bool, previews
 		art.material.set_shader_parameter("motion", not reduced)
 	$Intel/Art.material.set_shader_parameter("compact", compact)
 	for card in cards:
-		var key = card.get_meta("unit")
-		var u = D.types[key]
 		var model = card.get_node("Model").material
 		var pod = card.get_node("Background").material
 		pod.set_shader_parameter("compact", compact)
@@ -69,22 +67,6 @@ func present(stage: String, metal: int, required: Array, reduced: bool, previews
 		model.set_shader_parameter("motion", not reduced)
 		model.set_shader_parameter("table", previews)
 		model.set_shader_parameter("live", true)
-		var detail = ""
-		if u.has("resource"):
-			detail = (
-				("法术" if u.resource == "power" else "物理")
-				+ (" · 半径 " if key == "quake" else " · 射程 ")
-				+ str(u.range)
-			)
-		else:
-			detail = {
-				"wall": "引导路线",
-				"beacon": "视野 %s 格" % D.types.beacon.range,
-				"depot": "物资扩容",
-				"charge": "清除地形",
-				"repair": "维修 %s 格" % D.types.repair.range
-			}[key]
-		card.get_node("Details").text = "教学必备" if key in required and key in D.towers else detail
 
 
 func refresh(sockets: Dictionary, required: Array):

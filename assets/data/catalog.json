@@ -43,6 +43,7 @@
     "towerCurve": 0.008,
     "powerPerTier": 2,
     "singleTargetGrowth": 1.04,
+    "quakeGrowth": 0.95,
     "baseBurst": 3,
     "burstGap": 0.095,
     "blastRadius": 1.65,
@@ -674,6 +675,11 @@
       "kind": "success",
       "duration": 3300,
       "text": "第 {wave} 波已击退　+{amount} 合金"
+    },
+    "destroyed": {
+      "kind": "loss",
+      "duration": 3400,
+      "text": "{units}已被摧毁"
     },
     "hitCore": {
       "kind": "warn",
@@ -1326,11 +1332,11 @@
       "range": 3.25,
       "maxLevel": 10,
       "cycle": 4,
-      "damage": 30,
+      "damage": 25,
       "resource": "ammo",
-      "consume": 5,
+      "consume": 8,
       "detail": "全向震波 · 实弹",
-      "desc": "每 4 秒震击半径 3.25 格内的全部敌人。每次消耗 5 弹药。"
+      "desc": "每 4 秒震击半径 3.25 格内的全部敌人。每次消耗 8 弹药。"
     },
     "wall": {
       "name": "防护墙",
@@ -1383,7 +1389,7 @@
       "cost": 70,
       "color": "#68ffbd",
       "range": 4.5,
-      "detail": "半径 4.5 格 · 可修复残骸",
+      "detail": "半径 4.5 格 · 抢修受损设施",
       "desc": "可架在防护墙上。核心每升一级，每架无人机每秒多恢复 1 点生命。"
     }
   },
@@ -1583,7 +1589,7 @@
       14
     ],
     "quake": [
-      5,
+      8,
       8,
       12,
       16
@@ -3661,7 +3667,7 @@
     },
     "service": {
       "title": "维修站",
-      "body": "可架在防护墙上。3 架无人机在 4.5 格内抢修，每架每秒恢复 5 点生命，核心每升一级再加 1 点。优先分头维修。敌人能穿过残骸，设施修满生命且通路安全后恢复运作。"
+      "body": "可架在防护墙上。3 架无人机在 4.5 格内抢修，每架每秒恢复 5 点生命，核心每升一级再加 1 点。优先分头维修。设施生命归零后消失，无法修复。矿机被摧毁后，矿脉仍会挡路。"
     },
     "restore": {
       "title": "核心抢修",

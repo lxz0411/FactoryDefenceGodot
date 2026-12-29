@@ -243,11 +243,8 @@ offset_bottom = 24
 
 [node name="Name" parent="Kit/Towers/Cards/Gun" index="5"]
 theme_override_font_sizes/font_size = 18
-anchor_top = 0.781
-anchor_bottom = 0.781
-
-[node name="Details" parent="Kit/Towers/Cards/Gun" index="6"]
-theme_override_font_sizes/font_size = 13
+anchor_top = 0.86
+anchor_bottom = 0.86
 
 [node name="Model" parent="Kit/Towers/Cards/Mortar" index="1"]
 anchor_top = 0.174
@@ -274,11 +271,8 @@ offset_bottom = 24
 
 [node name="Name" parent="Kit/Towers/Cards/Mortar" index="5"]
 theme_override_font_sizes/font_size = 18
-anchor_top = 0.781
-anchor_bottom = 0.781
-
-[node name="Details" parent="Kit/Towers/Cards/Mortar" index="6"]
-theme_override_font_sizes/font_size = 13
+anchor_top = 0.86
+anchor_bottom = 0.86
 
 [node name="Model" parent="Kit/Towers/Cards/Arc" index="1"]
 anchor_top = 0.174
@@ -305,11 +299,8 @@ offset_bottom = 24
 
 [node name="Name" parent="Kit/Towers/Cards/Arc" index="5"]
 theme_override_font_sizes/font_size = 18
-anchor_top = 0.781
-anchor_bottom = 0.781
-
-[node name="Details" parent="Kit/Towers/Cards/Arc" index="6"]
-theme_override_font_sizes/font_size = 13
+anchor_top = 0.86
+anchor_bottom = 0.86
 
 [node name="Model" parent="Kit/Towers/Cards/Rail" index="1"]
 anchor_top = 0.174
@@ -336,11 +327,8 @@ offset_bottom = 24
 
 [node name="Name" parent="Kit/Towers/Cards/Rail" index="5"]
 theme_override_font_sizes/font_size = 18
-anchor_top = 0.781
-anchor_bottom = 0.781
-
-[node name="Details" parent="Kit/Towers/Cards/Rail" index="6"]
-theme_override_font_sizes/font_size = 13
+anchor_top = 0.86
+anchor_bottom = 0.86
 
 [node name="Model" parent="Kit/Towers/Cards/Quake" index="1"]
 anchor_top = 0.174
@@ -367,11 +355,8 @@ offset_bottom = 24
 
 [node name="Name" parent="Kit/Towers/Cards/Quake" index="5"]
 theme_override_font_sizes/font_size = 18
-anchor_top = 0.781
-anchor_bottom = 0.781
-
-[node name="Details" parent="Kit/Towers/Cards/Quake" index="6"]
-theme_override_font_sizes/font_size = 13
+anchor_top = 0.86
+anchor_bottom = 0.86
 
 [node name="Tactics" parent="Kit" index="1"]
 offset_top = -29

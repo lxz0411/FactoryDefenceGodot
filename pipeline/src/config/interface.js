@@ -19,11 +19,11 @@ const fields={
   cargo:['item','amount'],demolish:[],construction:['seconds'],promoted:['unit','level'],
   upgraded:['unit','level'],specialize:['skill'],discover:['dir','code','wave'],collect:['metal','ammo'],
   warning:['wave','seconds'],early:['amount'],undefended:['wave'],incoming:['wave'],perfect:['wave','amount'],
-  clear:['wave','amount'],hitCore:[],ammoLow:[],powerLow:[],highArmor:[],
+  clear:['wave','amount'],destroyed:['units'],hitCore:[],ammoLow:[],powerLow:[],highArmor:[],
   highMagicResist:[],extendRoute:[],repair:[],sell:['amount']
 }
 export function loadNotices(rows){
-  const kinds={提示:'info',警报:'warn',完成:'success'}
+  const kinds={提示:'info',警报:'warn',完成:'success',战损:'loss'}
   const notices=index(rows('notices','ID,类型,显示毫秒,内容'),r=>r.id(),(r,id)=>{
     r.check(Object.hasOwn(fields,id),'未知通知 '+id)
     return {kind:kinds[r.choice('类型',Object.keys(kinds))],duration:r.int('显示毫秒',1),text:template(r,'内容',fields[id])}

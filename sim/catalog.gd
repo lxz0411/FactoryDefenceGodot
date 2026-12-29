@@ -288,6 +288,8 @@ static func damage_scale(b) -> float:
 	var growth = rules.towerGrowth * n + rules.towerCurve * n * n
 	if b.type in ["gun", "arc"]:
 		growth *= rules.singleTargetGrowth
+	elif b.type == "quake":
+		growth *= rules.quakeGrowth
 	var result = 1.0 + growth
 	for id in ["chamber", "siege", "twin", "wide", "resonance", "reaper"]:
 		if has(b, id):
@@ -313,10 +315,8 @@ static func resistance(e, kind: String) -> float:
 	return armor(e) if kind == "physical" else bugs[e.type][kind] * acid_factor(e)
 
 
-## A damaged structure works until destroyed. Once destroyed it stays a
-## wreck throughout repairs, including any wait for a safe path closure.
 static func standing(b) -> bool:
-	return b != null and b.get("hp", 1) > 0 and not b.get("wreck", false)
+	return b != null and b.get("hp", 1) > 0
 
 
 ## A workshop and its supporting wall occupy one tile independently.

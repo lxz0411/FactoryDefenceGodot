@@ -69,7 +69,7 @@ func open(stage: String):
 	$Armory.display()
 	$Shade.material.set_shader_parameter("motion", not reduced)
 	for page in [$Tablet, $Portrait]:
-		page.present(stage, metal, required, reduced, $Armory.get_texture())
+		page.present(stage, metal, reduced, $Armory.get_texture())
 	interactive = true
 	tablet.show()
 	_layout()

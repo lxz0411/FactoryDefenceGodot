@@ -29,8 +29,8 @@ func refresh(m, w):
 	$Lower/Dismantle.visible = not pipe and not g.guided
 	$Lower/Bend.visible = pipe
 	$Lower/Erase.visible = pipe and not g.guided
-	$Lower/Top/Label.text = "还原" if w.rig.top_view else "俯视"
-	select_card("Top", w.rig.top_view)
+	$Lower/Top/Label.text = "还原" if w.rig.aiming_top else "俯视"
+	select_card("Top", w.rig.aiming_top)
 	select_card("Routes", m.prefs.paths)
 	select_card("Dismantle", m.tool == "sell")
 	select_card("Bend", m.vertical)

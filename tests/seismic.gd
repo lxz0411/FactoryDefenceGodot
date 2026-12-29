@@ -31,14 +31,17 @@ func basics():
 	var c = target(g, "crawler", -5.25, 0)
 	var d = target(g, "brute", -2, -3.25)
 	var outside = target(g, "crawler", -2, 3.251)
-	g.stock.ammo = 10
+	g.stock.ammo = 7
 	Weapons.engage(g, D.TICK)
-	expect(b.done == 1 and g.stock.ammo == 5, "one payment for entire pulse")
-	expect(g.damage_of(b) == 30 and D.reach(b) == 3.25 and D.types.quake.cost == 85, "base stats")
+	expect(b.done == 0 and g.stock.ammo == 7 and a.hp == a.max, "no partial opening pulse")
+	g.stock.ammo = 16
+	Weapons.engage(g, D.TICK)
+	expect(b.done == 1 and g.stock.ammo == 8, "one payment for entire pulse")
+	expect(g.damage_of(b) == 25 and D.reach(b) == 3.25 and D.types.quake.cost == 85, "base stats")
 	close(b.cd, 4, "four seconds between waves")
-	close(a.hp, 49970, "east edge")
-	close(c.hp, 49970, "west edge")
-	close(d.hp, 49997, "armored target")
+	close(a.hp, 49975, "east edge")
+	close(c.hp, 49975, "west edge")
+	close(d.hp, 49997.5, "armored target")
 	close(outside.hp, 50000, "outside unaffected")
 	for k in 119:
 		Hull.step(g, D.TICK)
@@ -72,7 +75,7 @@ func stunning():
 	var e = target(g, "worm", -3, 0, 1.)
 	e.speed = 1.
 	e.pulseIn = .05
-	var expected := D.js_round(30 * (1 + .16 * 4 + .008 * 16) * 1.1)
+	var expected := D.js_round(25 * (1 + .95 * (.16 * 4 + .008 * 16)) * 1.1)
 	shoot(g, b, e)
 	close(g.damage_of(b), expected, "3A base bonus")
 	close(e.max - e.hp, expected, "3A physical")
@@ -180,7 +183,7 @@ func execution():
 	var g = arena()
 	var b = place(g, "quake", -2, 0, 10, ["resonance", "magma", "reaper"])
 	var damage = g.damage_of(b)
-	close(damage, D.js_round(30 * (1 + .16 * 14 + .008 * 14 * 14) * 1.1 * 1.2), "3A and 10A damage")
+	close(damage, D.js_round(25 * (1 + .95 * (.16 * 14 + .008 * 14 * 14)) * 1.1 * 1.2), "3A and 10A damage")
 	var c = target(g, "crawler", -3, 0)
 	var safe = target(g, "crawler", -3, 0)
 	var queen = target(g, "queen", -4, 0)
@@ -336,11 +339,11 @@ func tremors():
 		expect(not Battle.restore(invalid), "reject invalid " + key)
 	for j in 210:
 		Hull.sand_attack(g, boss, D.TICK)
-	expect(g.buildings[gun.i].hp == 300 and g.buildings[rim.i].hp == 0 and g.buildings[outside.i].hp == 100,
+	expect(g.buildings[gun.i].hp == 300 and not g.buildings.has(rim.i) and g.buildings[outside.i].hp == 100,
 		"15 s locked attack at radius 2")
 	for j in 30:
 		Hull.sand_attack(g, boss, D.TICK)
-	expect(g.buildings[close_wall.i].hp == 0, "second local attack at 16 s")
+	expect(not g.buildings.has(close_wall.i), "second local attack at 16 s")
 	var simple = arena()
 	var wall = place(simple, "wall", -3, 0)
 	Hull.sand_attack(simple, target(simple, "devourer", -3, 0), 8.)

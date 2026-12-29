@@ -36,12 +36,7 @@ static func preview(g, i, type, sites = null, available = null) -> Dictionary:
 			return {"error": "请在高亮的地块部署" + t.name}
 	var shortfall := "合金不足，还需要 " + str(ceili(t.cost - available)) if available < t.cost else ""
 	if mounted:
-		if shortfall or D.standing(sites[i]):
-			return {"error": shortfall, "field": g.field, "mounted": true}
-		# Covering a broken wall would close a live route.
-		var check := Terrain.placement(g, sites, i)
-		check.mounted = true
-		return check
+		return {"error": shortfall, "field": g.field, "mounted": true}
 	if type == "charge":
 		if kind not in D.data.clearable:
 			return {"error": "只能清除岩石、废墟或水域"}
@@ -159,39 +154,13 @@ static func sell(g, i) -> String:
 		return "此处没有可拆除的建筑"
 	if g.guided:
 		return "请先完成副官指引"
-	if b.type == "mine" and not D.standing(b):
-		# Removing the wreck exposes the original impassable ore deposit.
-		var issue := Terrain.block_issue(g, i, Terrain.flow(g.terrain, g.buildings, i))
-		if issue:
-			return issue
 	if b.type == "beacon":
 		var light := Terrain.vision(g.buildings, g.radius, g.teaching, i)
 		for j in g.buildings:
 			if j != i and g.seen[j] and not light[j]:
 				return "此塔仍为其他建筑提供视野"
-	if b.type == "quake":
-		for q in g.quakes:
-			if q.i == i:
-				q.i = null
-	if b.type == "mortar":
-		for shell in g.shells:
-			if shell.i == i:
-				shell.i = null
-	for e in g.enemies:
-		if e.has("attackers"):
-			e.attackers.erase(i)
-			if e.attackers.is_empty():
-				e.erase("attackers")
-		if e.get("burn", {}).get("i") == i:
-			e.burn.i = null
-	if b.get("wall"):
-		g.buildings[i] = b.wall
-	else:
-		g.buildings.erase(i)
-	for station in g.stations:
-		if i in station.get("drones", []) or -i - 1 in station.get("drones", []):
-			station.drones = []
-	g.update_world(b.type == "beacon")
+	var vision := Hull.detach(g, [b])
+	g.update_world(vision)
 	var value = g.credit("metal", refund(g, b))
 	g.publish("sell", {"i": i, "value": value})
 	return ""
@@ -220,8 +189,6 @@ static func upgrade(g, i) -> String:
 		return ""
 	if D.types[b.type].group == 2:
 		return "战术设施与核心共享装甲等级"
-	if not D.standing(b):
-		return "设施已被摧毁，请先维修"
 	if g.guided and b.get("upgrade"):
 		return "请等待本次升级完成"
 	var planned := D.planned_level(b)

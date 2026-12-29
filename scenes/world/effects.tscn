@@ -20,6 +20,22 @@
 [ext_resource type="PackedScene" path="res://scenes/world/swarm.tscn" id="14_ghost"]
 [ext_resource type="Shader" path="res://render/shaders/phase.gdshader" id="15_phase"]
 
+[ext_resource type="Script" path="res://render/breakup.gd" id="16_breakup"]
+[ext_resource type="Shader" path="res://render/shaders/breakup.gdshader" id="17_tumble"]
+[ext_resource type="Texture2D" path="res://assets/data/breakup.res" id="18_pivots"]
+[ext_resource type="PackedScene" path="res://scenes/world/facilities.tscn" id="19_bodies"]
+[ext_resource type="PackedScene" path="res://scenes/world/machinery.tscn" id="20_heads"]
+
+[sub_resource type="ShaderMaterial" id="Breakup"]
+shader = ExtResource("17_tumble")
+shader_parameter/pivots = ExtResource("18_pivots")
+
+[sub_resource type="ShaderMaterial" id="Projection"]
+render_priority = -1
+shader = ExtResource("17_tumble")
+shader_parameter/pivots = ExtResource("18_pivots")
+shader_parameter/shadow_only = true
+
 [sub_resource type="ShaderMaterial" id="Phase"]
 render_priority = 2
 shader = ExtResource("15_phase")
@@ -149,6 +165,15 @@ custom_aabb = AABB(-32,-4,-32,64,28,64)
 
 [node name="Effects" type="Node3D"]
 script = ExtResource("1_effects")
+
+[node name="Breakup" type="Node3D" parent="."]
+script = ExtResource("16_breakup")
+material = SubResource("Breakup")
+shadow = SubResource("Projection")
+
+[node name="Bodies" parent="Breakup" instance=ExtResource("19_bodies")]
+
+[node name="Heads" parent="Breakup" instance=ExtResource("20_heads")]
 
 [node name="Decals" type="MultiMeshInstance3D" parent="."]
 multimesh = SubResource("MultiMesh_3")

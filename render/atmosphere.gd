@@ -93,6 +93,7 @@ func quality(prefs):
 	for mat in [ground, SOLID, GHOST]:
 		mat.set_shader_parameter("shadowOn", float(graphics.shadows))
 	$ContactShadows.visible = graphics.high
+	$"../Effects/Breakup".shadows(graphics.shadows)
 	mist.set_shader_parameter("samples", graphics.steps)
 	previous_eye = -1
 	dirty = true

@@ -2,7 +2,6 @@
 extends RefCounted
 const D := preload("res://sim/catalog.gd")
 const Lesson := preload("res://sim/lesson.gd")
-const Terrain := preload("res://sim/terrain.gd")
 
 
 static func building(i: int, type: String, core_level := 1) -> Dictionary:
@@ -35,7 +34,7 @@ static func sync(b, core_level, restore := false):
 	b.maxHp = limit
 	if hp <= 0:
 		b.hp = 0
-	elif restore or b.get("wreck", false):
+	elif restore:
 		b.hp = min(limit, hp)
 	else:
 		b.hp = min(limit, max(1, limit - missing))
@@ -68,40 +67,79 @@ static func resume_refits(b):
 		begin_refit(b, pop_refit(b))
 
 
-static func reconcile(g, b) -> bool:
-	if b.get("wreck", false):
-		if b.hp < b.maxHp or not Terrain.can_restore(g, b.i):
-			return false
-		b.wreck = false
-	elif b.hp > 0:
-		return false
-	else:
-		b.hp = 0
-		b.wreck = true
-		b.laserTarget = null
-		if b.type == "repair":
-			b.drones = []
-			b.repairClock = 0
-	g.closure_cache.clear()
-	g.publish("wreck" if b.wreck else "restored", {"i": b.i, "type": b.type, "x": D.xs[b.i], "z": D.zs[b.i]})
-	return true
+## Detach an entire batch before rebuilding routes. Sales share the same identity
+## cleanup but only Construction.sell issues a refund. Supports are removed first.
+static func detach(g, parts: Array, destroyed := false) -> bool:
+	var removed := {}
+	var towers := {}
+	var vision := false
+	for b in parts:
+		var i: int = b.i
+		var support: bool = b.type == "wall" and g.buildings[i].type == "repair"
+		var mounted: bool = b.type == "repair" and b.get("wall") != null
+		if support:
+			g.buildings[i].erase("wall")
+		elif mounted:
+			g.buildings[i] = b.wall
+		else:
+			g.buildings.erase(i)
+		var lost_support: bool = b.type == "repair" and removed.has(i)
+		removed[i] = true
+		if b.type in D.towers:
+			towers[i] = true
+		if b.type == "beacon":
+			vision = true
+		if destroyed:
+			g.publish("destroyed", {
+				"i": i, "type": b.type, "x": D.xs[i], "z": D.zs[i],
+				"support": support, "mounted": mounted or lost_support
+			})
+	# A tower rebuilt at this address is a new owner. Detached effects finish
+	# normally but cannot credit this tile or reserve it as a boss target.
+	if towers:
+		for shot in g.shells:
+			if towers.has(shot.i):
+				shot.i = null
+		for q in g.quakes:
+			if towers.has(q.i):
+				q.i = null
+		for e in g.enemies:
+			if e.has("attackers"):
+				e.attackers = e.attackers.filter(func(i): return not towers.has(i))
+				if e.attackers.is_empty():
+					e.erase("attackers")
+			if e.get("burn") and towers.has(e.burn.i):
+				e.burn.i = null
+			if towers.has(e.get("lock")):
+				e.erase("lock")
+	# A negative destination refers to a wall beneath a repair station. Drop
+	# both addresses since losing either layer can change the wall's address.
+	for station in g.buildings.values():
+		if station.type == "repair" and station.get("drones"):
+			station.drones = station.drones.filter(
+				func(i): return i is int and not removed.has(i if i >= 0 else -i - 1)
+			)
+			if not station.drones:
+				station.repairClock = 0
+	if g.damaged:
+		g.damaged = g.damaged.filter(func(b): return not removed.has(b.i))
+	return vision
 
 
 static func shock(g, x, z, radius, amount, heavy := false):
-	var changed := false
-	var vision := false
+	var fallen := []
 	for b in g.buildings.values():
 		if (D.xs[b.i] - x) ** 2 + (D.zs[b.i] - z) ** 2 > radius * radius:
 			continue
-		for part in [b, b.get("wall")]:
-			if not part or part.hp <= 0:
+		for part in [b.get("wall"), b]:
+			if not part:
 				continue
 			part.hp = max(0, part.hp - amount)
 			part.hitAt = g.time
-			if reconcile(g, part):
-				changed = true
-				vision = vision or part.type == "beacon"
-	if changed:
+			if part.hp == 0:
+				fallen.append(part)
+	if fallen:
+		var vision := detach(g, fallen, true)
 		g.update_world(vision)
 	g.publish("shock", {"x": x, "z": z, "r": radius, "heavy": heavy})
 
@@ -165,7 +203,7 @@ static func assignments(g, station, sites) -> Array:
 			continue
 		# Negative destinations address the supporting wall on a shared tile.
 		for part in [b, b.get("wall")]:
-			if not part or part.hp >= part.maxHp:
+			if not D.standing(part) or part.hp >= part.maxHp:
 				continue
 			var j := hits.bsearch(part.hp, false)
 			if j >= 3:
@@ -181,8 +219,6 @@ static func assignments(g, station, sites) -> Array:
 
 
 static func maintain(g, dt):
-	var refresh := false
-	var vision := false
 	for s in g.stations:
 		if not D.standing(s):
 			continue
@@ -195,16 +231,11 @@ static func maintain(g, dt):
 			continue
 		for key in s.drones:
 			var b = destination(g, key)
-			if not b or b.hp >= b.maxHp:
+			if not D.standing(b) or b.hp >= b.maxHp:
 				continue
 			b.hp = min(b.maxHp, b.hp + D.drone_heal(g.core_level))
-			if reconcile(g, b):
-				refresh = true
-				vision = vision or b.type == "beacon"
 		s.drones = assignments(g, s, g.damaged)
 		s.repairClock = 1 if s.drones else 0
-	if refresh:
-		g.update_world(vision)
 
 
 static func complete_refit(g, b, batch := false):
@@ -242,8 +273,7 @@ static func preparing_sites(g) -> Array:
 			b.cd > 0
 			or b.get("upgrade")
 			or b.hp < b.maxHp
-			or b.get("wreck")
-			or (wall and (wall.hp < wall.maxHp or wall.get("wreck")))
+			or (wall and wall.hp < wall.maxHp)
 		):
 			sites.append(b.i)
 	return sites
@@ -251,19 +281,20 @@ static func preparing_sites(g) -> Array:
 
 static func step(g, dt, sites = null):
 	var refresh := false
-	var vision := false
+	var fallen := []
 	g.damaged.clear()
 	for i in g.buildings if sites == null else sites:
-		var b = g.buildings[i]
-		if g.stations and (b.hp < b.maxHp or (b.get("wall") and b.wall.hp < b.wall.maxHp)):
-			g.damaged.append(b)
-		if b.get("wall") and reconcile(g, b.wall):
-			refresh = true
-		if reconcile(g, b):
-			refresh = true
-			vision = vision or b.type == "beacon"
-		if not D.standing(b):
+		var b = g.buildings.get(i)
+		if not b:
 			continue
+		var wall = b.get("wall")
+		if wall and wall.hp <= 0:
+			fallen.append(wall)
+		if b.hp <= 0:
+			fallen.append(b)
+			continue
+		if g.stations and (b.hp < b.maxHp or (wall and wall.hp < wall.maxHp)):
+			g.damaged.append(b)
 		if b.cd > 0:
 			b.cd = 0.0 if b.cd <= dt + D.EPS else b.cd - dt
 		if not b.get("upgrade"):
@@ -283,7 +314,10 @@ static func step(g, dt, sites = null):
 			b.upgrade.remaining -= carry
 		if b.type not in D.towers:
 			refresh = true
-	if refresh:
+	if fallen:
+		var vision := detach(g, fallen, true)
 		g.update_world(vision)
+	elif refresh:
+		g.update_world()
 	if g.stations and (g.damaged or g.stations.any(func(s): return not s.get("drones", []).is_empty())):
 		maintain(g, dt)

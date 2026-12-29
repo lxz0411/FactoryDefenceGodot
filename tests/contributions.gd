@@ -101,16 +101,13 @@ func late_damage():
 	e.hp = g.damage_of(b) + 5
 	Weapons.hit(g, e, 1, a)
 	shoot(g, b, e)
-	a.hp = 0
-	Hull.reconcile(g, a)
-	expect(e.hp == 4. and not g.kills, "only the delayed pulse kills")
+	Hull.shock(g, -2, 0, .1, a.hp)
+	expect(e.hp == 4. and not g.kills and e.attackers == [b.i], "lost contributor detached")
 	for k in 6:
 		Weapons.engage(g, D.TICK)
-	expect(
-		a.hp == 0 and a.wreck and a.level == 2 and a.xp == 0,
-		"late assist earns a level without repairing a wreck"
-	)
-	expect(a.kills == D.curve(1).xp and b.kills == 1 and b.xp == 1 and g.kills == 1, "one per participating tower")
+	expect(not g.buildings.has(a.i) and a.level == 1 and a.xp == D.curve(1).xp - 1,
+		"no posthumous promotion")
+	expect(b.kills == 1 and b.xp == 1 and g.kills == 1, "surviving contributor credited once")
 	g.enemies.clear()
 	e = target(g, "crawler", -4, 0)
 	e.hp = g.damage_of(b) + 4

@@ -88,10 +88,6 @@ func refresh(g):
 		var lift := 0.474 if D.standing(b.get("wall")) else 0.0
 		if lift:
 			facilities.selectable(b.i, "wall", p)
-		if not D.standing(b):
-			var shape = b.type if b.type in D.towers else "plant"
-			facilities.selectable(b.i, "wreck-" + shape, D.pos(b.i, lift))
-			continue
 		var key = b.type
 		if key == "mine" and g.terrain[b.i] != "titanium":
 			key += "-" + g.terrain[b.i]

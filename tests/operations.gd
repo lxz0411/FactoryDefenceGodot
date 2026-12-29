@@ -99,6 +99,72 @@ func drag(a: Vector2, b: Vector2, index := MOUSE_BUTTON_LEFT, shift := false):
 	button(b, false, index, shift)
 
 
+func smooth_top():
+	var prior = rig.pose()
+	var paused = m.paused
+	var btn = app.hud.dashboard.get_node("Utilities/Lower/Top")
+	m.paused = true
+	m.prefs.reduced = false
+	key(KEY_Y)
+	check(rig.pose() == prior, "no snapping into top view")
+	var progress = [prior.pitch]
+	for j in 6:
+		app.advance_battle(.07)
+		progress.append(rig.pitch)
+		check(rig.pitch > progress[j] and rig.pitch <= PI / 2, "ascending while paused")
+		check(rig.yaw == prior.yaw and rig.focus == prior.focus and rig.zoom == prior.zoom, "stable pivot")
+		if j == 2:
+			await shot("ops-top-half")
+	check(progress[1] - progress[0] < progress[3] - progress[2], "ease in")
+	check(progress[6] - progress[5] < progress[4] - progress[3], "ease out")
+	check(rig.top_view and btn.get_node("Label").text == "还原", "finish at exactly 90 degrees")
+	await shot("ops-top")
+	tap(btn)
+	check(rig.top_view, "no snapping back from HUD")
+	app.advance_battle(.17)
+	check(rig.pitch > prior.pitch and rig.pitch < PI / 2, "descending")
+	var mid = rig.pitch
+	key(KEY_Y)
+	check(rig.pitch == mid, "reverse in place")
+	app.advance_battle(.09)
+	check(rig.pitch > mid, "reverse towards top")
+	key(KEY_Y)
+	app.advance_battle(.5)
+	check(rig.pose() == prior and not rig.transition, "restore exact initial tilt after reversing")
+	key(KEY_Y)
+	key(KEY_Y)
+	check(rig.pose() == prior and not rig.transition, "two inputs in a single frame cancel")
+	key(KEY_Y)
+	app.advance_battle(.15)
+	rig.pan(Vector2(32, -41))
+	rig.zoom_by(1.12)
+	var moved = rig.pose()
+	app.advance_battle(.5)
+	key(KEY_Y)
+	app.advance_battle(.5)
+	check(rig.pitch == prior.pitch and rig.focus == moved.focus and rig.zoom == moved.zoom, "preserve pan and zoom")
+	key(KEY_Y)
+	app.advance_battle(.18)
+	var c = cell(D.HOME)
+	drag(c, c + Vector2(0, -32), MOUSE_BUTTON_RIGHT)
+	var manual = rig.pitch
+	app.advance_battle(.6)
+	check(rig.pitch == manual and not rig.transition and not rig.top_view, "manual tilt interrupts")
+	rig.restore(prior)
+	key(KEY_Y)
+	app.advance_battle(.08)
+	key(KEY_P)
+	app.advance_battle(.6)
+	key(KEY_P)
+	app.advance_battle(.6)
+	check(rig.top_view, "pipe mode keeps requested top pose")
+	key(KEY_Y)
+	app.advance_battle(.6)
+	check(rig.pose() == prior, "pipe mode retains original pitch")
+	m.prefs.reduced = true
+	m.paused = paused
+
+
 func camera():
 	key(KEY_F)
 	var center = cell(D.HOME)
@@ -137,6 +203,7 @@ func camera():
 	check(rig.top_view, "top-down")
 	key(KEY_Y)
 	check(not rig.top_view, "restore tilt")
+	await smooth_top()
 	key(KEY_F)
 	var radar = app.hud.dashboard.get_node("Radar/Map")
 	click(radar.get_global_rect().get_center() + Vector2(25, 8))

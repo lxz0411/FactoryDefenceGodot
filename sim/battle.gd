@@ -91,10 +91,6 @@ var plan: Dictionary
 var checkpoint = null
 var seen := PackedByteArray()
 var field := PackedInt32Array()
-# Only populated when the permanent layout differs from the live field.
-var reserved_field := PackedInt32Array()
-# Alternate routes for fully repaired tiles awaiting clearance. Never saved.
-var closure_cache := {}
 
 var ended: bool:
 	get:
@@ -240,7 +236,6 @@ func credit(key, n) -> float:
 
 
 func update_world(visibility := false):
-	closure_cache.clear()
 	field = Terrain.flow(terrain, buildings)
 	if visibility:
 		seen = Terrain.vision(buildings, radius, teaching)
@@ -254,11 +249,8 @@ func update_world(visibility := false):
 	guns = []
 	stations = []
 	record_paths = "quake" in loadout.towers
-	var has_breaches := false
 	for i in buildings:
 		var b = buildings[i]
-		if not D.blocks_tile(b):
-			has_breaches = true
 		var t = D.types[b.type]
 		if t.group == 0:
 			plants.append(b)
@@ -268,7 +260,6 @@ func update_world(visibility := false):
 				record_paths = true
 		if b.type == "repair":
 			stations.append(b)
-	reserved_field = Terrain.flow(terrain, buildings, -1, true) if has_breaches else PackedInt32Array()
 	Pipes.rebuild(self)
 	revision += 1
 

@@ -42,6 +42,7 @@ towerGrowth,0.16,伤害成长一次项
 towerCurve,0.008,伤害成长二次项
 powerPerTier,2,耗电防御塔每到达一个特化等级增加的单次射击电能消耗
 singleTargetGrowth,1.04,机枪塔和电弧塔升级获得的额外攻击成长倍率
+quakeGrowth,0.95,地震仪升级攻击力增量倍率
 baseBurst,3,机枪基础点射发数
 burstGap,0.095,点射间隔（秒）
 blastRadius,1.65,榴弹基础爆炸半径（格）

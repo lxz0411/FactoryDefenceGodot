@@ -4,7 +4,7 @@ extends "res://ui/hud/inspection/panel.gd"
 
 const Build := preload("res://sim/construction.gd")
 const Lesson := preload("res://sim/lesson.gd")
-const ALERTS := ["off", "full", "unassigned", "unlinked", "return", "waiting", "starved", "empty", "wreck"]
+const ALERTS := ["off", "full", "unassigned", "unlinked", "return", "waiting", "starved", "empty"]
 @onready var header = $Panel/Header
 @onready var body = $Panel/Scroll/Padding/Contents
 @onready var footer = $Panel/Footer
@@ -209,29 +209,18 @@ func _queue_button(g, b, planned: int):
 func _unit_actions(g, b, t, work, can_work: bool, maxed: bool):
 	var extra = footer.get_node("Actions")
 	var note = footer.get_node("Info")
-	var standing := D.standing(b)
-	note.anchor_right = 0.5 if work and standing else 1.0
-	note.offset_right = -4 if work and standing else -13
-	note.position.y = 59 if work and standing else 11
+	note.anchor_right = 0.5 if work else 1.0
+	note.offset_right = -4 if work else -13
+	note.position.y = 59 if work else 11
 	var planned := D.planned_level(b)
 	# Repeated queue clicks keep the same live button. Temporarily hiding it
 	# would also discard Godot's hover until the mouse moves again.
-	var more: bool = work != null and standing and not g.guided and planned < D.max_level(b, g.core_level)
+	var more: bool = work != null and not g.guided and planned < D.max_level(b, g.core_level)
 	var can_start: bool = not work and can_work and (not g.guided or Lesson.can_refit(g, b.i))
 	enqueue.visible = more
 	upgrade.visible = can_start
 	var parts := 0
-	if not standing:
-		if b.hp >= b.maxHp:
-			note.text = "虫群通过后自动恢复运作"
-		elif b.hp > 0:
-			note.text = "生命值修满后恢复运作"
-		elif g.equipped("repair"):
-			note.text = "在附近部署维修站，修满后恢复运作"
-		else:
-			note.text = "可拆除残骸并重新建造"
-		note.show()
-	elif work:
+	if work:
 		progress.show()
 		progress.anchor_right = 0.75 if more else 1.0
 		progress.offset_right = -14.5 if more else -13
@@ -254,7 +243,7 @@ func _unit_actions(g, b, t, work, can_work: bool, maxed: bool):
 		extra.show()
 		parts += 38
 		var toggle = extra.get_node("Power")
-		var show_both = t.group != 2 and standing
+		var show_both = t.group != 2
 		toggle.visible = show_both and not work
 		toggle.text = "　启用" if b.off else "　停机"
 		toggle.get_node("Icon").texture = Read.icon("play" if b.off else "pause")

@@ -11,7 +11,7 @@ $engine = (Get-Command $Godot -CommandType Application -ErrorAction Stop | Selec
 $checks = @(
     "resources", "geometry", "audio", "outskirts", "landmarks", "geography", "profile", "players", "archive",
     "delete_slots", "delete_dialog", "title_selection", "stage_choice", "layout", "motion", "arrival", "balance", "browser_saves",
-    "arsenal", "contributions", "seismic", "arc_links", "refit_queue", "wrecks", "advance_prep", "inspector_wheel", "serial_clicks", "upgrade_preview", "facility_preview", "shortages", "pulse_ui", "firepower", "seismic_fx",
+    "arsenal", "contributions", "seismic", "arc_links", "refit_queue", "wrecks", "destruction_fx", "advance_prep", "inspector_wheel", "serial_clicks", "upgrade_preview", "facility_preview", "shortages", "pulse_ui", "firepower", "seismic_fx",
     "specializations", "drill", "campaign", "seismic_campaign", "tablet", "seismic_ui", "launch", "dialogs",
     "manual", "inspection", "operations", "gm", "touch", "health", "tutorials",
     "render_modes", "field_drill", "field_dunes",

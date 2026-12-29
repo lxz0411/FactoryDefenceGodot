@@ -107,18 +107,19 @@ func factories():
 	expect(g.upgrade(i) != "", "current core limit applies to paid queue")
 	ticks(g, 90)
 	expect(b.level == 2 and b.get("upgrade", {}).get("duration") == 6, "sequential production duration")
-	b.hp = 0
-	ticks(g, 10)
-	expect(b.get("upgrade", {}).get("remaining") == 6 and g.upgrade(i) != "", "wreck freezes its jobs")
-	b.hp = 1
-	ticks(g, 180)
-	expect(b.level == 2 and b.upgrade.remaining == 6, "partial repair does not advance paid work")
-	b.hp = b.maxHp
+	Hull.shock(g, -2, 0, .1, b.hp - 1)
 	ticks(g, 180)
 	expect(
-		b.level == 3 and not b.get("upgrade") and b.off and b.progress == .375,
-		"repair resumes and preserves off state"
+		b.level == 3 and b.hp == 101 and not b.get("upgrade") and b.off and b.progress == .375,
+		"nonlethal damage preserves work, missing HP and off state"
 	)
+	var lost = setup("ammo")
+	lost.upgrade(i)
+	lost.upgrade(i)
+	var paid = lost.stock.metal
+	Hull.shock(lost, -2, 0, .1, 100)
+	ticks(lost, 300)
+	expect(not lost.buildings.has(i) and lost.stock.metal == paid, "no completion or refund after loss")
 	var g2 = setup("wall")
 	expect(g2.upgrade(i) != "", "no tactical building jobs")
 
@@ -248,21 +249,20 @@ func malformed():
 	g.upgrade(i)
 	g.upgrade(i)
 	ticks(g, 156)
-	g.guns[0].hp = 0
+	expect(g.guns[0].get("upgrade", {}).get("remaining") == 4.8 and D.choices(g.guns[0]),
+		"active job and specialisation pending before impact")
+	Hull.shock(g, -2, 0, .1, g.guns[0].hp)
 	ticks(g, 2)
 	g = reloaded(g)
-	expect(
-		g and g.guns[0].get("upgrade", {}).get("remaining") == 4.8 and D.choices(g.guns[0]),
-		"destroyed tower freezes active order and keeps skill"
-	)
+	expect(g and not g.guns and not g.buildings.has(i), "lost tower stays gone on reload")
 	if g:
-		expect(g.choose(i, "frost") != "", "wreck cannot resume")
-		g.guns[0].hp = 10
-		ticks(g, 1)
-		expect(g.choose(i, "frost") != "" and g.guns[0].upgrade.remaining == 4.8, "repair still incomplete")
-		g.guns[0].hp = g.guns[0].maxHp
-		ticks(g, 1)
-		expect(g.choose(i, "frost") == "" and g.guns[0].get("upgrade"), "repair and choose")
+		expect(g.choose(i, "frost") != "" and g.upgrade(i) != "", "no order on missing site")
+		g.loadout.towers = ["arc"]
+		var before = g.stock.metal
+		expect(not g.build(i, "arc") and before - g.stock.metal == D.types.arc.cost, "pay full price")
+		ticks(g, 180)
+		expect(g.guns.size() == 1 and g.guns[0].level == 1 and not D.choices(g.guns[0]),
+			"fresh tower inherits neither job nor specialisation")
 	var other = setup("arc")
 	other.upgrade(i)
 	other.upgrade(i)

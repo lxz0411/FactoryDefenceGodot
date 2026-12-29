@@ -74,6 +74,19 @@ func replay(record: Dictionary) -> String:
 	# keeping the original optional equipment and order.
 	var expected: Dictionary = record.state.duplicate(true)
 	expected.version = 14
+	# Five web snapshots retain destroyed buildings. Live neighbors, inventory
+	# and all remaining state are still compared against the web capture.
+	for b in expected.buildings:
+		if b.hp == 0 and b.type == "power":
+			# Web v11 stored 40 ore and 140 energy per plant level. Its
+			# remaining live generator keeps its own ore and its incoming load.
+			record.capacity.crystal -= D.expand(40 * b.level, expected.coreLevel)
+			record.capacity.power -= D.expand(140 * b.level, expected.coreLevel)
+			expected.stock.crystal -= b.buffer
+			expected.stock.power = mini(expected.stock.power, record.capacity.power)
+			if expected.stock.power == record.capacity.power:
+				expected.packets = expected.packets.filter(func(p): return p.key != "power")
+	expected.buildings = expected.buildings.filter(func(b): return b.hp > 0)
 	for e in expected.get("enemies", []):
 		if e.has("pulseIn"):
 			e.pulseIn *= 0.75 if e.type == "devourer" else 0.8

@@ -49,14 +49,22 @@ func _notices(now):
 		if not card.visible:
 			continue
 		var entry = queue[j]
-		var c = {"warn": "ffb769", "error": "ff7c63", "success": "63eaba"}.get(entry.kind, "78eaff")
-		card.get_node("Edge").color = Color(c)
+		var loss: bool = entry.kind == "loss"
+		card.get_node("Base").visible = not loss
+		card.get_node("Loss").visible = loss
+		card.get_node("Warning").visible = loss
+		var c = {"warn": "ffb769", "error": "ff7c63", "success": "63eaba", "loss": "ffe6e5"}.get(
+			entry.kind, "78eaff"
+		)
+		card.get_node("Edge").color = Color("ff444d" if loss else c)
 		var label: Label = card.get_node("Text")
+		label.offset_left = 43 if loss else 12
 		label.text = entry.text
 		ink(label, c)
-		var width := clampf(42 + entry.text.length() * 14.3, 172, minf(size.x * 0.92, 594))
+		var padding := 63 if loss else 42
+		var width := clampf(padding + entry.text.length() * 14.3, 172, minf(size.x * 0.92, 594))
 		card.size.x = width
-		card.size.y = maxf(35, label.get_minimum_size().y + 10)
+		card.size.y = maxf(39 if loss else 35, label.get_minimum_size().y + 10)
 		card.position = Vector2(($Notices.size.x - width) * 0.5, notice_height)
 		notice_height += card.size.y + 4
 		card.modulate.a = clampf((entry.end - now) / 180.0, 0, 1)

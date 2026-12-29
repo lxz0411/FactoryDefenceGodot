@@ -226,19 +226,13 @@ static func order_cost(m) -> String:
 	return "%d 合金" % D.types[m.tool].cost if m.tool in D.types else ""
 
 
-const FAULTS := ["starved", "empty", "unlinked", "return", "waiting", "unassigned", "wreck"]
+const FAULTS := ["starved", "empty", "unlinked", "return", "waiting", "unassigned"]
 
 
 static func status(g, b) -> String:
 	var unit = D.types[b.type]
 	var code = g.status(b)
 	match code:
-		"wreck":
-			if b.hp >= b.maxHp:
-				return "已修满 · 待启用"
-			if b.hp > 0:
-				return "修复进度 %d%%" % floori(100.0 * b.hp / b.maxHp)
-			return "已摧毁 · 等待维修"
 		"unlinked":
 			var dest = D.data.processors.get(b.get("output"))
 			return "未接通" + D.types.get(dest, {}).get("name", "工厂")
@@ -279,7 +273,7 @@ static func signals_for(g, b) -> Array:
 	if state == "full":
 		return ["full"]
 	var signals := []
-	if state != "wreck" and D.choices(b):
+	if D.choices(b):
 		signals.append("choice")
 	if state == "off":
 		signals.append("idle")

@@ -6,7 +6,6 @@ const Ordnance := preload("res://render/ordnance.gd")
 const D := preload("res://sim/catalog.gd")
 const DURATION := {"gun": .29, "mortar": .428, "arc": .32, "rail": .45, "quake": Seismic.SLAM}
 const TIME := {
-	"restored": 0.58,
 	"build": 0.7,
 	"upgrade": 0.92,
 	"sell": 0.46,
@@ -52,7 +51,7 @@ func add(event):
 		length = DURATION[event.type]
 	elif event.kind in Seismic.DURATIONS:
 		length = Seismic.DURATIONS[event.kind]
-	elif event.kind in ["shock", "wreck", "blast", "kill", "hitCore", "demolish"]:
+	elif event.kind in ["shock", "destroyed", "blast", "kill", "hitCore", "demolish"]:
 		length = Impact.duration(event)
 	if length and not event.get("batch"):
 		var e = event.duplicate()
@@ -192,7 +191,7 @@ func render(w, dt, ui_delta):
 				seismic.tunnel(w, e, f, anim.size() > 56)
 			"shatter":
 				seismic.shatter(e, p, f, rng, w.reduced or anim.size() > 32)
-			"shock", "wreck", "blast", "kill", "hitCore", "demolish":
+			"shock", "destroyed", "blast", "kill", "hitCore", "demolish":
 				impact.detonate(w, e, p, f, rng, anim.size() > 72)
 			_:
 				if e.kind == "upgrade" and e.i == D.HOME:

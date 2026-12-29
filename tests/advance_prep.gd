@@ -184,14 +184,14 @@ func verify_drones():
 
 func verify_growth():
 	var g = Battle.new()
-	for key_name in ["gun", "arc", "rail", "mortar"]:
+	for key_name in ["gun", "arc", "rail", "mortar", "quake"]:
 		var b = Hull.building(D.cell(2, 0), key_name)
-		var base_attack = {"gun": 8.5, "arc": 26.0, "rail": 70.0, "mortar": 54.0}[key_name]
+		var base_attack = {"gun": 8.5, "arc": 26.0, "rail": 70.0, "mortar": 54.0, "quake": 25.0}[key_name]
+		var bonus = {"gun": 1.04, "arc": 1.04, "quake": 0.95}.get(key_name, 1.0)
 		check(is_equal_approx(g.damage_of(b), base_attack), key_name + " base")
 		for lv in range(2, 11):
 			b.level = lv
 			var n = D.curve(lv).steps
-			var bonus = 1.04 if key_name in ["gun", "arc"] else 1.0
 			var expected = D.js_round(base_attack * (1.0 + bonus * (.16 * n + .008 * n * n)))
 			check(g.damage_of(b) == expected, key_name + " growth " + str(lv))
 

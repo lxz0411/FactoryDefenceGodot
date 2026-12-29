@@ -30,6 +30,7 @@ func _ready():
 
 
 func reset():
+	$Breakup.reset()
 	combat.anim.clear()
 	combat.new_impacts = false
 	invasion.last_revision = -1
@@ -40,6 +41,7 @@ func add(event):
 
 
 func render(w, g, dt, ui):
+	$Breakup.advance(dt)
 	for layer in [under, faults, light, haze, trail, plasma, pyro, shards, brass]:
 		layer.begin(w.rig)
 	electric.charged.clear()
@@ -175,28 +177,13 @@ func sites(w, t):
 func facilities(w, g, t, ui):
 	for f in w.flights:
 		var a: Vector3 = f.p - Vector3.UP * 0.036
-		var b := D.pos(f.dest.i, 0.22 if not D.standing(f.dest) else (0.48 if f.dest.type == "wall" else 0.67))
+		var b := D.pos(f.dest.i, 0.48 if f.dest.type == "wall" else 0.67)
 		light.line(a, b, 0.042, 0x1cfd91, 0.82)
 		light.line(a, b, 0.013, 0xc6ffef, 1.15)
 		light.glow(b, 0.416, 0x22fe94, 0.74)
 		light.glow(a, 0.23, 0x32ffe6, 0.93)
 	for b in g.buildings.values():
 		var p := D.pos(b.i)
-		if not D.standing(b):
-			if w.rig.on_screen(p.x, p.z, 1) and g.seen[b.i]:
-				var f := fmod(t * 0.43 + b.i * 0.161, 1)
-				light.glow(D.pos(b.i, 0.3), 0.63, 0xff3511, 0.39)
-				if not w.reduced:
-					haze.sprite(
-						p + Vector3(f * 0.37, 0.33 + f * 0.94, 0),
-						0.31 + f * 0.64,
-						0.7 + f * 0.39,
-						0x362525,
-						sin(f * PI) * 0.67,
-						2,
-						f
-					)
-			continue
 		var field = D.has(b, "reach") and not b.off and not b.get("upgrade") and not ui.get("underground")
 		if not w.rig.on_screen(p.x, p.z, D.reach(b) if field else 2):
 			continue

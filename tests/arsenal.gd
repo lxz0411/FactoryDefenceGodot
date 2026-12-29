@@ -149,7 +149,8 @@ func fork():
 		)
 		close(at_edge.hp - outside.hp, -dmg * .3, "1.5 tile magic blast at " + kind)
 		expect(at_edge.get("armorBreak") == 1, "blast does not add another beam hit")
-		site.hp = 0
+		site.hp = 1
+		Hull.shock(g, -4, 0, .1, 1)
 		if kind == "repair":
 			g.drain()
 			shoot(g, b, center)
@@ -157,10 +158,10 @@ func fork():
 				g.events.filter(func(ev): return ev.kind == "blast" and ev.relay).size() == 1,
 				"supporting wall still conducts"
 			)
-			site.wall.hp = 0
+			Hull.shock(g, -4, 0, .1, site.wall.hp)
 		g.drain()
 		shoot(g, b, center)
-		expect(not g.events.any(func(ev): return ev.kind == "blast"), "wreck is inactive")
+		expect(not g.events.any(func(ev): return ev.kind == "blast"), "destroyed facility does not conduct")
 
 
 func surge():
@@ -219,7 +220,7 @@ func voltage():
 
 
 func power_cost():
-	var ballistic := {"gun":[1,1,2,3],"mortar":[5,7,10,14],"quake":[5,8,12,16]}
+	var ballistic := {"gun":[1,1,2,3],"mortar":[5,7,10,14],"quake":[8,8,12,16]}
 	for kind in ["arc", "rail", "gun", "mortar", "quake"]:
 		var g = arena()
 		var b = place(g, kind, -2, 0)

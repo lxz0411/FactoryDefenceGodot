@@ -81,8 +81,6 @@ static func set_cargo(g, i, key) -> String:
 	var b = g.buildings.get(i)
 	if g.ended or not b or b.type != "depot" or key not in D.data.depotSpace:
 		return "请选择仓库和储存物资"
-	if not D.standing(b):
-		return "仓库已被摧毁，请先维修"
 	if b.get("cargo") == key:
 		return ""
 	b.cargo = key
@@ -195,8 +193,6 @@ static func batch_output(g, b) -> float:
 
 
 static func status(g, b) -> String:
-	if not D.standing(b):
-		return "wreck"
 	if b.get("upgrade"):
 		return "upgrading"
 	if b.off:

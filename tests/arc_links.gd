@@ -30,7 +30,7 @@ func test_contact():
 		close(e.progress, .425, "no orphaned link")
 	var g = link_arena(["chain"], [])
 	var e = target(g, "crawler", -3, 0, 1.0)
-	# Walk along the segment to remain inside its 0.3-tile radius for the repair.
+	# Walk along the segment to remain inside its 0.3-tile radius through the rebuild.
 	e.to = D.cell(-3, 1)
 	g.move(.1)
 	close(e.progress, .125, "no 3A owner")
@@ -40,18 +40,13 @@ func test_contact():
 	expect(g.choose(g.guns[1].i, "frost") == "", "activate dynamically")
 	g.move(.1)
 	close(e.progress, .175, "selecting the skill connects existing towers")
-	g.guns[0].hp = 0
-	Hull.step(g, D.TICK)
+	Hull.shock(g, -3, -1, .1, g.guns[0].hp)
 	g.move(.1)
-	close(e.progress, .3, "wreck")
-	g.guns[0].hp = 10
-	Hull.step(g, D.TICK)
+	close(e.progress, .3, "destroyed endpoint")
+	expect(g.guns.size() == 1, "no stale tower in link roster")
+	place(g, "arc", -3, -1)
 	g.move(.1)
-	close(e.progress, .425, "incomplete repair leaves link disabled")
-	g.guns[0].hp = g.guns[0].maxHp
-	Hull.step(g, D.TICK)
-	g.move(.1)
-	close(e.progress, .475, "full repair reconnects")
+	close(e.progress, .35, "new basic endpoint connects to surviving 3A")
 
 
 func geometry():

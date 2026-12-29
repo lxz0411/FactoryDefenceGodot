@@ -29,6 +29,7 @@ undefended,警报,2300,第 {wave} 波来袭　·　尚未部署防御塔
 incoming,警报,1700,第 {wave} 波虫群来袭
 perfect,完成,3300,第 {wave} 波完美防守　+{amount} 合金
 clear,完成,3300,第 {wave} 波已击退　+{amount} 合金
+destroyed,战损,3400,{units}已被摧毁
 hitCore,警报,1800,核心受到攻击，请增援防线
 ammoLow,警报,4100,核心受损 · 弹药不足，点顶部弹药查看供需
 powerLow,警报,4100,核心受损 · 电能不足，点顶部电能查看供需

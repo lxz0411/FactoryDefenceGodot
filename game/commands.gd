@@ -17,7 +17,8 @@ static func execute(app, id: String):
 	var key = id.get_slice("/", 1) if "/" in id else ""
 	m.last_motion = Time.get_ticks_msec()
 	if id in ["home", "overview", "topView", "pitch"]:
-		rig.interact()
+		if id != "topView":
+			rig.interact()
 		app.camera_adjusted = id != "home"
 	match id.get_slice("/", 0):
 		"levels":
@@ -79,7 +80,7 @@ static func execute(app, id: String):
 		"dockToggle":
 			app.preference("dockHidden")
 		"topView":
-			rig.toggle_top()
+			rig.toggle_top(m.prefs.reduced)
 		"pitch":
 			var target := 0.56 if rig.pitch > 1.14 else (0.936 if rig.pitch < 0.76 else 1.362)
 			rig.orbit(0, target - rig.pitch)

@@ -267,6 +267,14 @@ func detonate(w, e, p: Vector3, f: float, rng, busy: bool):
 	var r: float = e.get("r", 3. if boss else (.48 if small else 1.37))
 	if e.kind == "shock":
 		quake(p, e, f, rng, compact)
+	elif e.kind == "destroyed":
+		var fade := 1. - f
+		var at := p + Vector3.UP * (.66 if e.mounted else .26)
+		light.glow(at, .76, 0xff8c3a, fade * fade * .93)
+		pyro.cloud(at + Vector3.UP * f * .28, .31 + f * .46, .38 + f * .5,
+			0x504641, .7 * fade, f, seed, .6 * fade * fade)
+		if not compact:
+			sparks(at, .41, f, rng, 7, 0xffb447, .34)
 	elif e.get("orbital"):
 		orbital(p, r, f, seed, compact)
 		if not compact:

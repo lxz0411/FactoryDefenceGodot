@@ -13,8 +13,6 @@ static func distance2(x: float, z: float, e) -> float:
 
 static func credit_kill(g, b):
 	b.kills += 1
-	# Repairable wrecks retain their owner's contributions. Hull.sync keeps
-	# a wreck at its current repair progress even if an assist earns a level.
 	if b.level >= D.data.tiers[-1]:
 		return
 	b.xp = b.get("xp", 0) + 1
@@ -49,7 +47,7 @@ static func promote_earned(g, b):
 	)
 
 
-## Keep only the distinct attacking tile IDs in the save. Selling a tower
+## Keep only the distinct attacking tile IDs in the save. Removing a tower
 ## removes its ID from living enemies and detaches in-flight damage sources.
 static func assist(e, b):
 	if not b or b.type not in D.towers:

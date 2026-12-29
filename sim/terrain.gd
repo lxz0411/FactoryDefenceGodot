@@ -331,9 +331,7 @@ static func walkable(kind) -> bool:
 	return not kind or kind == "nest" or kind == "cache"
 
 
-static func flow(
-	terrain: Array, buildings: Dictionary, block := -1, reserve_wrecks := false
-) -> PackedInt32Array:
+static func flow(terrain: Array, buildings: Dictionary, block := -1) -> PackedInt32Array:
 	var n := terrain.size()
 	var field := PackedInt32Array()
 	field.resize(n)
@@ -353,11 +351,7 @@ static func flow(
 		for j in D.near[i]:
 			if j >= n or field[j] >= 0 or j == block:
 				continue
-			if buildings.has(j):
-				# A wrecked mine leaves a walkable gap over its deposit.
-				if reserve_wrecks or D.blocks_tile(buildings[j]):
-					continue
-			elif terrain[j] and terrain[j] != "nest" and terrain[j] != "cache":
+			if buildings.has(j) or not walkable(terrain[j]):
 				continue
 			field[j] = cost
 			q[tail] = j
@@ -365,53 +359,21 @@ static func flow(
 	return field
 
 
-## Placement and reactivation must leave every nest and both endpoints of
-## each in-flight step connected. A moving enemy commits to its current edge.
-static func block_issue(
-	g, i: int, field: PackedInt32Array, before := PackedInt32Array()
-) -> String:
+## Only real obstacles count. An enemy already moving between tiles must
+## still be able to finish that step and reach the core from either end.
+static func placement(g, sites: Dictionary, i: int) -> Dictionary:
+	var field := flow(g.terrain, sites, i)
 	for n in g.nests:
 		if field[n.i] < 0:
-			return "不能封死通路，请为虫群留出缺口"
+			return {"error": "不能封死通路，请为虫群留出缺口"}
 	for e in g.enemies:
 		if e.hp <= 0:
 			continue
 		if e.from == i or e.to == i:
-			return "虫群正在经过此处"
-		# An enemy already crossing a temporary gap is absent from the
-		# repaired field. Protect every endpoint which was reachable there.
-		if (
-			(field[e.from] < 0 and (before.is_empty() or before[e.from] >= 0))
-			or (field[e.to] < 0 and (before.is_empty() or before[e.to] >= 0))
-		):
-			return "不能封死通路，请为虫群留出缺口"
-	return ""
-
-
-## A temporary breach may shorten a live route but can never justify
-## closing a permanent one. Check the entire proposed layout, including
-## earlier tiles in the same wall drag. The preview still draws the live path.
-static func placement(g, sites: Dictionary, i: int) -> Dictionary:
-	var live := flow(g.terrain, sites, i)
-	var issue := block_issue(g, i, live)
-	if issue:
-		return {"error": issue}
-	if not g.reserved_field.is_empty():
-		var repaired := flow(g.terrain, sites, i, true)
-		issue = block_issue(g, i, repaired, g.reserved_field)
-		if issue:
-			return {"error": issue}
-	return {"field": live}
-
-
-static func can_restore(g, i: int) -> bool:
-	if D.blocks_tile(g.buildings[i]):
-		return true
-	# Enemies move every tick. Only recompute the alternate field on layout
-	# changes, including another facility finishing repairs in the same tick.
-	if not g.closure_cache.has(i):
-		g.closure_cache[i] = flow(g.terrain, g.buildings, i)
-	return block_issue(g, i, g.closure_cache[i]).is_empty()
+			return {"error": "虫群正在经过此处"}
+		if field[e.from] < 0 or field[e.to] < 0:
+			return {"error": "不能封死通路，请为虫群留出缺口"}
+	return {"field": field}
 
 
 static func next_tile(i: int, field: PackedInt32Array, prev := -1) -> int:

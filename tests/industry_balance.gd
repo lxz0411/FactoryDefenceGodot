@@ -288,8 +288,7 @@ func shared_lines():
 		check(ratio < 1 and g.save() == original, "preview never touches inventory or production")
 		check(not g.upgrade(mine.i), "prepay mine")
 		check(Industry.supply_fraction(g, first, 4) > ratio, "include pending mine upgrades")
-		mine.wreck = true
-		g.update_world()
+		Battle.Hull.shock(g, D.xs[mine.i], D.zs[mine.i], .1, mine.hp)
 		check(Industry.supply_fraction(g, first, 4) == 0, "ignore destroyed mines")
 		var other = Rig.make(plant, 3, "parallel")
 		var local = other.buildings[first.i]
@@ -301,7 +300,7 @@ func shared_lines():
 
 func costs():
 	var expected = {
-		"gun": [1, 1, 2, 3], "mortar": [5, 7, 10, 14], "quake": [5, 8, 12, 16],
+		"gun": [1, 1, 2, 3], "mortar": [5, 7, 10, 14], "quake": [8, 8, 12, 16],
 		"arc": [6, 8, 10, 12], "rail": [12, 14, 16, 18]
 	}
 	for type in expected:

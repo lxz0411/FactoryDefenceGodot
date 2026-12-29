@@ -6,6 +6,7 @@ const D := preload("res://sim/catalog.gd")
 const Terrain := preload("res://sim/terrain.gd")
 const Waves := preload("res://sim/waves.gd")
 const Damage := preload("res://sim/damage.gd")
+const Seismic := preload("res://sim/seismograph.gd")
 const Hull := preload("res://sim/maintenance.gd")
 const Pipes := preload("res://sim/pipes.gd")
 const Construction := preload("res://sim/construction.gd")
@@ -168,12 +169,30 @@ static func restore_site(b, version: int, level: int) -> int:
 	# A ruin at zero HP or under repair must never gain a free restoration.
 	var migrate_hull: bool = version < 14 and D.types[b.type].group == 0
 	Hull.sync(b, level, version >= 11 and not migrate_hull)
-	for part in [b, b.get("wall")]:
-		if part and part.hp <= 0:
-			part.wreck = true
 	if b.type == "repair" and b.get("drones"):
-		b.drones = b.drones.slice(0, 3) if D.standing(b) else []
+		b.drones = b.drones.slice(0, 3)
 	return refund
+
+
+## A destroyed mine used to allow travel across the ore underneath. Keep
+## legal edges intact. Only relocate enemies caught on an obsolete route.
+static func reroute_mines(g):
+	for e in g.enemies:
+		if g.field[e.from] >= 0 and g.field[e.to] >= 0:
+			continue
+		var start: int = e.from if g.field[e.from] > 0 else e.to
+		if g.field[start] <= 0:
+			var nearest := INF
+			for i in g.field.size():
+				if g.field[i] > 0 and D.dist2(i, e.from) < nearest:
+					start = i
+					nearest = D.dist2(i, e.from)
+		if e.from != start:
+			e.erase("trail")
+		e.from = start
+		e.to = Terrain.next_tile(start, g.field)
+		e.progress = 0.
+		Seismic.position_on_path(e)
 
 
 static func apply(g, state: Dictionary) -> bool:
@@ -211,16 +230,29 @@ static func apply(g, state: Dictionary) -> bool:
 		g.update_world(true)
 		return true
 	var retrofit := 0
+	var obsolete := []
 	for b in s.buildings:
 		# Invalid or duplicate cache ids can reduce the effective core level.
 		if b.has("upgradeQueue") and D.planned_level(b) > D.max_level(b, s.coreLevel):
 			return false
-		retrofit += restore_site(b, s.version, s.coreLevel)
+		var refund := restore_site(b, s.version, s.coreLevel)
 		g.buildings[b.i] = b
+		# v14 ruins under repair can have positive HP. Never revive them.
+		for part in [b.get("wall"), b]:
+			if not part:
+				continue
+			if part.hp <= 0 or part.get("wreck", false):
+				obsolete.append(part)
+			else:
+				part.erase("wreck")
+				if part.type == b.type:
+					retrofit += refund
 	s.stock.merge(g.stock)
 	for key in FIELDS:
 		if s.has(key):
 			g.set(FIELDS[key], s[key])
+	if obsolete:
+		Hull.detach(g, obsolete)
 	if s.version < 13:
 		# Keep the elapsed fraction of old 10/20 s pulses. The second, local
 		# devourer attack starts with its own full interval on first update.
@@ -292,6 +324,8 @@ static func apply(g, state: Dictionary) -> bool:
 			g.buildings[smelter].legacyStorage = 1
 		retrofit += 60
 	g.update_world(true)
+	if obsolete.any(func(b): return b.type == "mine"):
+		reroute_mines(g)
 	for gun in g.guns:
 		while gun.level < D.data.tiers[-1] and gun.xp >= D.curve(gun.level).xp:
 			Damage.promote_earned(g, gun)

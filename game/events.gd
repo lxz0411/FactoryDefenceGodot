@@ -22,6 +22,7 @@ func consume(app):
 	var refund := 0.0
 	var sold := false
 	var save_orders := false
+	var losses := {}
 	for e in list:
 		app.sound.play(e)
 		match e.kind:
@@ -34,6 +35,14 @@ func consume(app):
 				if g.teaching:
 					m.watch = false
 					app.refresh()
+			"destroyed":
+				losses[e.type] = losses.get(e.type, 0) + 1
+				save_orders = true
+				if m.selected == e.i and not e.support:
+					app.orders.cancel()
+					app.refresh()
+				if m.pipe_anchor == e.i:
+					m.pipe_anchor = null
 			"sell":
 				sold = true
 				refund += e.value
@@ -115,3 +124,20 @@ func consume(app):
 		app.save_game()
 	if sold:
 		hud.notice("sell", {"amount": Read.number(refund)})
+	if losses:
+		hud.notice("destroyed", {"units": loss_summary(losses)})
+
+
+## Show one legible loss report even when a tremor hits a whole row.
+static func loss_summary(losses: Dictionary) -> String:
+	var names := PackedStringArray()
+	var total := 0
+	for kind in losses:
+		var n: int = losses[kind]
+		total += n
+		var unit := "段" if kind == "wall" else "座"
+		names.append(("%d %s" % [n, unit] if n > 1 else "") + D.types[kind].name)
+	if names.size() > 3:
+		var kinds := losses.keys()
+		return "%s、%s等 %d 处设施" % [D.types[kinds[0]].name, D.types[kinds[1]].name, total]
+	return "、".join(names)

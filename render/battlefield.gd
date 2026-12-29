@@ -86,7 +86,12 @@ func add_effects(events: Array):
 			"build":
 				if e.type != "wall":
 					pop[e.i] = 0.0
-			"sell":
+			"sell", "destroyed":
+				if e.kind == "destroyed":
+					$Effects/Breakup.burst(self, e)
+				if e.get("support"):
+					continue
+				pop.erase(e.i)
 				yaws.erase(e.i)
 				kick.erase(e.i)
 				medics.erase(e.i)

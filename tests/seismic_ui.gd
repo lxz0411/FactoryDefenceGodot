@@ -76,7 +76,8 @@ func run():
 		"no single-target priorities"
 	)
 	check(not panel.has_node("Weapon/Range") and not panel.has_node("Weapon/Pattern"), "no target rows")
-	check(panel.get_node("Weapon/Damage/Right/Value").text == "30", "base damage")
+	check(panel.get_node("Weapon/Damage/Right/Value").text == "25", "base damage")
+	check(panel.get_node("Weapon/Cost/Right/Value").text == "8 弹药", "initial pulse cost")
 	await shot("seismic-base")
 	g.grant_supply()
 	for lv in range(2, 11):

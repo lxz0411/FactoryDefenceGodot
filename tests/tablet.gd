@@ -2,6 +2,16 @@
 extends "res://tests/driver.gd"
 
 
+func check_captions(desk):
+	for page in [desk.get_node("Tablet"), desk.get_node("Portrait")]:
+		for card in page.get_node("Kit/Towers/Cards").get_children():
+			var id = card.get_meta("unit")
+			check(card.get_node("Name").text == D.types[id].name, "tower name " + id)
+			check(not card.has_node("Details"), "only the name below " + id)
+		for card in page.get_node("Kit/Tactics/Cards").get_children():
+			check(not card.get_node("Details").text.is_empty(), "tactic details " + card.name)
+
+
 func run():
 	var desk = app.deployment
 	var arm = desk.get_node("Armory")
@@ -11,6 +21,7 @@ func run():
 	await frames(5)
 	var page = desk.tablet
 	var cards = page.cards
+	check_captions(desk)
 	check(cards.size() == 10 and arm.get_node("Models").get_child_count() == 10, "ten facilities")
 	check(
 		page.get_global_rect().grow(0.1).encloses(page.get_node("Footer/Launch").get_global_rect()),
@@ -115,6 +126,7 @@ func run():
 		not desk.tablet.has_node("Footer/Wall") and not desk.tablet.has_node("Footer/Space"),
 		"no design notes"
 	)
+	check_captions(desk)
 	await shot("tablet-campaign")
 	tap(guns.get_child(0))
 	check("gun" not in desk.kit.towers, "remove a tower via its slot")

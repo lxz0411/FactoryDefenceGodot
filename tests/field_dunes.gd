@@ -1,7 +1,7 @@
 ## Browser save at tick 48291 of the recorded desert campaign. Continue through
 ## the last wave via the game controller, including the first boss shock,
 ## a mid-fight JSON round trip, the orbital strike and entry into endless mode.
-## This old loadout loses 750 HP under the current balance. The new full-health
+## Rebuild its destroyed mine and power plant with available resources. The full-health
 ## desert route is checked separately by campaign.gd.
 extends "res://tests/driver.gd"
 
@@ -45,11 +45,21 @@ func run():
 	app.advance_battle(0)
 	await frames(5)
 	await shot("dunes-prep")
+	# This v11 fixture starts with two destroyed sites. Replace them from scratch,
+	# reconnect to the retained pipework and pay for one refit on each.
+	check(not g.buildings.has(690) and not g.buildings.has(689), "no free legacy restoration")
+	check(g.field[690] < 0 and g.field[689] > 0, "ore is still blocked, plant site is free")
+	var metal = g.stock.metal
+	check(not g.build(690, "mine") and not g.upgrade(690), "rebuild crystal mine")
+	check(not g.build(689, "power") and not g.upgrade(689), "rebuild generator")
+	check(metal - g.stock.metal == 150 and g.buildings[690].linked, "paid orders reconnect existing pipes")
+	app.after_order()
 	key(KEY_ENTER)
 	key(KEY_T)
 	key(KEY_T)
 	check(g.phase == "combat" and g.wave == 15 and m.speed == 3, "engage the devourer")
 	await advance_until(611)
+	check(g.buildings[690].level == 2 and g.buildings[689].level == 2, "refits finished in combat")
 	check(g.kills == 2136 and g.spawned == 455 and g.enemies.size() == 378, "wave 15 observation at 48902")
 	var charge = app.hud.dashboard.get_node("Utilities/Orbital/Charge")
 	check(
@@ -122,8 +132,8 @@ func run():
 	check(g.phase == "victory" and m.modal == "result", "victory modal")
 	check(
 		g.hp == 250 and g.kills == 2698 and g.lost == 1 and g.packets.size() == 5
-		and is_equal_approx(g.stock.power, 316.32) and is_equal_approx(g.stock.ammo, 319.072),
-		"historical loadout with a single breach at 52472"
+		and is_equal_approx(g.stock.power, 1470.368) and is_equal_approx(g.stock.ammo, 319.072),
+		"rebuilt power line, one breach at 52472"
 	)
 	check(m.profile.cleared == D.STAGES.size() and m.profile.slots.dunes == g, "victory saved")
 	await frames(15)

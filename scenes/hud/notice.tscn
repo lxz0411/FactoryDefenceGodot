@@ -1,0 +1,97 @@
+[gd_scene format=3]
+
+[ext_resource type="Shader" path="res://ui/shaders/console.gdshader" id="3_console"]
+[ext_resource type="Font" path="res://ui/theme/bold.tres" id="4_bold"]
+[ext_resource type="Texture2D" path="res://assets/hud/icons/warning.png" id="5_warning"]
+
+[sub_resource type="ShaderMaterial" id="Normal"]
+shader = ExtResource("3_console")
+shader_parameter/top_color = Color(0.0313725, 0.0901961, 0.141176, 0.921569)
+shader_parameter/bottom_color = Color(0.027451, 0.0705882, 0.113725, 0.917647)
+shader_parameter/bevel = Vector4(6, 0, 6, 0)
+shader_parameter/edge = 1.0
+shader_parameter/sheen = 0.0
+shader_parameter/trim = Color(0.223529, 0.376471, 0.443137, 1)
+
+[sub_resource type="ShaderMaterial" id="Loss"]
+shader = ExtResource("3_console")
+shader_parameter/top_color = Color(0.366, 0.052, 0.086, 0.972)
+shader_parameter/bottom_color = Color(0.18, 0.022, 0.043, 0.97)
+shader_parameter/bevel = Vector4(7, 0, 7, 0)
+shader_parameter/edge = 1.25
+shader_parameter/sheen = 0.0
+shader_parameter/trim = Color(1, 0.26, 0.28, 1)
+
+[node name="Notice" type="Control"]
+layout_mode = 0
+offset_left = 120
+offset_right = 480
+offset_bottom = 35
+mouse_filter = 2
+visible = false
+
+[node name="Base" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(1, 1, 1, 1)
+material = SubResource("Normal")
+
+[node name="Loss" type="ColorRect" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+material = SubResource("Loss")
+
+[node name="Warning" type="TextureRect" parent="."]
+visible = false
+modulate = Color(1, 0.3, 0.31, 1)
+layout_mode = 1
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 13.0
+offset_top = -11.0
+offset_right = 35.0
+offset_bottom = 11.0
+mouse_filter = 2
+texture = ExtResource("5_warning")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Edge" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_bottom = 1
+grow_vertical = 2
+offset_top = 3
+offset_right = 3
+offset_bottom = -3
+mouse_filter = 2
+color = Color(0.439216, 0.917647, 1, 1)
+
+[node name="Text" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1
+grow_horizontal = 2
+offset_left = 12
+offset_right = -12
+anchor_bottom = 1
+grow_vertical = 2
+mouse_filter = 2
+text = ""
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("4_bold")
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.929412, 0.964706, 1, 1)
+autowrap_mode = 3

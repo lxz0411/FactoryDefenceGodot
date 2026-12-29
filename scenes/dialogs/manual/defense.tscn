@@ -3028,7 +3028,7 @@ offset_left = -28
 offset_right = -3
 offset_bottom = 25
 mouse_filter = 2
-text = "5"
+text = "8"
 horizontal_alignment = 0
 vertical_alignment = 1
 theme_override_fonts/font = ExtResource("8_digits")
@@ -3058,7 +3058,7 @@ metadata/catalog_text = "物理伤害　·　半径 {units.quake.range} 格"
 [node name="Text" type="Label" parent="Padding/Rows/Quake/Words"]
 layout_mode = 2
 mouse_filter = 2
-text = "每 4 秒震击半径 3.25 格内的全部敌人。每次消耗 5 弹药。"
+text = "每 4 秒震击半径 3.25 格内的全部敌人。每次消耗 8 弹药。"
 horizontal_alignment = 0
 vertical_alignment = 1
 theme_override_fonts/font = ExtResource("5_sans")
@@ -4066,7 +4066,7 @@ metadata/catalog_text = "{units.repair.cost}"
 [node name="Text" type="Label" parent="Padding/Rows/Service/Words"]
 layout_mode = 2
 mouse_filter = 2
-text = "可架在防护墙上。3 架无人机在 4.5 格内抢修，每架每秒恢复 5 点生命，核心每升一级再加 1 点。优先分头维修。敌人能穿过残骸，设施修满生命且通路安全后恢复运作。"
+text = "可架在防护墙上。3 架无人机在 4.5 格内抢修，每架每秒恢复 5 点生命，核心每升一级再加 1 点。优先分头维修。设施生命归零后消失，无法修复。矿机被摧毁后，矿脉仍会挡路。"
 horizontal_alignment = 0
 vertical_alignment = 1
 theme_override_fonts/font = ExtResource("5_sans")

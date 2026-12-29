@@ -12,7 +12,7 @@ const nonNegative=[
   'salvageRate','earlyPerMinute','waveReward','waveIncrement','frenzyPercent','coreCapacity',
   'coreBonus','repairBase','repairIncrement','repairAmount','cacheMetal','cacheAmmo','refund','factoryGrowth',
   'towerGrowth',
-  'towerCurve','singleTargetGrowth','endlessCount','endlessHP'
+  'towerCurve','singleTargetGrowth','quakeGrowth','endlessCount','endlessHP'
 ]
 export function loadRules(rows){
   const rules=index(rows('rules','参数,数值,说明'),r=>r.id('参数'),(r,key)=>{
