@@ -80,7 +80,7 @@ func replay(record: Dictionary) -> String:
 	var original: Array = expected.loadout.tactics
 	expected.loadout.tactics = ["wall", "beacon"] + original.filter(func(key): return key != "beacon")
 	# Old browser saves used forty per level. Keep historical hit counts and
-	# independently account for a newly earned level under the thirty rule.
+	# consume each newly earned threshold once using the saved level.
 	for b in expected.buildings:
 		if D.types[b.type].group == 0:
 			# Keep damage relative to the saved hull, including synthetic
@@ -94,8 +94,8 @@ func replay(record: Dictionary) -> String:
 			b.prepaid = true
 		if not b.has("xp"):
 			continue
-		while b.level < 10 and b.xp >= 30 * b.level:
-			b.xp -= 30 * b.level
+		while b.level < 10 and b.xp >= D.data.levels[b.level - 1].xp:
+			b.xp -= D.data.levels[b.level - 1].xp
 			b.level += 1
 			if b.level == 10:
 				b.xp = 0
@@ -139,8 +139,8 @@ func _init():
 			if failed < 6:
 				push_error("%s #%d v%d %s" % [record.file, index, record.source.version, error])
 			failed += 1
-	if probes.size() != 2 or versions.size() < 7 or index != 589 or migrated != 148 or earned != 78:
-		push_error("Unexpected source fixture coverage")
+	if probes.size() != 2 or versions.size() < 7 or index != 589 or migrated != 148 or earned != 618:
+		push_error("Unexpected fixture coverage, %d earned levels" % earned)
 		failed += 1
 	print(
 		"PASS" if failed == 0 else "FAIL",

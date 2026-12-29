@@ -45,8 +45,13 @@ func deposits(mode, world_seed):
 		check(second and second.rich == copy.rich, "grade persisted " + where)
 
 
-func throughput(plant, tier, source, distance := 1):
+func throughput(plant, tier, source, distance := 1, mine_level := 0):
 	var g = Rig.make(plant, tier, source, distance)
+	if mine_level:
+		for b in g.plants:
+			if b.type == "mine":
+				b.level = mine_level
+		g.update_world()
 	var key = D.recipes[plant].output
 	var site = g.buildings[D.cell(-3, 2)]
 	var rates = 0.0
@@ -54,9 +59,13 @@ func throughput(plant, tier, source, distance := 1):
 		if b.type == "mine":
 			rates += b.amount / b.cycle
 	var count = g.count(plant)
-	var potential = minf(count * site.amount / site.cycle, rates * site.amount / D.recipes[plant].required)
+	var required := D.ore_cost(plant, tier)
+	var potential = minf(count * site.amount / site.cycle, rates * site.amount / required)
+	var fraction = Industry.supply_fraction(g, site, tier)
+	check(is_equal_approx(fraction * count * site.amount / site.cycle, potential), "sustained output " + plant)
 	if key != "metal":
 		var reported = Industry.rates(g)[key]
+		check(is_equal_approx(reported.required, count * required / site.cycle), "per-level demand " + plant)
 		check(absf(reported.output - potential) < 0.0001, "panel agrees with output " + plant)
 	check(not site.has("boost") and site.cycle == 1., "duration independent of distance")
 	var delivered := 0.0
@@ -85,7 +94,13 @@ func recipes():
 				var rich_shared = throughput(plant, tier, "rich_shared")
 				print(plant, " L6 pair, one basic feeder ordinary/rich ", [shared, rich_shared])
 				check(rich_shared > shared * 1.2, "ore grade matters with two processors")
-				check(absf(rich_shared - normal * 2) < .01, "one rich deposit supplies both")
+				var basic = throughput(plant, tier, "plain", 1, 1)
+				var rich_basic = throughput(plant, tier, "rich", 1, 1)
+				var upgraded = throughput(plant, tier, "rich", 1, 2)
+				print(plant, " L6 single, basic ordinary/rich, L2 rich ", [basic, rich_basic, upgraded])
+				check(rich_shared < normal * 2 and rich_basic < normal, "insufficient basic mine " + plant)
+				check(rich_basic > basic * 1.4, "rich deposit helps a single line " + plant)
+				check(is_equal_approx(upgraded, normal), "upgraded rich mine saturates one plant " + plant)
 		var g = Rig.make(plant, 3, "plain")
 		Rig.fill(g, 90.0)
 		var site = g.buildings[D.cell(-3, 2)]
@@ -139,7 +154,7 @@ func yields_and_transit():
 	factory.level = 3
 	g.update_world()
 	check(mine.amount == 3.1 and mine.cycle == 1.3, "2 times 1.55 in a fixed cycle")
-	check(factory.amount == 3.975 and D.recipes.foundry.required == 1, "3 / 2 times 2.65")
+	check(factory.amount == 2.25 and D.ore_cost("foundry", 3) == 1.5, "1.5 titanium yields 2.25")
 	Rig.fill(g, 1.4)
 	check(g.transit.titanium == 3.1 and factory.incoming == 3.1, "fractional ore in flight")
 	var copy = Battle.restore(D.numbers(JSON.parse_string(JSON.stringify(g.save(), "", false, true))))
@@ -148,15 +163,15 @@ func yields_and_transit():
 	if not copy:
 		return
 	Rig.fill(copy, 1.7)
-	check(copy.transit.metal == 3.975 and copy.stock.titanium == 1.1, "fractional cargo and two inputs")
+	check(copy.transit.metal == 2.25 and copy.stock.titanium == 0.1, "fractional cargo and two inputs")
 	var before = copy.stock.metal
 	copy.update_world()
 	Rig.fill(copy, .9)
-	check(is_equal_approx(copy.stock.metal - before, 3.975), "material credited once across pipe rebuild")
+	check(is_equal_approx(copy.stock.metal - before, 2.25), "material credited once across pipe rebuild")
 	g.rich[mine.i] = true
 	g.core_level = 4
 	g.update_world()
-	check(mine.amount == 4.7895 and factory.amount == 4.09425, "core, level and grade applied once")
+	check(mine.amount == 4.7895 and factory.amount == 2.3175, "core, level and grade applied once")
 	factory.buffer = 2.3
 	g.update_world()
 	g.grant_supply()
@@ -187,6 +202,103 @@ func old_batch():
 	check(g.status(g.buildings[613]) == "starved", "no perpetual free input on reload")
 
 
+func batch_costs():
+	for plant in ["ammo", "power", "foundry"]:
+		var intake = [1., 1.5, 2., 2.5, 3., 3.5, 4., 4.5]
+		if plant == "foundry":
+			intake = [1., 1.2, 1.5, 2., 2.4, 2.9, 3.5, 4.1]
+		for j in intake.size():
+			check(D.ore_cost(plant, j + 1) == intake[j], "batch cost " + plant + str(j + 1))
+		# A real map is required for save validation. Isolate a plant from
+		# miners so that only the amount put into its own bin is available.
+		var g = Battle.new(712, "campaign", null, true)
+		var i = D.cell(-2, 0)
+		check(not g.build(i, plant) and not g.lay_pipe([i, D.cell(-1, 0)]).error, "test factory")
+		check(not g.upgrade(i), "paid batch refit")
+		for tick in 100:
+			g.step()
+		var site = g.buildings[i]
+		var key = D.recipes[plant].input
+		site.buffer = D.precise(intake[1] - .001)
+		g.update_world()
+		var before = site.buffer
+		Rig.fill(g, 1.5)
+		check(g.status(site) == "starved" and site.progress == 0 and site.done == 0, "wait for full batch")
+		check(site.buffer == before and g.stock[key] == before, "partial stock remains accessible")
+		site.buffer = intake[1]
+		g.update_world()
+		Rig.fill(g, .5)
+		check(site.loaded and site.buffer == 0 and g.stock[key] == 0, "exact batch charged at start")
+		var copy = Battle.restore(D.numbers(JSON.parse_string(JSON.stringify(g.save(), "", false, true))))
+		check(copy and copy.buildings[site.i].loaded, "paid batch survives save " + plant)
+		if copy:
+			Rig.fill(copy, 2.)
+			var restored = copy.buildings[site.i]
+			check(restored.done == site.amount and copy.stock[key] == 0, "no double charge or free batch")
+
+
+func paid_refit():
+	var g = Battle.new(712, "campaign", null, true)
+	var i = D.cell(-2, 0)
+	check(not g.build(i, "ammo") and not g.lay_pipe([i, D.cell(-1, 0)]).error, "paid setup")
+	var b = g.buildings[i]
+	b.buffer = 3.0
+	g.update_world()
+	Rig.fill(g, .4)
+	check(b.loaded and b.buffer == 2., "level one paid once")
+	check(not g.upgrade(i) and not g.upgrade(i), "queue two refits")
+	for tick in 272:
+		g.step()
+	check(b.level == 3 and b.get("batchLevel") == 1 and b.done == 0, "unchanged job until delivery")
+	var state = g.save()
+	var copy = Battle.restore(D.numbers(JSON.parse_string(JSON.stringify(state, "", false, true))))
+	check(copy != null, "load an older paid recipe")
+	if copy:
+		Rig.fill(copy, 1.7)
+		var plant = copy.buildings[i]
+		check(plant.done == 6. + 15.9 and plant.buffer == 0., "old output once then new two-ore batch")
+		check(not plant.has("batchLevel") and copy.status(plant) == "starved", "finished refit settles")
+	state.buildings[0].batchLevel = 4
+	check(not Battle.restore(state), "invalid future batch rejected")
+
+
+func shared_lines():
+	for plant in ["ammo", "power", "foundry"]:
+		var g = Rig.make(plant, 3, "auxiliary")
+		var first = g.buildings[D.cell(-3, 2)]
+		var second = g.buildings[D.cell(-3, 3)]
+		var mine = g.buildings[D.cell(-4, 2)]
+		mine.level = 1
+		g.update_world()
+		var expected: float = (2.0 / 1.3) / (1.0 + D.ore_cost(plant, 3))
+		check(is_equal_approx(Industry.supply_fraction(g, first, 3), expected), "shared feed " + plant)
+		for j in roundi(90.0 / D.TICK):
+			g.stock[first.output] = 0
+			Industry.step(g, D.TICK)
+		for site in [first, second]:
+			var load: float = site.done / site.amount / 90.0
+			check(absf(load - expected) < .03, "no starvation of either branch " + plant + str(load))
+		second.off = true
+		g.core_level = 2
+		g.stock.metal = D.cost(mine)
+		g.update_world()
+		check(Industry.supply_fraction(g, first, 3) > expected, "offline plant drops out")
+		var original = g.save()
+		var ratio := Industry.supply_fraction(g, first, 4)
+		check(ratio < 1 and g.save() == original, "preview never touches inventory or production")
+		check(not g.upgrade(mine.i), "prepay mine")
+		check(Industry.supply_fraction(g, first, 4) > ratio, "include pending mine upgrades")
+		mine.wreck = true
+		g.update_world()
+		check(Industry.supply_fraction(g, first, 4) == 0, "ignore destroyed mines")
+		var other = Rig.make(plant, 3, "parallel")
+		var local = other.buildings[first.i]
+		other.buildings[mine.i].off = true
+		other.update_world()
+		check(Industry.supply_fraction(other, local, 3) == 0, "no ore across the core")
+		check(Industry.supply_fraction(other, other.buildings[D.cell(3, -2)], 3) == 1, "remote line intact")
+
+
 func costs():
 	var expected = {
 		"gun": [1, 1, 2, 3], "mortar": [5, 7, 10, 14], "quake": [5, 8, 12, 16],
@@ -203,6 +315,9 @@ func costs():
 
 func _init():
 	costs()
+	batch_costs()
+	paid_refit()
+	shared_lines()
 	yields_and_transit()
 	old_batch()
 	recipes()

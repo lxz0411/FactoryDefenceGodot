@@ -89,6 +89,17 @@ static func tile(id, limit: int) -> bool:
 	return id is int and id >= 0 and id < limit
 
 
+## Pre-curve factories and tactical sites did not record the active fee.
+## Use the historical formula only for those orders. All new jobs store cost.
+static func saved_price(b) -> int:
+	if b.upgrade.has("cost"):
+		return b.upgrade.cost
+	if b.type in D.towers:
+		return D.cost(b)
+	var factor := (85 + 45 * (int(b.level) - 1)) / 100.0
+	return ceili(D.types[b.type].cost * factor / 5.0) * 5
+
+
 static func valid_queue(b, core: int) -> bool:
 	var queue = b.upgradeQueue
 	if not queue is Array or queue.is_empty() or not b.get("level") is int or b.level < 1:
@@ -113,8 +124,10 @@ static func valid_queue(b, core: int) -> bool:
 			or b.upgrade.remaining > b.upgrade.duration + D.EPS
 		):
 			return false
-		var reserved = b.upgrade.get("cost", D.cost(b))
-		if not reserved is int or reserved <= 0:
+		if b.upgrade.has("cost") and not b.upgrade.cost is int:
+			return false
+		var reserved := saved_price(b)
+		if reserved <= 0:
 			return false
 		budget -= reserved
 	for fee in queue:
@@ -132,6 +145,11 @@ static func structure(b, limit: int, core: int) -> bool:
 	if b.has("wreck") and not b.wreck is bool:
 		return false
 	if b.has("prepaid") and (b.type not in D.recipes or not b.prepaid is bool or not b.get("loaded")):
+		return false
+	if b.has("batchLevel") and (
+		b.type not in D.recipes or not b.get("loaded") or not b.batchLevel is int
+		or b.batchLevel < 1 or b.batchLevel >= b.get("level", 1)
+	):
 		return false
 	if b.get("wall") != null:
 		var wall = b.wall

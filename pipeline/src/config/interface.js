@@ -87,7 +87,7 @@ export function loadControls(rows){
 
 export function loadManual(rows,data){
   const labels=Object.fromEntries(Object.entries(data.controls).map(([k,c])=>['key_'+k,c.label]))
-  const vars={...labels,...data.rules,...data.weapons.pulse,firstXp:data.levels[0].xp,
+  const vars={...labels,...data.rules,...data.weapons.pulse,
     tiers:data.tiers.join('、'),sight:data.units.beacon.range,service:data.units.repair.range}
   const manual=index(rows('manual','ID,标题,正文'),r=>r.id(),r=>({
     title:r.text('标题'),body:format(r,'正文',vars)

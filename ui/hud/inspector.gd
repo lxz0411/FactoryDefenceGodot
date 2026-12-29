@@ -128,7 +128,7 @@ func _upgrade(level: int, cost: int, affordable: bool, seconds: float, matrices 
 	upgrade.get_node("Matrix").visible = core
 	upgrade.get_node("Count").visible = core
 	price_ink(upgrade.get_node("Count"), matrices > 0, tint)
-	var x := -107 if core else -59
+	var x := -115 if core else -59
 	upgrade.get_node("Metal").offset_left = x
 	upgrade.get_node("Metal").offset_right = x + 21
 	upgrade.get_node("Cost").offset_left = x + 25

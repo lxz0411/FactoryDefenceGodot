@@ -15,7 +15,7 @@ $checks = @(
     "specializations", "drill", "campaign", "seismic_campaign", "tablet", "seismic_ui", "launch", "dialogs",
     "manual", "inspection", "operations", "gm", "touch", "health", "tutorials",
     "render_modes", "field_drill", "field_dunes",
-    "lesson_balance", "deposits", "industry_balance", "supply_probe"
+    "lesson_balance", "deposits", "industry_balance", "opening", "supply_probe"
 )
 if ($Only.Count) {
     foreach ($item in $Only) {

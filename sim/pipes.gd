@@ -33,7 +33,7 @@ static func production_amount(g, b, level: int) -> float:
 		D.data.ores[g.terrain[b.i]].amount * g.mining_bonus(b.i)
 		if mining else D.recipes[b.type].amount
 	)
-	return D.precise(base * D.production(level, mining) * g.core_multiplier)
+	return D.precise(base * D.production(level, b.type) * g.core_multiplier)
 
 
 static func input_storage(b, core_level, level := 0) -> int:
@@ -246,23 +246,50 @@ static func reserve(g, p) -> bool:
 	return true
 
 
-static func shipment(g, b) -> Array:
-	if b.type != "mine":
-		return b.route
-	if g.free_space(b.output) <= 0:
-		return []
-	var best := INF
-	var choice := []
-	for route in b.routes:
-		var f = g.buildings[route[-1]]
-		var used = D.precise(f.buffer + f.incoming)
-		var space := storage(f, g.core_level)
-		if f.get("upgrade") or used >= space:
+static func ore_space(g, plant) -> float:
+	if plant.get("upgrade"):
+		return 0.0
+	return D.precise(storage(plant, g.core_level) - plant.buffer - plant.incoming)
+
+
+static func can_ship(g, mine) -> bool:
+	if g.free_space(mine.output) <= 0:
+		return false
+	for path in mine.routes:
+		if ore_space(g, g.buildings[path[-1]]) > 0:
+			return true
+	return false
+
+
+## A whole packet can repeatedly go to the nearest empty plant and starve
+## its neighbor. Split by ore/second, filling the tightest bins first so
+## their unused shares reach the remaining plants in the same shipment.
+static func distribute(g, mine) -> Array:
+	var live := []
+	var spare := []
+	for path in mine.routes:
+		var plant = g.buildings[path[-1]]
+		var room := ore_space(g, plant)
+		if room <= 0:
 			continue
-		var score: float = (0 if f.route else 2) + float(used) / space
-		if space - used < b.amount - D.EPS:
-			score += 1.0
-		if score < best:
-			best = score
-			choice = route
-	return choice
+		var demand: float = D.ore_cost(plant.type, plant.level) / plant.cycle
+		var group := live if plant.route else spare
+		group.append({"path": path, "room": room, "rate": demand})
+	var remaining := minf(mine.amount, g.free_space(mine.output))
+	var packets := []
+	# Store excess ore in bins without a return line only after working plants.
+	for group in [live, spare]:
+		var total := 0.0
+		for bin in group:
+			total += bin.rate
+		group.sort_custom(func(a, b): return a.room / a.rate < b.room / b.rate)
+		for bin in group:
+			var share := minf(bin.room, D.precise(remaining * bin.rate / total))
+			total -= bin.rate
+			if share <= 0:
+				continue
+			packets.append({"path": bin.path, "n": share})
+			remaining = D.precise(remaining - share)
+			if remaining <= 0:
+				return packets
+	return packets

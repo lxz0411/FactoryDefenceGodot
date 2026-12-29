@@ -172,11 +172,18 @@ static func tunnel_limit(type: String) -> int:
 
 
 ## After the last CSV row keep its slope, including cores above level 5.
-static func production(level: int, mining := false) -> float:
-	var values: Array = data.curves.mine if mining else data.curves.plant
+static func production(level: int, type: String) -> float:
+	var values: Array = data.curves.get(type, data.curves.plant)
 	if level <= values.size():
 		return values[level - 1] / 100.0
 	return (values[-1] + (values[-1] - values[-2]) * (level - values.size())) / 100.0
+
+
+## Smelters process proportionally larger batches. Ammo and power plants
+## also improve yield per ore. Core bonuses only affect the finished cargo.
+static func ore_cost(type: String, level: int) -> float:
+	var curve := "foundry" if type == "foundry" else "intake"
+	return precise(recipes[type].required * production(level, curve))
 
 
 static func max_level(b, core_level: int) -> int:
@@ -206,16 +213,17 @@ static func planned_level(b) -> int:
 	return b.level + int(b.get("upgrade") != null) + b.get("upgradeQueue", []).size()
 
 
+## Prices use the level already purchased, including outstanding jobs.
+## Core and industry can outgrow the nine tower refits. Extend their last step.
+static func upgrade_price(type: String, level: int) -> int:
+	var fees: Array = data.upgrades[type]
+	if level <= fees.size():
+		return fees[level - 1]
+	return fees[-1] + (fees[-1] - fees[-2]) * (level - fees.size())
+
+
 static func cost(b, from_level := 0) -> int:
-	var t = types[b.type]
-	var level: int = from_level if from_level else b.level
-	var factor = (rules.factoryPrice + rules.factoryPriceStep * (level - 1)) / 100.0
-	if b.type == "quake":
-		return rules.seismicStep * level
-	if t.has("resource"):
-		factor = rules.towerPrice + rules.towerPriceStep * curve(level).steps
-		return ceili(t.cost * factor / 5.0) * 5 + rules.towerSurcharge
-	return ceili(t.cost * factor / 5.0) * 5
+	return upgrade_price(b.type, from_level if from_level else b.level)
 
 
 static func reach(b) -> float:

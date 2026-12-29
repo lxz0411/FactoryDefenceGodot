@@ -995,7 +995,7 @@ metadata/catalog_text = "{manual.refit.title}"
 [node name="Text" type="Label" parent="Padding/Rows/Refit/Words"]
 layout_mode = 2
 mouse_filter = 2
-text = "矿机和工厂最高可比核心高 2 级。可连续点击升级，每次预付一级合金。施工停产，每级耗时为当前等级乘 3 秒，完工后增加 100 生命。升级会提高单次产出，缺料时可接入第二台矿机或开采富矿。"
+text = "矿机和工厂最高可比核心高 2 级。可连续点击升级，每次预付一级合金。施工停产，每级耗时为当前等级乘 3 秒，完工后增加 100 生命。工厂升级后每批耗矿和产出都会增加。原料不足时，升级矿机或接入富矿。"
 horizontal_alignment = 0
 vertical_alignment = 1
 theme_override_fonts/font = ExtResource("17_sans")

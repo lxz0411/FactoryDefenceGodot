@@ -69,7 +69,7 @@ func _init():
 		assists += b.kills
 	var full = g.guns.filter(func(b): return b.type == "quake" and b.level == 10 and b.skills.size() == 3)
 	var ok = (
-		orders.size() == 399
+		orders.size() == 387
 		and restores == 8
 		and moments == 7
 		and full.size() == 4

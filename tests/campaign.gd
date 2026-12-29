@@ -1,11 +1,11 @@
 ## Replay timestamped player actions, including mid-boss save & restore.
-## Rebalanced supply routes. The desert run replaces
-## three walls with cross-path arc links at waves 7, 8 and 9.
+## Check the start, midpoint and completion of each of the fifteen waves.
 extends SceneTree
 const Battle := preload("res://sim/battle.gd")
 const D := preload("res://sim/catalog.gd")
 const Build := preload("res://sim/construction.gd")
 const Weapons := preload("res://sim/weapons.gd")
+const CHECKPOINTS := 2 * 15 * 3
 var failures := 0
 var checks := 0
 
@@ -112,7 +112,7 @@ func _init():
 	for mode in batches:
 		run(mode, batches[mode])
 	print(
-		"PASS Campaigns: " if not failures and checks == 80 else "FAIL Campaigns: ",
+		"PASS Campaigns: " if not failures and checks == CHECKPOINTS else "FAIL Campaigns: ",
 		checks,
 		" observations, ",
 		failures,
@@ -120,4 +120,4 @@ func _init():
 		Time.get_ticks_msec() - start,
 		" ms"
 	)
-	quit(1 if failures or checks != 80 else 0)
+	quit(1 if failures or checks != CHECKPOINTS else 0)

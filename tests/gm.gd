@@ -116,7 +116,7 @@ func run():
 	g.stock.ammo = 0
 	var remaining = g.gm.reserve.iron
 	Industry.step(g, D.TICK)
-	check(plant.loaded and g.gm.reserve.iron == remaining - D.recipes.ammo.required, "process granted ore")
+	check(plant.loaded and g.gm.reserve.iron == remaining - 1.5, "process granted ore")
 	await settings(false)
 	check(not gm.visible and not g.instant_refits, "turn off")
 	g.stock.metal = 500

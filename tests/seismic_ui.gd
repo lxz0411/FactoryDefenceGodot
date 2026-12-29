@@ -70,7 +70,7 @@ func run():
 	var inspector = dashboard.inspector
 	var panel = inspector.body.get_node("Battery")
 	check(inspector.upgrade.get_node("Cost").text == "10", "first alloy cost")
-	check(panel.get_node("Promotion/XP").text == "0 / 30", "level one participation goal")
+	check(panel.get_node("Promotion/XP").text == "0 / %d" % D.curve(1).xp, "level one participation goal")
 	check(
 		not panel.get_node("Priorities").visible and not panel.get_node("PriorityTitle").visible,
 		"no single-target priorities"
@@ -84,7 +84,7 @@ func run():
 		app.after_order()
 		app.advance_battle(.02)
 		await frames(4)
-		check(inspector.upgrade.get_node("Cost").text == str((lv - 1) * 10), "alloy tier " + str(lv))
+		check(inspector.upgrade.get_node("Cost").text == str(D.cost(b, lv - 1)), "alloy tier " + str(lv))
 		tap(inspector.upgrade)
 		app.advance_battle(.017)
 		await frames(6)

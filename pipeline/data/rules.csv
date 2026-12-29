@@ -13,8 +13,6 @@ frenzyPercent,15,巨噬沙虫在场时的沙虫加速百分数
 coreHP,1000,核心生命
 vision,6.5,常规核心视野（格）
 trainingVision,8.25,训练核心视野（格）
-corePrice,100,核心升级基础费用
-coreIncrement,50,核心每级递增费用
 coreCapacity,40,核心每级仓容加成百分数
 coreBonus,1,核心每级生产和攻击加成百分数
 repairBase,100,核心首次修复费用
@@ -40,12 +38,6 @@ factorySeconds,3,生产设施升级每级基准时间（秒）
 richBonus,50,富矿单次产出加成百分数
 richMinDistance,10,富矿到核心中心的最小距离（格）
 richCount,2,每类矿物在外围的富矿数量
-factoryPrice,85,首级工厂升级价格百分数
-factoryPriceStep,45,逐级工厂升级价格增量百分数
-towerPrice,0.15,首级防御塔升级价格倍率
-towerPriceStep,0.025,按成长进度增加的升级价格倍率
-towerSurcharge,10,原四种防御塔每档在旧价上增加的合金
-seismicStep,10,地震仪每级升级价格增量（合金）
 towerGrowth,0.16,伤害成长一次项
 towerCurve,0.008,伤害成长二次项
 powerPerTier,2,耗电防御塔每到达一个特化等级增加的单次射击电能消耗

@@ -104,7 +104,7 @@ var matrices: int:
 		return collected.size() + gm.get("matrixGrant", 0) - (core_level - 1)
 var core_cost: int:
 	get:
-		return D.rules.corePrice + (core_level - 1) * D.rules.coreIncrement
+		return D.upgrade_price("core", core_level)
 var repair_cost: int:
 	get:
 		return D.rules.repairBase + repairs * D.rules.repairIncrement

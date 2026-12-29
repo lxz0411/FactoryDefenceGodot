@@ -128,7 +128,10 @@ func run():
 		check(panel.preview_level == 2 and panel.upgrade.get_global_rect() == bounds, "button stays still")
 		forecast(panel.body.get_node("Hull/HP"), "200")
 		var recipe = plant.get_node("Recipe")
-		var raw = recipe.get_node("Source/Input")
+		var raw = recipe.get_node("Source/Current/Input")
+		var batch = recipe.get_node("Batch")
+		var cost = recipe.get_node("Source/Gain")
+		var warn = plant.get_node("Need")
 		var arrow = recipe.get_node("Arrow")
 		var clock = recipe.get_node("Cycle")
 		var current = recipe.get_node("Product/Current/Amount")
@@ -140,17 +143,28 @@ func run():
 			check(not plant.has_node(obsolete), "removed " + obsolete)
 		check(current.text.begins_with(Read.output_text(b.amount)), "current shipment value")
 		var base = {"ammo": 6., "power": 10., "foundry": 1.5, "mine": 2.}[kind]
-		var actual = base * 1.01 * (1.55 if kind == "mine" else 1.72)
+		var actual = base * 1.01 * {"mine": 1.55, "foundry": 1.20}.get(kind, 1.72)
 		forecasts[b.i] = actual
 		check(gain.is_visible_in_tree() and gain.text.begins_with("→ " + Read.output_text(actual)),
 			"includes core and facility multipliers " + gain.text)
 		check(gain.modulate.g > gain.modulate.r and gain.has_node("Frame"), "positive upgrade frame")
 		check(recipe.get_global_rect().encloses(gain.get_global_rect()), "gain contained by formula")
 		check(not gain.get_global_rect().intersects(current.get_global_rect()), "no gain overlap")
-		check(raw.text == "单次产出" if kind == "mine" else raw.text.begins_with("1 "), "per ore")
+		check(batch.text == "每次" and batch.is_visible_in_tree(), "per batch label")
+		check(batch.get_global_rect().end.x + 8 <= recipe.get_node("Source/Current").global_position.x,
+			"separate left caption")
+		check(raw.text == "开采" if kind == "mine" else raw.text.begins_with("1 "), "first batch")
+		check(cost.is_visible_in_tree() == (kind != "mine"), "only processors consume ore")
 		if kind != "mine":
+			var amount = "1.2" if kind == "foundry" else "1.5"
+			check(cost.text == "→ %s %s" % [amount, D.data.stock[D.recipes[kind].input].name],
+				"next ore cost " + cost.text)
+			check(cost.modulate.r > cost.modulate.g and cost.has_node("Frame"), "red consumption preview")
+			check(not cost.get_global_rect().intersects(raw.get_global_rect()), "separate input forecast")
+			check(cost.get_global_rect().end.x < arrow.global_position.x, "input clear of arrow")
 			forecast(plant.get_node("Reserve"), str(Pipes.storage(b, 2) + D.expand(D.recipes[kind].buffer, 2)))
 		if kind == "ammo":
+			check(not warn.visible, "a basic mine can support level two")
 			await shot("factory-hover")
 		await hover(null)
 		idle()
@@ -161,17 +175,28 @@ func run():
 		await hover(panel.enqueue)
 		check(panel.preview_level == 3 and D.planned_level(b) == 2, "preview only queued purchase")
 		forecast(panel.body.get_node("Hull/HP"), "300")
-		var future = Read.output_text(base * 1.01 * (2.16 if kind == "mine" else 2.65))
+		var future = Read.output_text(base * 1.01 * {"mine": 2.16, "foundry": 1.5}.get(kind, 2.65))
 		check(gain.text.begins_with("→ " + future), "queued yield " + kind)
 		check(current.text.begins_with(Read.output_text(actual)), "preview from last paid level")
 		if kind == "ammo":
+			check(raw.text == "1.5 赤铜矿" and cost.text == "→ 2 赤铜矿", "queued input forecast")
+			check(warn.is_visible_in_tree() and warn.text == "原料供应不足，预计发挥 78% 产能",
+				"steady supply with core bonus, not the empty buffer " + warn.text)
+			var area = panel.get_node("Panel/Scroll").get_global_rect().grow(1)
+			check(area.encloses(warn.get_global_rect()), "warning visible above buttons")
+			check(warn.get_theme_color("font_color").r > warn.get_theme_color("font_color").g,
+				"orange shortage")
 			await shot("factory-queue")
 		await hover(panel.progress)
 		idle()
+		check(not warn.visible, "no stale warning after hover")
 	for n in 300:
 		g.step()
 	for i in forecasts:
 		check(is_equal_approx(g.buildings[i].amount, forecasts[i]), "actual cargo matches preview")
+	await select(792)
+	await hover(panel.upgrade)
+	check(not plant.get_node("Need").visible, "upgraded mine clears bottleneck")
 	g.grant_supply()
 	var shop = g.plants.filter(func(p): return p.type == "power")[0]
 	await select(shop.i)
@@ -179,3 +204,67 @@ func run():
 	check(plant.get_node("Recipe/Product/Gain").is_visible_in_tree(), "GM yield preview remains")
 	await hover(null)
 	idle()
+	# A normal map has fourteen matrices. Check the first four-digit
+	# purchase as well as an upgrade beyond the table's last column.
+	for lv in range(g.core_level, 11):
+		var before = g.stock.metal
+		var fee = g.core_cost
+		check(g.upgrade(D.HOME) == "" and g.stock.metal == before - fee, "core payment %d" % lv)
+		if lv + 1 in [9, 11]:
+			await select(D.HOME)
+			var label = panel.upgrade.get_node("Cost")
+			var font_size = label.get_theme_font_size("font_size")
+			var needed = label.get_theme_font("font").get_string_size(
+				label.text, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size
+			).x
+			check(label.text == str(g.core_cost) and g.core_cost >= 1000, "four-digit core price")
+			check(needed <= label.size.x, "core price fits %s / %s" % [needed, label.size.x])
+			check(label.get_global_rect().end.x <= panel.upgrade.get_node("Matrix").global_position.x,
+				"core price clear of the matrix icon")
+	await verify_smelter()
+
+
+func verify_smelter():
+	g = Battle.new(712, "campaign", null, true)
+	g.collected.append(g.terrain.find("cache"))
+	g.stock.metal = g.cap.metal
+	check(not g.upgrade(D.HOME), "unlock fourth-level smelter")
+	check(not g.build(615, "mine") and not g.build(613, "foundry"), "titanium line")
+	check(not g.lay_pipe([615, 614, 613]).error and not g.lay_pipe([613, 612, 611, 648]).error,
+		"smelter pipes")
+	# Build up a real surplus at level one before increasing demand.
+	for j in 450:
+		g.step()
+	for j in 3:
+		check(not g.upgrade(613), "paid smelter job")
+	for j in 575:
+		g.step()
+	g.drain()
+	app.replace(g)
+	m.paused = true
+	w.rig.pan_to(Vector2(2.5, -1.5))
+	await select(613)
+	var warning = plant.get_node("Need")
+	check(plant.get_node("Recipe/Source/Current/Input").text == "2 钛金矿", "two ore per batch")
+	check(plant.get_node("Recipe/Product/Current/Amount").text == "3.0 合金", "alloy per batch")
+	check(g.buildings[613].buffer > 2. and warning.text == "原料供应不足，预计发挥 78% 产能"
+		and warning.is_visible_in_tree(), "stored ore cannot mask a sustained shortfall %s %s"
+		% [g.buildings[613].buffer, warning.text])
+	await shot("factory-limited")
+	check(not g.upgrade(615), "fund a larger feeder")
+	for j in 142:
+		g.step()
+	g.drain()
+	app.refresh()
+	await frames(5)
+	check(not warning.visible and plant.get_node("Progress").visible, "upgrading mine fixes supply")
+	await shot("factory-alloy")
+	g.toggle(615)
+	app.refresh()
+	await frames(4)
+	check(warning.visible and "钛金矿机" in warning.text, "idle mine guidance")
+	g.toggle(615)
+	g.stock.metal = g.cap.metal - g.transit.metal
+	app.refresh()
+	await frames(4)
+	check(warning.visible and "腾出" in warning.text, "distinguish full output from shortage")

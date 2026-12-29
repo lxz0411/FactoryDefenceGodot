@@ -11,6 +11,7 @@ var sample := {}
 var mode: String
 var observations := []
 var impulse := {}
+var earned := 0
 
 
 func measure():
@@ -37,6 +38,8 @@ func advance():
 		impulse.clear()
 	g.step()
 	for event in g.drain():
+		if event.kind == "upgrade" and event.get("automatic", false):
+			earned += 1
 		if event.kind == "shot":
 			# A kill can raise the tower's level on the same tick as this shot.
 			var r = sample[D.types[event.type].resource]
@@ -52,7 +55,12 @@ func advance():
 		sample[key].low = minf(sample[key].low, g.stock[key])
 	if g.phase == "combat":
 		return
+	# Measure completed levels only. Prepaid jobs are not usable firepower.
+	sample.levels = g.guns.map(func(b): return b.level)
+	sample.levels.sort()
+	sample.levels.reverse()
 	observations.append(sample)
+	print(mode, " wave ", g.wave, " levels ", sample.levels, " earned so far ", earned)
 	var cells = [mode, "wave", g.wave, "core", sample.core, "hp", g.hp, "seconds", snappedf(sample.duration * D.TICK, 0.1)]
 	for key in KEYS:
 		var r = sample[key]
@@ -66,6 +74,30 @@ func require(ok, detail):
 		failures += 1
 
 
+## Expectations apply only to these recorded inputs. No wave or tactic
+## influences the price, the promotion threshold or the legal tower cap.
+func compare_progress():
+	for record in observations:
+		require(not record.levels.is_empty(), "no guns in wave %d" % record.wave)
+		if record.levels.is_empty():
+			return
+	require(earned > 0, "towers never earned a level")
+	var tenth: Array = observations[9].levels
+	var full := tenth.count(10)
+	var middle := tenth.filter(func(lv): return lv >= 5 and lv <= 7).size()
+	var remaining := tenth.size() - full
+	var final: Array = observations[-1].levels
+	print("PACE ", mode, " wave 10 maxed ", full, "/", tenth.size(),
+		" other towers L5-7 ", middle, "/", remaining,
+		" wave 15 maxed ", final.count(10), "/", final.size())
+	require(observations[5].levels[0] < 10, "opening already maxed")
+	require(final.count(10) > full and final.count(10) < final.size(), "late progression")
+	# Both current maps use a pair of priority towers and a wider support line.
+	if mode in ["frontier", "dunes"]:
+		require(full >= 2 and full <= 4, "wave 10 lead towers")
+		require(2 * middle > remaining, "wave 10 support levels")
+
+
 func compare_lines():
 	for section in [[7, 10, 4], [12, 15, 6 if mode != "dunes" else 7]]:
 		var data = observations.slice(section[0] - 1, section[1])
@@ -75,11 +107,16 @@ func compare_lines():
 			var used := 0
 			for sample_wave in data:
 				used += sample_wave[key].cost
-			for source in ["plain", "rich", "pair", "plain_depot", "rich_depot", "auxiliary", "parallel"]:
+			for source in [
+				"plain", "rich", "pair", "plain_depot", "rich_depot", "auxiliary", "parallel",
+				"basic", "basic_rich"
+			]:
 				var result = Rig.replay(data, key, section[2], source)
 				print(mode, " ", tag, " ", result)
 				require(result.total == used, tag + " demand mismatch for " + key)
 				missing[source] = result.miss
+			require(missing.basic_rich <= missing.basic, tag + " richer starter mine regressed " + key)
+			require(missing.plain <= missing.basic, tag + " upgraded mine regressed " + key)
 			require(missing.rich <= missing.plain, tag + " rich deposit regressed " + key)
 			require(missing.pair <= missing.plain, tag + " second mine regressed " + key)
 			require(missing.plain_depot <= missing.plain, tag + " storage regressed " + key)
@@ -92,11 +129,14 @@ func compare_lines():
 				require(missing.plain <= used * .05, tag + " excessive midgame shortfall " + key)
 			elif (mode == "dunes" and key == "ammo") or (mode != "dunes" and key == "power"):
 				require(missing.plain > missing.auxiliary, tag + " expected a reason to expand " + key)
+				require(missing.basic > missing.basic_rich and missing.basic_rich > missing.plain,
+					tag + " expected a return on rich ore and miner investment " + key)
 
 
 func scenario(id):
 	mode = id
 	tick = 0
+	earned = 0
 	sample = {}
 	observations = []
 	impulse.clear()
@@ -159,6 +199,7 @@ func scenario(id):
 				if D.types[type].resource == key:
 					floor_cost = maxi(floor_cost, D.shot_cost({"type": type}, D.data.tiers[-1]))
 			require(record[key].low >= floor_cost, "wave %s: low %s" % [record.wave, key])
+	compare_progress()
 	compare_lines()
 	checks += observations.size()
 

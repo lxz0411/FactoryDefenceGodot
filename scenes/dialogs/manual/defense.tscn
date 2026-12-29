@@ -135,7 +135,7 @@ metadata/catalog_text = "{manual.upgrade.title}"
 [node name="Text" type="Label" parent="Padding/Rows/Upgrade/Words"]
 layout_mode = 2
 mouse_filter = 2
-text = "击杀数达到当前等级 × 30 时自动升级。参与攻击的塔各记一次，合金只奖励一次。悬停升级可预览变化，绿框表示收益，红框表示消耗增加。点连续升级或按 U 排队。达到 3、6、10 级时解锁特化，耗电塔每击多耗 2 电能，实弹塔按塔型增加耗弹。"
+text = "参与击杀的塔各记一次，达到本级目标自动升级。升级费用和击杀目标逐级提高。悬停升级可预览变化，绿框表示收益，红框表示消耗增加。点连续升级或按 U 排队。达到 3、6、10 级时解锁特化，耗电塔每击多耗 2 电能，实弹塔按塔型增加耗弹。"
 horizontal_alignment = 0
 vertical_alignment = 1
 theme_override_fonts/font = ExtResource("5_sans")

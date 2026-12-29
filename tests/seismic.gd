@@ -402,7 +402,8 @@ func loadouts():
 				var b = g.buildings[i]
 				for k in 9:
 					expect(g.upgrade(i) == "", "instant refit")
-				expect(g.stock.metal == 9549, "total upgrades cost 450")
+				var fees = D.data.upgrades.quake.reduce(func(a, fee): return a + fee, 0)
+				expect(g.stock.metal == D.GM_STOCK - fees, "nine seismic refits")
 				for skill in [first, second, third]:
 					expect(g.choose(i, skill) == "", "skill " + skill)
 				g = reload_state(g)

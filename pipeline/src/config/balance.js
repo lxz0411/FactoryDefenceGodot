@@ -4,14 +4,14 @@ import {index,requireKeys,consecutive} from './csv.js'
 // live here. Costs, coefficients, names and the actual curves live in CSV.
 const positiveIntegers=[
   'coreHP','towerHP','tacticHP','tacticCap','factoryHP','droneHeal','droneGrowth','towerSlots','tacticSlots',
-  'alertTime','pipePrice','factoryLimit','baseBurst','towerSurcharge','seismicStep','trainingAmmo','powerPerTier','endlessLimit','richCount'
+  'alertTime','pipePrice','factoryLimit','baseBurst','trainingAmmo','powerPerTier','endlessLimit','richCount'
 ]
 const positive=['firstPrep','prep','chainTime','resistK','vision','trainingVision','pipeSpeed',
-  'repairCooldown','factorySeconds','richBonus','richMinDistance','towerPrice','burstGap','blastRadius','shellFlight','railWidth']
+  'repairCooldown','factorySeconds','richBonus','richMinDistance','burstGap','blastRadius','shellFlight','railWidth']
 const nonNegative=[
-  'salvageRate','earlyPerMinute','waveReward','waveIncrement','frenzyPercent','corePrice','coreIncrement','coreCapacity',
+  'salvageRate','earlyPerMinute','waveReward','waveIncrement','frenzyPercent','coreCapacity',
   'coreBonus','repairBase','repairIncrement','repairAmount','cacheMetal','cacheAmmo','refund','factoryGrowth',
-  'factoryPrice','factoryPriceStep','towerPriceStep','towerGrowth',
+  'towerGrowth',
   'towerCurve','singleTargetGrowth','endlessCount','endlessHP'
 ]
 export function loadRules(rows){
@@ -19,7 +19,7 @@ export function loadRules(rows){
     if(positiveIntegers.includes(key))return r.int('数值',1)
     if(positive.includes(key))return r.positive('数值')
     if(key==='refund')return r.num('数值',0,1)
-    return ['endlessCount','waveReward','waveIncrement','corePrice','coreIncrement','repairBase','repairIncrement'].includes(key)
+    return ['endlessCount','waveReward','waveIncrement','repairBase','repairIncrement'].includes(key)
       ?r.int('数值'):r.num('数值')
   })
   requireKeys('rules',rules,[...positiveIntegers,...positive,...nonNegative])
@@ -55,6 +55,7 @@ const parameters={
 export function loadSkills(rows,rules){
   const levels=consecutive('levels',rows('levels','等级,成长进度,下级施工秒,下级击杀数'),'等级')
     .map(r=>({steps:r.num('成长进度'),seconds:r.positive('下级施工秒'),xp:r.int('下级击杀数',1)}))
+  if(levels.some((level,i)=>i&&level.xp<=levels[i-1].xp))throw Error('levels.csv · 参与击杀要求须逐级递增')
   const effects={}
   for(const r of rows('effects','特化,参数,数值,说明')){
     const key=r.choice('特化',Object.keys(parameters)),param=r.choice('参数',parameters[key])
@@ -144,7 +145,7 @@ export function loadIndustry(rows,rules,trees,controls){
     if(recipes[key]){
       const {input,output,required,amount}=recipes[key]
       Object.assign(unit,{input,output,amount})
-      unit.detail=required+' '+stock[input].name+' → '+amount+' '+stock[output].name
+      unit.detail='每次　'+required+' '+stock[input].name+' → '+amount+' '+stock[output].name
     }else unit.detail=format(r,'摘要',{...rules,...unit})
     const values={...rules,...unit,pipeKey:controls.pipeLayer.label}
     if(unit.input)values.inputName=stock[unit.input].name
@@ -153,14 +154,32 @@ export function loadIndustry(rows,rules,trees,controls){
     return unit
   })
   requireKeys('units',units,['mine','ammo','power','foundry',...Object.keys(trees.branches),'wall','beacon','depot','charge','repair'])
-  const growth=consecutive('industry',rows('industry','等级,矿机效率百分比,工厂效率百分比'),'等级')
+  const columns={
+    mine:'矿机产量百分比',plant:'弹药厂与发电站产量百分比',
+    foundry:'合金炉吞吐百分比',intake:'弹药厂与发电站耗矿百分比'
+  }
+  const growth=consecutive('industry',rows('industry',['等级',...Object.values(columns)].join(',')),'等级')
   if(growth.length<2)throw Error('industry.csv · 至少需要两档效率，末两档的差值用于后续成长')
   const curves={}
-  for(const [key,name] of [['mine','矿机效率百分比'],['plant','工厂效率百分比']]){
+  for(const [key,name] of Object.entries(columns)){
     const values=growth.map(r=>r.positive(name))
     growth.forEach((r,i)=>r.check(i===0?values[i]===100:values[i]>values[i-1],name+' 须从 100 开始递增'))
     curves[key]=values
   }
+  // Each level must fit a full batch, including the extrapolated levels.
+  for(const [key,recipe] of Object.entries(recipes)){
+    const curve=key==='foundry'?curves.foundry:curves.intake
+    const cost=curve.map(v=>recipe.required*v/100)
+    growth.forEach((r,i)=>r.check(cost[i]<=recipe.buffer*(i+1),key+' 的原料仓放不下一批矿石'))
+    growth.at(-1).check(cost.at(-1)-cost.at(-2)<=recipe.buffer,key+' 后续每级耗矿增量超过原料仓扩容量')
+  }
+  const feeColumns=trees.levels.slice(1).map((_,i)=>'升'+(i+2)+'级')
+  const upgrades=index(rows('upgrades',['设施',...feeColumns].join(',')),r=>r.id('设施'),r=>{
+    const fees=feeColumns.map(name=>r.int(name,1))
+    r.check(fees.every((v,i)=>!i||v>fees[i-1]),'各级升级费用须递增')
+    return fees
+  })
+  requireKeys('upgrades',upgrades,['core',...Object.keys(units).filter(id=>units[id].group!==2)])
   const ammoTowers=Object.keys(units).filter(key=>units[key].resource==='ammo')
   const ammoCost=index(rows('consumption','防御塔,首档弹药,二档弹药,三档弹药'),r=>r.choice('防御塔',ammoTowers),(r,key)=>{
     const values=[units[key].consume,...['首档弹药','二档弹药','三档弹药'].map(name=>r.int(name,1))]
@@ -168,5 +187,5 @@ export function loadIndustry(rows,rules,trees,controls){
     return values
   })
   requireKeys('consumption',ammoCost,ammoTowers)
-  return {stock,ores,depotSpace,capacity,processors,recipes,units,keys,unitHints,curves,ammoCost}
+  return {stock,ores,depotSpace,capacity,processors,recipes,units,keys,unitHints,curves,upgrades,ammoCost}
 }

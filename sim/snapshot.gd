@@ -129,7 +129,7 @@ static func restore_site(b, version: int, level: int) -> int:
 		b.skills = b.skills.filter(func(id): return D.data.skills.has(id))
 	if b.type == "beacon" and version < 6:
 		if b.get("upgrade"):
-			var cost := D.cost(b)
+			var cost := Validation.saved_price(b)
 			refund += cost
 			b.spent -= cost
 			b.erase("upgrade")
@@ -138,7 +138,7 @@ static func restore_site(b, version: int, level: int) -> int:
 		b.level = 1
 	if D.types[b.type].group == 2 and version < 11:
 		if b.get("upgrade"):
-			var cost = b.upgrade.get("cost", D.cost(b))
+			var cost := Validation.saved_price(b)
 			refund += cost
 			b.spent = maxi(D.types[b.type].cost, b.spent - cost)
 			b.erase("upgrade")

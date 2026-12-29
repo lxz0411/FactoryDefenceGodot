@@ -33,11 +33,11 @@ static func make(plant, tier, source, distance := 1):
 		deposits.append(D.cell(-3, 3))
 	for i in deposits:
 		g.terrain[i] = D.recipes[plant].input
-		if source in ["rich", "rich_shared"]:
+		if source in ["rich", "rich_shared", "basic_rich"]:
 			g.rich[i] = true
 		else:
 			g.rich.erase(i)
-		_install(g, i, "mine", 1 if source in ["shared", "rich_shared"] else tier)
+		_install(g, i, "mine", 1 if source in ["shared", "rich_shared", "basic", "basic_rich"] else tier)
 		_link(g, i, site)
 	if source in ["shared", "rich_shared", "auxiliary"]:
 		var second = D.cell(-3, 3)

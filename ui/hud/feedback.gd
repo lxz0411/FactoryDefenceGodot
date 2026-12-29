@@ -1,6 +1,7 @@
 ## Pooled notifications, contextual stock/tool details and cursor feedback.
 extends "res://ui/control_panel.gd"
 const Construction := preload("res://sim/construction.gd")
+const Pipes := preload("res://sim/pipes.gd")
 const HINTS := {
 	"pause": "暂停 / 继续",
 	"gmGrant": "本关全部资源补至 9999，立即完成当前和后续升级。",
@@ -146,7 +147,13 @@ func _detail(m, id):
 				info.image = Read.thumb(key)
 				info.desc = u.desc
 				info.extra = u.detail
-				if u.get("resource"):
+				if u.get("input"):
+					var amount := Pipes.production_amount(g, {"type": key}, 1)
+					info.extra = "每次　%s %s → %s %s" % [
+						Read.number(D.ore_cost(key, 1)), D.data.stock[u.input].name,
+						Read.output_text(amount), D.data.stock[u.output].name
+					]
+				elif u.get("resource"):
 					var b = {"type": key, "level": 1}
 					var burst = D.burst_size(b)
 					info.desc = ("物理伤害　" if u.resource == "ammo" else "法术伤害　") + info.desc

@@ -18,11 +18,12 @@
 | 核心升级、修复、视野、管线和设施生命 | [rules.csv](rules.csv) | `coreBonus`、`repairCooldown`、`vision`、`pipePrice`、`pipeSpeed`、`towerHP`、`factoryHP`、`factoryGrowth` |
 | 矿机产出、产出间隔、仓库和矿物配色 | [resources.csv](resources.csv) | 采矿量、采矿秒、核心容量、扩展仓库容量 |
 | 工厂配方和厂内仓位 | [recipes.csv](recipes.csv) | 消耗、产量、生产秒、每级原料仓、每级成品仓 |
-| 矿机和加工设施的等级效率 | [industry.csv](industry.csv) | 100 表示基础效率，末两行的差值决定更高等级的增长 |
+| 每批产量和耗矿 | [industry.csv](industry.csv) | 矿机一列，弹药厂和发电站共用产量与耗矿两列，合金炉的吞吐列同时控制产量和耗矿。100 表示一级批量。表外等级延续末两级的差值 |
 | 富矿的距离、每类数量和速度 | [rules.csv](rules.csv) | `richMinDistance`、`richCount`、`richBonus` |
 | 实弹武器的等级消耗 | [consumption.csv](consumption.csv) | 按 3、6、10 级分别填写每发的弹药消耗 |
 | 设施造价、快捷键、塔的基础属性和提示 | [units.csv](units.csv) | 合金、快捷键、范围、射击间隔秒、伤害、每次消耗、部署提示 |
-| 等级曲线、升级时间、击杀升级门槛 | [levels.csv](levels.csv) | 每行是当前等级，施工秒数和击杀数用于升到下一级 |
+| 核心、生产、五种防御塔的逐级费用 | [upgrades.csv](upgrades.csv) | 按目标等级填单次合金费用，覆盖 2～10 级 |
+| 等级曲线、升级时间、参与击杀门槛 | [levels.csv](levels.csv) | 每行是当前等级，施工秒数和击杀数用于升到下一级 |
 | 特化名称、解锁等级、分支和图标颜色 | [skills.csv](skills.csv) | 以塔和等级分组，每组分支 1 和 2 各一条 |
 | 特化伤害、连射发数、连锁目标数等 | [effects.csv](effects.csv) | 特化和参数共同确定一个数值 |
 | 选敌策略的显示名称和说明 | [priorities.csv](priorities.csv) | `auto`、`strong`、`swift`、`pack` |
@@ -44,9 +45,13 @@
 
 ## 调表时容易混淆的地方
 
-**生产链**　`resources.csv` 指定基础采矿量与采矿周期。`recipes.csv` 按一份矿石给出加工时间与基础产量，支持 1.5 等小数。设施等级与核心倍率乘入产出数量，矿机额外计算矿点品质，富矿多产 50%。管线按 `pipeSpeed` 运输，长度只影响到货时间。举例来说，一级核心下，三级合金炉每秒消耗 1 份钛金矿，入库量按 1.5 × 2.65 = 3.975 计算，面板显示 4.0。矿机可把一批矿石分送到同一管网上的多个原料仓。
+**生产链**　[资源表](resources.csv) 规定采矿量和采矿周期，[配方表](recipes.csv) 规定一级工厂每批的耗矿、成品数量、周期和仓位。调整 [等级表](industry.csv) 时，耗矿与产量百分比都相对一级配方独立计算。例如三级弹药厂每批耗矿 1 × 200% = 2，基础产出 6 × 265% = 15.9。四级合金炉的吞吐倍率是 200%，每批消耗 2 份钛金矿，基础产出 3 合金。不要再将产量乘一次耗矿倍率。
 
-**防御塔升级**　[费用](../../sim/catalog.gd) 用下单前的队尾等级。原有四种塔先按建造价格、`towerPrice` 和 `towerPriceStep` 计算，再向上取整到 5 的倍数，最后加 `towerSurcharge`。地震仪直接使用 `seismicStep` 乘以队尾等级。工厂沿用自己的公式。`levels.csv` 中 `xp` 取当前等级乘以 30。参与者登记、同一目标去重和击杀升级在 [damage.gd](../../sim/damage.gd) 内处理。
+**加成与管线**　核心加成作用于矿机与工厂的单次产量，富矿额外增加 50% 采矿量。核心等级不改变工厂耗矿。管线按 `pipeSpeed` 运输，同网工厂按各自的每秒需求分矿，满仓后的余量转给其他接收端。改表后执行 [产线测试](../../tests/industry_balance.gd)，核查小数扣料、共享原料、满产上限和跨升级的在制品。
+
+**升级费用**　[价格表](upgrades.csv) 的「升 6 级」列表示从 5 升 6 的一次付款。防御塔、生产设施和核心各有一行，直接填正整数，各行逐级递增。核心和生产设施超过表内等级后，按最后两档费用之差继续递增。[连续升级](../../sim/catalog.gd) 从已预付的队尾查下一档。新订单写入实付价格，过往的在建和排队订单保留原价。建造价仍由 [units.csv](units.csv) 决定。
+
+**参与击杀**　[等级表](levels.csv) 的每一行对应当前等级。「下级击杀数」表示这一等级升到下一级需要参与的击杀数，满级行不再触发升级。参与者登记、同一目标去重和升级退费由 [damage.gd](../../sim/damage.gd) 处理。调整门槛时一并检查手册及 [旧存档测试](../../tests/browser_saves.gd)。
 
 **地震仪**　[特化表](skills.csv) 控制显示名称和说明，[效果表](effects.csv) 的 `resonance`、`aftershock`、`magma`、`acid`、`reaper`、`tunnel` 对应 3A 至 10B。脉冲次数、延迟、燃烧和回溯由 [seismograph.gd](../../sim/seismograph.gd) 结算。调整时间时，可用 [地震仪数值测试](../../tests/seismic.gd) 对照 30 Hz 模拟时钟。
 

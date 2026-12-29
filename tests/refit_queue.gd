@@ -40,7 +40,10 @@ func tower():
 	var g = setup("gun")
 	var i := D.cell(-2, 0)
 	var b = g.buildings[i]
-	var balance = g.stock.metal
+	# Fund all nine jobs and keep the emergency salvage threshold in reserve.
+	g.stock.metal = D.data.upgrades.gun.reduce(func(a, fee): return a + fee, D.types.mine.cost)
+	var original = g.stock.metal
+	var balance = original
 	for level in range(1, 10):
 		var fee = D.cost({"type": "gun", "level": level})
 		expect(g.upgrade(i) == "", "accept one order for level " + str(level + 1))
@@ -48,7 +51,7 @@ func tower():
 		expect(g.stock.metal == balance, "prepay exactly the price of that level")
 		expect(b.level == 1 and b.upgrade.remaining == 2, "queue never skips the first timer")
 	expect(g.upgrade(i) != "" and g.stock.metal == balance, "cannot order past the cap")
-	expect(b.spent == D.types.gun.cost + 600 - balance, "all paid fees accounted for")
+	expect(b.spent == D.types.gun.cost + original - balance, "all paid fees accounted for")
 	if failures:
 		return
 	ticks(g, 59)
@@ -86,6 +89,7 @@ func tower():
 	)
 	ticks(g, 318 + 372 + 432 + 495)
 	expect(b.level == 10 and not b.get("upgrade") and not b.get("upgradeQueue"), "queue ends cleanly")
+	expect(g.wave == 0 and g.core_level == 1, "no tower tier requires a wave or core level")
 	expect(g.choose(i, "rotor") != "" and g.choose(i, "burst") == "", "choose first overdue tier")
 	expect(g.choose(i, "rotor") == "", "choose second overdue tier")
 	expect(g.choose(i, "execute") == "" and g.upgrade(i) != "", "last specialization and cap")
@@ -122,14 +126,15 @@ func factories():
 func money():
 	var i := D.cell(-2, 0)
 	var g = setup("gun")
-	g.stock.metal = 20
+	var first := D.cost(g.guns[0])
+	g.stock.metal = first
 	expect(g.upgrade(i) == "" and g.stock.metal == 0, "enough only for first level")
 	var started = g.save()
 	expect(g.upgrade(i) != "" and started == g.save(), "reject unaffordable request without mutation")
 	g.stock.metal = 110
 	expect(g.upgrade(i) == "" and g.upgrade(i) == "", "fund further orders")
 	var paid = g.stock.metal
-	var active_refund = ceili((D.types.gun.cost + 20) * D.rules.refund)
+	var active_refund = ceili((D.types.gun.cost + first) * D.rules.refund)
 	expect(Build.refund(g, g.guns[0]) == active_refund + 110 - paid, "unstarted tasks fully refundable")
 	expect(g.sell(i) == "" and g.stock.metal == 110 + active_refund, "sell releases reserved funds")
 	ticks(g, 320)
@@ -175,6 +180,40 @@ func lifecycle():
 	academy.lesson = "upgrade"
 	academy.stock.metal = 300
 	expect(academy.upgrade(i) == "" and academy.upgrade(i) != "", "lesson cannot be skipped by queueing")
+
+
+## Version 14 used a percentage of build cost for factory orders. Its active
+## job had no cost field, but each waiting entry already held its exact fee.
+func prepaid_industry():
+	var g = setup("ammo")
+	var i := D.cell(-2, 0)
+	expect(g.upgrade(i) == "" and g.upgrade(i) == "", "buy current industrial refits")
+	var fresh = reloaded(g)
+	var plant = fresh.buildings[i]
+	expect(plant.upgrade.cost == D.cost(plant) and plant.upgradeQueue == [D.cost(plant, 2)],
+		"factory keeps both prices across a new save")
+	var snap = g.save()
+	var item = snap.buildings[0]
+	item.upgrade.erase("cost")
+	item.upgradeQueue = [75]
+	item.spent = D.types.ammo.cost + 50 + 75
+	snap.stock.metal = 275
+	var invalid = snap.duplicate(true)
+	invalid.buildings[0].spent -= 1
+	expect(Battle.restore(invalid) == null, "pre-curve factory must cover the original prices")
+	var legacy = Battle.restore(snap)
+	expect(legacy and legacy.stock.metal == 275, "restore old paid queue without repricing")
+	if not legacy:
+		return
+	var original = legacy.buildings[i]
+	expect(Build.refund(legacy, original) == ceili((D.types.ammo.cost + 50) * D.rules.refund) + 75,
+		"sell returns the original waiting fee")
+	ticks(legacy, 90)
+	expect(original.level == 2 and original.upgrade.cost == 75 and legacy.stock.metal == 275,
+		"start second job at its old price without charging again")
+	legacy = reloaded(legacy)
+	ticks(legacy, 180)
+	expect(legacy.buildings[i].level == 3 and legacy.stock.metal == 275, "complete old factory orders")
 
 
 func malformed():
@@ -242,6 +281,7 @@ func _init():
 	factories()
 	money()
 	lifecycle()
+	prepaid_industry()
 	malformed()
 	print("PASS" if not failures else "FAIL", " ", checks, " refit checks, ", failures, " failures")
 	quit(1 if failures else 0)

@@ -52,10 +52,8 @@ static func promote(b):
 ## paid for each subsequent level, in order, even across a skill decision.
 static func begin_refit(b, cost: int):
 	var duration := D.build_time(b)
-	b.upgrade = {"remaining": duration, "duration": duration}
+	b.upgrade = {"remaining": duration, "duration": duration, "cost": cost}
 	b.burst = 0
-	if b.type in D.towers:
-		b.upgrade.cost = cost
 
 
 static func pop_refit(b) -> int:
@@ -211,6 +209,10 @@ static func maintain(g, dt):
 
 static func complete_refit(g, b, batch := false):
 	b.erase("upgrade")
+	# Stock was debited when this batch started. Keep its recipe through
+	# every queued refit, then switch to the newly installed equipment.
+	if b.type in D.recipes and b.get("loaded") and not b.has("batchLevel"):
+		b.batchLevel = b.level
 	promote(b)
 	resume_refits(b)
 	if g.lesson == "upgrade" and b.i == D.posts.academy.gun:

@@ -139,7 +139,13 @@ func run():
 		"choice leaves queued construction alone"
 	)
 	check(queue.visible and b.upgrade.remaining == remaining, "buying still available")
+	# Refill after the compact button and price tests. Cover the three-digit fees too.
 	for step in 4:
+		g.stock.metal = D.cost(b, D.planned_level(b))
+		app.advance_battle(0)
+		await frames(1)
+		check(int(queue.get_node("Cost").text) == g.stock.metal, "price at queue tail")
+		check(queue.get_global_rect().encloses(queue.get_node("Cost").get_global_rect()), "late fee fits")
 		key(KEY_U)
 	await frames(5)
 	check(
@@ -164,3 +170,27 @@ func run():
 	check(g.buildings[i].get("upgradeQueue", []).size() == 1, "double tap factory in one frame")
 	check(not queue.visible and not button_node.visible, "factory honors core cap")
 	await shot("refit-production")
+	# At a high core tier the same compact button must fit four digits.
+	g.core_level = 14
+	g.update_world()
+	var factory = g.buildings[i]
+	while D.planned_level(factory) < 13:
+		g.stock.metal = D.cost(factory, D.planned_level(factory))
+		if g.upgrade(i):
+			check(false, "purchase high-level factory order")
+			return
+	var fee := D.cost(factory, D.planned_level(factory))
+	g.stock.metal = fee
+	app.after_order()
+	app.advance_battle(0)
+	await frames(4)
+	var cost_label = queue.get_node("Cost")
+	var size = cost_label.get_theme_font_size("font_size")
+	var needed = cost_label.get_theme_font("font").get_string_size(
+		cost_label.text, HORIZONTAL_ALIGNMENT_LEFT, -1, size
+	).x
+	check(queue.visible and fee >= 1000 and cost_label.text == str(fee), "industrial four-digit price")
+	check(needed <= cost_label.size.x, "full queued price fits %s / %s" % [needed, cost_label.size.x])
+	check(queue.get_global_rect().encloses(cost_label.get_global_rect()), "high price within button")
+	key(KEY_U)
+	check(g.stock.metal == 0 and D.planned_level(factory) == 14, "pay the exact four-digit amount")

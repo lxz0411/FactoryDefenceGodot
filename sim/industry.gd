@@ -48,6 +48,7 @@ static func capacity(g) -> Dictionary:
 	for key in D.ORE:
 		var plants = buffers[key]
 		var recipe = D.recipes[D.data.processors[key]]
+		# Allocate whole storage slots regardless of fractional batch consumption.
 		var required: int = recipe.required
 		var available: int = bank[key]
 		var assigned := 0
@@ -99,44 +100,68 @@ static func set_cargo(g, i, key) -> String:
 	return ""
 
 
-static func rates(g) -> Dictionary:
+## Pipes are undirected and end at the core. All mines of one ore in a
+## connected component therefore see the same set of receiving plants.
+## A refit preview includes paid jobs on the entire line, but no stored ore.
+static func _lines(g, preview = null, target := 0) -> Array:
 	var groups := {}
+	for mine in g.plants:
+		if mine.type != "mine" or not mine.linked or mine.off or not D.standing(mine):
+			continue
+		if preview == null and mine.get("upgrade"):
+			continue
+		if preview != null and mine.output != D.recipes[preview.type].input:
+			continue
+		var receivers := []
+		var id := D.MAX_TILES
+		for path in mine.routes:
+			var plant = g.buildings[path[-1]]
+			if plant.route and (preview != null or not plant.get("upgrade")):
+				receivers.append(plant)
+				id = mini(id, plant.i)
+		if not receivers:
+			continue
+		if not groups.has(id):
+			var demand := 0.0
+			for b in receivers:
+				var level: int = b.level
+				if preview != null:
+					level = target if b.i == preview.i else D.planned_level(b)
+				demand += D.ore_cost(b.type, level) / b.cycle
+			groups[id] = {"receivers": receivers, "input": 0.0, "demand": demand}
+		var amount: float = mine.amount
+		if preview != null:
+			amount = Pipes.production_amount(g, mine, D.planned_level(mine))
+		groups[id].input += amount / mine.cycle
+	return groups.values()
+
+
+static func supply_fraction(g, plant, target: int) -> float:
+	for line in _lines(g, plant, target):
+		for b in line.receivers:
+			if b.i == plant.i:
+				return minf(1.0, line.input / line.demand)
+	return 0.0
+
+
+static func rates(g) -> Dictionary:
 	var result := {}
 	for key in ["ammo", "power"]:
 		result[key] = {"output": 0.0, "capacity": 0.0, "input": 0.0, "required": 0.0, "usage": 0.0}
 	for b in g.plants:
-		if b.off or not D.standing(b) or b.get("upgrade"):
+		if b.off or not D.standing(b) or b.get("upgrade") or not b.route or b.output not in result:
 			continue
-		if b.type != "mine":
-			var rate = result.get(b.output)
-			if rate and b.route:
-				rate.capacity += b.amount / b.cycle
-				rate.required += D.recipes[b.type].required / b.cycle
+		var rate = result[b.output]
+		rate.capacity += b.amount / b.cycle
+		rate.required += D.ore_cost(b.type, b.level) / b.cycle
+	for line in _lines(g):
+		var rate = result.get(line.receivers[0].output)
+		if not rate:
 			continue
-		if not b.linked or b.output == D.recipes.foundry.input:
-			continue
-		var receivers := []
-		var id := D.MAX_TILES
-		for path in b.routes:
-			var f = g.buildings[path[-1]]
-			if not f.get("upgrade") and f.route:
-				receivers.append(f)
-				id = mini(id, f.i)
-		if not receivers:
-			continue
-		if not groups.has(id):
-			groups[id] = {"receivers": receivers, "input": 0.0}
-		groups[id].input += b.amount / b.cycle
-	for group in groups.values():
-		var f = group.receivers[0]
-		var rate = result[f.output]
-		rate.input += group.input
-		var output := 0.0
-		var demand := 0.0
-		for b in group.receivers:
-			output += b.amount / b.cycle
-			demand += D.recipes[b.type].required / b.cycle
-		rate.output += output * minf(1., group.input / demand)
+		rate.input += line.input
+		var fraction := minf(1.0, line.input / line.demand)
+		for b in line.receivers:
+			rate.output += b.amount / b.cycle * fraction
 	for b in g.guns:
 		if b.off or not D.standing(b) or b.get("upgrade"):
 			continue
@@ -155,8 +180,18 @@ static func salvaging(g) -> bool:
 
 
 static func has_input(g, b) -> bool:
-	var recipe = D.recipes[b.type]
-	return b.get("loaded", false) or b.buffer + (g.gm.reserve[recipe.input] if g.gm else 0) >= recipe.required
+	if b.get("loaded", false):
+		return true
+	var available: float = b.buffer
+	if g.gm:
+		available += g.gm.reserve[D.recipes[b.type].input]
+	return D.precise(available) >= D.ore_cost(b.type, b.level)
+
+
+static func batch_output(g, b) -> float:
+	if b.has("batchLevel"):
+		return Pipes.production_amount(g, b, b.batchLevel)
+	return b.amount
 
 
 static func status(g, b) -> String:
@@ -173,13 +208,13 @@ static func status(g, b) -> String:
 		if not b.route:
 			return "return" if t.get("input") else "unlinked"
 		if not t.get("input"):
-			if Pipes.shipment(g, b):
+			if Pipes.can_ship(g, b):
 				return "running"
 			for path in b.routes:
 				if not g.buildings[path[-1]].get("upgrade"):
 					return "full"
 			return "waiting"
-		if b.amount > g.free_space(b.output) + D.EPS:
+		if batch_output(g, b) > g.free_space(b.output) + D.EPS:
 			return "full"
 		if not has_input(g, b):
 			return "starved"
@@ -213,10 +248,10 @@ static func step(g, dt: float):
 			if status(g, b) != "running":
 				break
 			if input and not b.get("loaded", false):
-				var required = D.recipes[b.type].required
+				var required := D.ore_cost(b.type, b.level)
 				var local = minf(b.buffer, required)
 				b.buffer = D.precise(b.buffer - local)
-				if local < required:
+				if g.gm and local < required:
 					g.gm.reserve[input] = D.precise(g.gm.reserve[input] - (required - local))
 				g.stock[input] = D.precise(g.stock[input] - required)
 				b.loaded = true
@@ -224,31 +259,27 @@ static func step(g, dt: float):
 			if b.progress + 1e-8 < 1:
 				continue
 			b.progress = maxf(0, b.progress - 1)
-			# Pre-v13 factories could have charged two units for an unfinished job.
-			b.loaded = b.get("prepaid", false)
-			if b.loaded:
-				b.erase("prepaid")
 			ship(g, b, input != null)
+			if input:
+				# Pre-v13 factories could have charged two units for an unfinished job.
+				b.loaded = b.get("prepaid", false)
+				if b.loaded:
+					b.erase("prepaid")
+				else:
+					b.erase("batchLevel")
 
 
 static func ship(g, b, processed: bool):
-	var remaining: float = b.amount
-	while remaining > D.EPS:
-		var path := Pipes.shipment(g, b)
-		if not path:
-			return
-		var cargo := remaining
-		# Fill the last fraction of a bin, then try another connected factory.
-		# A high-level rich mine must still serve a small, low-level bin.
-		if not processed:
-			var dest = g.buildings[path[-1]]
-			var space := Pipes.storage(dest, g.core_level)
-			cargo = minf(cargo, D.precise(space - dest.buffer - dest.incoming))
-			cargo = minf(cargo, g.free_space(b.output))
-			if cargo <= D.EPS:
-				return
-			dest.incoming = D.precise(dest.incoming + cargo)
-		b.done = D.precise(b.done + cargo)
-		g.transit[b.output] = D.precise(g.transit[b.output] + cargo)
-		g.packets.append({"key": b.output, "path": path, "d": 0.0, "n": cargo})
-		remaining = D.precise(remaining - cargo)
+	if processed:
+		_dispatch(g, b, b.route, batch_output(g, b))
+		return
+	for packet in Pipes.distribute(g, b):
+		var dest = g.buildings[packet.path[-1]]
+		dest.incoming = D.precise(dest.incoming + packet.n)
+		_dispatch(g, b, packet.path, packet.n)
+
+
+static func _dispatch(g, b, path: Array, cargo: float):
+	b.done = D.precise(b.done + cargo)
+	g.transit[b.output] = D.precise(g.transit[b.output] + cargo)
+	g.packets.append({"key": b.output, "path": path, "d": 0.0, "n": cargo})
