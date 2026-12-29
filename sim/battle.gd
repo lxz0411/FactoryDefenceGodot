@@ -3,12 +3,14 @@
 extends RefCounted
 const D := preload("res://sim/catalog.gd")
 const Terrain := preload("res://sim/terrain.gd")
+const Shelf := preload("res://sim/ice_shelf.gd")
 const Waves := preload("res://sim/waves.gd")
 const Lesson := preload("res://sim/lesson.gd")
 const Hull := preload("res://sim/maintenance.gd")
 const Pipes := preload("res://sim/pipes.gd")
 const Industry := preload("res://sim/industry.gd")
 const Construction := preload("res://sim/construction.gd")
+const Cryo := preload("res://sim/cryogenics.gd")
 const Weapons := preload("res://sim/weapons.gd")
 const Seismic := preload("res://sim/seismograph.gd")
 const ArcLinks := preload("res://sim/arc_links.gd")
@@ -27,6 +29,10 @@ var guided: bool:
 	get:
 		return teaching and not free_training
 var desert: bool
+var polar: bool
+var ice := {}
+var ice_revision := 0
+var melt_at := INF
 var radius: int
 var field_bounds: Rect2
 var loadout: Dictionary
@@ -69,6 +75,8 @@ var record_paths := false
 var packets := []
 var plants := []
 var guns := []
+var superconducting := {}
+var trophy := ""
 var stations := []
 var damaged := []
 var smelting := false
@@ -118,16 +126,19 @@ func _init(world_seed := 712, stage := "campaign", kit = null, legacy := false, 
 	classic = legacy and mode == "campaign"
 	teaching = mode == "academy"
 	desert = mode == "dunes"
-	radius = D.DUNE_R if desert else D.R
+	polar = mode == "polar"
+	radius = D.DUNE_R if desert or polar else D.R
 	field_bounds = Terrain.playable_rect(self)
 	loadout = D.kit_for(mode, kit)
 	if restoring and not teaching:
 		# Snapshot.apply regenerates the board with its original occupied and claimed cells.
-		terrain.resize(D.MAX_TILES if desert else D.TOTAL)
+		terrain.resize(D.MAX_TILES if desert or polar else D.TOTAL)
 	else:
 		terrain = Terrain.generate(mode, seed_value, {"classic": classic})
 	nests = D.nests[mode].slice(0, 1) if teaching else D.nests[mode]
 	terrain_info = D.data.desertTerrain if desert else D.data.terrain
+	if polar:
+		terrain_info = D.data.polarTerrain
 	hp = D.rules.coreHP
 	if teaching:
 		lesson = "opening"
@@ -191,7 +202,7 @@ func count(type) -> int:
 func routes(using_field = null) -> Array:
 	var result := []
 	for n in plan.sources:
-		result.append(Terrain.approach(n.i, field if using_field == null else using_field))
+		result.append(Terrain.approach(n.i, field if using_field == null else using_field, terrain))
 	return result
 
 
@@ -260,8 +271,31 @@ func update_world(visibility := false):
 				record_paths = true
 		if b.type == "repair":
 			stations.append(b)
+	refresh_cooling()
+	if polar:
+		Shelf.refresh(self)
 	Pipes.rebuild(self)
 	revision += 1
+
+
+## Recompute only when the set of emitters or their operational state changes.
+## Cooldowns are stored in unmodified seconds so mid-cycle changes are smooth.
+func refresh_cooling():
+	superconducting.clear()
+	for b in guns:
+		if b.type != "cryo" or not D.has(b, "supercool") or b.off or b.get("upgrade") or not D.standing(b):
+			continue
+		var radius2 := D.reach(b) ** 2
+		for gun in guns:
+			if D.dist2(b.i, gun.i) <= radius2:
+				superconducting[gun.i] = true
+
+
+func interval_factor(b) -> float:
+	var value: float = D.effects.supercool.interval if superconducting.has(b.i) else 1.
+	if b.get("dragUntil", 0.) > time + D.EPS and b.type != "cryo":
+		value *= D.rules.sirenDrag
+	return value
 
 
 func toggle(i):
@@ -382,7 +416,7 @@ func spawn(s):
 		"x": D.xs[s.source],
 		"z": D.zs[s.source],
 		"from": s.source,
-		"to": Terrain.next_tile(s.source, field),
+		"to": Terrain.next_tile(s.source, field, -1, terrain),
 		"speed": cfg.speed if cfg.get("pulse") else cfg.speed * s.v,
 		"progress": 0.0,
 		"offset": s.offset,
@@ -397,6 +431,21 @@ func spawn(s):
 	if cfg.get("nearPulse"):
 		e.nearPulseIn = cfg.nearPulse.interval
 	enemies.append(e)
+
+
+func submerged(e) -> bool:
+	if not polar or e.type not in D.MARINE:
+		return false
+	var i: int = e.from if e.progress < 0.5 else e.to
+	return terrain[i] in Terrain.WATER and not ice.has(i)
+
+
+func attackable(e) -> bool:
+	return e.hp > 0 and (e.type == "leviathan" or not submerged(e))
+
+
+func targetable(e) -> bool:
+	return visible(e) and attackable(e)
 
 
 func visible(e) -> bool:
@@ -415,9 +464,11 @@ func move(dt: float):
 		if e.type == "worm":
 			e.speed = D.bugs.worm.speed * (1 + D.rules.frenzyPercent / 100.0 if frenzy else 1.0)
 		e.hurt = maxf(0, e.hurt - dt)
+		if e.type == "leviathan":
+			Cryo.armor(self, e, dt)
 		if e.get("burn"):
 			var burn = e.burn
-			Weapons.hit(self, e, burn.dps * minf(dt, burn.remaining), buildings.get(burn.i), 0.0, "magic")
+			Weapons.hit(self, e, burn.dps * minf(dt, burn.remaining), buildings.get(burn.i), 0.0, "burn")
 			burn.remaining -= dt
 			if burn.remaining <= D.EPS:
 				e.erase("burn")
@@ -431,13 +482,18 @@ func move(dt: float):
 			e.quantum -= dt
 			if e.quantum <= D.EPS:
 				e.erase("quantum")
+		var immobilized: bool = e.has("stun") or e.has("iceLock") or e.has("frozen")
+		var movement := Weapons.speed(e, self) * dt
+		if e.has("chill") or e.has("frozen") or e.has("iceLock"):
+			Cryo.expire(e, dt)
 		if e.has("stun"):
 			e.stun -= dt
 			if e.stun <= D.EPS:
 				e.erase("stun")
+		if immobilized:
 			e.slow = maxf(0., e.slow - dt)
 			continue
-		e.progress += Weapons.speed(e, self) * dt
+		e.progress += movement
 		e.slow = 0.0 if e.slow <= dt + D.EPS else e.slow - dt
 		if e.progress >= 1:
 			e.progress -= 1
@@ -456,10 +512,10 @@ func move(dt: float):
 					"armor": D.armor(e), "magic": D.resistance(e, "magic")
 				})
 				continue
-			e.to = Terrain.next_tile(e.from, field, prev)
+			e.to = Terrain.next_tile(e.from, field, prev, terrain)
 		Seismic.position_on_path(e)
 		if D.bugs[e.type].get("pulse"):
-			Hull.sand_attack(self, e, dt)
+			Hull.pulse_attack(self, e, dt)
 		if not D.boss(e.type) and not sightings.has(e.type) and visible(e):
 			sightings[e.type] = e.max
 			publish("sighting", {"type": e.type, "max": e.max})
@@ -474,6 +530,8 @@ func combat(dt: float):
 		phase = "defeat"
 		publish("defeat")
 	elif enemies.is_empty() and spawned == plan.count:
+		for b in guns:
+			b.erase("hailSeen")
 		arc_links.shocked.clear()
 		shells = []
 		quakes = []
@@ -503,6 +561,8 @@ func _finish_preparation(seconds: float):
 
 func _advance_operations(dt: float, sites = null):
 	time += dt
+	if time + D.EPS >= melt_at:
+		Shelf.thaw(self)
 	Industry.step(self, dt)
 	strike_cd = 0.0 if strike_cd <= dt + D.EPS else strike_cd - dt
 	repair_cd = 0.0 if repair_cd <= dt + D.EPS else repair_cd - dt

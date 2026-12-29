@@ -1,3 +1,4 @@
+import {coldBase,coldEmitter} from './cryostat.js'
 import {P,PI,TAU,sides,feet,vent,antenna,radiator,stripes} from './kit.js'
 import {foundation,hammer} from './seismograph.js'
 
@@ -453,6 +454,7 @@ export const units={
   gun:{base:g=>gunBase(g),top:gun,offset:[0,.526,0]},
   mortar:{base:g=>gunBase(g,P.orange),top:mortar,offset:[0,.524,0]},
   arc:{base:g=>gunBase(g,P.cyan),top:arc,offset:[0,.518,0]},
+  cryo:{base:coldBase,top:coldEmitter,offset:[0,.533,0]},
   quake:{base:foundation,top:hammer,offset:[0,.75,0]},
   rail:{base:g=>gunBase(g,P.violet),top:rail,offset:[0,.517,0]},
   wall:{base:wall},

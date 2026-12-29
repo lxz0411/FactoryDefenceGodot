@@ -17,7 +17,7 @@ void fragment(){
 	// Align the foot of the model with the projection ring on tall cards.
 	vec2 pivot=vec2(.5,.5+.33*max(0.,1.-aspect));
 	vec2 local=(UV-pivot)*max(vec2(aspect,1./aspect),vec2(1.))/(hover?1.0:(active?.976:.918))+0.5;
-	vec2 uv=(slot+clamp(local,vec2(.002),vec2(.998)))*vec2(.2,.5);
+	vec2 uv=(slot+clamp(local,vec2(.002),vec2(.998)))*vec2(1./6.,.5);
 	vec4 sampled=texture(TEXTURE,local);
 	if (live) {
 		vec2 spread=vec2(.30)/vec2(textureSize(table,0));

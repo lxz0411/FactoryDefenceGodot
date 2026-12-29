@@ -38,6 +38,10 @@ func targeting():
 		if type == "quake":
 			continue
 		var b = Hull.building(D.cell(-4, -2), type)
+		# The three comparison points sit just outside the base cryostat's reach.
+		if type == "cryo":
+			expect(Weapons.target(g, b, -4, -2, D.reach(b)).id == fast.id, "cryo base range")
+			b.skills = ["supercool"]
 		var r = D.reach(b)
 		expect(Weapons.target(g, b, -4, -2, r).id == leader.id, type + " takes shorter route")
 		b.priority = "strong"
@@ -45,7 +49,9 @@ func targeting():
 		b.priority = "swift"
 		expect(Weapons.target(g, b, -4, -2, r).id == fast.id, type + " speed override")
 		b.priority = "pack"
-		expect(Weapons.target(g, b, -4, -2, r).id == blocked.id, type + " density and tie break")
+		# A .5-cell blast cannot catch both neighbours one cell apart.
+		var packed = leader if type == "cryo" else blocked
+		expect(Weapons.target(g, b, -4, -2, r).id == packed.id, type + " density and tie break")
 		b.priority = "auto"
 		leader.hp = 0
 		expect(Weapons.target(g, b, -4, -2, r).id == blocked.id, type + " ignores dead targets")

@@ -33,7 +33,7 @@ func run():
 		)
 		bytes += payload.size()
 
-	check(fx.get_child_count() == 21 and score.get_child_count() == 3, "21 effects, 3 scores")
+	check(fx.get_child_count() == 25 and score.get_child_count() == 3, "25 effects, 3 scores")
 	var durations := [96.0, 85.7142, 96.0]
 	var bpms := [90, 112, 140]
 	var channels := [9, 9, 10]

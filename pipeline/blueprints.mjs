@@ -8,6 +8,8 @@ import {catalog as c} from './src/config/catalog.js'
 import {Kit} from './src/view/kit.js'
 import {reactor,plasma,gyro,drone,matrixRail,matrixSocket} from './src/view/core.js'
 import {ownerOf,moduleArt,gradeBand,scaffold,previewKeys} from './src/view/specializations.js'
+import {serac,floe,plow} from './src/view/glacier.js'
+import {iceCrystal,hailstone} from './src/view/cryostat.js'
 import {sandstone,oasis,outpost,sandScatter} from './src/view/desert.js'
 import {units,upgradeRing,depotCargo,medic,destroyed} from './src/view/buildings.js'
 import {ridge,deposit,cache,nest,wreck,waste} from './src/view/environment.js'
@@ -94,6 +96,13 @@ for(let n=0;n<6;n++){
     build('07_Desert','dune-'+k+n,g=>make(g,seed))
   }
 }
+for(let n=0;n<4;n++){
+  build('09_Shelf','serac'+n,g=>serac(g,733+n*4351))
+  build('09_Shelf','floe'+n,g=>floe(g,641+n*3991))
+  build('09_Shelf','plow'+n,g=>plow(g,639+n*5721))
+}
+build('09_Shelf','ice-crystal',iceCrystal)
+build('09_Shelf','hailstone',hailstone)
 // Keep full precision on the horizon too. The browser used OverviewKit here.
 build('08_Outpost','apron',apron)
 build('08_Outpost','skyline',skyline)

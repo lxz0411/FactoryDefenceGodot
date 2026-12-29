@@ -1,5 +1,10 @@
 [gd_scene format=3]
 
+[ext_resource type="PackedScene" path="res://scenes/creatures/skimmer.tscn" id="sea_skimmer"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/shellback.tscn" id="sea_shellback"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/specter.tscn" id="sea_specter"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/siren.tscn" id="sea_siren"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/leviathan.tscn" id="sea_leviathan"]
 [ext_resource type="Theme" path="res://ui/theme/mission.tres" id="1_mission"]
 [ext_resource type="Script" path="res://ui/dialogs/dossier.gd" id="2_dossier"]
 [ext_resource type="Material" path="res://ui/materials/scan_bay.tres" id="3_scan_bay"]
@@ -129,6 +134,31 @@ visible = false
 [node name="Boss" parent="Bay/Display/Stage/Models" instance=ExtResource("11_boss")]
 position = Vector3(-0, -0.50217118, 0.05564781)
 scale = Vector3(1.340911, 1.340911, 1.340911)
+visible = false
+
+[node name="Skimmer" parent="Bay/Display/Stage/Models" instance=ExtResource("sea_skimmer")]
+position = Vector3(0, -0.473267, 0.222030)
+scale = Vector3(2.160374, 2.160374, 2.160374)
+visible = false
+
+[node name="Shellback" parent="Bay/Display/Stage/Models" instance=ExtResource("sea_shellback")]
+position = Vector3(0, -0.399618, 0.251731)
+scale = Vector3(1.963976, 1.963976, 1.963976)
+visible = false
+
+[node name="Specter" parent="Bay/Display/Stage/Models" instance=ExtResource("sea_specter")]
+position = Vector3(0, -0.473267, 0.222030)
+scale = Vector3(2.160374, 2.160374, 2.160374)
+visible = false
+
+[node name="Siren" parent="Bay/Display/Stage/Models" instance=ExtResource("sea_siren")]
+position = Vector3(0, -0.435969, 0.228112)
+scale = Vector3(1.398486, 1.398486, 1.398486)
+visible = false
+
+[node name="Leviathan" parent="Bay/Display/Stage/Models" instance=ExtResource("sea_leviathan")]
+position = Vector3(0, -0.460464, 0.210172)
+scale = Vector3(1.090643, 1.090643, 1.090643)
 visible = false
 
 [node name="Bug" type="TextureRect" parent="Bay"]

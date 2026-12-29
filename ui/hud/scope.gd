@@ -45,6 +45,12 @@ func update_scope(m, w):
 					color = "237c7f"
 				elif g.terrain[i] in ["ridge", "ruins"]:
 					color = "674737" if g.desert else "25404f"
+				if g.polar:
+					color = "92b4c8"
+					if g.terrain[i] in ["water", "whirlpool"]:
+						color = "75e3ec" if g.ice.has(i) else "123b62"
+					elif g.terrain[i] in ["ridge", "ruins"]:
+						color = "415e77"
 				surface.set_pixel(D.xs[i] + 21, D.zs[i] + 21, Color(color))
 		if not plate:
 			plate = ImageTexture.create_from_image(surface)
@@ -99,6 +105,8 @@ func _draw():
 			draw_circle(p, 6, Color("351218"))
 			draw_circle(p, 5, Color("ffb639"))
 			draw_circle(p, 3, Color("ee2f27"))
+		elif g.submerged(e):
+			draw_circle(p, 2.14, Color("65e5fa"), false, 1.03, true)
 		elif D.elite(e.type):
 			draw_circle(p, 3, Color("ff44ce"))
 		else:

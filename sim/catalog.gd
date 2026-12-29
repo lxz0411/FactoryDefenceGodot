@@ -12,7 +12,9 @@ const TOTAL := 1369
 const MAX_TILES := 1849
 const HOME := 684
 const CORE := [646, 647, 648, 683, 684, 685, 720, 721, 722]
-const STAGES := ["academy", "campaign", "dunes"]
+const STAGES := ["academy", "campaign", "dunes", "polar"]
+const MARINE := ["skimmer", "shellback", "specter", "siren", "leviathan"]
+const BLUEPRINTS := {"campaign": "quake", "dunes": "cryo"}
 const INGOTS := ["metal", "ammo", "power"]
 const ORE := ["iron", "crystal", "titanium"]
 
@@ -230,6 +232,8 @@ static func reach(b) -> float:
 	var base = types[b.type].get("range", 0)
 	if b.type == "beacon":
 		return b.get("legacyRange", base)
+	if has(b, "supercool"):
+		return base + effects.supercool.range
 	return base + (effects.optic.range if has(b, "optic") else 0)
 
 
@@ -241,6 +245,8 @@ static func build_time(b, from_level := 0) -> float:
 
 
 static func interval(b) -> float:
+	if has(b, "diamond"):
+		return effects.diamond.cycle / types.cryo.cycle
 	if has(b, "pierce"):
 		return effects.pierce.interval
 	if has(b, "fuse"):
@@ -291,7 +297,7 @@ static func damage_scale(b) -> float:
 	elif b.type == "quake":
 		growth *= rules.quakeGrowth
 	var result = 1.0 + growth
-	for id in ["chamber", "siege", "twin", "wide", "resonance", "reaper"]:
+	for id in ["chamber", "siege", "twin", "wide", "resonance", "reaper", "diamond"]:
 		if has(b, id):
 			result *= effects[id].damage
 	return result

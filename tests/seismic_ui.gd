@@ -12,7 +12,7 @@ func run():
 	for n in 5:
 		page.cards[n].grab_focus()
 		key(KEY_DOWN)
-		check(page.cards[n + 5].has_focus(), "down keeps column %d" % n)
+		check(page.cards[n + page.columns].has_focus(), "down keeps column %d" % n)
 		key(KEY_UP)
 		check(page.cards[n].has_focus(), "up keeps column %d" % n)
 	page.cards[3].grab_focus()

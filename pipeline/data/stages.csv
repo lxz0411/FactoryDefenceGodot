@@ -1,4 +1,5 @@
-﻿ID,编号,名称,代号,副标题,简报,初始合金,推荐防御,推荐战术,必选,首领
+ID,编号,名称,代号,副标题,简报,初始合金,推荐防御,推荐战术,必选,首领
 academy,教学 01,北境隘口,NORTH PASS,迷宫布防 · 工业补给 · 双抗,带领前哨守住六波虫潮。搭建补给线，利用墙体把两路敌军引入交叉火力。,,gun|arc|mortar|rail,wall|beacon|depot|charge,gun|arc|wall|beacon,
 campaign,战役 01,灰烬盆地,ASH BASIN,荒原探索 · 核心扩张,在灰烬中开采矿脉，封锁进攻路线。,415,gun|mortar|arc|rail,wall|beacon|depot|charge,wall|beacon,boss
 dunes,战役 02,赤砂荒原,RED DUNES,黄沙侵袭 · 前线抢修,沙虫会震毁沿途设施，留意维修覆盖范围。,415,gun|mortar|arc|rail,wall|beacon|depot|repair,wall|beacon,devourer
+polar,战役 03,极昼冰岸,POLAR SHELF,海雾突袭 · 冰上扩建,海兽潜游至冰岸。用速冻机向海面扩建，让它们提前登冰。,415,gun|mortar|arc|cryo,wall|beacon|depot|repair,wall|beacon,leviathan

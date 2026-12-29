@@ -19,6 +19,7 @@ const HEIGHTS := {
 	"mortar": 1.12,
 	"arc": 1.34,
 	"rail": 1.2,
+	"cryo": 1.24,
 	"depot": 0.9,
 	"cache": 0.83
 }
@@ -289,15 +290,23 @@ func refresh(m, w, cue, panel := Rect2()):
 	if m.underground:
 		_ports(g, m, cue)
 	else:
+		if g.polar and g.melt_at != INF:
+			for i in g.ice:
+				if g.ice[i] > g.time and g.seen[i] and g.buildings.has(i):
+					var label := "融冰 %d 秒" % ceili(g.ice[i] - g.time)
+					_pin(i, altitude(g.buildings[i]) + .28, label, "ff9259", true)
 		if rig.zoom > 0.64:
 			for src in w.surface.sources:
 				var i = src.i
 				if i == m.selected or is_same(i, cue.get("target")):
 					continue
-				if src.type == "nest":
+				if src.type in ["nest", "whirlpool"]:
 					for nest in g.nests:
 						if nest.i == i:
-							_pin(i, 1.47, "虫巢 " + nest.code, "ff6346", true)
+							if src.type == "whirlpool":
+								_pin(i, .56, "海兽巢穴 " + nest.code, "ff806e", true)
+							else:
+								_pin(i, 1.47, "虫巢 " + nest.code, "ff6346", true)
 				if (
 					src.type in D.ORE
 					and (m.tool == "mine" or (m.prefs.labels and not m.tool and g.phase != "combat"))
@@ -313,6 +322,9 @@ func refresh(m, w, cue, panel := Rect2()):
 	for e in g.enemies:
 		if not g.visible(e) or not rig.on_screen(e.x, e.z):
 			continue
+		# No target-style overlays on the swimming silhouettes.
+		if g.submerged(e) and e.type != "leviathan":
+			continue
 		var elite := D.elite(e.type)
 		var boss := D.boss(e.type)
 		var marks := Health.status_bits(e)
@@ -322,6 +334,8 @@ func refresh(m, w, cue, panel := Rect2()):
 			if g.time - first_seen[e.id] > 1:
 				continue
 		var h: float = (0.79 if boss else 0.536) * D.bugs[e.type].size
+		if e.type == "leviathan":
+			h = (1.01 if g.submerged(e) else 1.34) * D.bugs[e.type].size
 		var kind := Kind.BOSS if boss else (Kind.ELITE if elite else Kind.ORDINARY)
 		_bar(Vector3(e.x, h, e.z), e.hp / float(e.max), kind, Color.WHITE, marks)
 	if g.phase != "combat":

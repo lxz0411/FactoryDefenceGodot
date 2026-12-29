@@ -31,6 +31,7 @@
 [ext_resource type="Texture2D" path="res://assets/hud/thumb/arc.png" id="arc"]
 [ext_resource type="Texture2D" path="res://assets/hud/thumb/rail.png" id="rail"]
 [ext_resource type="Texture2D" path="res://assets/hud/thumb/quake.png" id="quake"]
+[ext_resource type="Texture2D" path="res://assets/hud/thumb/cryo.png" id="cryo"]
 [ext_resource type="Texture2D" path="res://assets/hud/thumb/beacon.png" id="beacon"]
 [ext_resource type="Texture2D" path="res://assets/hud/thumb/depot.png" id="depot"]
 [ext_resource type="Texture2D" path="res://assets/hud/thumb/charge.png" id="charge"]
@@ -133,6 +134,15 @@ shader = ExtResource("holo_pod")
 resource_local_to_scene = true
 shader = ExtResource("holo_unit")
 shader_parameter/slot = Vector2(4, 0)
+
+[sub_resource type="ShaderMaterial" id="Pod_cryo"]
+resource_local_to_scene = true
+shader = ExtResource("holo_pod")
+
+[sub_resource type="ShaderMaterial" id="Unit_cryo"]
+resource_local_to_scene = true
+shader = ExtResource("holo_unit")
+shader_parameter/slot = Vector2(5, 0)
 
 [sub_resource type="ShaderMaterial" id="Pod_wall"]
 resource_local_to_scene = true
@@ -898,7 +908,7 @@ self_modulate = Color(1, 1, 1, 1)
 layout_mode = 0
 offset_left = 40
 offset_top = 4
-offset_right = 104
+offset_right = 86
 offset_bottom = 38
 mouse_filter = 2
 text = "60"
@@ -1003,7 +1013,7 @@ self_modulate = Color(1, 1, 1, 1)
 layout_mode = 0
 offset_left = 40
 offset_top = 4
-offset_right = 104
+offset_right = 86
 offset_bottom = 38
 mouse_filter = 2
 text = "95"
@@ -1109,7 +1119,7 @@ self_modulate = Color(1, 1, 1, 1)
 layout_mode = 0
 offset_left = 40
 offset_top = 4
-offset_right = 104
+offset_right = 86
 offset_bottom = 38
 mouse_filter = 2
 text = "85"
@@ -1215,7 +1225,7 @@ self_modulate = Color(1, 1, 1, 1)
 layout_mode = 0
 offset_left = 40
 offset_top = 4
-offset_right = 104
+offset_right = 86
 offset_bottom = 38
 mouse_filter = 2
 text = "125"
@@ -1321,7 +1331,7 @@ self_modulate = Color(1, 1, 1, 1)
 layout_mode = 0
 offset_left = 40
 offset_top = 4
-offset_right = 104
+offset_right = 86
 offset_bottom = 38
 mouse_filter = 2
 text = "85"
@@ -1371,6 +1381,112 @@ theme_override_fonts/font = ExtResource("heading")
 theme_override_font_sizes/font_size = 18
 theme_override_colors/font_color = Color(0.94118, 0.98824, 1, 1)
 metadata/catalog_text = "{units.quake.name}"
+
+[node name="Cryo" type="Button" parent="Kit/Towers/Cards"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_default_cursor_shape = 2
+theme_type_variation = &"Bare"
+metadata/unit = "cryo"
+
+[node name="Background" type="ColorRect" parent="Kit/Towers/Cards/Cryo"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0
+anchor_top = 0
+anchor_right = 1
+anchor_bottom = 1
+offset_left = 0
+offset_top = 0
+offset_right = 0
+offset_bottom = 0
+mouse_filter = 2
+color = Color(1, 1, 1, 1)
+material = SubResource("Pod_cryo")
+
+[node name="Model" type="TextureRect" parent="Kit/Towers/Cards/Cryo"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0
+anchor_top = 0.123
+anchor_right = 1
+anchor_bottom = 0.703
+offset_left = 1
+offset_top = 1
+offset_right = -1
+offset_bottom = -1
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 0
+texture = ExtResource("cryo")
+material = SubResource("Unit_cryo")
+
+[node name="Metal" type="TextureRect" parent="Kit/Towers/Cards/Cryo"]
+layout_mode = 0
+offset_left = 13
+offset_top = 11
+offset_right = 34
+offset_bottom = 31
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+texture = ExtResource("metal")
+self_modulate = Color(1, 1, 1, 1)
+
+[node name="Cost" type="Label" parent="Kit/Towers/Cards/Cryo"]
+layout_mode = 0
+offset_left = 40
+offset_top = 4
+offset_right = 86
+offset_bottom = 38
+mouse_filter = 2
+text = "65"
+horizontal_alignment = 0
+vertical_alignment = 1
+clip_text = true
+theme_override_fonts/font = ExtResource("digits")
+theme_override_font_sizes/font_size = 17
+theme_override_colors/font_color = Color(0.96471, 0.89412, 0.71765, 1)
+metadata/catalog_text = "{units.cryo.cost}"
+
+[node name="Lock" type="TextureRect" parent="Kit/Towers/Cards/Cryo"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1
+anchor_top = 0
+anchor_right = 1
+anchor_bottom = 0
+offset_left = -34
+offset_top = 9
+offset_right = -13
+offset_bottom = 30
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+texture = ExtResource("lock")
+self_modulate = Color(1, 0.825, 0.464, 1)
+visible = false
+
+[node name="Name" type="Label" parent="Kit/Towers/Cards/Cryo"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0
+anchor_top = 0.865
+anchor_right = 1
+anchor_bottom = 0.865
+offset_left = 1
+offset_top = -17
+offset_right = -1
+offset_bottom = 15
+mouse_filter = 2
+text = "速冻机"
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+theme_override_fonts/font = ExtResource("heading")
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(0.94118, 0.98824, 1, 1)
+metadata/catalog_text = "{units.cryo.name}"
 
 [node name="Tactics" type="Control" parent="Kit"]
 layout_mode = 1
@@ -2475,12 +2591,16 @@ material = SubResource("Reflections")
 [connection signal="focus_entered" from="Kit/Towers/Cards/Arc" to="." method="_describe" binds=["arc"]]
 [connection signal="pressed" from="Kit/Towers/Cards/Rail" to="." method="_toggle" binds=["rail"]]
 [connection signal="pressed" from="Kit/Towers/Cards/Quake" to="." method="_toggle" binds=["quake"]]
+[connection signal="pressed" from="Kit/Towers/Cards/Cryo" to="." method="_toggle" binds=["cryo"]]
 [connection signal="mouse_entered" from="Kit/Towers/Cards/Rail" to="." method="_describe" binds=["rail"]]
 [connection signal="mouse_entered" from="Kit/Towers/Cards/Quake" to="." method="_describe" binds=["quake"]]
+[connection signal="mouse_entered" from="Kit/Towers/Cards/Cryo" to="." method="_describe" binds=["cryo"]]
 [connection signal="mouse_exited" from="Kit/Towers/Cards/Rail" to="." method="_describe" binds=[""]]
 [connection signal="mouse_exited" from="Kit/Towers/Cards/Quake" to="." method="_describe" binds=[""]]
+[connection signal="mouse_exited" from="Kit/Towers/Cards/Cryo" to="." method="_describe" binds=[""]]
 [connection signal="focus_entered" from="Kit/Towers/Cards/Rail" to="." method="_describe" binds=["rail"]]
 [connection signal="focus_entered" from="Kit/Towers/Cards/Quake" to="." method="_describe" binds=["quake"]]
+[connection signal="focus_entered" from="Kit/Towers/Cards/Cryo" to="." method="_describe" binds=["cryo"]]
 [connection signal="pressed" from="Kit/Tactics/Cards/Wall" to="." method="_toggle" binds=["wall"]]
 [connection signal="mouse_entered" from="Kit/Tactics/Cards/Wall" to="." method="_describe" binds=["wall"]]
 [connection signal="mouse_exited" from="Kit/Tactics/Cards/Wall" to="." method="_describe" binds=[""]]

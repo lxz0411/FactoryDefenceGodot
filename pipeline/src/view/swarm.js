@@ -1,3 +1,4 @@
+import {marine,seaBody,seaFins} from './marine.js'
 import {sides,PI,TAU,P,tint} from './kit.js'
 const shells={
   crawler:[0xb83524,0xff532a,0xffc83d],
@@ -114,6 +115,7 @@ function sandBody(g,big,low){
   for(const s of sides)for(let j=0;j<3;j++)g.sphere(s*(size+.021),.29-j*.025,.138-j*.043,.019,.024,.022,0xffe285,2,6)
 }
 export function carapace(g,type,low=false) {
+  if(marine.includes(type))return seaBody(g,type)
   if(type==='worm'||type==='devourer')return sandBody(g,type==='devourer',low)
   if(type==='boss')return tyrant(g)
   const [base,light,eye]=shells[type]
@@ -186,6 +188,7 @@ export function carapace(g,type,low=false) {
 }
 
 export function claws(g,type,set,low=false) {
+  if(marine.includes(type))return seaFins(g,type,set)
   if(type==='worm'||type==='devourer'){
     const big=type==='devourer'
     for(let i=0;i<4;i++){

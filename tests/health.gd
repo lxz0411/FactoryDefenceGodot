@@ -15,7 +15,7 @@ func run():
 	var seen := {}
 	var samples := 0
 	var smallest := 200.0
-	for item in [["academy", 2], ["academy", 5], ["campaign", 5], ["campaign", 15], ["dunes", 3], ["dunes", 15]]:
+	for item in [["academy", 2], ["academy", 5], ["campaign", 5], ["campaign", 15], ["dunes", 3], ["dunes", 15], ["polar", 15]]:
 		var g = Battle.new(712, item[0])
 		g.wave = item[1]
 		g.plan = Waves.plan(g.mode, g.seed_value, g.wave)
@@ -66,7 +66,7 @@ func run():
 				is_equal_approx(Read.wave(g).fraction, 1.0 - 1.0 / g.plan.count),
 				"wave decremented " + caption
 			)
-	check(seen.size() == D.bugs.size(), "all eight species")
+	check(seen.size() == D.bugs.size(), "all species including swimmers")
 	check(gauges.get_child_count() == 1, "single pooled template across waves")
 	print(
 		"Health samples ",

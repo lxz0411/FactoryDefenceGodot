@@ -4,8 +4,8 @@ extends SceneTree
 
 const SOURCE := "res://pipeline/geometry_audit.json"
 const MODEL_PATH := "res://assets/models/"
-const AUDITED_PARTS := 175
-const AUDITED_TRIANGLES := 195552
+const AUDITED_PARTS := 213
+const AUDITED_TRIANGLES := 231704
 
 var errors := 0
 var total_triangles := 0

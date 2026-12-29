@@ -9,7 +9,9 @@ func run():
 	app.set_process(false)
 	var fx = w.get_node("Effects")
 	var layers = fx.get_children().filter(func(layer): return layer is MultiMeshInstance3D)
-	check(fx.departures.buffers.size() == D.bugs.size() * 3, "all static afterimage parts")
+	for type in D.bugs:
+		for prefix in ["bug-", "leg-1", "leg1"]:
+			check(fx.departures.buffers.has(prefix + type), "static afterimage " + prefix + type)
 	for layer in layers:
 		var expected = {
 			"Decals": 4100,
@@ -114,6 +116,7 @@ func run():
 	check(busy and boss and hits, "swarm, boss and reactor damage")
 	check(g.phase == "victory" and g.kills == 2698 and g.hp == 250, "same result as web simulation")
 	check(m.modal == "result", "report dialog")
+	check(not g.trophy and not app.dialogs.get_node("Report/Reward").visible, "breaching boss drops no item")
 	check(m.profile.slots.get("campaign") == g, "save the campaign result")
 	await frames(15)
 	await shot("basin-end")

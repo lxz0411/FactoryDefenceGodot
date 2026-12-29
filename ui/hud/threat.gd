@@ -18,7 +18,7 @@ func refresh(m):
 	$Edge.color = Color(col)
 	$Preview/Side.text = wave.direction
 	$Preview/Name.text = wave.who
-	$Preview/Count.text = "× " + str(wave.count)
+	$Preview/Count.text = ("共 " if m.game.plan.mix.size() > 1 else "× ") + str(wave.count)
 	$Preview.disabled = m.game.guided
 	$Preparation.visible = not wave.combat
 	$Preparation/Clock.text = wave.clock

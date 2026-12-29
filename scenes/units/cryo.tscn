@@ -1,0 +1,19 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/models/cryo.res" id="1_cryo"]
+[ext_resource type="Material" path="res://render/materials/solid.tres" id="2_solid"]
+[ext_resource type="ArrayMesh" path="res://assets/models/cryo-top.res" id="3_cryo_top"]
+
+[node name="Cryo" type="Node3D"]
+metadata/art = "cryo"
+
+[node name="Foundation" type="MeshInstance3D" parent="."]
+mesh = ExtResource("1_cryo")
+material_override = ExtResource("2_solid")
+cast_shadow = 0
+
+[node name="Head" type="MeshInstance3D" parent="."]
+mesh = ExtResource("3_cryo_top")
+material_override = ExtResource("2_solid")
+cast_shadow = 0
+position = Vector3(0, 0.533, 0)

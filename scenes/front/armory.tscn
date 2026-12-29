@@ -11,8 +11,10 @@
 [ext_resource type="ArrayMesh" path="res://assets/models/arc-top.res" id="arc-top"]
 [ext_resource type="ArrayMesh" path="res://assets/models/rail.res" id="rail"]
 [ext_resource type="ArrayMesh" path="res://assets/models/quake.res" id="quake"]
+[ext_resource type="ArrayMesh" path="res://assets/models/cryo.res" id="cryo"]
 [ext_resource type="ArrayMesh" path="res://assets/models/rail-top.res" id="rail-top"]
 [ext_resource type="ArrayMesh" path="res://assets/models/quake-top.res" id="quake-top"]
+[ext_resource type="ArrayMesh" path="res://assets/models/cryo-top.res" id="cryo-top"]
 [ext_resource type="ArrayMesh" path="res://assets/models/beacon.res" id="beacon"]
 [ext_resource type="ArrayMesh" path="res://assets/models/beacon-top.res" id="beacon-top"]
 [ext_resource type="ArrayMesh" path="res://assets/models/wall.res" id="wall"]
@@ -33,7 +35,7 @@ transparent_bg = true
 handle_input_locally = false
 gui_disable_input = true
 msaa_3d = 2
-size = Vector2i(1920, 576)
+size = Vector2i(2304, 576)
 render_target_update_mode = 0
 script = ExtResource("drive")
 
@@ -49,7 +51,7 @@ far = 24.0
 [node name="Models" type="Node3D" parent="."]
 
 [node name="Gun" type="Node3D" parent="Models"]
-position = Vector3(-4.3764725, 0.3979698, -3.0556431)
+position = Vector3(-5.4995010, 0.3979698, -3.7743814)
 scale = Vector3(1.525538, 1.525538, 1.525538)
 metadata/unit = "gun"
 
@@ -66,7 +68,7 @@ material_override = SubResource("Lit")
 cast_shadow = 0
 
 [node name="Mortar" type="Node3D" parent="Models"]
-position = Vector3(-2.1531621, 0.3196891, -1.5826249)
+position = Vector3(-3.2761906, 0.3196891, -2.3013632)
 scale = Vector3(1.2079003, 1.2079003, 1.2079003)
 metadata/unit = "mortar"
 
@@ -83,7 +85,7 @@ material_override = SubResource("Lit")
 cast_shadow = 0
 
 [node name="Arc" type="Node3D" parent="Models"]
-position = Vector3(0.1049043, 0.3610180, -0.1639129)
+position = Vector3(-1.0181242, 0.3610180, -0.8826512)
 scale = Vector3(1.3755996, 1.3755996, 1.3755996)
 metadata/unit = "arc"
 
@@ -100,7 +102,7 @@ material_override = SubResource("Lit")
 cast_shadow = 0
 
 [node name="Rail" type="Node3D" parent="Models"]
-position = Vector3(2.3472760, 0.3483355, 1.2793219)
+position = Vector3(1.2242475, 0.3483355, 0.5605836)
 scale = Vector3(1.3241379, 1.3241379, 1.3241379)
 metadata/unit = "rail"
 
@@ -117,7 +119,7 @@ material_override = SubResource("Lit")
 cast_shadow = 0
 
 [node name="Quake" type="Node3D" parent="Models"]
-position = Vector3(4.6106, 0.4503, 2.6899)
+position = Vector3(3.4875715, 0.4503000, 1.9711617)
 scale = Vector3(1.29, 1.29, 1.29)
 metadata/unit = "quake"
 
@@ -132,8 +134,24 @@ mesh = ExtResource("quake-top")
 material_override = SubResource("Lit")
 cast_shadow = 0
 
+[node name="Cryo" type="Node3D" parent="Models"]
+position = Vector3(5.7336285, 0.4503000, 3.4086383)
+scale = Vector3(1.28, 1.28, 1.28)
+metadata/unit = "cryo"
+
+[node name="Base" type="MeshInstance3D" parent="Models/Cryo"]
+mesh = ExtResource("cryo")
+material_override = SubResource("Lit")
+cast_shadow = 0
+
+[node name="Head" type="MeshInstance3D" parent="Models/Cryo"]
+position = Vector3(0, 0.533, 0)
+mesh = ExtResource("cryo-top")
+material_override = SubResource("Lit")
+cast_shadow = 0
+
 [node name="Wall" type="Node3D" parent="Models"]
-position = Vector3(-4.7780285, -1.2030000, -2.3887383)
+position = Vector3(-5.9010570, -1.2030000, -3.1074766)
 scale = Vector3(1.62, 1.62, 1.62)
 metadata/unit = "wall"
 
@@ -143,7 +161,7 @@ material_override = SubResource("Lit")
 cast_shadow = 0
 
 [node name="Beacon" type="Node3D" parent="Models"]
-position = Vector3(-2.6661182, -1.4456010, -0.7811310)
+position = Vector3(-3.7891467, -1.4456010, -1.4998693)
 scale = Vector3(1.1884911, 1.1884911, 1.1884911)
 metadata/unit = "beacon"
 
@@ -160,7 +178,7 @@ material_override = SubResource("Lit")
 cast_shadow = 0
 
 [node name="Depot" type="Node3D" parent="Models"]
-position = Vector3(-0.3917828, -1.3482836, 0.6121606)
+position = Vector3(-1.5148113, -1.3482836, -0.1065777)
 scale = Vector3(1.5833736, 1.5833736, 1.5833736)
 metadata/unit = "depot"
 
@@ -170,7 +188,7 @@ material_override = SubResource("Lit")
 cast_shadow = 0
 
 [node name="Charge" type="Node3D" parent="Models"]
-position = Vector3(1.8304542, -1.4302582, 2.0868560)
+position = Vector3(0.7074257, -1.4302582, 1.3681177)
 scale = Vector3(1.9015173, 1.9015173, 1.9015173)
 metadata/unit = "charge"
 
@@ -180,7 +198,7 @@ material_override = SubResource("Lit")
 cast_shadow = 0
 
 [node name="Repair" type="Node3D" parent="Models"]
-position = Vector3(4.1361018, -1.2251831, 3.4312224)
+position = Vector3(3.0130733, -1.2251831, 2.7124841)
 scale = Vector3(2.0953451, 2.0953451, 2.0953451)
 metadata/unit = "repair"
 

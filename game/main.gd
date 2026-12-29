@@ -40,6 +40,9 @@ var physical_size := Vector2i.ZERO
 
 func _ready():
 	get_tree().auto_accept_quit = false
+	if OS.has_feature("android"):
+		get_tree().quit_on_go_back = false
+		Engine.max_fps = 60
 	players = Players.new(save_directory)
 	profile = players.current
 	model = Session.new(profile)
@@ -68,6 +71,10 @@ func _ready():
 func _bind_clicks(node: Node):
 	if node is BaseButton:
 		node.button_down.connect(sound.click)
+		# Shortcut badges are children of their actual buttons. The keyboard
+		# reference in the manual remains available for an external keyboard.
+		if OS.has_feature("mobile") and node.has_node("Key"):
+			node.get_node("Key").hide()
 	for child in node.get_children():
 		_bind_clicks(child)
 
@@ -91,6 +98,11 @@ func _set_display():
 	if screen.x <= 0 or screen.y <= 0:
 		return
 	physical_size = window.size
+	if OS.has_feature("mobile"):
+		var logical_mobile := handheld_size(screen)
+		if window.content_scale_size != logical_mobile:
+			window.content_scale_size = logical_mobile
+		return
 	var w := screen.x
 	var h := screen.y
 	var unit := minf(1.3, minf(w / 1400.0, h / 832.0))
@@ -109,6 +121,21 @@ func _set_display():
 	var logical := Vector2i((screen * (1440.0 / 1400.0) / unit).round())
 	if window.content_scale_size != logical:
 		window.content_scale_size = logical
+
+
+## Keep the same touch targets across phone densities. Portrait uses the
+## stacked loadout and two-row dock even on 1440-pixel displays.
+static func handheld_size(screen: Vector2) -> Vector2i:
+	var aspect := screen.aspect()
+	var scale: float
+	if aspect < 0.88:
+		scale = maxf(600.0 / screen.x, 992.0 / screen.y)
+		scale = minf(scale, 762.0 / screen.x)
+	elif aspect < 1.1:
+		scale = maxf(872.0 / screen.x, 884.0 / screen.y)
+	else:
+		scale = maxf(1250.0 / screen.x, 714.0 / screen.y)
+	return Vector2i((screen * scale).round())
 
 
 func _on_resize():
@@ -136,6 +163,14 @@ func _update_layout():
 
 func _notification(what):
 	if not is_node_ready() or not model:
+		return
+	if what == NOTIFICATION_WM_GO_BACK_REQUEST:
+		if deploying:
+			deployment_action("skipEntry" if launched else "back")
+		elif model.in_menu and not model.modal:
+			command("back" if model.levels else "settings")
+		else:
+			command("escape")
 		return
 	if what == NOTIFICATION_WM_CLOSE_REQUEST:
 		_shutdown()
@@ -360,7 +395,7 @@ func sortie(stage: String, fresh := false):
 	deploying = true
 	launched = false
 	controls.reset()
-	deployment.open(stage)
+	deployment.open(stage, profile)
 	_show_screen()
 
 
@@ -408,7 +443,7 @@ func deployment_action(id: String):
 	else:
 		model.restore_dock()
 	var seed_value := 712 if teaching else randi_range(1, 10000000)
-	replace(Battle.new(seed_value, mode, deployment.kit))
+	replace(Battle.new(seed_value, mode, profile.kit_for(mode, deployment.kit)))
 	hud.frame_start(model, world)
 	if model.prefs.reduced:
 		_land()

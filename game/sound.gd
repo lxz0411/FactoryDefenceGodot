@@ -1,4 +1,4 @@
-## The scene contains 21 effects and three looping stereo renders of the
+## The scene contains 25 effects and three looping stereo renders of the
 ## editable MIDI scores in pipeline/music. Mixing is independent of game speed.
 extends Node
 
@@ -90,7 +90,7 @@ func play(e):
 			_cue(e.type, e.type, 34 if e.type == "gun" else 97)
 		"demolish", "blast", "hitCore":
 			_cue("orbital" if e.get("orbital") else "blast", "boom", 79)
-		"aftershock", "tunnel", "shatter":
+		"aftershock", "tunnel", "shatter", "siren", "iceBreak", "thaw":
 			_cue(e.kind, e.kind, 122)
 		"kill":
 			_cue("kill", "death", 97)
@@ -102,7 +102,7 @@ func play(e):
 			_cue(e.kind)
 		"detected", "start":
 			_cue("detected")
-		"specialize", "clear", "collect", "discover":
+		"specialize", "clear", "collect", "discover", "blueprint":
 			_cue("specialize")
 
 

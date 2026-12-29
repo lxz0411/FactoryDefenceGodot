@@ -15,7 +15,7 @@ export function loadCombat(rows,rules){
   const ranks={}
   const enemies=index(rows('enemies','ID,名称,类别,生命,速度,撞击,体型,合金,物抗等级,法抗等级,震击间隔秒,震击半径,震击伤害,近身震击间隔秒,近身震击半径,近身震击伤害,说明'),r=>r.id(),(r,key)=>{
     ranks[key]=r.choice('类别',['普通','精英','首领'])
-    r.check(ranks[key]!=='首领'||key==='boss'||key==='devourer','常规出怪池中的单位不能标为首领 '+key)
+    r.check(ranks[key]!=='首领'||key==='boss'||key==='devourer'||key==='leviathan','常规出怪池中的单位不能标为首领 '+key)
     const stats={name:r.text('名称'),hp:r.positive('生命'),speed:r.positive('速度'),hit:r.num('撞击'),size:r.positive('体型'),
       reward:r.num('合金'),physical:resistance[r.int('物抗等级',0,3)],magic:resistance[r.int('法抗等级',0,3)]}
     if(r.values.震击间隔秒||r.values.震击半径||r.values.震击伤害){
@@ -28,7 +28,7 @@ export function loadCombat(rows,rules){
       nearInterval:stats.nearPulse?.interval,nearRadius:stats.nearPulse?.radius,nearDamage:stats.nearPulse?.damage})
     return stats
   })
-  requireKeys('enemies',enemies,['crawler','swift','brute','swarm','queen','worm','boss','devourer'])
+  requireKeys('enemies',enemies,['crawler','swift','brute','swarm','queen','worm','boss','devourer','skimmer','shellback','specter','siren','leviathan'])
   return {weapons,priorities,resistance,ranks,enemies}
 }
 
@@ -50,7 +50,7 @@ export function loadCampaign(rows,rules,{units},{enemies,ranks}){
     return {id:mode,no:r.text('编号'),name:r.text('名称'),code:r.text('代号'),subtitle:r.text('副标题'),brief:r.text('简报'),
       metal:mode==='academy'?null:r.int('初始合金'),towers,tactics,required,boss}
   })
-  const order=['academy','campaign','dunes']
+  const order=['academy','campaign','dunes','polar']
   requireKeys('stages',stages,order)
   if(order.some((key,i)=>Object.keys(stages)[i]!==key))throw Error('stages.csv · 存档使用关卡顺序，请保持 '+order.join(' → '))
   const waveRows=consecutive('waves',rows('waves','波次,敌数,出怪秒,疾行兽占比,重甲虫占比,裂群虫占比,巢母数,赤砂沙虫数,灰烬生命倍率,赤砂生命倍率'),'波次')
@@ -63,7 +63,7 @@ export function loadCampaign(rows,rules,{units},{enemies,ranks}){
     return {count,span:r.positive('出怪秒'),swift,brute,swarm,queens,worms,basin:r.positive('灰烬生命倍率'),desert:r.positive('赤砂生命倍率')}
   })
   if(waves.length!==15)throw Error('waves.csv · 当前存档和演练使用 15 波战役')
-  const nests={campaign:[],dunes:[]}
+  const nests={campaign:[],dunes:[],polar:[]}
   for(const r of rows('nests','关卡,编号,方向,X,Z,启用波次')){
     const mode=r.choice('关卡',Object.keys(nests)),code=r.id('编号'),dir=r.text('方向')
     const limit=radius[mode]
@@ -74,6 +74,16 @@ export function loadCampaign(rows,rules,{units},{enemies,ranks}){
   for(const [mode,list] of Object.entries(nests)){
     if(!list.some(n=>n.start===1))throw Error('nests.csv · '+mode+' 第一波没有出怪点')
   }
+  const coast=consecutive('polar',rows('polar','波次,海兽占比,甲壳占比,幽鳍占比,海妖数,冰岸生命倍率'),'波次')
+  if(coast.length!==waves.length)throw Error('polar.csv · 冰岸波次数须和战役相同')
+  coast.forEach((r,i)=>{
+    const sea=r.num('海兽占比',0,1),shellback=r.num('甲壳占比',0,1),specter=r.num('幽鳍占比',0,1)
+    const sirens=r.int('海妖数'),hp=r.positive('冰岸生命倍率')
+    r.check(shellback+specter<=1,'海兽占比合计超过 100%')
+    r.check((!sea&&!sirens)||nests.polar.some(n=>n.x>0&&n.start<=i+1),'尚无海兽巢穴')
+    r.check(sirens+waves[i].queens+(i===waves.length-1?1:0)<=waves[i].count,'精英与首领过多')
+    waves[i].polar={sea,shellback,specter,sirens,hp}
+  })
   const exercises={academy:[]}
   for(const r of rows('exercises','关卡,波次,生命倍率,组数,组间隔秒,种类,组内起始秒,数量,间隔秒,横移,散布,入口')){
     const lesson=exercises[r.choice('关卡',Object.keys(exercises))]
@@ -93,7 +103,7 @@ export function loadCampaign(rows,rules,{units},{enemies,ranks}){
   }
   if(new Set(lesson[5].packs.map(p=>p.source)).size!==2)throw Error('第六波需要同时启用两个入口')
   const ground=rows('terrain','区域,ID,名称,说明,可爆破')
-  for(const r of ground)r.choice('区域',['all','dunes'])
+  for(const r of ground)r.choice('区域',['all','dunes','polar'])
   const select=region=>index(ground.filter(r=>r.values.区域===region),r=>r.id(),r=>({name:r.text('名称'),desc:r.text('说明')}))
   const terrain=select('all'),desertTerrain={...terrain,...select('dunes')}
   const tiles=['ridge','pool','ruins','nest','cache']
@@ -105,5 +115,7 @@ export function loadCampaign(rows,rules,{units},{enemies,ranks}){
     r.check(!enabled||r.id()!=='nest','虫巢仍是出怪点，不能设置为可爆破地形')
     r.check(clearable.includes(r.id())===enabled,'同类地形须保持爆破规则一致')
   }
-  return {stages,waves,nests,exercises,terrain,desertTerrain,clearable}
+  const polarTerrain={...terrain,...select('polar')}
+  requireKeys('terrain',polarTerrain,[...tiles,'water','whirlpool','floe'])
+  return {stages,waves,nests,exercises,terrain,desertTerrain,polarTerrain,clearable}
 }

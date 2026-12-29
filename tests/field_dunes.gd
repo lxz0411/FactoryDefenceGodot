@@ -130,12 +130,13 @@ func run():
 	check(repairs, "active repair drones")
 	print("Delivered ", g.stock, " in transit ", g.packets.size())
 	check(g.phase == "victory" and m.modal == "result", "victory modal")
+	check(not g.trophy and not app.dialogs.get_node("Report/Reward").visible, "breaching boss drops no item")
 	check(
 		g.hp == 250 and g.kills == 2698 and g.lost == 1 and g.packets.size() == 5
 		and is_equal_approx(g.stock.power, 1470.368) and is_equal_approx(g.stock.ammo, 319.072),
 		"rebuilt power line, one breach at 52472"
 	)
-	check(m.profile.cleared == D.STAGES.size() and m.profile.slots.dunes == g, "victory saved")
+	check(m.profile.cleared == D.STAGES.find("polar") and m.profile.allowed("polar") and m.profile.slots.dunes == g, "victory saved")
 	await frames(15)
 	await shot("dunes-victory")
 	tap(app.dialogs.get_node("Report/Footer/Endless"))

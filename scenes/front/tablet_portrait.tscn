@@ -231,7 +231,7 @@ offset_bottom = 23
 [node name="Cost" parent="Kit/Towers/Cards/Gun" index="3"]
 offset_left = 25
 offset_top = 1
-offset_right = 68
+offset_right = 56
 offset_bottom = 28
 theme_override_font_sizes/font_size = 16
 
@@ -259,7 +259,7 @@ offset_bottom = 23
 [node name="Cost" parent="Kit/Towers/Cards/Mortar" index="3"]
 offset_left = 25
 offset_top = 1
-offset_right = 68
+offset_right = 56
 offset_bottom = 28
 theme_override_font_sizes/font_size = 16
 
@@ -287,7 +287,7 @@ offset_bottom = 23
 [node name="Cost" parent="Kit/Towers/Cards/Arc" index="3"]
 offset_left = 25
 offset_top = 1
-offset_right = 68
+offset_right = 56
 offset_bottom = 28
 theme_override_font_sizes/font_size = 16
 
@@ -315,7 +315,7 @@ offset_bottom = 23
 [node name="Cost" parent="Kit/Towers/Cards/Rail" index="3"]
 offset_left = 25
 offset_top = 1
-offset_right = 68
+offset_right = 56
 offset_bottom = 28
 theme_override_font_sizes/font_size = 16
 
@@ -343,7 +343,7 @@ offset_bottom = 23
 [node name="Cost" parent="Kit/Towers/Cards/Quake" index="3"]
 offset_left = 25
 offset_top = 1
-offset_right = 68
+offset_right = 56
 offset_bottom = 28
 theme_override_font_sizes/font_size = 16
 
@@ -354,6 +354,34 @@ offset_top = 6
 offset_bottom = 24
 
 [node name="Name" parent="Kit/Towers/Cards/Quake" index="5"]
+theme_override_font_sizes/font_size = 18
+anchor_top = 0.86
+anchor_bottom = 0.86
+
+[node name="Model" parent="Kit/Towers/Cards/Cryo" index="1"]
+anchor_top = 0.174
+anchor_bottom = 0.669
+
+[node name="Metal" parent="Kit/Towers/Cards/Cryo" index="2"]
+offset_left = 5
+offset_top = 6
+offset_right = 22
+offset_bottom = 23
+
+[node name="Cost" parent="Kit/Towers/Cards/Cryo" index="3"]
+offset_left = 25
+offset_top = 1
+offset_right = 56
+offset_bottom = 28
+theme_override_font_sizes/font_size = 16
+
+[node name="Lock" parent="Kit/Towers/Cards/Cryo" index="4"]
+offset_left = -23
+offset_right = -5
+offset_top = 6
+offset_bottom = 24
+
+[node name="Name" parent="Kit/Towers/Cards/Cryo" index="5"]
 theme_override_font_sizes/font_size = 18
 anchor_top = 0.86
 anchor_bottom = 0.86
@@ -595,4 +623,3 @@ offset_left = 37
 offset_top = 0
 offset_right = -37
 offset_bottom = 0
-

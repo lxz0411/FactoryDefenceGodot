@@ -1,3 +1,4 @@
+import {midnightSun} from './polar_art.js'
 import {random} from './game/data.js'
 
 // Painted once when the stage map is opened. Each horizon, orbit, cliff
@@ -10,7 +11,7 @@ const palettes=[
 ]
 const paintings=new Map()
 export function landscape(id){
-  if(!paintings.has(id))paintings.set(id,paint(id))
+  if(!paintings.has(id))paintings.set(id,id===4?midnightSun():paint(id))
   return paintings.get(id)
 }
 function paint(id){

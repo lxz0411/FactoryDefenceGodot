@@ -251,6 +251,30 @@
     },
     "mesh_sha256": "3ef91f6d41a75ed98cd9a384e22ce76f70440761f0b6c43db8554bfe43fce64e"
   },
+  "cryo": {
+    "group": "02_Units",
+    "triangles": 4272,
+    "vertices": 5832,
+    "max_delta": {
+      "positions": 0.0,
+      "normals": 0.0,
+      "paint": 0.0,
+      "emission": 0.0
+    },
+    "mesh_sha256": "204854687eecc9c79a20eff2aa826a6eda94845bdd4aebef711a78ee1b392fc5"
+  },
+  "cryo-top": {
+    "group": "02_Units",
+    "triangles": 3156,
+    "vertices": 5342,
+    "max_delta": {
+      "positions": 0.0,
+      "normals": 6.409875506232615e-17,
+      "paint": 0.0,
+      "emission": 0.0
+    },
+    "mesh_sha256": "8fd77f6213f617b26e08b99c9177d3b256e34c8639d2b64f9f022c494b85a17a"
+  },
   "quake": {
     "group": "02_Units",
     "triangles": 4084,
@@ -598,6 +622,18 @@
       "emission": 0.0
     },
     "mesh_sha256": "4655bd92c8a3045769e8334d725c07484e52c92d00bd359561d95128c42bb3a3"
+  },
+  "wreck-cryo": {
+    "group": "02_Units",
+    "triangles": 548,
+    "vertices": 1022,
+    "max_delta": {
+      "positions": 0.0,
+      "normals": 0.0,
+      "paint": 0.0,
+      "emission": 0.0
+    },
+    "mesh_sha256": "2c17a61df11068bb0dd0d43132e9f822a14a3165320c910cef41972f646b4246"
   },
   "mod-burst": {
     "group": "03_Modules",
@@ -958,6 +994,78 @@
       "emission": 0.0
     },
     "mesh_sha256": "8c5ab3f05760e1ba22d2ca094da8a6be58b950826f517798b13571ee9965652c"
+  },
+  "mod-permafrost": {
+    "group": "03_Modules",
+    "triangles": 408,
+    "vertices": 912,
+    "max_delta": {
+      "positions": 0.0,
+      "normals": 0.0,
+      "paint": 0.0,
+      "emission": 0.0
+    },
+    "mesh_sha256": "8008829a582fef4825be9889845cce2221a2f5b7e8f302ee60196bbfa7b77ac1"
+  },
+  "mod-brittle": {
+    "group": "03_Modules",
+    "triangles": 1272,
+    "vertices": 2366,
+    "max_delta": {
+      "positions": 0.0,
+      "normals": 0.0,
+      "paint": 0.0,
+      "emission": 0.0
+    },
+    "mesh_sha256": "e53846ade4ed7405026988d3f696f6d7d5c29dab814657136e78b066c8aa562f"
+  },
+  "mod-supercool": {
+    "group": "03_Modules",
+    "triangles": 732,
+    "vertices": 1176,
+    "max_delta": {
+      "positions": 0.0,
+      "normals": 0.0,
+      "paint": 0.0,
+      "emission": 0.0
+    },
+    "mesh_sha256": "496656e7a922e1393d6ebf3980d6b66d4a2e0948d34d727649263cabecff2e59"
+  },
+  "mod-nitrogen": {
+    "group": "03_Modules",
+    "triangles": 896,
+    "vertices": 1072,
+    "max_delta": {
+      "positions": 0.0,
+      "normals": 1.9626157052021065e-17,
+      "paint": 0.0,
+      "emission": 0.0
+    },
+    "mesh_sha256": "a243323155257fc6601182fcaabd56054b2f617b0977d612a9e4b09bb3ed4fb4"
+  },
+  "mod-diamond": {
+    "group": "03_Modules",
+    "triangles": 528,
+    "vertices": 944,
+    "max_delta": {
+      "positions": 0.0,
+      "normals": 2.2871517467311614e-17,
+      "paint": 0.0,
+      "emission": 0.0
+    },
+    "mesh_sha256": "f1b98966c256887fdc1caf88285b9cdfa27604e0eaa3a2459cf03b33d06d5965"
+  },
+  "mod-hail": {
+    "group": "03_Modules",
+    "triangles": 1188,
+    "vertices": 1953,
+    "max_delta": {
+      "positions": 0.0,
+      "normals": 3.2049377531163074e-17,
+      "paint": 0.0,
+      "emission": 0.0
+    },
+    "mesh_sha256": "1e9235abb485cff6e3b345017f17369236195b7fd3a689f6fda6cbb0c1622429"
   },
   "scaffold": {
     "group": "03_Modules",
@@ -1390,6 +1498,186 @@
       "emission": 0.0
     },
     "mesh_sha256": "a3e69014b335b1f2a18936340f62051016ecbdfa65c667def3c3535e24e790b1"
+  },
+  "bug-skimmer": {
+    "group": "04_Swarm",
+    "triangles": 284,
+    "vertices": 766,
+    "max_delta": {
+      "positions": 0.0,
+      "normals": 0.0,
+      "paint": 0.0,
+      "emission": 0.0
+    },
+    "mesh_sha256": "ddf065938291746a28f675f4d114fd18c84d9344efad046b6eaba26ca50f59dc"
+  },
+  "leg-1skimmer": {
+    "group": "04_Swarm",
+    "triangles": 132,
+    "vertices": 282,
+    "max_delta": {
+      "positions": 0.0,
+      "normals": 0.0,
+      "paint": 0.0,
+      "emission": 0.0
+    },
+    "mesh_sha256": "3125adefc3d8f2b5b3bc7df7358865e8a874c831ad3049aba9f3d85307671df7"
+  },
+  "leg1skimmer": {
+    "group": "04_Swarm",
+    "triangles": 132,
+    "vertices": 282,
+    "max_delta": {
+      "positions": 0.0,
+      "normals": 0.0,
+      "paint": 0.0,
+      "emission": 0.0
+    },
+    "mesh_sha256": "844c9db8db93ffe1d0c65426befff070bf1427c251a111558327cd9b7d6e8b8a"
+  },
+  "bug-shellback": {
+    "group": "04_Swarm",
+    "triangles": 408,
+    "vertices": 1040,
+    "max_delta": {
+      "positions": 0.0,
+      "normals": 0.0,
+      "paint": 0.0,
+      "emission": 0.0
+    },
+    "mesh_sha256": "4d86dbfc50a3969414705663db9f9fff1ab714f807240fced631cd18ad622615"
+  },
+  "leg-1shellback": {
+    "group": "04_Swarm",
+    "triangles": 132,
+    "vertices": 282,
+    "max_delta": {
+      "positions": 0.0,
+      "normals": 0.0,
+      "paint": 0.0,
+      "emission": 0.0
+    },
+    "mesh_sha256": "d0bf5b7a0874e11e545ff1d59cc2ee9df5ec64cea0e720d1aa554310c056c4f7"
+  },
+  "leg1shellback": {
+    "group": "04_Swarm",
+    "triangles": 132,
+    "vertices": 282,
+    "max_delta": {
+      "positions": 0.0,
+      "normals": 0.0,
+      "paint": 0.0,
+      "emission": 0.0
+    },
+    "mesh_sha256": "5ed82cf5d60666bce838e3dc99d6a3ce402201f22e0fe9e4454c829cf3b4e99d"
+  },
+  "bug-specter": {
+    "group": "04_Swarm",
+    "triangles": 324,
+    "vertices": 850,
+    "max_delta": {
+      "positions": 0.0,
+      "normals": 0.0,
+      "paint": 0.0,
+      "emission": 0.0
+    },
+    "mesh_sha256": "840273ec8dce24c984681cd9c3bb03c43babb24c93cd529232e693117f309e97"
+  },
+  "leg-1specter": {
+    "group": "04_Swarm",
+    "triangles": 132,
+    "vertices": 282,
+    "max_delta": {
+      "positions": 0.0,
+      "normals": 0.0,
+      "paint": 0.0,
+      "emission": 0.0
+    },
+    "mesh_sha256": "904866ab974f65f3eabca57b70cb7ec4a9bee5434eb2b101ffa2a2139aea3169"
+  },
+  "leg1specter": {
+    "group": "04_Swarm",
+    "triangles": 132,
+    "vertices": 282,
+    "max_delta": {
+      "positions": 0.0,
+      "normals": 0.0,
+      "paint": 0.0,
+      "emission": 0.0
+    },
+    "mesh_sha256": "e4da33c055b6c07689090772464429183c37fd486162643ec8332df0b178ac2b"
+  },
+  "bug-siren": {
+    "group": "04_Swarm",
+    "triangles": 1812,
+    "vertices": 2212,
+    "max_delta": {
+      "positions": 0.0,
+      "normals": 0.0,
+      "paint": 0.0,
+      "emission": 0.0
+    },
+    "mesh_sha256": "4f038d473a8f54ab85832419b0b0ee300deb8e3bf704d17b3a79cc6fe253cc82"
+  },
+  "leg-1siren": {
+    "group": "04_Swarm",
+    "triangles": 284,
+    "vertices": 582,
+    "max_delta": {
+      "positions": 0.0,
+      "normals": 0.0,
+      "paint": 0.0,
+      "emission": 0.0
+    },
+    "mesh_sha256": "5e2df09c3fc8f4228478aaa13bcaf8209f28c7882a71e1be4d98cbe13ce2f9a4"
+  },
+  "leg1siren": {
+    "group": "04_Swarm",
+    "triangles": 284,
+    "vertices": 582,
+    "max_delta": {
+      "positions": 0.0,
+      "normals": 0.0,
+      "paint": 0.0,
+      "emission": 0.0
+    },
+    "mesh_sha256": "6179eff4faad3edd1fe39b58db8f2b1272c7d1dacefd599d8ed0d1b2922c3328"
+  },
+  "bug-leviathan": {
+    "group": "04_Swarm",
+    "triangles": 1296,
+    "vertices": 3184,
+    "max_delta": {
+      "positions": 0.0,
+      "normals": 0.0,
+      "paint": 0.0,
+      "emission": 0.0
+    },
+    "mesh_sha256": "e81968d3b3d8b7bbe0ce1e3c506ca60669eb4f91209c43b0d0fa9b19c45495d1"
+  },
+  "leg-1leviathan": {
+    "group": "04_Swarm",
+    "triangles": 284,
+    "vertices": 582,
+    "max_delta": {
+      "positions": 0.0,
+      "normals": 0.0,
+      "paint": 0.0,
+      "emission": 0.0
+    },
+    "mesh_sha256": "781a6aa8cbe04fd9a01cccd3888518985b00f7d32c6f1a1a7f88337da11ae305"
+  },
+  "leg1leviathan": {
+    "group": "04_Swarm",
+    "triangles": 284,
+    "vertices": 582,
+    "max_delta": {
+      "positions": 0.0,
+      "normals": 0.0,
+      "paint": 0.0,
+      "emission": 0.0
+    },
+    "mesh_sha256": "27366fb6b804d319a69c5e5c9c4fc607d7ce45267dd787555a3a25f49a9266eb"
   },
   "pipe-bed": {
     "group": "05_Transport",
@@ -2074,6 +2362,174 @@
       "emission": 0.0
     },
     "mesh_sha256": "75b70ecbc5ae8f7b0234d523927b1735ee3b2e219e85ebc1c2517c127b97252b"
+  },
+  "serac0": {
+    "group": "09_Shelf",
+    "triangles": 1082,
+    "vertices": 2990,
+    "max_delta": {
+      "positions": 0.0,
+      "normals": 0.0,
+      "paint": 0.0,
+      "emission": 0.0
+    },
+    "mesh_sha256": "b262059e62689eaf455fa87dcda757b1f7472a59c82f214c85dd14dc159067ad"
+  },
+  "floe0": {
+    "group": "09_Shelf",
+    "triangles": 52,
+    "vertices": 156,
+    "max_delta": {
+      "positions": 0.0,
+      "normals": 0.0,
+      "paint": 0.0,
+      "emission": 0.0
+    },
+    "mesh_sha256": "7d9edbb6dc3dc527274f0bd37fade9580170b1072fe9f14816afaf428e36271f"
+  },
+  "plow0": {
+    "group": "09_Shelf",
+    "triangles": 3120,
+    "vertices": 5432,
+    "max_delta": {
+      "positions": 0.0,
+      "normals": 0.0,
+      "paint": 0.0,
+      "emission": 0.0
+    },
+    "mesh_sha256": "79d5fdb9f82806575fbb3ca7332d68eea246823aee88bd1739f30ffc46d9f6b2"
+  },
+  "serac1": {
+    "group": "09_Shelf",
+    "triangles": 1072,
+    "vertices": 3000,
+    "max_delta": {
+      "positions": 0.0,
+      "normals": 0.0,
+      "paint": 0.0,
+      "emission": 0.0
+    },
+    "mesh_sha256": "1dcdddcbe698e58b28a7c7d95e44b2111a3d94292347280dcf9f84eee8a4d0ab"
+  },
+  "floe1": {
+    "group": "09_Shelf",
+    "triangles": 44,
+    "vertices": 132,
+    "max_delta": {
+      "positions": 0.0,
+      "normals": 0.0,
+      "paint": 0.0,
+      "emission": 0.0
+    },
+    "mesh_sha256": "bf9489a2f9696c3852b1438469413f4bf041279210637ffb7e1ca8f9f0a133d6"
+  },
+  "plow1": {
+    "group": "09_Shelf",
+    "triangles": 3120,
+    "vertices": 5494,
+    "max_delta": {
+      "positions": 0.0,
+      "normals": 0.0,
+      "paint": 0.0,
+      "emission": 0.0
+    },
+    "mesh_sha256": "ffc1663a5d28ac6608e6b1612d5a56cea348559ac496230c7b901a1fc83d1f8a"
+  },
+  "serac2": {
+    "group": "09_Shelf",
+    "triangles": 1022,
+    "vertices": 2822,
+    "max_delta": {
+      "positions": 0.0,
+      "normals": 0.0,
+      "paint": 0.0,
+      "emission": 0.0
+    },
+    "mesh_sha256": "6833a983019a4a8b7c76bd492afd9888e242962a0809b17f9576714c574be6ce"
+  },
+  "floe2": {
+    "group": "09_Shelf",
+    "triangles": 52,
+    "vertices": 156,
+    "max_delta": {
+      "positions": 0.0,
+      "normals": 0.0,
+      "paint": 0.0,
+      "emission": 0.0
+    },
+    "mesh_sha256": "74cfb2511fa3522f621b7bcda0592b228945aa56667873dae9bb85f6bf56e72e"
+  },
+  "plow2": {
+    "group": "09_Shelf",
+    "triangles": 3120,
+    "vertices": 5486,
+    "max_delta": {
+      "positions": 0.0,
+      "normals": 0.0,
+      "paint": 0.0,
+      "emission": 0.0
+    },
+    "mesh_sha256": "860518068b5ddc4f31fbef3cef25f0a2c4b5590742d0d680f885b719d718accf"
+  },
+  "serac3": {
+    "group": "09_Shelf",
+    "triangles": 1072,
+    "vertices": 2992,
+    "max_delta": {
+      "positions": 0.0,
+      "normals": 0.0,
+      "paint": 0.0,
+      "emission": 0.0
+    },
+    "mesh_sha256": "21a3a2b327a4e4a12a1c95b5a3f5b3e7676109feb8ba459ca8b0304b69d81f84"
+  },
+  "floe3": {
+    "group": "09_Shelf",
+    "triangles": 44,
+    "vertices": 132,
+    "max_delta": {
+      "positions": 0.0,
+      "normals": 0.0,
+      "paint": 0.0,
+      "emission": 0.0
+    },
+    "mesh_sha256": "5cb67e74188bed4dc458dd780926962f04ef3ed1360dcf2ebc7013a74bab320d"
+  },
+  "plow3": {
+    "group": "09_Shelf",
+    "triangles": 3120,
+    "vertices": 5458,
+    "max_delta": {
+      "positions": 0.0,
+      "normals": 0.0,
+      "paint": 0.0,
+      "emission": 0.0
+    },
+    "mesh_sha256": "76e834c0d7efccfc85944e2876c0efd4d79db3117b6346c21c46c9f0351eed1c"
+  },
+  "ice-crystal": {
+    "group": "09_Shelf",
+    "triangles": 48,
+    "vertices": 144,
+    "max_delta": {
+      "positions": 0.0,
+      "normals": 0.0,
+      "paint": 0.0,
+      "emission": 0.0
+    },
+    "mesh_sha256": "367688b8a2f0a415287f25955948cf22d98fc5bdeddaebeb8132e5dc1a9dae85"
+  },
+  "hailstone": {
+    "group": "09_Shelf",
+    "triangles": 132,
+    "vertices": 396,
+    "max_delta": {
+      "positions": 0.0,
+      "normals": 0.0,
+      "paint": 0.0,
+      "emission": 0.0
+    },
+    "mesh_sha256": "8bec630acb2372e4cb29897de3524599c55717182ec8b0afb99ad8ce70a8c96d"
   },
   "apron": {
     "group": "08_Outpost",

@@ -195,6 +195,8 @@ func occluded(point: Vector2):
 
 func _contacts(m):
 	var pending = m.profile.pending(m.game) if not m.game.ended else []
+	# Keep a single row clear of the radar. Reading a contact advances the queue.
+	pending = pending.slice(0, 2 if size.x < 795 else 4)
 	$Contacts.visible = true if pending and not m.modal and not m.underground else false
 	for button in $Contacts.get_children():
 		button.visible = button.get_meta("enemy") in pending

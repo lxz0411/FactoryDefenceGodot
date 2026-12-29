@@ -17,8 +17,8 @@ func refresh(g, b, preview_level: int, height: float):
 	$Decision.visible = alive and choosing
 	$Options.visible = alive and choosing
 	$Weapon.visible = not choosing or preview_level > 0
-	var seismic = b.type == "quake"
-	$Priorities.visible = not seismic and alive and not choosing and not g.guided
+	var area_attack = b.type == "quake" or D.has(b, "diamond")
+	$Priorities.visible = not area_attack and alive and not choosing and not g.guided
 	$PriorityTitle.visible = $Priorities.visible
 	if $Promotion.visible:
 		var total = D.curve(b.level).xp

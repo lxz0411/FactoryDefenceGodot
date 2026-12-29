@@ -5,6 +5,7 @@ const D := preload("res://sim/catalog.gd")
 const Lesson := preload("res://sim/lesson.gd")
 var mode: String
 var sockets := {}
+var locked := {}
 var kit: Dictionary:
 	get:
 		var result := {}
@@ -56,12 +57,19 @@ func _process(dt):
 		)
 
 
-func open(stage: String):
+func open(stage: String, profile):
 	mode = stage
+	locked.clear()
+	for key in D.BLUEPRINTS:
+		var id = D.BLUEPRINTS[key]
+		if not profile.owns(id):
+			locked[id] = "击败「%s」的%s，获得%s的蓝图。" % [
+				D.data.stages[key].name, D.bugs[D.data.stages[key].boss].name, D.types[id].name
+			]
 	var info = D.data.stages[mode]
 	var metal = info.metal if info.metal != null else Lesson.intake()
 	required = info.required
-	sockets = D.kit_for(mode)
+	sockets = profile.kit_for(mode)
 	for group in sockets:
 		var count = D.rules.towerSlots if group == "towers" else D.rules.tacticSlots
 		while sockets[group].size() < count:
@@ -78,13 +86,13 @@ func open(stage: String):
 
 
 func _refresh():
-	tablet.refresh(sockets, required)
+	tablet.refresh(sockets, required, locked)
 
 
 func _describe(id):
 	if interactive:
 		$Armory.inspect(id if not reduced else "")
-		tablet.describe(id)
+		tablet.describe(id, locked.get(id, ""))
 
 
 func _toggle(key):
@@ -93,7 +101,7 @@ func _toggle(key):
 	var tower = key in D.towers
 	var list = sockets.towers if tower else sockets.tactics
 	_describe(key)
-	if key in required:
+	if key in required or locked.has(key):
 		return
 	if key in list:
 		list[list.find(key)] = ""
@@ -123,6 +131,7 @@ func launch(world, g):
 	$Clouds.show()
 	$Entry/Guide/Stage.text = D.data.stages[g.mode].name
 	$Clouds.material.set_shader_parameter("dunes", g.desert)
+	$Clouds.material.set_shader_parameter("polar", g.polar)
 	_animate(0.0)
 
 

@@ -1,5 +1,6 @@
 [gd_scene format=3]
 
+[ext_resource type="PackedScene" path="res://scenes/maps/polar.tscn" id="map_polar"]
 [ext_resource type="Script" path="res://render/battlefield.gd" id="1_battlefield"]
 [ext_resource type="Script" path="res://render/camera_rig.gd" id="2_camera_rig"]
 [ext_resource type="PackedScene" path="res://scenes/world/atmosphere.tscn" id="3_atmosphere"]
@@ -43,6 +44,9 @@ visible = true
 visible = false
 
 [node name="Dunes" parent="Maps" instance=ExtResource("8_dunes")]
+visible = false
+
+[node name="Polar" parent="Maps" instance=ExtResource("map_polar")]
 visible = false
 
 [node name="Terrain" parent="." instance=ExtResource("9_terrain")]

@@ -190,6 +190,23 @@ static func structure(b, limit: int, core: int) -> bool:
 		)
 	):
 		return false
+	if b.has("dragUntil") and (not number(b.dragUntil) or b.type not in D.towers or b.type == "cryo"):
+		return false
+	if b.has("nitrogenCount") and (
+		b.type != "cryo" or not b.nitrogenCount is int
+		or b.nitrogenCount < 0 or b.nitrogenCount >= D.effects.nitrogen.shots
+	):
+		return false
+	if b.has("hailCharge") and (b.type != "cryo" or not b.hailCharge is int or b.hailCharge < 0):
+		return false
+	if b.has("hailSeen"):
+		if b.type != "cryo" or not b.hailSeen is Array or b.hailSeen.size() > D.rules.endlessLimit:
+			return false
+		var counted := {}
+		for id in b.hailSeen:
+			if not id is int or id < 1 or counted.has(id):
+				return false
+			counted[id] = true
 	if b.has("charge") and (not b.charge is int or b.charge < 0 or b.charge >= D.effects.surge.shots):
 		return false
 	return true
@@ -281,7 +298,17 @@ static func valid(s) -> bool:
 	if not s.get("sightings", {}) is Dictionary or not s.get("endless", false) is bool:
 		return false
 	var mode = s.get("mode", "campaign")
-	var limit := D.MAX_TILES if mode == "dunes" else D.TOTAL
+	var limit := D.MAX_TILES if mode in ["dunes", "polar"] else D.TOTAL
+	if s.has("trophy") and (not D.BLUEPRINTS.has(mode) or s.trophy != D.BLUEPRINTS[mode]):
+		return false
+	if s.has("melting"):
+		if mode != "polar" or not s.melting is Array or s.melting.size() > limit or not s.has("time"):
+			return false
+		for item in s.melting:
+			if not item is Dictionary or not tile(item.get("i"), limit) or not number(item.get("until")):
+				return false
+			if item.until <= s.time or item.until > s.time + D.rules.iceMelt + D.EPS:
+				return false
 	if s.buildings.size() > limit:
 		return false
 	var sites := {}
@@ -310,6 +337,7 @@ static func valid(s) -> bool:
 		if (
 			not e is Dictionary
 			or e.get("type") not in D.bugs
+			or (mode != "polar" and e.type in D.MARINE)
 			or not tile(e.get("from"), limit)
 			or not tile(e.get("to"), limit)
 		):
@@ -348,6 +376,21 @@ static func valid(s) -> bool:
 				duration = 1.0
 			if not number(e[mark]) or e[mark] < 0 or e[mark] > duration + D.EPS:
 				return false
+		for mark in ["chill", "deepChill", "brittle", "frozen", "iceLock", "shellClock", "shellHP"]:
+			if not e.has(mark):
+				continue
+			var limit_time: float = D.rules.chillDuration
+			match mark:
+				"frozen": limit_time = D.effects.nitrogen.duration
+				"iceLock": limit_time = D.rules.shellBreak
+				"shellClock": limit_time = D.rules.shellShore
+				"shellHP": limit_time = e.max * D.rules.shellRatio
+			if mark in ["shellClock", "iceLock", "shellHP"] and e.type != "leviathan":
+				return false
+			if not number(e[mark]) or e[mark] < 0 or e[mark] > limit_time + D.EPS:
+				return false
+		if e.get("chill", 0) < maxf(e.get("deepChill", 0), e.get("brittle", 0)):
+			return false
 		if e.has("trail"):
 			if not e.trail is Array:
 				return false

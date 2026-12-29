@@ -26,6 +26,176 @@
 [ext_resource type="ArrayMesh" path="res://assets/models/leg1swift.res" id="24_leg1swift"]
 [ext_resource type="ArrayMesh" path="res://assets/models/leg1worm.res" id="25_leg1worm"]
 
+[ext_resource type="ArrayMesh" path="res://assets/models/bug-skimmer.res" id="mesh_bug_skimmer"]
+[ext_resource type="ArrayMesh" path="res://assets/models/bug-shellback.res" id="mesh_bug_shellback"]
+[ext_resource type="ArrayMesh" path="res://assets/models/bug-specter.res" id="mesh_bug_specter"]
+[ext_resource type="ArrayMesh" path="res://assets/models/bug-siren.res" id="mesh_bug_siren"]
+[ext_resource type="ArrayMesh" path="res://assets/models/bug-leviathan.res" id="mesh_bug_leviathan"]
+[ext_resource type="ArrayMesh" path="res://assets/models/leg-1skimmer.res" id="mesh_leg_1skimmer"]
+[ext_resource type="ArrayMesh" path="res://assets/models/leg-1shellback.res" id="mesh_leg_1shellback"]
+[ext_resource type="ArrayMesh" path="res://assets/models/leg-1specter.res" id="mesh_leg_1specter"]
+[ext_resource type="ArrayMesh" path="res://assets/models/leg-1siren.res" id="mesh_leg_1siren"]
+[ext_resource type="ArrayMesh" path="res://assets/models/leg-1leviathan.res" id="mesh_leg_1leviathan"]
+[ext_resource type="ArrayMesh" path="res://assets/models/leg1skimmer.res" id="mesh_leg1skimmer"]
+[ext_resource type="ArrayMesh" path="res://assets/models/leg1shellback.res" id="mesh_leg1shellback"]
+[ext_resource type="ArrayMesh" path="res://assets/models/leg1specter.res" id="mesh_leg1specter"]
+[ext_resource type="ArrayMesh" path="res://assets/models/leg1siren.res" id="mesh_leg1siren"]
+[ext_resource type="ArrayMesh" path="res://assets/models/leg1leviathan.res" id="mesh_leg1leviathan"]
+[ext_resource type="ArrayMesh" path="res://assets/models/floe0.res" id="mesh_floe0"]
+[ext_resource type="ArrayMesh" path="res://assets/models/floe1.res" id="mesh_floe1"]
+[ext_resource type="ArrayMesh" path="res://assets/models/floe2.res" id="mesh_floe2"]
+[ext_resource type="ArrayMesh" path="res://assets/models/floe3.res" id="mesh_floe3"]
+[ext_resource type="ArrayMesh" path="res://assets/models/ice-crystal.res" id="mesh_ice_crystal"]
+
+[ext_resource type="ArrayMesh" path="res://assets/models/hailstone.res" id="mesh_hailstone"]
+
+[sub_resource type="MultiMesh" id="MultiMesh_bug_skimmer"]
+resource_local_to_scene = true
+transform_format = 1
+use_colors = true
+mesh = ExtResource("mesh_bug_skimmer")
+custom_aabb = AABB(-25,-4,-25,50,12,50)
+
+[sub_resource type="MultiMesh" id="MultiMesh_bug_shellback"]
+resource_local_to_scene = true
+transform_format = 1
+use_colors = true
+mesh = ExtResource("mesh_bug_shellback")
+custom_aabb = AABB(-25,-4,-25,50,12,50)
+
+[sub_resource type="MultiMesh" id="MultiMesh_bug_specter"]
+resource_local_to_scene = true
+transform_format = 1
+use_colors = true
+mesh = ExtResource("mesh_bug_specter")
+custom_aabb = AABB(-25,-4,-25,50,12,50)
+
+[sub_resource type="MultiMesh" id="MultiMesh_bug_siren"]
+resource_local_to_scene = true
+transform_format = 1
+use_colors = true
+mesh = ExtResource("mesh_bug_siren")
+custom_aabb = AABB(-25,-4,-25,50,12,50)
+
+[sub_resource type="MultiMesh" id="MultiMesh_bug_leviathan"]
+resource_local_to_scene = true
+transform_format = 1
+use_colors = true
+mesh = ExtResource("mesh_bug_leviathan")
+custom_aabb = AABB(-25,-4,-25,50,12,50)
+
+[sub_resource type="MultiMesh" id="MultiMesh_leg_1skimmer"]
+resource_local_to_scene = true
+transform_format = 1
+use_colors = false
+mesh = ExtResource("mesh_leg_1skimmer")
+custom_aabb = AABB(-25,-4,-25,50,12,50)
+
+[sub_resource type="MultiMesh" id="MultiMesh_leg_1shellback"]
+resource_local_to_scene = true
+transform_format = 1
+use_colors = false
+mesh = ExtResource("mesh_leg_1shellback")
+custom_aabb = AABB(-25,-4,-25,50,12,50)
+
+[sub_resource type="MultiMesh" id="MultiMesh_leg_1specter"]
+resource_local_to_scene = true
+transform_format = 1
+use_colors = false
+mesh = ExtResource("mesh_leg_1specter")
+custom_aabb = AABB(-25,-4,-25,50,12,50)
+
+[sub_resource type="MultiMesh" id="MultiMesh_leg_1siren"]
+resource_local_to_scene = true
+transform_format = 1
+use_colors = false
+mesh = ExtResource("mesh_leg_1siren")
+custom_aabb = AABB(-25,-4,-25,50,12,50)
+
+[sub_resource type="MultiMesh" id="MultiMesh_leg_1leviathan"]
+resource_local_to_scene = true
+transform_format = 1
+use_colors = false
+mesh = ExtResource("mesh_leg_1leviathan")
+custom_aabb = AABB(-25,-4,-25,50,12,50)
+
+[sub_resource type="MultiMesh" id="MultiMesh_leg1skimmer"]
+resource_local_to_scene = true
+transform_format = 1
+use_colors = false
+mesh = ExtResource("mesh_leg1skimmer")
+custom_aabb = AABB(-25,-4,-25,50,12,50)
+
+[sub_resource type="MultiMesh" id="MultiMesh_leg1shellback"]
+resource_local_to_scene = true
+transform_format = 1
+use_colors = false
+mesh = ExtResource("mesh_leg1shellback")
+custom_aabb = AABB(-25,-4,-25,50,12,50)
+
+[sub_resource type="MultiMesh" id="MultiMesh_leg1specter"]
+resource_local_to_scene = true
+transform_format = 1
+use_colors = false
+mesh = ExtResource("mesh_leg1specter")
+custom_aabb = AABB(-25,-4,-25,50,12,50)
+
+[sub_resource type="MultiMesh" id="MultiMesh_leg1siren"]
+resource_local_to_scene = true
+transform_format = 1
+use_colors = false
+mesh = ExtResource("mesh_leg1siren")
+custom_aabb = AABB(-25,-4,-25,50,12,50)
+
+[sub_resource type="MultiMesh" id="MultiMesh_leg1leviathan"]
+resource_local_to_scene = true
+transform_format = 1
+use_colors = false
+mesh = ExtResource("mesh_leg1leviathan")
+custom_aabb = AABB(-25,-4,-25,50,12,50)
+
+[sub_resource type="MultiMesh" id="MultiMesh_floe0"]
+resource_local_to_scene = true
+transform_format = 1
+use_colors = false
+mesh = ExtResource("mesh_floe0")
+custom_aabb = AABB(-25,-4,-25,50,12,50)
+
+[sub_resource type="MultiMesh" id="MultiMesh_floe1"]
+resource_local_to_scene = true
+transform_format = 1
+use_colors = false
+mesh = ExtResource("mesh_floe1")
+custom_aabb = AABB(-25,-4,-25,50,12,50)
+
+[sub_resource type="MultiMesh" id="MultiMesh_floe2"]
+resource_local_to_scene = true
+transform_format = 1
+use_colors = false
+mesh = ExtResource("mesh_floe2")
+custom_aabb = AABB(-25,-4,-25,50,12,50)
+
+[sub_resource type="MultiMesh" id="MultiMesh_floe3"]
+resource_local_to_scene = true
+transform_format = 1
+use_colors = false
+mesh = ExtResource("mesh_floe3")
+custom_aabb = AABB(-25,-4,-25,50,12,50)
+
+[sub_resource type="MultiMesh" id="MultiMesh_ice_crystal"]
+resource_local_to_scene = true
+transform_format = 1
+use_colors = false
+mesh = ExtResource("mesh_ice_crystal")
+custom_aabb = AABB(-25,-4,-25,50,12,50)
+
+[sub_resource type="MultiMesh" id="MultiMesh_hailstone"]
+resource_local_to_scene = true
+transform_format = 1
+use_colors = false
+mesh = ExtResource("mesh_hailstone")
+custom_aabb = AABB(-25,-4,-25,50,12,50)
+
 [sub_resource type="MultiMesh" id="MultiMesh_1"]
 resource_local_to_scene = true
 transform_format = 1
@@ -338,6 +508,132 @@ cast_shadow = 0
 
 [node name="leg1worm" type="MultiMeshInstance3D" parent="Models"]
 multimesh = SubResource("MultiMesh_24")
+material_override = ExtResource("2_solid")
+layers = 1
+cast_shadow = 0
+
+[node name="bug-skimmer" type="MultiMeshInstance3D" parent="Models"]
+multimesh = SubResource("MultiMesh_bug_skimmer")
+material_override = ExtResource("2_solid")
+layers = 1
+cast_shadow = 0
+
+[node name="bug-shellback" type="MultiMeshInstance3D" parent="Models"]
+multimesh = SubResource("MultiMesh_bug_shellback")
+material_override = ExtResource("2_solid")
+layers = 1
+cast_shadow = 0
+
+[node name="bug-specter" type="MultiMeshInstance3D" parent="Models"]
+multimesh = SubResource("MultiMesh_bug_specter")
+material_override = ExtResource("2_solid")
+layers = 1
+cast_shadow = 0
+
+[node name="bug-siren" type="MultiMeshInstance3D" parent="Models"]
+multimesh = SubResource("MultiMesh_bug_siren")
+material_override = ExtResource("2_solid")
+layers = 1
+cast_shadow = 0
+
+[node name="bug-leviathan" type="MultiMeshInstance3D" parent="Models"]
+multimesh = SubResource("MultiMesh_bug_leviathan")
+material_override = ExtResource("2_solid")
+layers = 1
+cast_shadow = 0
+
+[node name="leg-1skimmer" type="MultiMeshInstance3D" parent="Models"]
+multimesh = SubResource("MultiMesh_leg_1skimmer")
+material_override = ExtResource("2_solid")
+layers = 1
+cast_shadow = 0
+
+[node name="leg-1shellback" type="MultiMeshInstance3D" parent="Models"]
+multimesh = SubResource("MultiMesh_leg_1shellback")
+material_override = ExtResource("2_solid")
+layers = 1
+cast_shadow = 0
+
+[node name="leg-1specter" type="MultiMeshInstance3D" parent="Models"]
+multimesh = SubResource("MultiMesh_leg_1specter")
+material_override = ExtResource("2_solid")
+layers = 1
+cast_shadow = 0
+
+[node name="leg-1siren" type="MultiMeshInstance3D" parent="Models"]
+multimesh = SubResource("MultiMesh_leg_1siren")
+material_override = ExtResource("2_solid")
+layers = 1
+cast_shadow = 0
+
+[node name="leg-1leviathan" type="MultiMeshInstance3D" parent="Models"]
+multimesh = SubResource("MultiMesh_leg_1leviathan")
+material_override = ExtResource("2_solid")
+layers = 1
+cast_shadow = 0
+
+[node name="leg1skimmer" type="MultiMeshInstance3D" parent="Models"]
+multimesh = SubResource("MultiMesh_leg1skimmer")
+material_override = ExtResource("2_solid")
+layers = 1
+cast_shadow = 0
+
+[node name="leg1shellback" type="MultiMeshInstance3D" parent="Models"]
+multimesh = SubResource("MultiMesh_leg1shellback")
+material_override = ExtResource("2_solid")
+layers = 1
+cast_shadow = 0
+
+[node name="leg1specter" type="MultiMeshInstance3D" parent="Models"]
+multimesh = SubResource("MultiMesh_leg1specter")
+material_override = ExtResource("2_solid")
+layers = 1
+cast_shadow = 0
+
+[node name="leg1siren" type="MultiMeshInstance3D" parent="Models"]
+multimesh = SubResource("MultiMesh_leg1siren")
+material_override = ExtResource("2_solid")
+layers = 1
+cast_shadow = 0
+
+[node name="leg1leviathan" type="MultiMeshInstance3D" parent="Models"]
+multimesh = SubResource("MultiMesh_leg1leviathan")
+material_override = ExtResource("2_solid")
+layers = 1
+cast_shadow = 0
+
+[node name="floe0" type="MultiMeshInstance3D" parent="Models"]
+multimesh = SubResource("MultiMesh_floe0")
+material_override = ExtResource("2_solid")
+layers = 1
+cast_shadow = 0
+
+[node name="floe1" type="MultiMeshInstance3D" parent="Models"]
+multimesh = SubResource("MultiMesh_floe1")
+material_override = ExtResource("2_solid")
+layers = 1
+cast_shadow = 0
+
+[node name="floe2" type="MultiMeshInstance3D" parent="Models"]
+multimesh = SubResource("MultiMesh_floe2")
+material_override = ExtResource("2_solid")
+layers = 1
+cast_shadow = 0
+
+[node name="floe3" type="MultiMeshInstance3D" parent="Models"]
+multimesh = SubResource("MultiMesh_floe3")
+material_override = ExtResource("2_solid")
+layers = 1
+cast_shadow = 0
+
+[node name="ice-crystal" type="MultiMeshInstance3D" parent="Models"]
+multimesh = SubResource("MultiMesh_ice_crystal")
+material_override = ExtResource("2_solid")
+layers = 1
+cast_shadow = 0
+
+[node name="hailstone" type="MultiMeshInstance3D" parent="Models"]
+multimesh = SubResource("MultiMesh_hailstone")
 material_override = ExtResource("2_solid")
 layers = 1
 cast_shadow = 0

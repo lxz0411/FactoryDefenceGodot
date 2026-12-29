@@ -33,18 +33,25 @@
 [ext_resource type="Texture2D" path="res://assets/hud/thumb/twin.png" id="31_twin"]
 [ext_resource type="Texture2D" path="res://assets/hud/thumb/rail.png" id="32_rail"]
 [ext_resource type="Texture2D" path="res://assets/hud/thumb/quake.png" id="32_quake"]
+[ext_resource type="Texture2D" path="res://assets/hud/thumb/cryo.png" id="32_cryo"]
 [ext_resource type="Texture2D" path="res://assets/hud/thumb/wide.png" id="33_wide"]
 [ext_resource type="Texture2D" path="res://assets/hud/thumb/resonance.png" id="33_resonance"]
+[ext_resource type="Texture2D" path="res://assets/hud/thumb/permafrost.png" id="33_permafrost"]
 [ext_resource type="Texture2D" path="res://assets/hud/thumb/optic.png" id="34_optic"]
 [ext_resource type="Texture2D" path="res://assets/hud/thumb/aftershock.png" id="34_aftershock"]
+[ext_resource type="Texture2D" path="res://assets/hud/thumb/brittle.png" id="34_brittle"]
 [ext_resource type="Texture2D" path="res://assets/hud/thumb/hunter.png" id="35_hunter"]
 [ext_resource type="Texture2D" path="res://assets/hud/thumb/magma.png" id="35_magma"]
+[ext_resource type="Texture2D" path="res://assets/hud/thumb/supercool.png" id="35_supercool"]
 [ext_resource type="Texture2D" path="res://assets/hud/thumb/charger.png" id="36_charger"]
 [ext_resource type="Texture2D" path="res://assets/hud/thumb/acid.png" id="36_acid"]
+[ext_resource type="Texture2D" path="res://assets/hud/thumb/nitrogen.png" id="36_nitrogen"]
 [ext_resource type="Texture2D" path="res://assets/hud/thumb/fork.png" id="37_fork"]
 [ext_resource type="Texture2D" path="res://assets/hud/thumb/reaper.png" id="37_reaper"]
+[ext_resource type="Texture2D" path="res://assets/hud/thumb/diamond.png" id="37_diamond"]
 [ext_resource type="Texture2D" path="res://assets/hud/thumb/impact.png" id="38_impact"]
 [ext_resource type="Texture2D" path="res://assets/hud/thumb/tunnel.png" id="38_tunnel"]
+[ext_resource type="Texture2D" path="res://assets/hud/thumb/hail.png" id="38_hail"]
 [ext_resource type="Texture2D" path="res://assets/hud/thumb/wall.png" id="39_wall"]
 [ext_resource type="Texture2D" path="res://assets/hud/stock/metal.png" id="40_metal"]
 [ext_resource type="Texture2D" path="res://assets/hud/thumb/beacon.png" id="41_beacon"]
@@ -3651,6 +3658,705 @@ offset_top = -1
 mouse_filter = 2
 color = Color(0.45098, 0.588235, 0.682353, 0.196078)
 
+[node name="Cryo" type="Control" parent="Padding/Rows"]
+layout_mode = 2
+mouse_filter = 2
+custom_minimum_size = Vector2(0, 97)
+size_flags_vertical = 1
+metadata/article = true
+
+[node name="Icon" type="TextureRect" parent="Padding/Rows/Cryo"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 6
+offset_top = -44
+offset_right = 102
+offset_bottom = 44
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("32_cryo")
+stretch_mode = 5
+
+[node name="Words" type="VBoxContainer" parent="Padding/Rows/Cryo"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+offset_left = 123
+offset_right = -4
+mouse_filter = 2
+alignment = 1
+theme_override_constants/separation = 6
+
+[node name="Head" type="Control" parent="Padding/Rows/Cryo/Words"]
+layout_mode = 2
+mouse_filter = 2
+custom_minimum_size = Vector2(0, 25)
+
+[node name="Title" type="Label" parent="Padding/Rows/Cryo/Words/Head"]
+layout_mode = 0
+offset_right = 267
+offset_bottom = 25
+mouse_filter = 2
+text = "速冻机"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("4_bold")
+theme_override_font_sizes/font_size = 17
+theme_override_colors/font_color = Color(0.929412, 0.964706, 1, 1)
+clip_text = true
+metadata/catalog_text = "{units.cryo.name}"
+
+[node name="Goods" type="TextureRect" parent="Padding/Rows/Cryo/Words/Head"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1
+anchor_right = 1
+offset_left = -53
+offset_top = 2
+offset_right = -33
+offset_bottom = 22
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("25_power")
+stretch_mode = 5
+
+[node name="Price" type="Label" parent="Padding/Rows/Cryo/Words/Head"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1
+anchor_right = 1
+offset_left = -28
+offset_right = -3
+offset_bottom = 25
+mouse_filter = 2
+text = "4"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("8_digits")
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.780392, 0.87451, 0.937255, 1)
+clip_text = true
+metadata/catalog_text = "{units.cryo.consume}"
+
+[node name="Type" type="Label" parent="Padding/Rows/Cryo/Words/Head"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1
+anchor_right = 1
+offset_left = -291
+offset_right = -63
+offset_bottom = 25
+mouse_filter = 2
+text = "法术伤害　·　半径 2 格"
+horizontal_alignment = 2
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("9_din")
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.619608, 0.752941, 0.827451, 1)
+clip_text = true
+metadata/catalog_text = "法术伤害　·　半径 {units.cryo.range} 格"
+
+[node name="Text" type="Label" parent="Padding/Rows/Cryo/Words"]
+layout_mode = 2
+mouse_filter = 2
+text = "造成半径 0.5 格的法术伤害，减速 30%，持续 1.4 秒。可冻结周围的海面并在冰上部署设施。"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("5_sans")
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.729412, 0.811765, 0.866667, 1)
+autowrap_mode = 3
+theme_override_constants/line_spacing = 5
+metadata/catalog_text = "{units.cryo.desc}"
+
+[node name="Line" type="ColorRect" parent="Padding/Rows/Cryo"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 1
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+offset_top = -1
+mouse_filter = 2
+color = Color(0.45098, 0.588235, 0.682353, 0.196078)
+
+[node name="CryoSkills" type="Button" parent="Padding/Rows"]
+layout_mode = 2
+mouse_filter = 0
+text = ""
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 16
+theme_type_variation = &"Flat"
+toggle_mode = true
+custom_minimum_size = Vector2(0, 44)
+visible = false
+
+[node name="Plate" type="ColorRect" parent="Padding/Rows/CryoSkills"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.266667, 0.466667, 0.603922, 0.0784314)
+show_behind_parent = true
+
+[node name="Edge" type="ColorRect" parent="Padding/Rows/CryoSkills"]
+layout_mode = 0
+offset_right = 2
+offset_bottom = 44
+mouse_filter = 2
+color = Color(0.282353, 0.45098, 0.556863, 1)
+
+[node name="Arrow" type="TextureRect" parent="Padding/Rows/CryoSkills"]
+layout_mode = 0
+offset_left = 14
+offset_top = 14
+offset_right = 30
+offset_bottom = 30
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("10_chevron")
+stretch_mode = 5
+pivot_offset = Vector2(8, 8)
+self_modulate = Color(0.439216, 0.917647, 1, 1)
+
+[node name="Name" type="Label" parent="Padding/Rows/CryoSkills"]
+layout_mode = 0
+offset_left = 38
+offset_right = 321
+offset_bottom = 44
+mouse_filter = 2
+text = "速冻机 · 已解锁特化"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("5_sans")
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.439216, 0.917647, 1, 1)
+clip_text = true
+
+[node name="CryoTier0" type="VBoxContainer" parent="Padding/Rows"]
+layout_mode = 2
+mouse_filter = 2
+visible = false
+theme_override_constants/separation = 0
+
+[node name="Tier" type="Label" parent="Padding/Rows/CryoTier0"]
+layout_mode = 2
+mouse_filter = 2
+text = "   Lv. 3"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("4_bold")
+theme_override_font_sizes/font_size = 15
+theme_override_colors/font_color = Color(1, 0.705882, 0.356863, 1)
+clip_text = true
+custom_minimum_size = Vector2(0, 32)
+
+[node name="PermafrostEntry" type="Control" parent="Padding/Rows/CryoTier0"]
+layout_mode = 2
+mouse_filter = 2
+custom_minimum_size = Vector2(0, 97)
+size_flags_vertical = 1
+metadata/article = true
+
+[node name="Icon" type="TextureRect" parent="Padding/Rows/CryoTier0/PermafrostEntry"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 6
+offset_top = -44
+offset_right = 102
+offset_bottom = 44
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("33_permafrost")
+stretch_mode = 5
+
+[node name="Words" type="VBoxContainer" parent="Padding/Rows/CryoTier0/PermafrostEntry"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+offset_left = 123
+offset_right = -4
+mouse_filter = 2
+alignment = 1
+theme_override_constants/separation = 6
+
+[node name="Head" type="Control" parent="Padding/Rows/CryoTier0/PermafrostEntry/Words"]
+layout_mode = 2
+mouse_filter = 2
+custom_minimum_size = Vector2(0, 25)
+
+[node name="Title" type="Label" parent="Padding/Rows/CryoTier0/PermafrostEntry/Words/Head"]
+layout_mode = 0
+offset_right = 267
+offset_bottom = 25
+mouse_filter = 2
+text = "高效速冻"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("4_bold")
+theme_override_font_sizes/font_size = 17
+theme_override_colors/font_color = Color(0.929412, 0.964706, 1, 1)
+clip_text = true
+metadata/catalog_text = "{skills.permafrost.name}"
+
+[node name="Text" type="Label" parent="Padding/Rows/CryoTier0/PermafrostEntry/Words"]
+layout_mode = 2
+mouse_filter = 2
+text = "攻击造成的减速效果提升至 50%。"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("5_sans")
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.729412, 0.811765, 0.866667, 1)
+autowrap_mode = 3
+theme_override_constants/line_spacing = 5
+metadata/catalog_text = "{skills.permafrost.desc}"
+
+[node name="Line" type="ColorRect" parent="Padding/Rows/CryoTier0/PermafrostEntry"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 1
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+offset_top = -1
+mouse_filter = 2
+color = Color(0.45098, 0.588235, 0.682353, 0.196078)
+
+[node name="BrittleEntry" type="Control" parent="Padding/Rows/CryoTier0"]
+layout_mode = 2
+mouse_filter = 2
+custom_minimum_size = Vector2(0, 97)
+size_flags_vertical = 1
+metadata/article = true
+
+[node name="Icon" type="TextureRect" parent="Padding/Rows/CryoTier0/BrittleEntry"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 6
+offset_top = -44
+offset_right = 102
+offset_bottom = 44
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("34_brittle")
+stretch_mode = 5
+
+[node name="Words" type="VBoxContainer" parent="Padding/Rows/CryoTier0/BrittleEntry"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+offset_left = 123
+offset_right = -4
+mouse_filter = 2
+alignment = 1
+theme_override_constants/separation = 6
+
+[node name="Head" type="Control" parent="Padding/Rows/CryoTier0/BrittleEntry/Words"]
+layout_mode = 2
+mouse_filter = 2
+custom_minimum_size = Vector2(0, 25)
+
+[node name="Title" type="Label" parent="Padding/Rows/CryoTier0/BrittleEntry/Words/Head"]
+layout_mode = 0
+offset_right = 267
+offset_bottom = 25
+mouse_filter = 2
+text = "低温脆化"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("4_bold")
+theme_override_font_sizes/font_size = 17
+theme_override_colors/font_color = Color(0.929412, 0.964706, 1, 1)
+clip_text = true
+metadata/catalog_text = "{skills.brittle.name}"
+
+[node name="Text" type="Label" parent="Padding/Rows/CryoTier0/BrittleEntry/Words"]
+layout_mode = 2
+mouse_filter = 2
+text = "受到速冻机减速的敌人受到的物理伤害提高 15%。"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("5_sans")
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.729412, 0.811765, 0.866667, 1)
+autowrap_mode = 3
+theme_override_constants/line_spacing = 5
+metadata/catalog_text = "{skills.brittle.desc}"
+
+[node name="Line" type="ColorRect" parent="Padding/Rows/CryoTier0/BrittleEntry"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 1
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+offset_top = -1
+mouse_filter = 2
+color = Color(0.45098, 0.588235, 0.682353, 0.196078)
+
+[node name="CryoTier1" type="VBoxContainer" parent="Padding/Rows"]
+layout_mode = 2
+mouse_filter = 2
+visible = false
+theme_override_constants/separation = 0
+
+[node name="Tier" type="Label" parent="Padding/Rows/CryoTier1"]
+layout_mode = 2
+mouse_filter = 2
+text = "   Lv. 6"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("4_bold")
+theme_override_font_sizes/font_size = 15
+theme_override_colors/font_color = Color(1, 0.705882, 0.356863, 1)
+clip_text = true
+custom_minimum_size = Vector2(0, 32)
+
+[node name="SupercoolEntry" type="Control" parent="Padding/Rows/CryoTier1"]
+layout_mode = 2
+mouse_filter = 2
+custom_minimum_size = Vector2(0, 97)
+size_flags_vertical = 1
+metadata/article = true
+
+[node name="Icon" type="TextureRect" parent="Padding/Rows/CryoTier1/SupercoolEntry"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 6
+offset_top = -44
+offset_right = 102
+offset_bottom = 44
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("35_supercool")
+stretch_mode = 5
+
+[node name="Words" type="VBoxContainer" parent="Padding/Rows/CryoTier1/SupercoolEntry"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+offset_left = 123
+offset_right = -4
+mouse_filter = 2
+alignment = 1
+theme_override_constants/separation = 6
+
+[node name="Head" type="Control" parent="Padding/Rows/CryoTier1/SupercoolEntry/Words"]
+layout_mode = 2
+mouse_filter = 2
+custom_minimum_size = Vector2(0, 25)
+
+[node name="Title" type="Label" parent="Padding/Rows/CryoTier1/SupercoolEntry/Words/Head"]
+layout_mode = 0
+offset_right = 267
+offset_bottom = 25
+mouse_filter = 2
+text = "常温超导"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("4_bold")
+theme_override_font_sizes/font_size = 17
+theme_override_colors/font_color = Color(0.929412, 0.964706, 1, 1)
+clip_text = true
+metadata/catalog_text = "{skills.supercool.name}"
+
+[node name="Text" type="Label" parent="Padding/Rows/CryoTier1/SupercoolEntry/Words"]
+layout_mode = 2
+mouse_filter = 2
+text = "攻击距离增加 1 格。范围内所有防御塔的攻击间隔缩短 10%，对自身有效，不可叠加。"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("5_sans")
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.729412, 0.811765, 0.866667, 1)
+autowrap_mode = 3
+theme_override_constants/line_spacing = 5
+metadata/catalog_text = "{skills.supercool.desc}"
+
+[node name="Line" type="ColorRect" parent="Padding/Rows/CryoTier1/SupercoolEntry"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 1
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+offset_top = -1
+mouse_filter = 2
+color = Color(0.45098, 0.588235, 0.682353, 0.196078)
+
+[node name="NitrogenEntry" type="Control" parent="Padding/Rows/CryoTier1"]
+layout_mode = 2
+mouse_filter = 2
+custom_minimum_size = Vector2(0, 97)
+size_flags_vertical = 1
+metadata/article = true
+
+[node name="Icon" type="TextureRect" parent="Padding/Rows/CryoTier1/NitrogenEntry"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 6
+offset_top = -44
+offset_right = 102
+offset_bottom = 44
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("36_nitrogen")
+stretch_mode = 5
+
+[node name="Words" type="VBoxContainer" parent="Padding/Rows/CryoTier1/NitrogenEntry"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+offset_left = 123
+offset_right = -4
+mouse_filter = 2
+alignment = 1
+theme_override_constants/separation = 6
+
+[node name="Head" type="Control" parent="Padding/Rows/CryoTier1/NitrogenEntry/Words"]
+layout_mode = 2
+mouse_filter = 2
+custom_minimum_size = Vector2(0, 25)
+
+[node name="Title" type="Label" parent="Padding/Rows/CryoTier1/NitrogenEntry/Words/Head"]
+layout_mode = 0
+offset_right = 267
+offset_bottom = 25
+mouse_filter = 2
+text = "液氮急冻"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("4_bold")
+theme_override_font_sizes/font_size = 17
+theme_override_colors/font_color = Color(0.929412, 0.964706, 1, 1)
+clip_text = true
+metadata/catalog_text = "{skills.nitrogen.name}"
+
+[node name="Text" type="Label" parent="Padding/Rows/CryoTier1/NitrogenEntry/Words"]
+layout_mode = 2
+mouse_filter = 2
+text = "每攻击 2 次，下次攻击使命中的敌人冻结 1.5 秒。"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("5_sans")
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.729412, 0.811765, 0.866667, 1)
+autowrap_mode = 3
+theme_override_constants/line_spacing = 5
+metadata/catalog_text = "{skills.nitrogen.desc}"
+
+[node name="Line" type="ColorRect" parent="Padding/Rows/CryoTier1/NitrogenEntry"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 1
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+offset_top = -1
+mouse_filter = 2
+color = Color(0.45098, 0.588235, 0.682353, 0.196078)
+
+[node name="CryoTier2" type="VBoxContainer" parent="Padding/Rows"]
+layout_mode = 2
+mouse_filter = 2
+visible = false
+theme_override_constants/separation = 0
+
+[node name="Tier" type="Label" parent="Padding/Rows/CryoTier2"]
+layout_mode = 2
+mouse_filter = 2
+text = "   Lv. 10"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("4_bold")
+theme_override_font_sizes/font_size = 15
+theme_override_colors/font_color = Color(1, 0.705882, 0.356863, 1)
+clip_text = true
+custom_minimum_size = Vector2(0, 32)
+
+[node name="DiamondEntry" type="Control" parent="Padding/Rows/CryoTier2"]
+layout_mode = 2
+mouse_filter = 2
+custom_minimum_size = Vector2(0, 97)
+size_flags_vertical = 1
+metadata/article = true
+
+[node name="Icon" type="TextureRect" parent="Padding/Rows/CryoTier2/DiamondEntry"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 6
+offset_top = -44
+offset_right = 102
+offset_bottom = 44
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("37_diamond")
+stretch_mode = 5
+
+[node name="Words" type="VBoxContainer" parent="Padding/Rows/CryoTier2/DiamondEntry"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+offset_left = 123
+offset_right = -4
+mouse_filter = 2
+alignment = 1
+theme_override_constants/separation = 6
+
+[node name="Head" type="Control" parent="Padding/Rows/CryoTier2/DiamondEntry/Words"]
+layout_mode = 2
+mouse_filter = 2
+custom_minimum_size = Vector2(0, 25)
+
+[node name="Title" type="Label" parent="Padding/Rows/CryoTier2/DiamondEntry/Words/Head"]
+layout_mode = 0
+offset_right = 267
+offset_bottom = 25
+mouse_filter = 2
+text = "冰晶爆发"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("4_bold")
+theme_override_font_sizes/font_size = 17
+theme_override_colors/font_color = Color(0.929412, 0.964706, 1, 1)
+clip_text = true
+metadata/catalog_text = "{skills.diamond.name}"
+
+[node name="Text" type="Label" parent="Padding/Rows/CryoTier2/DiamondEntry/Words"]
+layout_mode = 2
+mouse_filter = 2
+text = "攻击间隔变为 2.4 秒，攻击力提高至 135%。凝结冰晶，对范围内所有敌人释放冰爆。"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("5_sans")
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.729412, 0.811765, 0.866667, 1)
+autowrap_mode = 3
+theme_override_constants/line_spacing = 5
+metadata/catalog_text = "{skills.diamond.desc}"
+
+[node name="Line" type="ColorRect" parent="Padding/Rows/CryoTier2/DiamondEntry"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 1
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+offset_top = -1
+mouse_filter = 2
+color = Color(0.45098, 0.588235, 0.682353, 0.196078)
+
+[node name="HailEntry" type="Control" parent="Padding/Rows/CryoTier2"]
+layout_mode = 2
+mouse_filter = 2
+custom_minimum_size = Vector2(0, 97)
+size_flags_vertical = 1
+metadata/article = true
+
+[node name="Icon" type="TextureRect" parent="Padding/Rows/CryoTier2/HailEntry"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 6
+offset_top = -44
+offset_right = 102
+offset_bottom = 44
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("38_hail")
+stretch_mode = 5
+
+[node name="Words" type="VBoxContainer" parent="Padding/Rows/CryoTier2/HailEntry"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+offset_left = 123
+offset_right = -4
+mouse_filter = 2
+alignment = 1
+theme_override_constants/separation = 6
+
+[node name="Head" type="Control" parent="Padding/Rows/CryoTier2/HailEntry/Words"]
+layout_mode = 2
+mouse_filter = 2
+custom_minimum_size = Vector2(0, 25)
+
+[node name="Title" type="Label" parent="Padding/Rows/CryoTier2/HailEntry/Words/Head"]
+layout_mode = 0
+offset_right = 267
+offset_bottom = 25
+mouse_filter = 2
+text = "人造冰雹"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("4_bold")
+theme_override_font_sizes/font_size = 17
+theme_override_colors/font_color = Color(0.929412, 0.964706, 1, 1)
+clip_text = true
+metadata/catalog_text = "{skills.hail.name}"
+
+[node name="Text" type="Label" parent="Padding/Rows/CryoTier2/HailEntry/Words"]
+layout_mode = 2
+mouse_filter = 2
+text = "每使 20 个不同的敌人减速，下次攻击投出大冰球，造成攻击力 220%、半径 0.7 格的范围法术伤害。"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("5_sans")
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.729412, 0.811765, 0.866667, 1)
+autowrap_mode = 3
+theme_override_constants/line_spacing = 5
+metadata/catalog_text = "{skills.hail.desc}"
+
+[node name="Line" type="ColorRect" parent="Padding/Rows/CryoTier2/HailEntry"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 1
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+offset_top = -1
+mouse_filter = 2
+color = Color(0.45098, 0.588235, 0.682353, 0.196078)
+
 [node name="Wall" type="Control" parent="Padding/Rows"]
 layout_mode = 2
 mouse_filter = 2
@@ -4247,3 +4953,5 @@ color = Color(0.45098, 0.588235, 0.682353, 0.196078)
 [connection signal="toggled" from="Padding/Rows/ArcSkills" to="." method="_expand" binds=["arc"]]
 [connection signal="toggled" from="Padding/Rows/RailSkills" to="." method="_expand" binds=["rail"]]
 [connection signal="toggled" from="Padding/Rows/QuakeSkills" to="." method="_expand" binds=["quake"]]
+
+[connection signal="toggled" from="Padding/Rows/CryoSkills" to="." method="_expand" binds=["cryo"]]

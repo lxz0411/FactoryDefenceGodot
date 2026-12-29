@@ -7,7 +7,9 @@ const positiveIntegers=[
   'alertTime','pipePrice','factoryLimit','baseBurst','trainingAmmo','powerPerTier','endlessLimit','richCount'
 ]
 const positive=['firstPrep','prep','chainTime','resistK','vision','trainingVision','pipeSpeed',
-  'repairCooldown','factorySeconds','richBonus','richMinDistance','burstGap','blastRadius','shellFlight','railWidth']
+  'repairCooldown','factorySeconds','richBonus','richMinDistance','burstGap','blastRadius','shellFlight','railWidth',
+  'frostRadius','chillDuration','chillSlow','iceMelt','sirenDrag','sirenDuration','shellSea','shellShore',
+  'shellRatio','shellPhysical','shellBurn','shellBreak']
 const nonNegative=[
   'salvageRate','earlyPerMinute','waveReward','waveIncrement','frenzyPercent','coreCapacity',
   'coreBonus','repairBase','repairIncrement','repairAmount','cacheMetal','cacheAmmo','refund','factoryGrowth',
@@ -50,7 +52,9 @@ const parameters={
   nova:['radius','damage'],twin:['damage','laser'],wide:['width','damage'],optic:['range','bonus'],
   hunter:['damage','shred'],charger:['interval'],fork:['distance','damage','radius','blast'],impact:['radius','damage'],
   resonance:['damage','stun'],aftershock:['delay','damage'],magma:['shots','duration','damage'],
-  acid:['shred'],reaper:['damage','threshold'],tunnel:['interval','distance','duration','damage','limit','eliteLimit']
+  acid:['shred'],reaper:['damage','threshold'],tunnel:['interval','distance','duration','damage','limit','eliteLimit'],
+  permafrost:['slow'],brittle:['damage'],supercool:['range','interval'],nitrogen:['shots','duration'],
+  diamond:['cycle','damage'],hail:['targets','radius','damage']
 }
 export function loadSkills(rows,rules){
   const levels=consecutive('levels',rows('levels','等级,成长进度,下级施工秒,下级击杀数'),'等级')
@@ -63,7 +67,7 @@ export function loadSkills(rows,rules){
     r.check(!Object.hasOwn(values,param),'重复的特化参数 '+key+'.'+param)
     if(['shots','targets'].includes(param)||(key==='tunnel'&&['distance','limit','eliteLimit'].includes(param)))values[param]=r.int('数值',1)
     else if(param==='shred')values[param]=r.num('数值',Number.EPSILON,1)
-    else if(['penetration','threshold','speed'].includes(param))values[param]=r.num('数值',0,1)
+    else if(['penetration','threshold','speed','slow'].includes(param))values[param]=r.num('数值',0,1)
     else values[param]=r.positive('数值')
   }
   for(const [key,names] of Object.entries(parameters))requireKeys('effects',effects[key]||{},names)
@@ -81,7 +85,7 @@ export function loadSkills(rows,rules){
     return {name:r.text('名称'),color:r.color('颜色'),desc:format(r,'说明',{...rules,...effects[key]})}
   })
   requireKeys('skills',skills,Object.keys(parameters))
-  requireKeys('skills',branches,['gun','mortar','arc','rail','quake'])
+  requireKeys('skills',branches,['gun','mortar','arc','rail','quake','cryo'])
   for(const [tower,tree] of Object.entries(branches)){
     if(tree.some(pair=>!pair[0]||!pair[1]))throw Error('skills.csv · '+tower+' 有不完整的进阶选项')
   }

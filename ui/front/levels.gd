@@ -101,6 +101,8 @@ func refresh():
 			"font_color", Color("edf6ff" if unlocked else "cbd9df")
 		)
 		cards[j].get_node("Grant").visible = gm and not passed
+		if mode in D.BLUEPRINTS:
+			card.get_node("Reward").visible = unlocked and not gm and not profile.owns(D.BLUEPRINTS[mode])
 		var progress: Label = card.get_node("Progress")
 		progress.text = "%02d 波" % (D.data.exercises[mode].size() if mode == "academy" else D.data.waves.size())
 		if not unlocked:

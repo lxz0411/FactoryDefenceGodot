@@ -38,7 +38,15 @@ func refresh(g):
 	var info = D.bugs[b.type]
 	$Enemy.texture = Read.thumb(b.type)
 	$Stats/Row/Name.text = info.name
-	$Stats/Row/Bearing.text = b.bearing
+	$Stats/Track/Frost.visible = b.shell > 0
+	$Stats/Track/Frost.scale.x = clampf(b.shell / (b.max * D.rules.shellRatio), 0., 1.)
+	var note = b.bearing
+	if b.shell:
+		note = "霜甲 %d" % b.shell
+	elif b.ice_lock:
+		note = "破甲停滞 %ds" % b.ice_lock
+	$Stats/Row/Bearing.text = note
+	ink($Stats/Row/Bearing, "98f5ff" if b.shell else ("e5faff" if b.ice_lock else "ffb285"))
 	$Stats/Row/Value.text = "%d / %d" % [b.hp, b.max]
 	$Stats/Row/Percent.text = str(ceili(100 * b.ratio)) + "%"
 	for defense in ["physical", "magic"]:

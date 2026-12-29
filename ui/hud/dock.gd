@@ -99,7 +99,6 @@ func arrange(screen: Vector2, hidden: bool, reduced: bool):
 			label.position.y = y
 			card.get_node("Cost").position.y = y + 20
 			card.get_node("Metal").position.y = y + 25
-			card.get_node("Key").visible = true
 
 
 var single_line := false

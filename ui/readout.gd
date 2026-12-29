@@ -106,6 +106,13 @@ static func wave(g) -> Dictionary:
 			if plan.mix.get(key):
 				who = {"devourer": "沙暴虫潮", "boss": "终局虫潮", "worm": "沙虫波次", "queen": "巢母波次"}[key]
 				break
+	if g.polar:
+		if "leviathan" in names:
+			who = "首领来袭"
+		elif "siren" in names:
+			who = "海妖来袭"
+		elif names.any(func(id): return id in D.MARINE):
+			who = "海陆夹击"
 	var sides = plan.sources.map(func(n): return n.dir)
 	var direction = "四面来袭"
 	match sides.size():
@@ -160,6 +167,8 @@ static func boss(g) -> Dictionary:
 			"max": e.max,
 			"ratio": clampf(e.hp / float(e.max), 0, 1),
 			"armor": D.armor(e),
+			"shell": ceili(e.get("shellHP", 0.)),
+			"ice_lock": ceili(e.get("iceLock", 0.)),
 			"bearing": bearing
 		}
 	return {}

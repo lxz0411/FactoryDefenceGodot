@@ -241,26 +241,50 @@ func animate_swarm(g):
 		if not g.visible(e) or not rig.on_screen(e.x, e.z, 3.0 if D.boss(e.type) else 1.5):
 			continue
 		var extent: float = D.bugs[e.type].size
-		var link = g.arc_links.contact_at(e.x, e.z) if linked else null
+		var diving: bool = g.submerged(e)
+		var link = g.arc_links.contact_at(e.x, e.z) if linked and g.attackable(e) else null
 		if link:
 			arc_contacts[e.id] = link
-		var slowed: bool = e.slow > 0 or link != null
+		var slowed: bool = e.slow > 0 or link != null or e.has("chill")
 		var gait: float = D.effects.frost.speed if slowed else 1.0
 		var cycle: float = t * e.speed * gait * 14 + e.id * 7.831
-		var stunned: bool = e.has("stun")
+		var stunned: bool = e.has("stun") or e.has("frozen") or e.has("iceLock")
 		var stride := 0.0 if stunned else sin(cycle)
 		var tint := Color.WHITE
 		if e.hurt > 0:
 			tint = Color(1.46, 1.14, 1.06) if D.boss(e.type) else Color(2.42, 2.13, 1.91)
-		elif slowed:
+		elif (not diving and e.has("frozen")) or e.has("shellHP"):
+			tint = Color(.88, 1.61, 2.14)
+		elif slowed and not diving:
 			tint = Color(0.51, 1.43, 2.46)
 		var p := Vector3(e.x, 0.022 + absf(stride) * 0.019, e.z)
-		swarm.add("bug-" + e.type, p, e.yaw, extent, 0.04 * stride, 0.04 * stride, tint)
+		if diving:
+			var swell := 0. if reduced else .019 * sin(t * 3.2 + e.id)
+			p.y = -.102 - extent * (.302 if e.type == "leviathan" else (.446 if e.type == "siren" else .261)) + swell
+		swarm.add("bug-" + e.type, p, e.yaw, extent, (0.064 if diving else 0.04) * stride, 0.04 * stride, tint)
 		for signum in [-1, 1]:
 			var f: float = stride * signum
 			var lift := 0.0 if stunned else 0.038 * maxf(0, cos(cycle) * signum)
 			p = Vector3(e.x + 0.058 * f * sin(e.yaw), 0.013 + lift, e.z + 0.058 * f * cos(e.yaw))
-			swarm.add("leg" + str(signum) + e.type, p, e.yaw - 0.117 * f, extent)
+			if diving:
+				p.y -= .11 + extent * .286
+			swarm.add("leg" + str(signum) + e.type, p, e.yaw - (0.23 if diving else 0.117) * f, extent)
+	if g.polar:
+		for piece in surface.drift_ice:
+			var p: Vector3 = piece.point
+			if not rig.on_screen(p.x, p.z, 1.):
+				continue
+			var a: float = piece.angle
+			var wave := 0. if reduced else t * 1.4
+			p.y = -.082 + .017 * sin(a + wave)
+			p.x += .039 * sin(a * 3. + wave * .55)
+			p.z += .066 * cos(a + wave * .38)
+			swarm.add(piece.key, p, a + .15 * sin(a + wave * .35), piece.scale, .073 * sin(wave + a))
+	for b in g.guns:
+		if D.has(b, "diamond") and not b.off and not b.get("upgrade"):
+			var charge := clampf(1. - b.cd / D.fire_rate(b), 0., 1.)
+			if charge > .02:
+				swarm.add("ice-crystal", D.pos(b.i, 1.079), t * .72, charge)
 	swarm.commit()
 
 

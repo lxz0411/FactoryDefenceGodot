@@ -9,7 +9,7 @@ const Damage := preload("res://sim/damage.gd")
 ## visible target. They never reveal a hidden tile or disclose an enemy model.
 static func contains_enemy(g, x: float, z: float, r: float) -> bool:
 	for e in g.enemies:
-		if e.hp > 0 and Damage.distance2(x, z, e) <= r * r:
+		if g.attackable(e) and Damage.distance2(x, z, e) <= r * r:
 			return true
 	return false
 
@@ -20,7 +20,7 @@ static func pulse(g, b, wave, damage: float, primary: bool):
 	var droplets := []
 	var r2: float = wave.r * wave.r
 	for enemy in g.enemies:
-		if enemy.hp <= 0 or Damage.distance2(wave.x, wave.z, enemy) > r2:
+		if not g.attackable(enemy) or Damage.distance2(wave.x, wave.z, enemy) > r2:
 			continue
 		if acid:
 			enemy.acid = true
@@ -83,8 +83,8 @@ static func advance(g, dt: float):
 		q.remaining -= elapsed
 		if q.kind == "magma":
 			for e in g.enemies:
-				if e.hp > 0 and Damage.distance2(q.x, q.z, e) <= q.r * q.r:
-					Damage.hit(g, e, q.dmg * elapsed, b, 0., "magic", 1., false)
+				if g.attackable(e) and Damage.distance2(q.x, q.z, e) <= q.r * q.r:
+					Damage.hit(g, e, q.dmg * elapsed, b, 0., "burn", 1., false)
 		if q.remaining > D.EPS:
 			continue
 		if q.kind == "aftershock":
@@ -140,7 +140,7 @@ static func tunnel(g, b, dt: float):
 	var x := D.xs[b.i]
 	var z := D.zs[b.i]
 	for e in g.enemies:
-		if e.hp <= 0 or Damage.distance2(x, z, e) > r * r:
+		if not g.attackable(e) or Damage.distance2(x, z, e) > r * r:
 			continue
 		var jumps: int = e.get("tunnelCount", 0)
 		if jumps >= D.tunnel_limit(e.type):

@@ -3,7 +3,7 @@ extends RefCounted
 const D := preload("res://sim/catalog.gd")
 const Battle := preload("res://sim/battle.gd")
 const Lesson := preload("res://sim/lesson.gd")
-const LAYOUT := 2
+const LAYOUT := 3
 const DEFAULTS := {
 	"quality": "auto",
 	"labels": true,
@@ -18,6 +18,7 @@ const DEFAULTS := {
 }
 var prefs := DEFAULTS.duplicate()
 var cleared := 0
+var blueprints := []
 var contacts := {}
 var slots := {}
 var available := true
@@ -66,6 +67,11 @@ func _init(path := "user://defense", player_number := 1):
 			if progress.get("layout", 1) == 1 and cleared > 1:
 				cleared -= 1
 			cleared = mini(cleared, D.STAGES.size())
+		var items = progress.get("blueprints", [])
+		if items is Array:
+			for key in items:
+				if key in D.BLUEPRINTS.values() and key not in blueprints:
+					blueprints.append(key)
 		var records = progress.get("contacts")
 		for key in records if records is Dictionary else {}:
 			var entry = progress.contacts[key]
@@ -105,6 +111,11 @@ func _init(path := "user://defense", player_number := 1):
 			finish(g)
 		else:
 			invalid.append(mode)
+
+	# Earlier profiles only recorded campaign completion. Grant each
+	# historical clear once, including legacy games without progress.json.
+	if not progress is Dictionary or not progress.has("blueprints"):
+		_grant_prior_blueprints()
 
 	# Old single-player saves had no last-played field.
 	if latest not in slots:
@@ -178,6 +189,7 @@ func overview() -> Dictionary:
 		"layout": LAYOUT,
 		"callsign": callsign,
 		"cleared": cleared,
+		"blueprints": blueprints.duplicate(),
 		"last_stage": latest,
 		"can_resume": last_battle() != null,
 		"updated": updated,
@@ -201,14 +213,46 @@ func allowed(mode) -> bool:
 	return j >= 0 and j <= cleared
 
 
+func _grant_prior_blueprints():
+	for stage in D.BLUEPRINTS:
+		if D.STAGES.find(stage) < cleared:
+			award(D.BLUEPRINTS[stage])
+
+
+func award(id: String) -> bool:
+	if id not in D.BLUEPRINTS.values() or id in blueprints:
+		return false
+	blueprints.append(id)
+	return true
+
+
+func owns(id: String) -> bool:
+	return id not in D.BLUEPRINTS.values() or id in blueprints
+
+
+func kit_for(stage: String, selected = null) -> Dictionary:
+	var result := D.kit_for(stage, selected)
+	result.towers = result.towers.filter(owns)
+	if selected == null:
+		for key in D.towers:
+			if result.towers.size() == D.rules.towerSlots:
+				break
+			if owns(key) and key not in result.towers:
+				result.towers.append(key)
+	return result
+
+
 func grant(mode):
 	var n := D.STAGES.find(mode) + 1
 	if n > cleared:
 		cleared = n
+		_grant_prior_blueprints()
 		save_progress()
 
 
 func finish(g):
+	if g.trophy:
+		award(g.trophy)
 	if cleared >= D.STAGES.size() or D.STAGES[cleared] != g.mode:
 		return
 	if (g.teaching and g.lesson == "complete") or (not g.teaching and (g.phase == "victory" or g.endless)):

@@ -50,6 +50,71 @@
 [ext_resource type="ArrayMesh" path="res://assets/models/wreck4.res" id="48_wreck4"]
 [ext_resource type="ArrayMesh" path="res://assets/models/wreck5.res" id="49_wreck5"]
 
+[ext_resource type="ArrayMesh" path="res://assets/models/plow0.res" id="mesh_plow0"]
+[ext_resource type="ArrayMesh" path="res://assets/models/plow1.res" id="mesh_plow1"]
+[ext_resource type="ArrayMesh" path="res://assets/models/plow2.res" id="mesh_plow2"]
+[ext_resource type="ArrayMesh" path="res://assets/models/plow3.res" id="mesh_plow3"]
+[ext_resource type="ArrayMesh" path="res://assets/models/serac0.res" id="mesh_serac0"]
+[ext_resource type="ArrayMesh" path="res://assets/models/serac1.res" id="mesh_serac1"]
+[ext_resource type="ArrayMesh" path="res://assets/models/serac2.res" id="mesh_serac2"]
+[ext_resource type="ArrayMesh" path="res://assets/models/serac3.res" id="mesh_serac3"]
+
+[sub_resource type="MultiMesh" id="MultiMesh_plow0"]
+resource_local_to_scene = true
+transform_format = 1
+use_colors = false
+mesh = ExtResource("mesh_plow0")
+custom_aabb = AABB(-25,-4,-25,50,12,50)
+
+[sub_resource type="MultiMesh" id="MultiMesh_plow1"]
+resource_local_to_scene = true
+transform_format = 1
+use_colors = false
+mesh = ExtResource("mesh_plow1")
+custom_aabb = AABB(-25,-4,-25,50,12,50)
+
+[sub_resource type="MultiMesh" id="MultiMesh_plow2"]
+resource_local_to_scene = true
+transform_format = 1
+use_colors = false
+mesh = ExtResource("mesh_plow2")
+custom_aabb = AABB(-25,-4,-25,50,12,50)
+
+[sub_resource type="MultiMesh" id="MultiMesh_plow3"]
+resource_local_to_scene = true
+transform_format = 1
+use_colors = false
+mesh = ExtResource("mesh_plow3")
+custom_aabb = AABB(-25,-4,-25,50,12,50)
+
+[sub_resource type="MultiMesh" id="MultiMesh_serac0"]
+resource_local_to_scene = true
+transform_format = 1
+use_colors = false
+mesh = ExtResource("mesh_serac0")
+custom_aabb = AABB(-25,-4,-25,50,12,50)
+
+[sub_resource type="MultiMesh" id="MultiMesh_serac1"]
+resource_local_to_scene = true
+transform_format = 1
+use_colors = false
+mesh = ExtResource("mesh_serac1")
+custom_aabb = AABB(-25,-4,-25,50,12,50)
+
+[sub_resource type="MultiMesh" id="MultiMesh_serac2"]
+resource_local_to_scene = true
+transform_format = 1
+use_colors = false
+mesh = ExtResource("mesh_serac2")
+custom_aabb = AABB(-25,-4,-25,50,12,50)
+
+[sub_resource type="MultiMesh" id="MultiMesh_serac3"]
+resource_local_to_scene = true
+transform_format = 1
+use_colors = false
+mesh = ExtResource("mesh_serac3")
+custom_aabb = AABB(-25,-4,-25,50,12,50)
+
 [sub_resource type="MultiMesh" id="MultiMesh_1"]
 resource_local_to_scene = true
 transform_format = 1
@@ -874,6 +939,102 @@ cast_shadow = 0
 
 [node name="wreck5" type="MultiMeshInstance3D" parent="Occluders"]
 multimesh = SubResource("MultiMesh_47")
+material_override = ExtResource("3_sun_depth")
+layers = 2
+cast_shadow = 0
+
+[node name="plow0" type="MultiMeshInstance3D" parent="Models"]
+multimesh = SubResource("MultiMesh_plow0")
+material_override = ExtResource("2_solid")
+layers = 1
+cast_shadow = 0
+
+[node name="plow0" type="MultiMeshInstance3D" parent="Occluders"]
+multimesh = SubResource("MultiMesh_plow0")
+material_override = ExtResource("3_sun_depth")
+layers = 2
+cast_shadow = 0
+
+[node name="plow1" type="MultiMeshInstance3D" parent="Models"]
+multimesh = SubResource("MultiMesh_plow1")
+material_override = ExtResource("2_solid")
+layers = 1
+cast_shadow = 0
+
+[node name="plow1" type="MultiMeshInstance3D" parent="Occluders"]
+multimesh = SubResource("MultiMesh_plow1")
+material_override = ExtResource("3_sun_depth")
+layers = 2
+cast_shadow = 0
+
+[node name="plow2" type="MultiMeshInstance3D" parent="Models"]
+multimesh = SubResource("MultiMesh_plow2")
+material_override = ExtResource("2_solid")
+layers = 1
+cast_shadow = 0
+
+[node name="plow2" type="MultiMeshInstance3D" parent="Occluders"]
+multimesh = SubResource("MultiMesh_plow2")
+material_override = ExtResource("3_sun_depth")
+layers = 2
+cast_shadow = 0
+
+[node name="plow3" type="MultiMeshInstance3D" parent="Models"]
+multimesh = SubResource("MultiMesh_plow3")
+material_override = ExtResource("2_solid")
+layers = 1
+cast_shadow = 0
+
+[node name="plow3" type="MultiMeshInstance3D" parent="Occluders"]
+multimesh = SubResource("MultiMesh_plow3")
+material_override = ExtResource("3_sun_depth")
+layers = 2
+cast_shadow = 0
+
+[node name="serac0" type="MultiMeshInstance3D" parent="Models"]
+multimesh = SubResource("MultiMesh_serac0")
+material_override = ExtResource("2_solid")
+layers = 1
+cast_shadow = 0
+
+[node name="serac0" type="MultiMeshInstance3D" parent="Occluders"]
+multimesh = SubResource("MultiMesh_serac0")
+material_override = ExtResource("3_sun_depth")
+layers = 2
+cast_shadow = 0
+
+[node name="serac1" type="MultiMeshInstance3D" parent="Models"]
+multimesh = SubResource("MultiMesh_serac1")
+material_override = ExtResource("2_solid")
+layers = 1
+cast_shadow = 0
+
+[node name="serac1" type="MultiMeshInstance3D" parent="Occluders"]
+multimesh = SubResource("MultiMesh_serac1")
+material_override = ExtResource("3_sun_depth")
+layers = 2
+cast_shadow = 0
+
+[node name="serac2" type="MultiMeshInstance3D" parent="Models"]
+multimesh = SubResource("MultiMesh_serac2")
+material_override = ExtResource("2_solid")
+layers = 1
+cast_shadow = 0
+
+[node name="serac2" type="MultiMeshInstance3D" parent="Occluders"]
+multimesh = SubResource("MultiMesh_serac2")
+material_override = ExtResource("3_sun_depth")
+layers = 2
+cast_shadow = 0
+
+[node name="serac3" type="MultiMeshInstance3D" parent="Models"]
+multimesh = SubResource("MultiMesh_serac3")
+material_override = ExtResource("2_solid")
+layers = 1
+cast_shadow = 0
+
+[node name="serac3" type="MultiMeshInstance3D" parent="Occluders"]
+multimesh = SubResource("MultiMesh_serac3")
 material_override = ExtResource("3_sun_depth")
 layers = 2
 cast_shadow = 0

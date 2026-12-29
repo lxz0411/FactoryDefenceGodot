@@ -41,7 +41,7 @@ func present(stage: String, metal: int, reduced: bool, previews: Texture2D):
 	var info = D.data.stages[stage]
 	var is_lesson := stage == "academy"
 	var art_index := 0 if is_lesson else j + 1
-	var side = D.GRID if stage == "dunes" else 37
+	var side = D.GRID if stage in ["dunes", "polar"] else 37
 	$Header/Intro.text = "初始合金　%d" % metal
 	$Intel/Art.texture = load("res://assets/hud/landscape%d.jpg" % art_index)
 	$Intel/Relief.texture = load("res://assets/hud/relief%d.png" % art_index)
@@ -69,7 +69,7 @@ func present(stage: String, metal: int, reduced: bool, previews: Texture2D):
 		model.set_shader_parameter("live", true)
 
 
-func refresh(sockets: Dictionary, required: Array):
+func refresh(sockets: Dictionary, required: Array, pending: Dictionary):
 	for group in ["towers", "tactics"]:
 		var section = $Kit.get_node(group.capitalize())
 		var ids = sockets[group]
@@ -84,7 +84,9 @@ func refresh(sockets: Dictionary, required: Array):
 		for card in section.get_node("Cards").get_children():
 			var key = card.get_meta("unit")
 			var active = key in ids
-			var locked = key in required
+			var locked = key in required or pending.has(key)
+			card.get_node("Model").modulate = Color(.54, .65, .76, .58) if pending.has(key) else Color.WHITE
+			card.get_node("Lock").self_modulate = Color("ffcb7a") if pending.has(key) else Color.WHITE
 			card.get_node("Lock").visible = locked
 			card.mouse_default_cursor_shape = CURSOR_ARROW if locked else CURSOR_POINTING_HAND
 			card.get_node("Background").material.set_shader_parameter("locked", locked)
@@ -93,9 +95,12 @@ func refresh(sockets: Dictionary, required: Array):
 			card.get_node("Name").self_modulate = Color.WHITE if active else Color("88a5b5")
 
 
-func describe(id):
+func describe(id, hint := ""):
 	$Kit/Hint.text = "点击设施装入下方槽位，点击槽内设施可撤下。" if id == "" else D.types[id].name + "　" + D.types[id].desc
 	$Kit/Hint.self_modulate = Color.WHITE
+	if hint:
+		$Kit/Hint.text = hint
+		$Kit/Hint.self_modulate = Color("ffd18a")
 	for card in cards:
 		var key = card.get_meta("unit")
 		var highlighted: bool = id == key and not card.get_node("Lock").visible

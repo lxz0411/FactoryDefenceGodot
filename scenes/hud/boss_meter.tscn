@@ -229,3 +229,19 @@ anchor_right = 1
 anchor_bottom = 1
 mouse_filter = 2
 theme_override_styles/panel = SubResource("Track_shadow")
+
+[node name="Frost" type="ColorRect" parent="Stats/Track"]
+visible = false
+layout_mode = 1
+anchor_right = 1.0
+offset_top = -1.0
+offset_bottom = 3.0
+mouse_filter = 2
+color = Color(0.36, 0.93, 1, 1)
+
+[node name="Highlight" type="ColorRect" parent="Stats/Track/Frost"]
+layout_mode = 1
+anchor_right = 1.0
+offset_bottom = 1.0
+mouse_filter = 2
+color = Color(0.87, 1, 1, 1)

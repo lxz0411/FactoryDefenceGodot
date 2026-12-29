@@ -1,5 +1,6 @@
 [gd_scene format=3]
 
+[ext_resource type="Material" path="res://render/materials/shelf.tres" id="shelf"]
 [ext_resource type="Script" path="res://render/atmosphere.gd" id="1_atmosphere"]
 [ext_resource type="Material" path="res://render/materials/ground.tres" id="2_ground"]
 [ext_resource type="Material" path="res://render/materials/wind.tres" id="3_wind"]
@@ -17,6 +18,11 @@ size = Vector2(2, 2)
 [sub_resource type="PlaneMesh" id="PlaneMesh_1"]
 size = Vector2(200, 200)
 
+[sub_resource type="PlaneMesh" id="IceShelf"]
+size = Vector2(132, 132)
+subdivide_width = 395
+subdivide_depth = 395
+
 [sub_resource type="PlaneMesh" id="Relief"]
 size = Vector2(260, 260)
 subdivide_width = 255
@@ -31,6 +37,13 @@ script = ExtResource("1_atmosphere")
 extra_cull_margin = 6.0
 mesh = SubResource("Relief")
 material_override = ExtResource("2_ground")
+cast_shadow = 0
+
+[node name="Shelf" type="MeshInstance3D" parent="."]
+visible = false
+extra_cull_margin = 6.0
+mesh = SubResource("IceShelf")
+material_override = ExtResource("shelf")
 cast_shadow = 0
 
 [node name="ContactShadows" type="MeshInstance3D" parent="."]

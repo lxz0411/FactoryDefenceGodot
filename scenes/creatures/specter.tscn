@@ -1,0 +1,24 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/models/bug-specter.res" id="1_bug_specter"]
+[ext_resource type="Material" path="res://render/materials/specimen.tres" id="2_specimen"]
+[ext_resource type="ArrayMesh" path="res://assets/models/leg1specter.res" id="3_leg1specter"]
+[ext_resource type="ArrayMesh" path="res://assets/models/leg-1specter.res" id="4_leg_1specter"]
+
+[node name="Specter" type="Node3D"]
+metadata/species = "specter"
+
+[node name="Body" type="MeshInstance3D" parent="."]
+mesh = ExtResource("1_bug_specter")
+material_override = ExtResource("2_specimen")
+cast_shadow = 0
+
+[node name="Left" type="MeshInstance3D" parent="."]
+mesh = ExtResource("3_leg1specter")
+material_override = ExtResource("2_specimen")
+cast_shadow = 0
+
+[node name="Right" type="MeshInstance3D" parent="."]
+mesh = ExtResource("4_leg_1specter")
+material_override = ExtResource("2_specimen")
+cast_shadow = 0

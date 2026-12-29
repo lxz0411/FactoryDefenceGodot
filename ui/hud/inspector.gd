@@ -335,7 +335,7 @@ func refresh(m, _world, _force: bool):
 	var g = m.game
 	var i = m.selected
 	var b = g.buildings.get(i)
-	var terrain = g.terrain[i] if i != null else null
+	var terrain = "floe" if g.ice.has(i) else (g.terrain[i] if i != null else null)
 	var ore = D.data.ores.get(terrain)
 	var ground = g.terrain_info.get(terrain)
 	choosing = D.standing(b) and not D.choices(b).is_empty()
@@ -402,7 +402,7 @@ func refresh(m, _world, _force: bool):
 		"survey":
 			_header(
 				g.ore_name(i) if ore else ground.name,
-				Read.icon("factory" if ore else ("bug" if terrain == "nest" else "info"))
+				Read.icon("factory" if ore else ("bug" if terrain in ["nest", "whirlpool"] else "info"))
 			)
 			body.get_node("Survey").show()
 			body.get_node("Survey").refresh(g, i)

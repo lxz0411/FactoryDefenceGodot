@@ -13,7 +13,8 @@ export function drawRelief(canvas,index){
   const point=(i,j)=>{
     const x=i/n-.5,z=j/n-.5,d=Math.hypot(x,z)
     const ridge=Math.sin(17*x+index*2+1.8*Math.sin(z*6))+Math.cos(18*z+Math.sin(x*10))+Math.cos(x*26-z*23)*.5
-    const y=Math.max(0,(1.9+ridge)*ramp(d,.13,.47))*24
+    const sea=index===4&&x>.064+.376*(2*z)**5
+    const y=sea?-6+1.7*Math.sin(50*x+z*18):Math.max(0,(1.9+ridge)*ramp(d,.13,.47))*24
     return [360+(i-j)*step,205+(i+j-n)*step*.506-y]
   }
   const line=(a,b,c,w=1)=>{
@@ -23,9 +24,10 @@ export function drawRelief(canvas,index){
   for(let u=0;u<2*n;u++)for(let i=Math.max(0,u-n+1);i<=Math.min(n-1,u);i++){
     const j=u-i,p=point(i,j),r=point(i+1,j),q=point(i+1,j+1),s=point(i,j+1)
     ctx.beginPath();ctx.moveTo(...p);ctx.lineTo(...r);ctx.lineTo(...q);ctx.lineTo(...s);ctx.closePath()
-    ctx.fillStyle='#071d29';ctx.fill()
+    const water=index===4&&i/n-.5>.064+.376*(2*j/n-1)**5
+    ctx.fillStyle=water?'#082541':'#071d29';ctx.fill()
     ctx.fillStyle=base+(p[1]-q[1]>-8?'4c':'17');ctx.fill()
-    ctx.strokeStyle=edge+'80';ctx.lineWidth=1;ctx.stroke()
+    ctx.strokeStyle=water?'#37a6ff81':edge+'80';ctx.lineWidth=1;ctx.stroke()
     if(i===n-1||j===n-1)line(q,[q[0],q[1]+28],base+'9e')
   }
   const ring=(y,r,c,w=2)=>{

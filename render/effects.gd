@@ -187,6 +187,11 @@ func facilities(w, g, t, ui):
 		var field = D.has(b, "reach") and not b.off and not b.get("upgrade") and not ui.get("underground")
 		if not w.rig.on_screen(p.x, p.z, D.reach(b) if field else 2):
 			continue
+		if b.get("dragUntil", 0.) > g.time and not ui.get("underground"):
+			var f: float = minf(1., (b.dragUntil - g.time)*2.)
+			for j in 5:
+				var a := j * TAU / 5.
+				shards.emit(p+radial(a,.391,.28),radial(a,.21,.8),Vector3(.085,.39,.092)*f,a,0x89baff,.18)
 		if b.get("upgrade"):
 			var done = 1 - b.upgrade.remaining / b.upgrade.duration
 			var u := 0.6 if w.reduced else fmod(t * 0.89, 1)
@@ -200,6 +205,15 @@ func facilities(w, g, t, ui):
 		if b.off or b.get("upgrade") or (D.types[b.type].group == 0 and g.status(b) != "running"):
 			continue
 		match b.type:
+			"cryo":
+				var k := .19 if w.reduced else .16 + .09 * wave(3.3*t)
+				light.glow(p+Vector3.UP*.974,.697,0x5af5ff,k)
+				if D.has(b,"diamond"):
+					var charge := clampf(1. - b.cd / D.fire_rate(b), 0., 1.)
+					for j in 3:
+						var a: float = 3.2*t+j*TAU/3.
+						var spot := p+radial(a,.263*(1.-.67*charge),1.04+.57*charge)
+						light.glow(spot,.156,0xa8faff,.69)
 			"ammo":
 				for j in 9:
 					var f := fmod(t * 0.69 + j * 0.219, 1)
@@ -258,7 +272,7 @@ func facilities(w, g, t, ui):
 					light.glow(p + Vector3((j - 1) * 0.15, 1.45, 0), 0.24, 0xffba44, 0.95)
 				if b.get("laserTarget") != null:
 					for enemy in g.enemies:
-						if enemy.id != b.laserTarget or not g.visible(enemy):
+						if enemy.id != b.laserTarget or not g.targetable(enemy):
 							continue
 						var yaw = w.yaws.get(b.i, b.yaw)
 						var factor = 1 + D.curve(b.level).steps * 0.0075

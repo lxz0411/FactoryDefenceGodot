@@ -21,6 +21,7 @@
 [ext_resource type="Texture2D" path="res://assets/hud/thumb/arc.png" id="19_arc"]
 [ext_resource type="Texture2D" path="res://assets/hud/thumb/rail.png" id="20_rail"]
 [ext_resource type="Texture2D" path="res://assets/hud/thumb/quake.png" id="20_quake"]
+[ext_resource type="Texture2D" path="res://assets/hud/thumb/cryo.png" id="20_cryo"]
 [ext_resource type="Texture2D" path="res://assets/hud/icons/radar.png" id="21_radar"]
 [ext_resource type="Texture2D" path="res://assets/hud/thumb/wall.png" id="22_wall"]
 [ext_resource type="Texture2D" path="res://assets/hud/thumb/beacon.png" id="23_beacon"]
@@ -82,6 +83,10 @@ shader = ExtResource("6_tile")
 shader_parameter/accent = Color(1, 0.741176, 0.458824, 1)
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_Quake"]
+shader = ExtResource("6_tile")
+shader_parameter/accent = Color(1, 0.741176, 0.458824, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_Cryo"]
 shader = ExtResource("6_tile")
 shader_parameter/accent = Color(1, 0.741176, 0.458824, 1)
 
@@ -1629,6 +1634,137 @@ theme_override_colors/font_color = Color(0.439216, 0.917647, 1, 1)
 clip_text = true
 visible = false
 
+[node name="Cryo" type="Button" parent="Tray/Groups/Frontline/Defense/Cards"]
+layout_mode = 2
+mouse_filter = 0
+text = ""
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 16
+theme_type_variation = &"Bare"
+size_flags_horizontal = 3
+metadata/tool = "cryo"
+metadata/hint = "tool/cryo"
+
+[node name="Base" type="ColorRect" parent="Tray/Groups/Frontline/Defense/Cards/Cryo"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(1, 1, 1, 1)
+material = SubResource("ShaderMaterial_Cryo")
+
+[node name="Model" type="TextureRect" parent="Tray/Groups/Frontline/Defense/Cards/Cryo"]
+material = SubResource("DockPortrait")
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1
+grow_horizontal = 2
+offset_left = 2
+offset_top = 12
+offset_right = -2
+offset_bottom = 68
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("20_cryo")
+stretch_mode = 5
+
+[node name="Name" type="Label" parent="Tray/Groups/Frontline/Defense/Cards/Cryo"]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1
+grow_horizontal = 2
+offset_top = 72
+offset_bottom = 100
+mouse_filter = 2
+text = "速冻机"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("8_bold")
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.929412, 0.964706, 1, 1)
+clip_text = true
+metadata/catalog_text = "{units.cryo.name}"
+
+[node name="Metal" type="TextureRect" parent="Tray/Groups/Frontline/Defense/Cards/Cryo"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -20
+offset_top = 99
+offset_right = -5
+offset_bottom = 114
+mouse_filter = 2
+expand_mode = 1
+texture = ExtResource("9_metal")
+stretch_mode = 5
+
+[node name="Cost" type="Label" parent="Tray/Groups/Frontline/Defense/Cards/Cryo"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -3
+offset_top = 94
+offset_right = 44
+offset_bottom = 120
+mouse_filter = 2
+text = "65"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("10_digits")
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(0.698039, 0.796078, 0.85098, 1)
+clip_text = true
+metadata/catalog_text = "{units.cryo.cost}"
+
+[node name="Key" type="Panel" parent="Tray/Groups/Frontline/Defense/Cards/Cryo"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1
+anchor_right = 1
+offset_left = -23
+offset_top = 3
+offset_right = -3
+offset_bottom = 18
+mouse_filter = 2
+theme_override_styles/panel = ExtResource("11_tag")
+
+[node name="Text" type="Label" parent="Tray/Groups/Frontline/Defense/Cards/Cryo/Key"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+text = "O"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("10_digits")
+theme_override_font_sizes/font_size = 11
+theme_override_colors/font_color = Color(0.768627, 0.85098, 0.909804, 1)
+clip_text = true
+metadata/catalog_text = "{keys.cryo}"
+
+[node name="Star" type="Label" parent="Tray/Groups/Frontline/Defense/Cards/Cryo"]
+layout_mode = 0
+offset_left = 5
+offset_right = 23
+offset_bottom = 20
+mouse_filter = 2
+text = "◆"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("10_digits")
+theme_override_font_sizes/font_size = 12
+theme_override_colors/font_color = Color(0.439216, 0.917647, 1, 1)
+clip_text = true
+visible = false
+
 [node name="Support" type="Control" parent="Tray/Groups/Frontline"]
 layout_mode = 2
 mouse_filter = 2
@@ -2551,6 +2687,7 @@ metadata/catalog_text = "{controls.dockToggle.label}"
 [connection signal="pressed" from="Tray/Groups/Frontline/Defense/Cards/Arc" to="." method="_on_action" binds=["tool/arc"]]
 [connection signal="pressed" from="Tray/Groups/Frontline/Defense/Cards/Rail" to="." method="_on_action" binds=["tool/rail"]]
 [connection signal="pressed" from="Tray/Groups/Frontline/Defense/Cards/Quake" to="." method="_on_action" binds=["tool/quake"]]
+[connection signal="pressed" from="Tray/Groups/Frontline/Defense/Cards/Cryo" to="." method="_on_action" binds=["tool/cryo"]]
 [connection signal="pressed" from="Tray/Groups/Frontline/Support/Cards/Wall" to="." method="_on_action" binds=["tool/wall"]]
 [connection signal="pressed" from="Tray/Groups/Frontline/Support/Cards/Beacon" to="." method="_on_action" binds=["tool/beacon"]]
 [connection signal="pressed" from="Tray/Groups/Frontline/Support/Cards/Depot" to="." method="_on_action" binds=["tool/depot"]]

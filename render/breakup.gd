@@ -57,7 +57,8 @@ func burst(w, e):
 				if not active.has(key):
 					active[key] = []
 				active[key].append({
-					"pose": pose, "age": 0., "seed": randf(), "motion": .24 if w.reduced else 1.
+					"pose": pose, "age": 0., "seed": randf(), "motion": .24 if w.reduced else 1.,
+					"sink": 1. if e.get("sunk") else 0.
 				})
 
 
@@ -80,4 +81,4 @@ func advance(dt: float):
 		for j in pieces.size():
 			var item = pieces[j]
 			pool.set_instance_transform(j, item.pose)
-			pool.set_instance_custom_data(j, Color(item.age, item.seed, item.motion, 0.))
+			pool.set_instance_custom_data(j, Color(item.age, item.seed, item.motion, item.sink))

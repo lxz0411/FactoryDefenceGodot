@@ -25,7 +25,7 @@ func _init(maps: Node):
 			var i := D.cell(x, z)
 			assert(i >= 0, "Map landmark beyond boundary")
 			var kind = anchor.get_meta("terrain")
-			if kind == "nest":
+			if kind in ["nest", "whirlpool"]:
 				for nest in D.nests[mode]:
 					if nest.code == String(anchor.name):
 						nest.x = x

@@ -54,6 +54,63 @@
 
 [ext_resource type="ArrayMesh" path="res://assets/models/mod-tunnel.res" id="mesh_mod_tunnel"]
 
+[ext_resource type="ArrayMesh" path="res://assets/models/cryo-top.res" id="mesh_cryo_top"]
+[ext_resource type="ArrayMesh" path="res://assets/models/mod-permafrost.res" id="mesh_mod_permafrost"]
+[ext_resource type="ArrayMesh" path="res://assets/models/mod-brittle.res" id="mesh_mod_brittle"]
+[ext_resource type="ArrayMesh" path="res://assets/models/mod-supercool.res" id="mesh_mod_supercool"]
+[ext_resource type="ArrayMesh" path="res://assets/models/mod-nitrogen.res" id="mesh_mod_nitrogen"]
+[ext_resource type="ArrayMesh" path="res://assets/models/mod-diamond.res" id="mesh_mod_diamond"]
+[ext_resource type="ArrayMesh" path="res://assets/models/mod-hail.res" id="mesh_mod_hail"]
+
+[sub_resource type="MultiMesh" id="MultiMesh_cryo_top"]
+resource_local_to_scene = true
+transform_format = 1
+use_colors = false
+mesh = ExtResource("mesh_cryo_top")
+custom_aabb = AABB(-25,-4,-25,50,12,50)
+
+[sub_resource type="MultiMesh" id="MultiMesh_mod_permafrost"]
+resource_local_to_scene = true
+transform_format = 1
+use_colors = false
+mesh = ExtResource("mesh_mod_permafrost")
+custom_aabb = AABB(-25,-4,-25,50,12,50)
+
+[sub_resource type="MultiMesh" id="MultiMesh_mod_brittle"]
+resource_local_to_scene = true
+transform_format = 1
+use_colors = false
+mesh = ExtResource("mesh_mod_brittle")
+custom_aabb = AABB(-25,-4,-25,50,12,50)
+
+[sub_resource type="MultiMesh" id="MultiMesh_mod_supercool"]
+resource_local_to_scene = true
+transform_format = 1
+use_colors = false
+mesh = ExtResource("mesh_mod_supercool")
+custom_aabb = AABB(-25,-4,-25,50,12,50)
+
+[sub_resource type="MultiMesh" id="MultiMesh_mod_nitrogen"]
+resource_local_to_scene = true
+transform_format = 1
+use_colors = false
+mesh = ExtResource("mesh_mod_nitrogen")
+custom_aabb = AABB(-25,-4,-25,50,12,50)
+
+[sub_resource type="MultiMesh" id="MultiMesh_mod_diamond"]
+resource_local_to_scene = true
+transform_format = 1
+use_colors = false
+mesh = ExtResource("mesh_mod_diamond")
+custom_aabb = AABB(-25,-4,-25,50,12,50)
+
+[sub_resource type="MultiMesh" id="MultiMesh_mod_hail"]
+resource_local_to_scene = true
+transform_format = 1
+use_colors = false
+mesh = ExtResource("mesh_mod_hail")
+custom_aabb = AABB(-25,-4,-25,50,12,50)
+
 [sub_resource type="MultiMesh" id="MultiMesh_1"]
 resource_local_to_scene = true
 transform_format = 1
@@ -881,6 +938,90 @@ cast_shadow = 0
 
 [node name="quake-top" type="MultiMeshInstance3D" parent="Occluders"]
 multimesh = SubResource("MultiMesh_quake_top")
+material_override = ExtResource("3_sun_depth")
+layers = 2
+cast_shadow = 0
+
+[node name="cryo-top" type="MultiMeshInstance3D" parent="Models"]
+multimesh = SubResource("MultiMesh_cryo_top")
+material_override = ExtResource("2_solid")
+layers = 1
+cast_shadow = 0
+
+[node name="cryo-top" type="MultiMeshInstance3D" parent="Occluders"]
+multimesh = SubResource("MultiMesh_cryo_top")
+material_override = ExtResource("3_sun_depth")
+layers = 2
+cast_shadow = 0
+
+[node name="mod-permafrost" type="MultiMeshInstance3D" parent="Models"]
+multimesh = SubResource("MultiMesh_mod_permafrost")
+material_override = ExtResource("2_solid")
+layers = 1
+cast_shadow = 0
+
+[node name="mod-permafrost" type="MultiMeshInstance3D" parent="Occluders"]
+multimesh = SubResource("MultiMesh_mod_permafrost")
+material_override = ExtResource("3_sun_depth")
+layers = 2
+cast_shadow = 0
+
+[node name="mod-brittle" type="MultiMeshInstance3D" parent="Models"]
+multimesh = SubResource("MultiMesh_mod_brittle")
+material_override = ExtResource("2_solid")
+layers = 1
+cast_shadow = 0
+
+[node name="mod-brittle" type="MultiMeshInstance3D" parent="Occluders"]
+multimesh = SubResource("MultiMesh_mod_brittle")
+material_override = ExtResource("3_sun_depth")
+layers = 2
+cast_shadow = 0
+
+[node name="mod-supercool" type="MultiMeshInstance3D" parent="Models"]
+multimesh = SubResource("MultiMesh_mod_supercool")
+material_override = ExtResource("2_solid")
+layers = 1
+cast_shadow = 0
+
+[node name="mod-supercool" type="MultiMeshInstance3D" parent="Occluders"]
+multimesh = SubResource("MultiMesh_mod_supercool")
+material_override = ExtResource("3_sun_depth")
+layers = 2
+cast_shadow = 0
+
+[node name="mod-nitrogen" type="MultiMeshInstance3D" parent="Models"]
+multimesh = SubResource("MultiMesh_mod_nitrogen")
+material_override = ExtResource("2_solid")
+layers = 1
+cast_shadow = 0
+
+[node name="mod-nitrogen" type="MultiMeshInstance3D" parent="Occluders"]
+multimesh = SubResource("MultiMesh_mod_nitrogen")
+material_override = ExtResource("3_sun_depth")
+layers = 2
+cast_shadow = 0
+
+[node name="mod-diamond" type="MultiMeshInstance3D" parent="Models"]
+multimesh = SubResource("MultiMesh_mod_diamond")
+material_override = ExtResource("2_solid")
+layers = 1
+cast_shadow = 0
+
+[node name="mod-diamond" type="MultiMeshInstance3D" parent="Occluders"]
+multimesh = SubResource("MultiMesh_mod_diamond")
+material_override = ExtResource("3_sun_depth")
+layers = 2
+cast_shadow = 0
+
+[node name="mod-hail" type="MultiMeshInstance3D" parent="Models"]
+multimesh = SubResource("MultiMesh_mod_hail")
+material_override = ExtResource("2_solid")
+layers = 1
+cast_shadow = 0
+
+[node name="mod-hail" type="MultiMeshInstance3D" parent="Occluders"]
+multimesh = SubResource("MultiMesh_mod_hail")
 material_override = ExtResource("3_sun_depth")
 layers = 2
 cast_shadow = 0

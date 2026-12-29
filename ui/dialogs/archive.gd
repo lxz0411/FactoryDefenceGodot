@@ -24,7 +24,7 @@ func present(m):
 			total += 1
 		card.get_node("Index").text = "%02d" % number
 		card.get_node("Callsign").text = _name(number) if used else "空存档"
-		card.get_node("Status").text = "当前玩家" if number == active else ("已创建" if used else "＋")
+		card.get_node("Status").text = "当前玩家" if number == active else ("已创建" if used else "+")
 		ink(card.get_node("Status"), "65f1ce" if number == active else "7da0b6")
 		ink(card.get_node("Callsign"), "f4f9ff" if used else "aec7d8")
 		var status = entry.get("status")

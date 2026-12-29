@@ -1,0 +1,24 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/models/bug-siren.res" id="1_bug_siren"]
+[ext_resource type="Material" path="res://render/materials/specimen.tres" id="2_specimen"]
+[ext_resource type="ArrayMesh" path="res://assets/models/leg1siren.res" id="3_leg1siren"]
+[ext_resource type="ArrayMesh" path="res://assets/models/leg-1siren.res" id="4_leg_1siren"]
+
+[node name="Siren" type="Node3D"]
+metadata/species = "siren"
+
+[node name="Body" type="MeshInstance3D" parent="."]
+mesh = ExtResource("1_bug_siren")
+material_override = ExtResource("2_specimen")
+cast_shadow = 0
+
+[node name="Left" type="MeshInstance3D" parent="."]
+mesh = ExtResource("3_leg1siren")
+material_override = ExtResource("2_specimen")
+cast_shadow = 0
+
+[node name="Right" type="MeshInstance3D" parent="."]
+mesh = ExtResource("4_leg_1siren")
+material_override = ExtResource("2_specimen")
+cast_shadow = 0

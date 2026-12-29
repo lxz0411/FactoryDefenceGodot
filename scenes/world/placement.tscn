@@ -8,6 +8,7 @@
 [ext_resource type="PackedScene" path="res://scenes/units/arc.tscn" id="6_arc"]
 [ext_resource type="PackedScene" path="res://scenes/units/rail.tscn" id="7_rail"]
 [ext_resource type="PackedScene" path="res://scenes/units/quake.tscn" id="14_quake"]
+[ext_resource type="PackedScene" path="res://scenes/units/cryo.tscn" id="14_cryo"]
 [ext_resource type="PackedScene" path="res://scenes/units/wall.tscn" id="8_wall"]
 [ext_resource type="PackedScene" path="res://scenes/units/beacon.tscn" id="9_beacon"]
 [ext_resource type="PackedScene" path="res://scenes/units/foundry.tscn" id="10_foundry"]
@@ -39,6 +40,9 @@ visible = false
 visible = false
 
 [node name="quake" parent="." instance=ExtResource("14_quake")]
+visible = false
+
+[node name="cryo" parent="." instance=ExtResource("14_cryo")]
 visible = false
 
 [node name="wall" parent="." instance=ExtResource("8_wall")]

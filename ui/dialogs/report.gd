@@ -22,10 +22,21 @@ func present(m):
 		if win
 		else "第 %d 波突破了防线。" % g.wave + ("可返回本波开始前重新布防。" if g.checkpoint else "")
 	)
+	if win and g.polar:
+		$Info.text = "海雾散去，极昼冰岸的补给线已恢复。"
+	$Reward.visible = not g.trophy.is_empty() and not g.endless
+	$Info.visible = not $Reward.visible
+	if $Reward.visible:
+		var tower: String = D.types[g.trophy].name
+		$Reward/Plan/Tower.texture = Read.thumb(g.trophy)
+		$Reward/Item.text = "获得物品「%s的蓝图」" % tower
+		$Reward/Unlock.text = "已解锁" + tower
+	elif win and D.BLUEPRINTS.has(g.mode) and not m.profile.owns(D.BLUEPRINTS[g.mode]):
+		$Info.text = "首领突破了防线。再次挑战并击败首领可获得蓝图。"
 	rows = [
 		["已守波次", maxi(0, g.wave - (0 if win else 1))],
 		["累计歼敌", g.kills],
-		["发现虫巢", "%d / %d" % [g.known.size(), g.nests.size()]]
+		["发现巢穴" if g.polar else "发现虫巢", "%d / %d" % [g.known.size(), g.nests.size()]]
 	]
 	for i in 3:
 		var cell = get_node("Result" + str(i))

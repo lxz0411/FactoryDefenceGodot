@@ -41,6 +41,8 @@ static func promote_earned(g, b):
 	if b.level == D.data.tiers[-1]:
 		b.xp = 0
 	Hull.resume_refits(b)
+	if D.has(b, "supercool"):
+		g.refresh_cooling()
 	g.revision += 1
 	g.publish(
 		"upgrade", {"i": b.i, "level": b.level, "choice": not D.choices(b).is_empty(), "automatic": true}
@@ -69,11 +71,16 @@ static func hit(
 	flash := true,
 	execute := false
 ):
-	if e.hp <= 0 or damage <= 0:
+	if damage <= 0 or not g.attackable(e):
 		return
-	assist(e, b)
+	var burning := kind == "burn"
+	if burning:
+		kind = "magic"
 	if not kind:
 		kind = D.damage_kind(b.type if b else null)
+	if e.get("shellHP", 0.) > 0 and kind == "magic" and not burning:
+		return
+	assist(e, b)
 	var cfg = D.bugs[e.type]
 	var resistance: float = D.resistance(e, kind)
 	var resist: float = resistance * (1 - penetration)
@@ -86,6 +93,20 @@ static func hit(
 	var dealt: float = damage * (1.0 - resist / (resist + D.rules.resistK)) * vulnerability * voltage
 	if e.get("quantum", 0) > 0:
 		dealt *= D.effects.tunnel.damage
+	if kind == "physical" and e.get("brittle", 0.) > 0:
+		dealt *= D.effects.brittle.damage
+	if e.get("shellHP", 0.) > 0:
+		# Resistance and vulnerability apply once. Only the absorbed portion
+		# earns the ice multiplier, including on the hit that breaks it.
+		var scale: float = D.rules.shellBurn if burning else D.rules.shellPhysical
+		var absorbed := minf(dealt, e.shellHP / scale)
+		e.shellHP = D.precise(e.shellHP - absorbed * scale)
+		dealt -= absorbed
+		if e.shellHP <= D.EPS:
+			e.erase("shellHP")
+			e.iceLock = D.rules.shellBreak
+			if g.visible(e):
+				g.publish("iceBreak", {"x": e.x, "z": e.z, "r": 1.45})
 	e.hp = D.precise(e.hp - dealt)
 	var shatter: bool = (
 		execute
@@ -99,6 +120,9 @@ static func hit(
 	if flash:
 		e.hurt = 0.1
 	if e.hp <= 0:
+		if D.boss(e.type) and D.BLUEPRINTS.has(g.mode) and D.data.stages[g.mode].boss == e.type:
+			g.trophy = D.BLUEPRINTS[g.mode]
+			g.publish("blueprint", {"id": g.trophy, "mode": g.mode})
 		g.credit("metal", cfg.reward)
 		g.kills += 1
 		g.chain = g.streak + 1

@@ -2,7 +2,7 @@ import {index,requireKeys} from './csv.js'
 
 // The coordinate layout is also the on-disk tile numbering. Do not resize
 // these bounds without migrating saves, map textures and the path field.
-export const radius={campaign:18,dunes:21}
+export const radius={campaign:18,dunes:21,polar:21}
 export const pass={left:-4,right:4,top:-14,bottom:2}
 export const gates=[{x:0,z:-13,dir:'北',code:'N',start:1},{x:4,z:-2,dir:'东',code:'E',start:6}]
 
@@ -41,7 +41,7 @@ export function loadMaps(rows,{terrain,ores,nests,rules,units}){
     return {inner,outer,deposits,clusters:r.int('外圈地形簇数',0),retain:r.num('外圈地形保留率',0,1)}
   })
   requireKeys('maps',maps,Object.keys(radius))
-  const sites={campaign:[],dunes:[]},used=new Set()
+  const sites={campaign:[],dunes:[],polar:[]},used=new Set()
   const types=[...Object.keys(terrain).filter(t=>t!=='nest'),...Object.keys(ores)]
   for(const r of rows('sites','关卡,地形,X,Z,保留')){
     const mode=r.choice('关卡',Object.keys(sites)),type=r.choice('地形',types)

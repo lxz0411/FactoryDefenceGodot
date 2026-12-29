@@ -19,7 +19,8 @@ const fields={
   cargo:['item','amount'],demolish:[],construction:['seconds'],promoted:['unit','level'],
   upgraded:['unit','level'],specialize:['skill'],discover:['dir','code','wave'],collect:['metal','ammo'],
   warning:['wave','seconds'],early:['amount'],undefended:['wave'],incoming:['wave'],perfect:['wave','amount'],
-  clear:['wave','amount'],destroyed:['units'],hitCore:[],ammoLow:[],powerLow:[],highArmor:[],
+  clear:['wave','amount'],destroyed:['units'],hitCore:[],
+  blueprint:['unit'],sunk:['units'],vortex:['dir','code','wave'],tide:['wave'],ammoLow:[],powerLow:[],highArmor:[],
   highMagicResist:[],extendRoute:[],repair:[],sell:['amount']
 }
 export function loadNotices(rows){

@@ -1,0 +1,95 @@
+[gd_scene format=3]
+
+[ext_resource type="Font" path="res://ui/theme/digits.tres" id="12_digits"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2"]
+bg_color = Color(0.215686, 0.12549, 0.168627, 0.929412)
+border_color = Color(0.780392, 0.47451, 0.376471, 1)
+anti_aliasing = true
+border_width_left = 2
+border_width_right = 2
+border_width_top = 2
+border_width_bottom = 2
+corner_radius_top_left = 32
+corner_radius_top_right = 32
+corner_radius_bottom_left = 32
+corner_radius_bottom_right = 32
+shadow_color = Color(0, 0.0196078, 0.0509804, 0.521569)
+shadow_size = 6
+shadow_offset = Vector2(0, 3)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3"]
+bg_color = Color(0.937255, 0.294118, 0.262745, 1)
+border_color = Color(1, 0.870588, 0.67451, 1)
+anti_aliasing = true
+border_width_left = 1
+border_width_right = 1
+border_width_top = 1
+border_width_bottom = 1
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_left = 12
+corner_radius_bottom_right = 12
+shadow_color = Color(0, 0.0196078, 0.0509804, 0.521569)
+shadow_size = 4
+shadow_offset = Vector2(0, 3)
+
+[node name="Contact" type="Button"]
+mouse_filter = 0
+text = ""
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 16
+theme_type_variation = &"Bare"
+custom_minimum_size = Vector2(62, 64)
+visible = false
+
+[node name="Face" type="Panel" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+offset_left = 1
+offset_top = 1
+offset_right = -1
+offset_bottom = -1
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_2")
+
+[node name="Portrait" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = -2
+offset_top = 6
+offset_right = 64
+offset_bottom = 58
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Badge" type="Panel" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1
+anchor_right = 1
+offset_left = -20
+offset_right = 2
+offset_bottom = 22
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_3")
+
+[node name="Alert" type="Label" parent="Badge"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+text = "!"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("12_digits")
+theme_override_font_sizes/font_size = 17
+theme_override_colors/font_color = Color(1, 0.94902, 0.905882, 1)
+clip_text = true

@@ -19,6 +19,10 @@
 [ext_resource type="AudioStream" path="res://assets/audio/shatter.wav" id="23_shatter"]
 [ext_resource type="AudioStream" path="res://assets/audio/aftershock.wav" id="22_aftershock"]
 [ext_resource type="AudioStream" path="res://assets/audio/quake.wav" id="21_quake"]
+[ext_resource type="AudioStream" path="res://assets/audio/cryo.wav" id="21_cryo"]
+[ext_resource type="AudioStream" path="res://assets/audio/iceBreak.wav" id="21_iceBreak"]
+[ext_resource type="AudioStream" path="res://assets/audio/siren.wav" id="21_siren"]
+[ext_resource type="AudioStream" path="res://assets/audio/thaw.wav" id="21_thaw"]
 [ext_resource type="AudioStream" path="res://assets/audio/specialize.wav" id="72_specialize"]
 [ext_resource type="AudioStream" path="res://assets/audio/warning.wav" id="73_warning"]
 [ext_resource type="AudioStream" path="res://assets/audio/music/menu.ogg" id="music_menu"]
@@ -123,6 +127,26 @@ bus = &"Effects"
 
 [node name="quake" type="AudioStreamPlayer" parent="Effects"]
 stream = ExtResource("21_quake")
+max_polyphony = 4
+bus = &"Effects"
+
+[node name="cryo" type="AudioStreamPlayer" parent="Effects"]
+stream = ExtResource("21_cryo")
+max_polyphony = 4
+bus = &"Effects"
+
+[node name="iceBreak" type="AudioStreamPlayer" parent="Effects"]
+stream = ExtResource("21_iceBreak")
+max_polyphony = 4
+bus = &"Effects"
+
+[node name="siren" type="AudioStreamPlayer" parent="Effects"]
+stream = ExtResource("21_siren")
+max_polyphony = 4
+bus = &"Effects"
+
+[node name="thaw" type="AudioStreamPlayer" parent="Effects"]
+stream = ExtResource("21_thaw")
 max_polyphony = 4
 bus = &"Effects"
 

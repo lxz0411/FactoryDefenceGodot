@@ -72,6 +72,15 @@ static func capture(g, with_checkpoint: bool) -> Dictionary:
 	if g.teaching:
 		state.guideRead = g.guide_read
 		state.guidePending = g.guide_pending
+	if g.trophy:
+		state.trophy = g.trophy
+	if g.polar:
+		var melting := []
+		for i in g.ice:
+			if g.ice[i] > g.time:
+				melting.append({"i": i, "until": g.ice[i]})
+		if melting:
+			state.melting = melting
 	if g.quakes:
 		state.quakes = g.quakes
 	if g.gm:
@@ -190,7 +199,7 @@ static func reroute_mines(g):
 		if e.from != start:
 			e.erase("trail")
 		e.from = start
-		e.to = Terrain.next_tile(start, g.field)
+		e.to = Terrain.next_tile(start, g.field, -1, g.terrain)
 		e.progress = 0.
 		Seismic.position_on_path(e)
 
@@ -217,6 +226,7 @@ static func apply(g, state: Dictionary) -> bool:
 	if s.has("cacheSites"):
 		s.cacheSites = unique_ids(s.cacheSites, g.terrain.size(), count - s.collected.size(), s.collected)
 	g.gm = s.get("gm", {})
+	g.trophy = s.get("trophy", "")
 	g.quakes = s.get("quakes", [])
 	if (
 		not s.get("coreLevel") is int
@@ -301,7 +311,13 @@ static func apply(g, state: Dictionary) -> bool:
 		if Pipes.valid(key) and Pipes.ends(key)[1] < g.terrain.size():
 			g.pipes[key] = true
 	for i in s.collected:
+		if g.polar and g.terrain[i] in ["water", "whirlpool", "nest"]:
+			return false
 		g.terrain[i] = null
+	for item in s.get("melting", []):
+		if g.terrain[item.i] != "water" or g.ice.has(item.i):
+			return false
+		g.ice[item.i] = item.until
 	for b in g.buildings.values():
 		if b.type == "mine" and g.terrain[b.i] not in D.ORE:
 			return false
@@ -324,6 +340,16 @@ static func apply(g, state: Dictionary) -> bool:
 			g.buildings[smelter].legacyStorage = 1
 		retrofit += 60
 	g.update_world(true)
+	if g.polar:
+		for i in g.buildings:
+			if g.terrain[i] in Terrain.WATER and not g.ice.has(i):
+				return false
+		for e in g.enemies:
+			if e.type not in D.MARINE and (g.terrain[e.from] in Terrain.WATER or g.terrain[e.to] in Terrain.WATER):
+				return false
+		for n in g.nests:
+			if g.field[n.i] < 0:
+				return false
 	if obsolete.any(func(b): return b.type == "mine"):
 		reroute_mines(g)
 	for gun in g.guns:

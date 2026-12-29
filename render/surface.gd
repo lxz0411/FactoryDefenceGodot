@@ -12,6 +12,7 @@ var facilities
 var rigs: Dictionary = D.load_json("res://assets/data/rigs.json").units
 var sources := []
 var clearable := []
+var drift_ice := []
 var animated := []
 var geometry := {}
 var last_pick := {}
@@ -30,6 +31,7 @@ func refresh(g):
 	terrain.begin()
 	sources.clear()
 	clearable.clear()
+	drift_ice.clear()
 	var rng := D.Sequence.new(g.seed_value + 152)
 	for i in g.terrain.size():
 		var r := rng.next()
@@ -44,7 +46,26 @@ func refresh(g):
 		var selectable := false
 		if kind in CLEARABLE:
 			clearable.append(i)
-		if g.desert and kind in CLEARABLE:
+		if g.polar and kind in CLEARABLE:
+			key = ("plow" if kind == "ruins" else "serac") + str(n % 4)
+		elif g.polar and kind == "water" and not g.ice.has(i):
+			for j in D.near[i]:
+				if g.terrain[j] in ["water", "whirlpool"]:
+					continue
+				var normal := D.pos(j) - D.pos(i)
+				var along := Vector3(normal.z, 0, -normal.x)
+				for side in [-1, 0, 1]:
+					var point := D.pos(i) + normal * (0.15 + r * .19)
+					point += along * (side * .34 + .08 * sin(i + side))
+					if side == 1:
+						point -= normal * (0.4 + 0.43 * r)
+					drift_ice.append({
+						"point": point, "angle": angle + side * 2.73,
+						"scale": (.31 + r * .54) if side == 0 else .12 + r * .28,
+						"key": "floe" + str((i + side + 4) % 4)
+					})
+				break
+		elif g.desert and kind in CLEARABLE:
 			key = "dune-" + kind + str(n)
 			if kind == "ruins":
 				yaw = floor(angle * 2 / PI) * PI / 2
@@ -70,6 +91,8 @@ func refresh(g):
 					var p := D.pos(i) + Vector3(0.29 * side, 0.04, 0.24 * side)
 					terrain.selectable(i, key, p, angle + side * 0.9, 0.62)
 			selectable = true
+		elif kind == "whirlpool":
+			sources.append({"i": i, "type": kind, "phase": angle})
 		elif kind in ["nest", "cache"]:
 			key = kind
 			yaw = angle * 0.23
@@ -78,7 +101,7 @@ func refresh(g):
 			layout.place(terrain, i, kind, key, yaw, extent, selectable, g.teaching)
 		if selectable:
 			sources.append({"i": i, "type": kind, "phase": angle, "rich": g.rich.has(i)})
-		if D.xs[i] % 3 == 0 and D.zs[i] % 3 == 0:
+		if not g.polar and D.xs[i] % 3 == 0 and D.zs[i] % 3 == 0:
 			terrain.add(("dune-sand" if g.desert else "debris") + str(n), D.pos(i), angle)
 	terrain.commit()
 	facilities.begin()

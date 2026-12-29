@@ -27,7 +27,7 @@ func run():
 		check(record.species == type, "specimen " + type)
 		check(record.models.get_child(j).visible, "mesh " + type)
 		await frames(3)
-		if j in [5, 7]:
+		if j in [5, 7, 10, 11, 12]:
 			await shot("book-" + type)
 		key(KEY_DOWN)
 	tap(book.tabs[4])

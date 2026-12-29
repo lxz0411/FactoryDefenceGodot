@@ -51,7 +51,19 @@
     "railWidth": 0.98,
     "endlessLimit": 860,
     "endlessCount": 12,
-    "endlessHP": 3
+    "endlessHP": 3,
+    "frostRadius": 0.5,
+    "chillDuration": 1.4,
+    "chillSlow": 0.3,
+    "iceMelt": 5,
+    "sirenDrag": 1.15,
+    "sirenDuration": 5,
+    "shellSea": 30,
+    "shellShore": 40,
+    "shellRatio": 0.2,
+    "shellPhysical": 2.5,
+    "shellBurn": 2,
+    "shellBreak": 4
   },
   "tutorial": {
     "surface": {
@@ -720,6 +732,26 @@
       "kind": "success",
       "duration": 1450,
       "text": "拆除回收　合金 +{amount}"
+    },
+    "blueprint": {
+      "kind": "success",
+      "duration": 5200,
+      "text": "获得物品「{unit}的蓝图」　·　已解锁{unit}"
+    },
+    "vortex": {
+      "kind": "warn",
+      "duration": 3900,
+      "text": "发现{dir}海兽巢穴 {code}　·　第 {wave} 波激活"
+    },
+    "tide": {
+      "kind": "warn",
+      "duration": 1700,
+      "text": "第 {wave} 波敌军来袭"
+    },
+    "sunk": {
+      "kind": "loss",
+      "duration": 3400,
+      "text": "冰层融化　·　{units}沉入海中"
     }
   },
   "levels": [
@@ -924,6 +956,36 @@
       "name": "量子隧穿",
       "color": "#85dcff",
       "desc": "每 20 秒将范围内所有敌人沿原路向后传送 10 格，传送后 5 秒内受到的伤害提高 20%。普通敌人至多被传送 1 次，精英和首领至多 3 次。"
+    },
+    "permafrost": {
+      "name": "高效速冻",
+      "color": "#8afaff",
+      "desc": "攻击造成的减速效果提升至 50%。"
+    },
+    "brittle": {
+      "name": "低温脆化",
+      "color": "#b2d4ff",
+      "desc": "受到速冻机减速的敌人受到的物理伤害提高 15%。"
+    },
+    "supercool": {
+      "name": "常温超导",
+      "color": "#7bffda",
+      "desc": "攻击距离增加 1 格。范围内所有防御塔的攻击间隔缩短 10%，对自身有效，不可叠加。"
+    },
+    "nitrogen": {
+      "name": "液氮急冻",
+      "color": "#9dcbff",
+      "desc": "每攻击 2 次，下次攻击使命中的敌人冻结 1.5 秒。"
+    },
+    "diamond": {
+      "name": "冰晶爆发",
+      "color": "#a0f5ff",
+      "desc": "攻击间隔变为 2.4 秒，攻击力提高至 135%。凝结冰晶，对范围内所有敌人释放冰爆。"
+    },
+    "hail": {
+      "name": "人造冰雹",
+      "color": "#c9bdff",
+      "desc": "每使 20 个不同的敌人减速，下次攻击投出大冰球，造成攻击力 220%、半径 0.7 格的范围法术伤害。"
     }
   },
   "effects": {
@@ -1050,6 +1112,29 @@
       "eliteLimit": 3,
       "duration": 5,
       "damage": 1.2
+    },
+    "permafrost": {
+      "slow": 0.5
+    },
+    "brittle": {
+      "damage": 1.15
+    },
+    "supercool": {
+      "range": 1,
+      "interval": 0.9
+    },
+    "nitrogen": {
+      "shots": 3,
+      "duration": 1.5
+    },
+    "diamond": {
+      "cycle": 2.4,
+      "damage": 1.35
+    },
+    "hail": {
+      "targets": 20,
+      "radius": 0.7,
+      "damage": 2.2
     }
   },
   "branches": {
@@ -1122,6 +1207,20 @@
         "reaper",
         "tunnel"
       ]
+    ],
+    "cryo": [
+      [
+        "permafrost",
+        "brittle"
+      ],
+      [
+        "supercool",
+        "nitrogen"
+      ],
+      [
+        "diamond",
+        "hail"
+      ]
     ]
   },
   "tiers": [
@@ -1158,7 +1257,7 @@
     "power": {
       "name": "电能",
       "color": "#60f1d2",
-      "info": "发电站消耗蓝晶矿生产。电弧塔、磁轨炮和轨道打击共用。"
+      "info": "发电站消耗蓝晶矿生产。电弧塔、磁轨炮、速冻机和轨道打击共用。"
     }
   },
   "ores": {
@@ -1266,7 +1365,7 @@
       "output": "power",
       "amount": 10,
       "detail": "每次　1 蓝晶矿 → 10 电能",
-      "desc": "将蓝晶矿转化为电能，为电弧塔、磁轨炮和轨道打击供电。"
+      "desc": "将蓝晶矿转化为电能，为电弧塔、磁轨炮、速冻机和轨道打击供电。"
     },
     "gun": {
       "name": "机枪塔",
@@ -1338,6 +1437,20 @@
       "detail": "全向震波 · 实弹",
       "desc": "每 4 秒震击半径 3.25 格内的全部敌人。每次消耗 8 弹药。"
     },
+    "cryo": {
+      "name": "速冻机",
+      "group": 1,
+      "cost": 65,
+      "color": "#85e5ff",
+      "range": 2,
+      "maxLevel": 10,
+      "cycle": 1.8,
+      "damage": 10,
+      "resource": "power",
+      "consume": 4,
+      "detail": "冰爆减速 · 电能",
+      "desc": "造成半径 0.5 格的法术伤害，减速 30%，持续 1.4 秒。可冻结周围的海面并在冰上部署设施。"
+    },
     "wall": {
       "name": "防护墙",
       "group": 2,
@@ -1402,6 +1515,7 @@
     "arc": "6",
     "rail": "7",
     "quake": "I",
+    "cryo": "O",
     "wall": "8",
     "beacon": "9",
     "foundry": "0",
@@ -1418,6 +1532,7 @@
     "arc": "瞄准重甲目标 · 按住 Shift 连续建造",
     "rail": "沿直路部署 · 按住 Shift 连续建造",
     "quake": "部署在弯道内侧 · 震击范围内全部目标",
+    "cryo": "在岸边冻结海面 · 冰上可继续部署",
     "wall": "左键拖动布墙 · 中键平移视野",
     "beacon": "在已照亮的边缘接力探索",
     "foundry": "接通钛金矿机与核心",
@@ -1573,6 +1688,17 @@
       710,
       900,
       1115
+    ],
+    "cryo": [
+      15,
+      20,
+      25,
+      40,
+      60,
+      85,
+      130,
+      190,
+      285
     ]
   },
   "ammoCost": {
@@ -1637,7 +1763,12 @@
     "queen": "精英",
     "worm": "精英",
     "devourer": "首领",
-    "boss": "首领"
+    "boss": "首领",
+    "skimmer": "普通",
+    "shellback": "普通",
+    "specter": "普通",
+    "siren": "精英",
+    "leviathan": "首领"
   },
   "enemies": {
     "crawler": {
@@ -1742,6 +1873,66 @@
       "physical": 900,
       "magic": 100,
       "desc": "统率虫潮的巨型首领，能抵挡两类伤害。用能量武器和轨道打击拦截，别让它接近核心。"
+    },
+    "skimmer": {
+      "name": "潮行海怪",
+      "hp": 37,
+      "speed": 1.24,
+      "hit": 36,
+      "size": 0.93,
+      "reward": 1,
+      "physical": 0,
+      "magic": 0,
+      "desc": "在海中潜游，登上冰面后才会成为攻击目标。它没有抗性，沿海造冰能更早拦截它。"
+    },
+    "shellback": {
+      "name": "甲壳海怪",
+      "hp": 114,
+      "speed": 0.91,
+      "hit": 68,
+      "size": 1.17,
+      "reward": 3,
+      "physical": 900,
+      "magic": 0,
+      "desc": "背甲能抵挡大部分物理伤害。它在水下不受攻击，趁它登冰时用法术击穿背甲。"
+    },
+    "specter": {
+      "name": "幽鳍海怪",
+      "hp": 31,
+      "speed": 1.78,
+      "hit": 28,
+      "size": 0.86,
+      "reward": 1,
+      "physical": 0,
+      "magic": 900,
+      "desc": "发光的长鳍能消散法术。它在水下不受攻击，登陆后用实弹截击。"
+    },
+    "siren": {
+      "name": "冰霜海妖",
+      "hp": 910,
+      "speed": 0.73,
+      "hit": 175,
+      "size": 1.76,
+      "reward": 24,
+      "physical": 25,
+      "magic": 100,
+      "pulse": {
+        "interval": 5,
+        "radius": 1.5,
+        "damage": 30
+      },
+      "desc": "每 5 秒释放冰爆，对周围 1.5 格内的设施造成 30 点伤害。防御塔攻击间隔增加 15%，持续 5 秒，重复命中刷新，速冻机免疫减速。"
+    },
+    "leviathan": {
+      "name": "利维亚坦",
+      "hp": 2900,
+      "speed": 0.36,
+      "hit": 950,
+      "size": 3.15,
+      "reward": 155,
+      "physical": 100,
+      "magic": 100,
+      "desc": "在海中也可被攻击。每 40 秒获得生命上限 20% 的冰霜护甲，水中缩短至 30 秒。护甲免疫法术，承受 250% 物理伤害、200% 燃烧伤害。破甲后停顿 4 秒。"
     }
   },
   "stages": {
@@ -1824,6 +2015,32 @@
         "beacon"
       ],
       "boss": "devourer"
+    },
+    "polar": {
+      "id": "polar",
+      "no": "战役 03",
+      "name": "极昼冰岸",
+      "code": "POLAR SHELF",
+      "subtitle": "海雾突袭 · 冰上扩建",
+      "brief": "海兽潜游至冰岸。用速冻机向海面扩建，让它们提前登冰。",
+      "metal": 415,
+      "towers": [
+        "gun",
+        "mortar",
+        "arc",
+        "cryo"
+      ],
+      "tactics": [
+        "wall",
+        "beacon",
+        "depot",
+        "repair"
+      ],
+      "required": [
+        "wall",
+        "beacon"
+      ],
+      "boss": "leviathan"
     }
   },
   "waves": [
@@ -1836,7 +2053,14 @@
       "queens": 0,
       "worms": 0,
       "basin": 1,
-      "desert": 1
+      "desert": 1,
+      "polar": {
+        "sea": 0,
+        "shellback": 0,
+        "specter": 0,
+        "sirens": 0,
+        "hp": 1
+      }
     },
     {
       "count": 20,
@@ -1847,7 +2071,14 @@
       "queens": 0,
       "worms": 0,
       "basin": 1.08,
-      "desert": 1.11
+      "desert": 1.11,
+      "polar": {
+        "sea": 0,
+        "shellback": 0,
+        "specter": 0,
+        "sirens": 0,
+        "hp": 1.11
+      }
     },
     {
       "count": 30,
@@ -1858,7 +2089,14 @@
       "queens": 0,
       "worms": 1,
       "basin": 1.18,
-      "desert": 1.23
+      "desert": 1.23,
+      "polar": {
+        "sea": 0.4,
+        "shellback": 0,
+        "specter": 0,
+        "sirens": 0,
+        "hp": 1.23
+      }
     },
     {
       "count": 38,
@@ -1869,7 +2107,14 @@
       "queens": 0,
       "worms": 1,
       "basin": 1.36,
-      "desert": 1.45
+      "desert": 1.45,
+      "polar": {
+        "sea": 0.45,
+        "shellback": 0.18,
+        "specter": 0,
+        "sirens": 0,
+        "hp": 1.42
+      }
     },
     {
       "count": 47,
@@ -1880,7 +2125,14 @@
       "queens": 1,
       "worms": 2,
       "basin": 1.67,
-      "desert": 1.8
+      "desert": 1.8,
+      "polar": {
+        "sea": 0.38,
+        "shellback": 0.12,
+        "specter": 0.25,
+        "sirens": 0,
+        "hp": 1.76
+      }
     },
     {
       "count": 65,
@@ -1891,7 +2143,14 @@
       "queens": 0,
       "worms": 2,
       "basin": 2.28,
-      "desert": 2.5
+      "desert": 2.5,
+      "polar": {
+        "sea": 0.27,
+        "shellback": 0.12,
+        "specter": 0.28,
+        "sirens": 1,
+        "hp": 2.4
+      }
     },
     {
       "count": 86,
@@ -1902,7 +2161,14 @@
       "queens": 0,
       "worms": 3,
       "basin": 3.15,
-      "desert": 3.5
+      "desert": 3.5,
+      "polar": {
+        "sea": 0.42,
+        "shellback": 0.26,
+        "specter": 0.16,
+        "sirens": 1,
+        "hp": 3.2
+      }
     },
     {
       "count": 106,
@@ -1913,7 +2179,14 @@
       "queens": 0,
       "worms": 3,
       "basin": 4.3,
-      "desert": 4.8
+      "desert": 4.8,
+      "polar": {
+        "sea": 0.32,
+        "shellback": 0.15,
+        "specter": 0.38,
+        "sirens": 2,
+        "hp": 4.4
+      }
     },
     {
       "count": 150,
@@ -1924,7 +2197,14 @@
       "queens": 0,
       "worms": 4,
       "basin": 5.35,
-      "desert": 6
+      "desert": 6,
+      "polar": {
+        "sea": 0.52,
+        "shellback": 0.14,
+        "specter": 0.28,
+        "sirens": 2,
+        "hp": 5.45
+      }
     },
     {
       "count": 178,
@@ -1935,7 +2215,14 @@
       "queens": 2,
       "worms": 4,
       "basin": 8,
-      "desert": 9
+      "desert": 9,
+      "polar": {
+        "sea": 0.45,
+        "shellback": 0.22,
+        "specter": 0.22,
+        "sirens": 3,
+        "hp": 8.4
+      }
     },
     {
       "count": 215,
@@ -1946,7 +2233,14 @@
       "queens": 0,
       "worms": 5,
       "basin": 11,
-      "desert": 12.5
+      "desert": 12.5,
+      "polar": {
+        "sea": 0.48,
+        "shellback": 0.12,
+        "specter": 0.42,
+        "sirens": 3,
+        "hp": 11.4
+      }
     },
     {
       "count": 286,
@@ -1957,7 +2251,14 @@
       "queens": 0,
       "worms": 5,
       "basin": 14,
-      "desert": 16
+      "desert": 16,
+      "polar": {
+        "sea": 0.56,
+        "shellback": 0.26,
+        "specter": 0.26,
+        "sirens": 4,
+        "hp": 14.6
+      }
     },
     {
       "count": 358,
@@ -1968,7 +2269,14 @@
       "queens": 0,
       "worms": 6,
       "basin": 17.4,
-      "desert": 20
+      "desert": 20,
+      "polar": {
+        "sea": 0.39,
+        "shellback": 0.23,
+        "specter": 0.35,
+        "sirens": 5,
+        "hp": 18
+      }
     },
     {
       "count": 468,
@@ -1979,7 +2287,14 @@
       "queens": 0,
       "worms": 6,
       "basin": 20.7,
-      "desert": 24
+      "desert": 24,
+      "polar": {
+        "sea": 0.61,
+        "shellback": 0.22,
+        "specter": 0.28,
+        "sirens": 6,
+        "hp": 21
+      }
     },
     {
       "count": 640,
@@ -1990,7 +2305,14 @@
       "queens": 0,
       "worms": 7,
       "basin": 23,
-      "desert": 27
+      "desert": 27,
+      "polar": {
+        "sea": 0.52,
+        "shellback": 0.18,
+        "specter": 0.36,
+        "sirens": 7,
+        "hp": 24
+      }
     }
   ],
   "nests": {
@@ -2051,6 +2373,36 @@
         "z": 20,
         "start": 10,
         "dir": "南",
+        "code": "D"
+      }
+    ],
+    "polar": [
+      {
+        "x": -18,
+        "z": -17,
+        "start": 1,
+        "dir": "西北",
+        "code": "A"
+      },
+      {
+        "x": 18,
+        "z": -17,
+        "start": 3,
+        "dir": "东北",
+        "code": "B"
+      },
+      {
+        "x": -18,
+        "z": 17,
+        "start": 6,
+        "dir": "西南",
+        "code": "C"
+      },
+      {
+        "x": 19,
+        "z": 17,
+        "start": 9,
+        "dir": "东南",
         "code": "D"
       }
     ]
@@ -2235,6 +2587,40 @@
       "desc": "回收矩阵核心、合金和弹药。"
     }
   },
+  "polarTerrain": {
+    "ridge": {
+      "name": "高冰锥",
+      "desc": "风雪侵蚀的冰脊。无法建造或通行，可用爆破单元清除。"
+    },
+    "pool": {
+      "name": "腐蚀池",
+      "desc": "强腐蚀地表，虫群和建筑都无法通行。"
+    },
+    "ruins": {
+      "name": "报废铲雪车",
+      "desc": "履带和铲斗已冻进冰层，阻挡通行。可用爆破单元清除。"
+    },
+    "nest": {
+      "name": "虫巢裂隙",
+      "desc": "敌人从裂隙中涌出，只能通过布防阻挡。"
+    },
+    "cache": {
+      "name": "遗落补给箱",
+      "desc": "回收矩阵核心、合金和弹药。"
+    },
+    "water": {
+      "name": "深海",
+      "desc": "海兽潜游时无法被攻击，利维亚坦除外。速冻机可将海面冻成厚冰，管线可直接从水下穿过。"
+    },
+    "whirlpool": {
+      "name": "海兽巢穴",
+      "desc": "海兽自漩涡深处涌出。漩涡无法冻结。"
+    },
+    "floe": {
+      "name": "人工厚冰",
+      "desc": "可部署设施。失去所有速冻机覆盖后，厚冰会在 5 秒后融化，设施将沉入海中。"
+    }
+  },
   "clearable": [
     "ridge",
     "pool",
@@ -2265,6 +2651,19 @@
         "crystal"
       ],
       "clusters": 77,
+      "retain": 1
+    },
+    "polar": {
+      "inner": 4,
+      "outer": 6,
+      "deposits": [
+        "titanium",
+        "iron",
+        "crystal",
+        "iron",
+        "crystal"
+      ],
+      "clusters": 45,
       "retain": 1
     }
   },
@@ -3502,6 +3901,182 @@
         "z": 1,
         "keep": true
       }
+    ],
+    "polar": [
+      {
+        "type": "ridge",
+        "x": -4,
+        "z": -3,
+        "keep": true
+      },
+      {
+        "type": "ridge",
+        "x": -5,
+        "z": -3,
+        "keep": true
+      },
+      {
+        "type": "ruins",
+        "x": -2,
+        "z": 5,
+        "keep": true
+      },
+      {
+        "type": "ridge",
+        "x": 1,
+        "z": -8,
+        "keep": true
+      },
+      {
+        "type": "ridge",
+        "x": 2,
+        "z": 9,
+        "keep": true
+      },
+      {
+        "type": "ruins",
+        "x": -9,
+        "z": -4,
+        "keep": true
+      },
+      {
+        "type": "ruins",
+        "x": -15,
+        "z": 5,
+        "keep": true
+      },
+      {
+        "type": "ruins",
+        "x": -10,
+        "z": -14,
+        "keep": true
+      },
+      {
+        "type": "ruins",
+        "x": -5,
+        "z": 14,
+        "keep": true
+      },
+      {
+        "type": "ruins",
+        "x": 6,
+        "z": 18,
+        "keep": true
+      },
+      {
+        "type": "titanium",
+        "x": -9,
+        "z": 3,
+        "keep": true
+      },
+      {
+        "type": "titanium",
+        "x": -16,
+        "z": -9,
+        "keep": true
+      },
+      {
+        "type": "titanium",
+        "x": -5,
+        "z": -13,
+        "keep": true
+      },
+      {
+        "type": "titanium",
+        "x": -10,
+        "z": 12,
+        "keep": true
+      },
+      {
+        "type": "titanium",
+        "x": -19,
+        "z": 2,
+        "keep": true
+      },
+      {
+        "type": "titanium",
+        "x": 3,
+        "z": 15,
+        "keep": true
+      },
+      {
+        "type": "iron",
+        "x": -8,
+        "z": -7,
+        "keep": true
+      },
+      {
+        "type": "iron",
+        "x": -14,
+        "z": 2,
+        "keep": true
+      },
+      {
+        "type": "iron",
+        "x": -6,
+        "z": 9,
+        "keep": true
+      },
+      {
+        "type": "iron",
+        "x": -14,
+        "z": -17,
+        "keep": true
+      },
+      {
+        "type": "iron",
+        "x": -3,
+        "z": 18,
+        "keep": true
+      },
+      {
+        "type": "iron",
+        "x": -17,
+        "z": 12,
+        "keep": true
+      },
+      {
+        "type": "crystal",
+        "x": -11,
+        "z": -1,
+        "keep": true
+      },
+      {
+        "type": "crystal",
+        "x": -4,
+        "z": -10,
+        "keep": true
+      },
+      {
+        "type": "crystal",
+        "x": -18,
+        "z": -4,
+        "keep": true
+      },
+      {
+        "type": "crystal",
+        "x": 1,
+        "z": 11,
+        "keep": true
+      },
+      {
+        "type": "crystal",
+        "x": -12,
+        "z": 7,
+        "keep": true
+      },
+      {
+        "type": "crystal",
+        "x": -11,
+        "z": 19,
+        "keep": true
+      },
+      {
+        "type": "crystal",
+        "x": 11,
+        "z": 20,
+        "keep": true
+      }
     ]
   },
   "posts": {
@@ -3580,7 +4155,8 @@
   },
   "radius": {
     "campaign": 18,
-    "dunes": 21
+    "dunes": 21,
+    "polar": 21
   },
   "pass": {
     "left": -4,

@@ -1,10 +1,11 @@
 ## Transient weapon and damage effects driven solely by simulation events.
 extends RefCounted
 const Impact := preload("res://render/impact_fx.gd")
+const Cold := preload("res://render/cryo_fx.gd")
 const Seismic := preload("res://render/seismic_fx.gd")
 const Ordnance := preload("res://render/ordnance.gd")
 const D := preload("res://sim/catalog.gd")
-const DURATION := {"gun": .29, "mortar": .428, "arc": .32, "rail": .45, "quake": Seismic.SLAM}
+const DURATION := {"gun": .29, "mortar": .428, "arc": .32, "rail": .45, "quake": Seismic.SLAM, "cryo": .56}
 const TIME := {
 	"build": 0.7,
 	"upgrade": 0.92,
@@ -27,6 +28,7 @@ var haze
 var impact
 var rounds
 var seismic
+var cold
 
 
 func bind(fx):
@@ -39,6 +41,7 @@ func bind(fx):
 	impact = Impact.new(light, fx.plasma, fx.pyro, fx.shards)
 	rounds = Ordnance.new(fx, impact)
 	seismic = Seismic.new(fx)
+	cold = Cold.new(fx)
 
 
 static func polar(a, r, h := 0.0) -> Vector3:
@@ -47,7 +50,18 @@ static func polar(a, r, h := 0.0) -> Vector3:
 
 func add(event):
 	var length = TIME.get(event.kind)
-	if event.kind == "shot":
+	if event.kind == "thaw":
+		for i in event.cells:
+			add({"kind": "melt", "i": i})
+		return
+	if event.kind == "destroyed" and event.get("sunk"):
+		# Stacked walls share the falling machine's bow wave.
+		if not event.get("support"):
+			add({"kind": "splash", "i": event.i})
+		return
+	if event.kind in Cold.DURATIONS:
+		length = Cold.DURATIONS[event.kind]
+	elif event.kind == "shot":
 		length = DURATION[event.type]
 	elif event.kind in Seismic.DURATIONS:
 		length = Seismic.DURATIONS[event.kind]
@@ -116,7 +130,13 @@ func units(w, g, t, ui):
 			continue
 		var p := Vector3(e.x, 0, e.z)
 		var s: float = D.bugs[e.type].size
-		under.flat(p + Vector3.UP * 0.046, 0.98 * s, 0.847 * s, 0x010716, 0.94, 1)
+		var diving: bool = g.submerged(e)
+		if not diving:
+			under.flat(p + Vector3.UP * 0.046, 0.98 * s, 0.847 * s, 0x010716, 0.94, 1)
+		if not ui.get("underground") and (diving or e.type in ["siren", "leviathan"] or e.has("chill") or e.has("frozen")):
+			cold.status(e, p, s, t, diving, w.reduced)
+		if diving and e.type != "leviathan":
+			continue
 		var link = w.arc_contacts.get(e.id)
 		light.intensity = COMBAT_GLOW
 		if (e.has("stun") or e.has("quantum") or e.has("acid")) and not ui.get("underground"):
@@ -136,7 +156,7 @@ func units(w, g, t, ui):
 			var nearby = D.bugs[e.type].get("nearPulse", D.bugs[e.type].pulse)
 			if e.get("nearPulseIn" if e.type == "devourer" else "pulseIn", 99) <= 1.6:
 				light.ring(p + Vector3.UP * 0.064, nearby.radius, 0.052, 0xffae3d, 0.83, 36, true, t * 0.53)
-		if D.boss(e.type):
+		if D.boss(e.type) and e.type != "leviathan":
 			var beat := 0.5 if w.reduced else (sin(t * 3.7) + 1) * 0.5
 			light.ring(p + Vector3.UP * 0.061, 1.62, 0.04, 0xff3622, 0.68, 64)
 			light.ring(
@@ -185,8 +205,12 @@ func render(w, dt, ui_delta):
 			"shot", "aftershock":
 				if e.kind == "aftershock" or e.type == "quake":
 					seismic.slam(w, e, p, f, rng, anim.size() > 56)
+				elif e.type == "cryo":
+					cold.discharge(w, e, p, f, rng, anim.size() > 56)
 				else:
 					rounds.discharge(w, e, p, f, rng)
+			"siren", "glaciate", "iceBreak", "melt", "splash":
+				cold.react(w, e, p, f, rng, anim.size() > 56)
 			"tunnel":
 				seismic.tunnel(w, e, f, anim.size() > 56)
 			"shatter":

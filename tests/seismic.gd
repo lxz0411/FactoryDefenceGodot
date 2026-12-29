@@ -4,7 +4,7 @@ extends "res://tests/arsenal.gd"
 
 
 func _init():
-	expect("quake" in D.towers and D.towers.size() == 5, "seismograph in loadout pool")
+	expect("quake" in D.towers and D.towers.size() == 6, "seismograph in loadout pool")
 	if "quake" in D.towers:
 		basics()
 		perimeter()
@@ -308,15 +308,15 @@ func tremors():
 	var outside = place(g, "wall", 4, 1)
 	var worm = target(g, "worm", -5.5, 0)
 	for j in 239:
-		Hull.sand_attack(g, worm, D.TICK)
+		Hull.pulse_attack(g, worm, D.TICK)
 	expect(close_wall.hp == 100, "eight seconds required")
-	Hull.sand_attack(g, worm, D.TICK)
+	Hull.pulse_attack(g, worm, D.TICK)
 	expect(close_wall.hp == 40 and far_wall.hp == 40, "worm 60 at both 1.5 edges")
 	close_wall.hp = 100
 	far_wall.hp = 100
 	var boss = target(g, "devourer", -5.49, 0)
 	for j in 240:
-		Hull.sand_attack(g, boss, D.TICK)
+		Hull.pulse_attack(g, boss, D.TICK)
 	expect(close_wall.hp == 20 and far_wall.hp == 100, "local devourer 80 and radius")
 	expect(boss.lock == gun.i and gun.hp == 400 and rim.hp == 100, "local attack independent of lock")
 	g = reload_state(g)
@@ -331,22 +331,22 @@ func tremors():
 	var migrated = Battle.restore(legacy)
 	close(migrated.enemies[0].pulseIn, 4., "old worm phase preserved")
 	close(migrated.enemies[1].pulseIn, 7.5, "old lock phase preserved")
-	Hull.sand_attack(migrated, migrated.enemies[1], 1.)
+	Hull.pulse_attack(migrated, migrated.enemies[1], 1.)
 	close(migrated.enemies[1].nearPulseIn, 7., "old boss receives second clock")
 	for key in ["pulseIn", "nearPulseIn"]:
 		var invalid = g.save()
 		invalid.enemies[1][key] = 99
 		expect(not Battle.restore(invalid), "reject invalid " + key)
 	for j in 210:
-		Hull.sand_attack(g, boss, D.TICK)
+		Hull.pulse_attack(g, boss, D.TICK)
 	expect(g.buildings[gun.i].hp == 300 and not g.buildings.has(rim.i) and g.buildings[outside.i].hp == 100,
 		"15 s locked attack at radius 2")
 	for j in 30:
-		Hull.sand_attack(g, boss, D.TICK)
+		Hull.pulse_attack(g, boss, D.TICK)
 	expect(not g.buildings.has(close_wall.i), "second local attack at 16 s")
 	var simple = arena()
 	var wall = place(simple, "wall", -3, 0)
-	Hull.sand_attack(simple, target(simple, "devourer", -3, 0), 8.)
+	Hull.pulse_attack(simple, target(simple, "devourer", -3, 0), 8.)
 	expect(wall.hp == 20, "no towers needed for local attack")
 
 

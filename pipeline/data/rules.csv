@@ -1,4 +1,4 @@
-﻿参数,数值,说明
+参数,数值,说明
 firstPrep,90,第一波准备时间（秒）
 prep,40,波间准备时间（秒）
 alertTime,10,波次倒计时最后预警秒数
@@ -51,3 +51,15 @@ railWidth,0.98,磁轨基础束宽（格）
 endlessLimit,860,无尽模式最大敌数
 endlessCount,12,无尽模式敌数递增
 endlessHP,3,无尽模式生命倍率递增
+frostRadius,0.5,速冻机基础爆炸半径（格）
+chillDuration,1.4,速冻机减速时间（秒）
+chillSlow,0.3,速冻机基础减速比例
+iceMelt,5,失去所有速冻机覆盖后融化时间（秒）
+sirenDrag,1.15,冰霜海妖增加攻击间隔倍率
+sirenDuration,5,冰霜海妖干扰持续时间（秒）
+shellSea,30,利维亚坦水下结甲周期（秒）
+shellShore,40,利维亚坦上岸结甲周期（秒）
+shellRatio,0.2,冰霜护甲占最大生命比例
+shellPhysical,2.5,冰霜护甲受物理伤害倍率
+shellBurn,2,冰霜护甲受燃烧伤害倍率
+shellBreak,4,破冰停滞时间（秒）

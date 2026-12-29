@@ -1,4 +1,4 @@
-﻿ID,类型,显示毫秒,内容
+ID,类型,显示毫秒,内容
 saveCorrupt,警报,4600,本地战役无法读取，请先检查浏览器站点数据。
 courseCorrupt,警报,4600,教学存档无法读取，可以重新进入{stage}。
 saveDisabled,警报,5000,本地存储不可用，本次进度不会保存。
@@ -38,3 +38,7 @@ highMagicResist,警报,4100,核心受损 · 敌人法抗较高，试试物理攻
 extendRoute,警报,4100,核心受损 · 试试用防护墙把虫群引到炮塔旁
 repair,完成,2300,核心装甲已修复
 sell,完成,1450,拆除回收　合金 +{amount}
+blueprint,完成,5200,获得物品「{unit}的蓝图」　·　已解锁{unit}
+vortex,警报,3900,发现{dir}海兽巢穴 {code}　·　第 {wave} 波激活
+tide,警报,1700,第 {wave} 波敌军来袭
+sunk,战损,3400,冰层融化　·　{units}沉入海中

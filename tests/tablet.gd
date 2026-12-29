@@ -1,4 +1,4 @@
-## The live turntable must show ten self-contained views even after a reload.
+## The live turntable must show eleven self-contained views even after a reload.
 extends "res://tests/driver.gd"
 
 
@@ -22,7 +22,7 @@ func run():
 	var page = desk.tablet
 	var cards = page.cards
 	check_captions(desk)
-	check(cards.size() == 10 and arm.get_node("Models").get_child_count() == 10, "ten facilities")
+	check(cards.size() == 11 and arm.get_node("Models").get_child_count() == 11, "eleven facilities")
 	check(
 		page.get_global_rect().grow(0.1).encloses(page.get_node("Footer/Launch").get_global_rect()),
 		"launch stays inside"
@@ -31,8 +31,8 @@ func run():
 		var c = cards[i]
 		var key_name = c.get_meta("unit")
 		var model = arm.get_node("Models/" + key_name.capitalize())
-		var column = i if i < 5 else i - 5
-		var row = 0 if i < 5 else 1
+		var column = i if i < 6 else i - 6
+		var row = 0 if i < 6 else 1
 		var loc = lens.unproject_position(model.global_position)
 		check(
 			absf(loc.x - 384 * (0.5 + column)) < 60.0 and absf(loc.y - 288 * (0.5 + row)) < 125.0,
@@ -60,7 +60,7 @@ func run():
 		for i in cards.size():
 			var bounds = (
 				art
-				. get_region(Rect2i((i if i < 5 else i - 5) * 384, (0 if i < 5 else 1) * 288, 384, 288))
+				. get_region(Rect2i((i if i < 6 else i - 6) * 384, (0 if i < 6 else 1) * 288, 384, 288))
 				. get_used_rect()
 			)
 			check(
@@ -87,17 +87,17 @@ func run():
 	for index in [0, 1]:
 		var fixed = ["wall", "beacon"][index]
 		var button = row.get_child(index)
-		check(cards[5 + index].get_node("Lock").visible and button.get_node("Lock").visible, "fixed " + fixed)
+		check(cards[6 + index].get_node("Lock").visible and button.get_node("Lock").visible, "fixed " + fixed)
 		tap(button)
-		tap(cards[5 + index])
+		tap(cards[6 + index])
 		check(button.unit == fixed and fixed in desk.kit.tactics, "mandatory unit retained")
-	tap(cards[9])
+	tap(cards[10])
 	check(not desk.kit.tactics.has("repair") and "选满" in page.get_node("Kit/Hint").text, "capacity")
 	tap(row.get_child(2))
 	check(row.get_child(2).unit == "" and row.get_child(3).unit == "charge", "clear only selected socket")
 	check(page.get_node("Kit/Tactics/Count").text == "3", "three of four")
 	await shot("tablet-empty")
-	tap(cards[9])
+	tap(cards[10])
 	check(row.get_child(2).unit == "repair" and row.get_child(3).unit == "charge", "fill free slot")
 	check(desk.kit.tactics.size() == 4, "only two additional tactics")
 	move(Vector2(1, 1))
@@ -118,7 +118,11 @@ func run():
 		"reduced motion"
 	)
 	desk.reduced = false
-	desk.open("campaign")
+	desk.open("campaign", m.profile)
+	desk._toggle("quake")
+	check("蓝图" in page.get_node("Kit/Hint").text and "quake" not in desk.kit.towers, "locked schematic")
+	m.profile.grant("campaign")
+	desk.open("campaign", m.profile)
 	move(Vector2(1, 1))
 	await frames(4)
 	check(desk.kit.tactics == ["wall", "beacon", "depot", "charge"], "campaign locks wall and beacon")
@@ -157,7 +161,8 @@ func run():
 		prior and prior.loadout.tactics == ["wall", "beacon", "repair", "charge"],
 		"legacy loadout normalization"
 	)
-	desk.open("dunes")
+	m.profile.grant("dunes")
+	desk.open("dunes", m.profile)
 	await frames(3)
 	check(desk.tablet.get_node("Footer/Launch/Title").text == "开始战役", "new campaign label")
 	for c in desk.tablet.cards:
@@ -165,3 +170,8 @@ func run():
 		check(c.get_node("Lock").visible == required, "only required tactics locked")
 	check(desk.kit == D.kit_for("dunes"), "new campaign uses its own defaults")
 	await shot("tablet-dunes")
+	desk.open("polar", m.profile)
+	await frames(3)
+	check("cryo" in desk.kit.towers and desk.kit.towers.size() == 4, "coastal roster")
+	check(desk.tablet.get_node("Intel/Size").text == "43 × 43", "polar map extent")
+	await shot("tablet-polar")

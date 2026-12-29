@@ -3,11 +3,11 @@ const Pipes := preload("res://sim/pipes.gd")
 
 
 func refresh(g, i):
-	var kind = g.terrain[i]
+	var kind = "floe" if g.ice.has(i) else g.terrain[i]
 	var ore = D.data.ores.get(kind)
 	var site = g.terrain_info.get(kind)
 	var nest = {}
-	if kind == "nest":
+	if kind in ["nest", "whirlpool"]:
 		for source in g.nests:
 			if source.i == i:
 				nest = source
@@ -28,6 +28,8 @@ func refresh(g, i):
 		$Details/Text.text = ore.use + "。矿藏可持续开采。"
 	elif site:
 		$Details/Text.text = site.desc
+		if kind == "floe" and g.ice[i] > 0.:
+			$Details/Text.text = "厚冰将在 %.1f 秒后融化。恢复速冻机覆盖可以阻止融化。" % maxf(0., g.ice[i] - g.time)
 		if nest:
 			value($Wave, "第 %d 波" % nest.start)
 			value($Steps, "%d 格" % g.field[i])

@@ -52,9 +52,9 @@ export class Sound {
     o.connect(g).connect(this.effects)
     o.start(t);o.stop(t+duration+.05)
   }
-  hiss(f1,f2,vol,duration,q=1.3) {
+  hiss(f1,f2,vol,duration,q=1.3,delay=0) {
     if(!this.ctx||!this.settings.sound)return
-    const c=this.ctx,t=c.currentTime,o=c.createBufferSource(),g=c.createGain(),f=c.createBiquadFilter()
+    const c=this.ctx,t=c.currentTime+delay,o=c.createBufferSource(),g=c.createGain(),f=c.createBiquadFilter()
     f.type='bandpass'
     f.frequency.setValueAtTime(f1,t)
     f.frequency.exponentialRampToValueAtTime(f2,t+duration)
@@ -86,6 +86,11 @@ export class Sound {
         }else if(e.type==='mortar'){
           this.tone(161,31,.32,.354,'triangle')
           this.hiss(360,100,.476,.315,.78)
+        }else if(e.type==='cryo'){
+          this.hiss(5840,2060,.128,.151,1.51)
+          this.tone(1210,245,.071,.166,'triangle')
+          this.tone(3160,2305,.029,.207,'sine',.035)
+          this.hiss(1210,298,.14,.228,.91,.036)
         }else if(e.type==='quake'){
           this.hiss(2950,240,.196,.081,.63)
           this.hiss(402,49,.454,.447,.84)
@@ -100,6 +105,26 @@ export class Sound {
           this.tone(173,41,.18,.412,'sine')
           this.hiss(6960,150,.231,.494)
         }
+        break
+      case 'iceBreak':
+        this.hiss(1200,68,.304,.514,.77)
+        this.tone(148,49,.266,.468,'sine')
+        for(let i=0;i<11;i++){
+          const t=Math.random()*.28
+          this.hiss(6640,1049,.075,.166,1.7,t)
+          this.tone(1494+Math.random()*1791,656,.043,.36,'triangle',t)
+        }
+        break
+      case 'siren':
+        this.hiss(4940,251,.167,.443,.81)
+        this.tone(614,985,.109,.422,'sine',.009,.07)
+        this.tone(333,102,.109,.527,'triangle',.105)
+        break
+      case 'thaw':
+        this.hiss(125,614,.295,.408,1.1)
+        this.hiss(2248,315,.171,.761,.51,.041)
+        this.hiss(4726,107,.137,.92,.63,.227)
+        this.tone(94,53,.181,.307,'sine')
         break
       case 'aftershock':
         this.hiss(530,65,.224,.285,.66)

@@ -27,6 +27,12 @@ static func preview(g, i, type, sites = null, available = null) -> Dictionary:
 	if i in D.CORE or (sites.has(i) and not mounted):
 		return {"error": "该地块已有建筑"}
 	var kind = g.terrain[i]
+	if kind == "whirlpool":
+		return {"error": "不能在海兽巢穴上部署设施"}
+	if kind == "water":
+		if not g.ice.has(i):
+			return {"error": "请先用速冻机冻结海面"}
+		kind = null
 	if g.guided:
 		var order := Lesson.goal(g, sites)
 		if type != order.tool or order.at == null:
@@ -39,7 +45,7 @@ static func preview(g, i, type, sites = null, available = null) -> Dictionary:
 		return {"error": shortfall, "field": g.field, "mounted": true}
 	if type == "charge":
 		if kind not in D.data.clearable:
-			return {"error": "只能清除岩石、废墟或水域"}
+			return {"error": "只能清除高冰锥或报废铲雪车" if g.polar else "只能清除岩石、废墟或水域"}
 		if shortfall:
 			return {"error": shortfall}
 		var ground = g.terrain.duplicate()
@@ -208,6 +214,8 @@ static func upgrade(g, i) -> String:
 		g.revision += 1
 		return ""
 	Hull.begin_refit(b, cost)
+	if D.has(b, "supercool") and not g.instant_refits:
+		g.refresh_cooling()
 	if g.instant_refits:
 		Hull.complete_queue(g, b)
 		if b.type not in D.towers:
@@ -226,6 +234,8 @@ static func choose(g, i, id) -> String:
 	if g.ended or not b or not D.standing(b) or id not in D.choices(b):
 		return "该特化能力不可用"
 	b.skills.append(id)
+	if id == "supercool":
+		g.refresh_cooling()
 	if g.lesson == "elite" and i == D.posts.academy.gun:
 		Lesson.change(g, "counter")
 	g.revision += 1

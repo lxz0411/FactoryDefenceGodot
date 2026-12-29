@@ -2,12 +2,16 @@
 ## Seed draws and neighbour order are part of the saved game format.
 extends RefCounted
 const D := preload("res://sim/catalog.gd")
+const Shelf := preload("res://sim/ice_shelf.gd")
+const WATER := ["water", "whirlpool"]
 const CACHE_COUNT := 14
 
 
 static func generate(mode: String, seed_value: int, options := {}) -> Array:
 	if mode == "academy":
 		return training(mode)
+	if mode == "polar":
+		return polar(seed_value, options)
 	return dunes(seed_value, options) if mode == "dunes" else basin(seed_value, options)
 
 
@@ -220,6 +224,46 @@ static func dunes(seed_value: int, options: Dictionary) -> Array:
 	return terrain
 
 
+## The seeded ridge clusters leave the authored passes and ore aprons clear.
+static func polar(seed_value: int, options: Dictionary) -> Array:
+	var terrain := []
+	terrain.resize(D.MAX_TILES)
+	for i in D.MAX_TILES:
+		if Shelf.ocean(i):
+			terrain[i] = "water"
+	var keep := {}
+	for s in D.data.sites.polar:
+		var i := D.cell(s.x, s.z)
+		assert(terrain[i] == null)
+		terrain[i] = s.type
+		if s.type in D.ORE:
+			for j in D.near[i]:
+				keep[j] = true
+	for n in D.nests.polar:
+		terrain[n.i] = "whirlpool" if Shelf.ocean(n.i) else "nest"
+	var authored := terrain.duplicate()
+	var roads := flow(terrain, {})
+	for n in D.nests.polar:
+		for i in approach(n.i, roads, terrain):
+			keep[i] = true
+	var rng := D.Sequence.new(seed_value ^ 0x1976ba)
+	for cluster in D.data.maps.polar.clusters:
+		var x := floori(-21 + rng.next() * 30)
+		var z := floori(-21 + rng.next() * 43)
+		var angle := rng.next() * TAU
+		var plow := rng.next() < 0.20
+		var count := 1 if plow else 2 + floori(rng.next() * 4)
+		for step in count:
+			var i := D.cell(x + roundi(cos(angle) * step), z + roundi(sin(angle) * step))
+			if i < 0 or terrain[i] or keep.has(i) or D.dist2(i, D.HOME) < 72:
+				continue
+			if not too_close(i, D.nests.polar, 9):
+				terrain[i] = "ruins" if plow else "ridge"
+	scatter(terrain, seed_value ^ 0x1976ba, "polar")
+	space_caches(terrain, authored, options, "polar", seed_value)
+	return terrain
+
+
 ## Older saves either contain explicit remaining sites or rely on the historical
 ## layout. Only a new expedition receives the fixed quota. Caches are walkable.
 static func space_caches(terrain, authored, options, mode: String, seed_value: int):
@@ -328,7 +372,7 @@ static func vision(buildings: Dictionary, radius: int, lesson := false, exclude 
 
 
 static func walkable(kind) -> bool:
-	return not kind or kind == "nest" or kind == "cache"
+	return not kind or kind == "nest" or kind == "cache" or kind in WATER
 
 
 static func flow(terrain: Array, buildings: Dictionary, block := -1) -> PackedInt32Array:
@@ -347,9 +391,13 @@ static func flow(terrain: Array, buildings: Dictionary, block := -1) -> PackedIn
 	while head < tail:
 		var i := q[head]
 		head += 1
+		# Reverse search: a swimmer may land, never leave the shelf again.
+		var sea: bool = terrain[i] in WATER
 		var cost := field[i] + 1
 		for j in D.near[i]:
 			if j >= n or field[j] >= 0 or j == block:
+				continue
+			if sea and terrain[j] not in WATER:
 				continue
 			if buildings.has(j) or not walkable(terrain[j]):
 				continue
@@ -376,7 +424,7 @@ static func placement(g, sites: Dictionary, i: int) -> Dictionary:
 	return {"field": field}
 
 
-static func next_tile(i: int, field: PackedInt32Array, prev := -1) -> int:
+static func next_tile(i: int, field: PackedInt32Array, prev := -1, terrain := []) -> int:
 	var value := field[i] - 1
 	if value < 0:
 		return -1
@@ -385,6 +433,8 @@ static func next_tile(i: int, field: PackedInt32Array, prev := -1) -> int:
 	var nearest := 99999
 	for n in D.near[i]:
 		if n >= field.size() or field[n] != value:
+			continue
+		if terrain and terrain[n] in WATER and terrain[i] not in WATER:
 			continue
 		if n == straight:
 			return n
@@ -395,12 +445,12 @@ static func next_tile(i: int, field: PackedInt32Array, prev := -1) -> int:
 	return next
 
 
-static func approach(i: int, field: PackedInt32Array) -> Array:
+static func approach(i: int, field: PackedInt32Array, terrain := []) -> Array:
 	if field[i] < 0:
 		return []
 	var route := [i]
 	while field[i] > 0:
-		i = next_tile(i, field, route[-2] if route.size() >= 2 else -1)
+		i = next_tile(i, field, route[-2] if route.size() >= 2 else -1, terrain)
 		if i < 0:
 			break
 		route.append(i)

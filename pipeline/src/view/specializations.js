@@ -1,3 +1,4 @@
+import {coldModule} from './cryostat.js'
 import {P,PI,TAU,sides,stripes,antenna,radiator} from './kit.js'
 import {seismicModule} from './seismograph.js'
 import {SKILLS,BRANCHES,tierCount,TOWER_LIMIT} from '../game/skills.js'
@@ -22,6 +23,7 @@ export function moduleArt(g,id){
     frost:0x21ccff,chain:0x9550ff,nova:0x22aaff,twin:0xe143ff,
     reach:0x27ffc8,surge:0xff9c24,wide:0x38d4ff,optic:0xcd65ff
   })[id]??parseInt(SKILLS[id].color.slice(1),16)
+  if(ownerOf[id]==='cryo')return coldModule(g,id,c)
   if(ownerOf[id]==='quake')return seismicModule(g,id,c)
   const emitter=(x,y,z,r)=>{
     g.cyl(x,y,z,r*1.29,r*.82,P.iron,10)

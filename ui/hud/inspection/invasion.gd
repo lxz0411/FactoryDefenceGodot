@@ -30,7 +30,7 @@ func refresh(g):
 		source.visible = j < g.plan.sources.size()
 		if source.visible:
 			var nest = g.plan.sources[j]
-			source.get_node("Direction").text = nest.dir + "部虫巢"
+			source.get_node("Direction").text = nest.dir + ("部海兽巢穴" if g.terrain[nest.i] == "whirlpool" else "部虫巢")
 			source.get_node("Located").text = "已定位" if g.seen[nest.i] else "未探明"
 			ink(source.get_node("Located"), "64f0bc" if g.seen[nest.i] else "9bb5c8")
 

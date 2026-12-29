@@ -156,20 +156,43 @@ def make_views(here):
         build_unit(config, science, key, 3 + j % 5, j // 5)
     fire = collection(assembly, '03 · 防御塔')
     for col, key in enumerate(names['branches']):
-        build_unit(config, fire, key, col, 2)
+        build_unit(config, fire, key, col if col < 5 else 2, 2 if col < 5 else 1)
     landscape = collection(assembly, '04 · 据点与矿脉')
     for j, key in enumerate(['deposit-iron', 'deposit-crystal', 'deposit-titanium', 'nest', 'cache']):
         rig = Rig(landscape, key + ' · 地表')
         rig.part(key)
         rig.place(5 + j if j < 3 else (7 if j == 3 else 2), 2 if j < 3 else (1 if j == 3 else 0), zoom=1.15)
     bugs = collection(assembly, '05 · 虫群')
+    shelf = sheet('04 · 极昼冰岸')
+    sea = collection(shelf, '01 · 海兽')
     for col, (key, spec) in enumerate(names['enemies'].items()):
-        rig = Rig(bugs, spec['name'], yaw=0.6)
+        rig = Rig(bugs if col < 8 else sea, spec['name'], yaw=0.6)
         rig.root['game_size'] = spec['size']
         rig.part('bug-' + key, (0, 0.022, 0))
         for sign in (-1, 1):
             rig.part('leg' + str(sign) + key, (0, 0.013, 0))
-        rig.place(col, 3, zoom=1.42 + spec['size'] * 0.15)
+        if col < 8:
+            rig.place(col, 3, zoom=1.42 + spec['size'] * 0.15)
+        elif key == 'leviathan':
+            rig.place(5.5, .5, width=4, height=2, zoom=2.84)
+        else:
+            rig.place((col - 8) % 4, .5, zoom=1.55)
+
+    props = collection(shelf, '02 · 冰岸与残骸')
+    for col in range(4):
+        for row, name in enumerate(['serac', 'plow']):
+            rig = Rig(props, name + str(col) + ' · 冰岸')
+            rig.part(name + str(col))
+            rig.place(col, 2 + row, zoom=1.3)
+    cooling = collection(shelf, '03 · 速冻机')
+    for col in range(4):
+        variants = [('permafrost', 'supercool', 'diamond'), ('brittle', 'nitrogen', 'hail'),
+                    ('permafrost', 'nitrogen', 'diamond'), ('brittle', 'supercool', 'hail')]
+        unit = build_unit(config, cooling, 'cryo', 4 + col, 2, variants[col])
+        unit.place(4 + col, 2, zoom=1.25)
+        rig = Rig(props, '碎冰 ' + str(col))
+        rig.part('floe' + str(col))
+        rig.place(4 + col, 3, zoom=1.4)
 
     variants = sheet('02 · 炮塔特化')
     rows = len(names['branches'])

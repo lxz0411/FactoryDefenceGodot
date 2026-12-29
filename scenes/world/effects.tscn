@@ -321,4 +321,49 @@ material_override = SubResource("Phase")
 [node name="leg1worm" parent="Departures/Models" index="23"]
 material_override = SubResource("Phase")
 
+[node name="bug-skimmer" parent="Departures/Models" index="24"]
+material_override = SubResource("Phase")
+
+[node name="bug-shellback" parent="Departures/Models" index="25"]
+material_override = SubResource("Phase")
+
+[node name="bug-specter" parent="Departures/Models" index="26"]
+material_override = SubResource("Phase")
+
+[node name="bug-siren" parent="Departures/Models" index="27"]
+material_override = SubResource("Phase")
+
+[node name="bug-leviathan" parent="Departures/Models" index="28"]
+material_override = SubResource("Phase")
+
+[node name="leg-1skimmer" parent="Departures/Models" index="29"]
+material_override = SubResource("Phase")
+
+[node name="leg-1shellback" parent="Departures/Models" index="30"]
+material_override = SubResource("Phase")
+
+[node name="leg-1specter" parent="Departures/Models" index="31"]
+material_override = SubResource("Phase")
+
+[node name="leg-1siren" parent="Departures/Models" index="32"]
+material_override = SubResource("Phase")
+
+[node name="leg-1leviathan" parent="Departures/Models" index="33"]
+material_override = SubResource("Phase")
+
+[node name="leg1skimmer" parent="Departures/Models" index="34"]
+material_override = SubResource("Phase")
+
+[node name="leg1shellback" parent="Departures/Models" index="35"]
+material_override = SubResource("Phase")
+
+[node name="leg1specter" parent="Departures/Models" index="36"]
+material_override = SubResource("Phase")
+
+[node name="leg1siren" parent="Departures/Models" index="37"]
+material_override = SubResource("Phase")
+
+[node name="leg1leviathan" parent="Departures/Models" index="38"]
+material_override = SubResource("Phase")
+
 [editable path="Departures"]

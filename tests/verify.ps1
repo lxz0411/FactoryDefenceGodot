@@ -9,11 +9,11 @@ $ErrorActionPreference = "Stop"
 $project = (Resolve-Path -LiteralPath (Join-Path $PSScriptRoot "..")).Path
 $engine = (Get-Command $Godot -CommandType Application -ErrorAction Stop | Select-Object -First 1).Source
 $checks = @(
-    "resources", "geometry", "audio", "outskirts", "landmarks", "geography", "profile", "players", "archive",
+    "resources", "geometry", "blueprints", "ice_shelf", "cryogenics", "polar_fx", "polar_campaign", "audio", "outskirts", "landmarks", "geography", "profile", "players", "archive",
     "delete_slots", "delete_dialog", "title_selection", "stage_choice", "layout", "motion", "arrival", "balance", "browser_saves",
     "arsenal", "contributions", "seismic", "arc_links", "refit_queue", "wrecks", "destruction_fx", "advance_prep", "inspector_wheel", "serial_clicks", "upgrade_preview", "facility_preview", "shortages", "pulse_ui", "firepower", "seismic_fx",
     "specializations", "drill", "campaign", "seismic_campaign", "tablet", "seismic_ui", "launch", "dialogs",
-    "manual", "inspection", "operations", "gm", "touch", "health", "tutorials",
+    "manual", "inspection", "operations", "gm", "touch", "handheld", "health", "tutorials",
     "render_modes", "field_drill", "field_dunes",
     "lesson_balance", "deposits", "industry_balance", "opening", "supply_probe"
 )

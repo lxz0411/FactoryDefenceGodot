@@ -1,4 +1,4 @@
-## One orthographic viewport supplies ten 384x288 transparent cells. The
+## One orthographic viewport supplies eleven 384x288 transparent cells. The
 ## scene uses the original ArrayMesh resources, with rotation envelopes fitted
 ## offline. Update once on open, and only request more frames during inspection.
 extends SubViewport

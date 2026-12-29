@@ -107,7 +107,7 @@ func contact_at(x: float, z: float) -> Link:
 
 func affect(g, e, dt: float):
 	var cell := Vector2i(floori(e.x), floori(e.z))
-	if not by_cell.has(cell) or not g.visible(e):
+	if not by_cell.has(cell) or not g.targetable(e):
 		return
 	for link: Link in by_cell[cell]:
 		if not link.contains(e.x, e.z) or not online(link.a) or not online(link.b):

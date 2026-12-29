@@ -30,7 +30,7 @@ func present(m):
 			pages[j].scroll_vertical = 0
 	match current:
 		2:
-			$Pages/Defense.present(m.profile.slots.get("campaign") if m.in_menu else m.game)
+			$Pages/Defense.present(m.profile.slots.values() if m.in_menu else [m.game])
 		3:
 			select_enemy(m)
 

@@ -4,6 +4,7 @@ render_mode unshaded, fog_disabled, depth_draw_never;
 uniform sampler2D volume : filter_linear, repeat_disable;
 uniform float highBand = 0.0;
 uniform float desert;
+uniform bool marine;
 
 void fragment(){
     vec4 d=texture(volume,SCREEN_UV);
@@ -15,6 +16,10 @@ void fragment(){
     if(desert>0.5){
       ink=vec3(0.069,0.058,0.088);
       silver=mix(vec3(0.596,0.314,0.186),vec3(0.812,0.546,0.298),highBand);
+    }
+    if (marine) {
+      ink = mix(vec3(.122,.234,.319),vec3(.23,.357,.438),highBand);
+      silver = mix(vec3(.576,.728,.818),vec3(.835,.927,.985),highBand);
     }
     vec3 fog=mix(ink,silver,l*l*0.78+l*0.22);
     ALBEDO=board_light(fog); ALPHA=stratum.y*mix(0.805,0.841,highBand);

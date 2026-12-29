@@ -4,10 +4,12 @@ var highest := {}
 @onready var rows = $Padding/Rows
 
 
-func present(g):
+func present(games: Array):
 	for key in D.towers:
 		highest[key] = 0
-		if g:
+		for g in games:
+			if not g:
+				continue
 			for b in g.guns:
 				if b.type == key:
 					highest[key] = maxi(b.level, highest[key])

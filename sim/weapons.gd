@@ -1,8 +1,9 @@
-## Target policies, on-hit effects and the five independent specialisation trees.
+## Target policies, on-hit effects and the six independent specialisation trees.
 ## Keep all simulation coordinates as doubles. Vector3 is for display only.
 extends RefCounted
 const D := preload("res://sim/catalog.gd")
 const Damage := preload("res://sim/damage.gd")
+const Cryo := preload("res://sim/cryogenics.gd")
 const Seismic := preload("res://sim/seismograph.gd")
 
 
@@ -11,12 +12,14 @@ static func distance2(x: float, z: float, e) -> float:
 
 
 static func speed(e, g) -> float:
-	if e.get("stun", 0.0) > 0.0:
+	if e.get("stun", 0.0) > 0.0 or e.has("frozen") or e.has("iceLock"):
 		return 0.0
+	var pace := 0.6 if e.slow > 0 else 1.0
+	if e.has("chill"):
+		pace = minf(pace, 1.0 - (D.effects.permafrost.slow if e.has("deepChill") else D.rules.chillSlow))
 	if g.arc_links.shocked.has(e.id):
-		return e.speed * D.effects.frost.speed
-	# Finish the short freeze timer from a pre-link save, if present.
-	return e.speed * (0.6 if e.slow > 0 else 1.0)
+		pace = minf(pace, D.effects.frost.speed)
+	return e.speed * pace
 
 
 static func elite(e) -> bool:
@@ -33,7 +36,7 @@ static func hit(g, e, damage: float, b, penetration := 0., kind := "", vulnerabi
 
 static func blast(g, x, z, r, dmg, b, orbital := false, penetration := 0.0, burn_dps := 0.0, source := ""):
 	for e in g.enemies:
-		if not g.visible(e) or distance2(x, z, e) > r * r:
+		if not g.targetable(e) or distance2(x, z, e) > r * r:
 			continue
 		hit(g, e, dmg, b, 1.0 if orbital else penetration)
 		if e.hp > 0 and burn_dps:
@@ -85,7 +88,7 @@ static func strike(g, i) -> String:
 static func buckets(g, r: float) -> Dictionary:
 	var result := {}
 	for e in g.enemies:
-		if not g.visible(e):
+		if not g.targetable(e):
 			continue
 		var key := 128 * floori(e.z / r) + floori(e.x / r)
 		if not result.has(key):
@@ -98,7 +101,7 @@ static func density(g, index, e, r: float) -> int:
 	var count := 0
 	if index == null:
 		for other in g.enemies:
-			if g.visible(other) and distance2(e.x, e.z, other) <= r * r:
+			if g.targetable(other) and distance2(e.x, e.z, other) <= r * r:
 				count += 1
 		return count
 	var x := floori(e.x / r)
@@ -118,9 +121,11 @@ static func target(g, b, x, z, r, laser := false):
 	var lock := -1
 	var policy = b.get("priority", "auto")
 	var radius: float = D.effects.chain.radius if b.type == "arc" else D.blast_radius(b)
+	if b.type == "cryo":
+		radius = Cryo.radius(b)
 	var index = null
 	for e in g.enemies:
-		if not g.visible(e) or distance2(x, z, e) > r * r:
+		if not g.targetable(e) or distance2(x, z, e) > r * r:
 			continue
 		if laser:
 			var weight := (
@@ -158,7 +163,7 @@ static func nearest(g, enemy, r, excluded):
 	var closest = null
 	var best = r * r
 	for other in g.enemies:
-		if not g.visible(other) or other.id in excluded:
+		if not g.targetable(other) or other.id in excluded:
 			continue
 		var d := distance2(enemy.x, enemy.z, other)
 		if d <= best:
@@ -170,6 +175,8 @@ static func nearest(g, enemy, r, excluded):
 static func fire(g, b, e, x, z):
 	var t = D.types[b.type]
 	var cost := D.shot_cost(b)
+	if b.type != "quake" and not g.attackable(e):
+		return
 	if not D.standing(b) or b.off or b.get("upgrade") or b.cd > 0 or g.stock[t.resource] < cost:
 		return
 	var dmg = g.damage_of(b)
@@ -179,6 +186,8 @@ static func fire(g, b, e, x, z):
 	b.yaw = 0.0 if b.type == "quake" else atan2(e.x - x, e.z - z)
 	var shot := {"type": b.type, "i": b.i, "x": x, "z": z, "tx": e.x, "tz": e.z, "level": b.level}
 	match b.type:
+		"cryo":
+			Cryo.fire(g, b, dmg, shot)
 		"quake":
 			Seismic.fire(g, b, dmg, shot)
 		"gun":
@@ -327,7 +336,7 @@ static func rail(g, b, e, dmg, shot):
 	if "fork" in b.skills:
 		shot.fork = [dz * fx.fork.distance, -dx * fx.fork.distance]
 	for other in g.enemies:
-		if not g.visible(other):
+		if not g.targetable(other):
 			continue
 		var px = other.x - shot.x
 		var pz = other.z - shot.z

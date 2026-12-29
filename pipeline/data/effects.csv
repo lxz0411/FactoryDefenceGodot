@@ -63,3 +63,14 @@ tunnel,limit,1,每名普通敌人的传送上限
 tunnel,eliteLimit,3,每名精英和首领的传送上限
 tunnel,duration,5,易伤持续时间（秒）
 tunnel,damage,1.2,减伤后的承伤倍率
+permafrost,slow,0.5,强化的减速比例
+brittle,damage,1.15,减伤后物理伤害倍率
+supercool,range,1,额外射程
+supercool,interval,0.9,攻击间隔倍率
+nitrogen,shots,3,每几击冻结
+nitrogen,duration,1.5,冻结时间
+diamond,cycle,2.4,凝晶周期
+diamond,damage,1.35,冰晶攻击倍率
+hail,targets,20,触发所需减速的不同敌人数
+hail,radius,0.7,冰雹半径
+hail,damage,2.2,冰雹攻击倍率

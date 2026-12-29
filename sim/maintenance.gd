@@ -69,7 +69,7 @@ static func resume_refits(b):
 
 ## Detach an entire batch before rebuilding routes. Sales share the same identity
 ## cleanup but only Construction.sell issues a refund. Supports are removed first.
-static func detach(g, parts: Array, destroyed := false) -> bool:
+static func detach(g, parts: Array, destroyed := false, sunk := false) -> bool:
 	var removed := {}
 	var towers := {}
 	var vision := false
@@ -92,7 +92,7 @@ static func detach(g, parts: Array, destroyed := false) -> bool:
 		if destroyed:
 			g.publish("destroyed", {
 				"i": i, "type": b.type, "x": D.xs[i], "z": D.zs[i],
-				"support": support, "mounted": mounted or lost_support
+				"sunk": sunk, "support": support, "mounted": mounted or lost_support
 			})
 	# A tower rebuilt at this address is a new owner. Detached effects finish
 	# normally but cannot credit this tile or reserve it as a boss target.
@@ -126,7 +126,7 @@ static func detach(g, parts: Array, destroyed := false) -> bool:
 	return vision
 
 
-static func shock(g, x, z, radius, amount, heavy := false):
+static func shock(g, x, z, radius, amount, heavy := false, frost := false):
 	var fallen := []
 	for b in g.buildings.values():
 		if (D.xs[b.i] - x) ** 2 + (D.zs[b.i] - z) ** 2 > radius * radius:
@@ -136,12 +136,20 @@ static func shock(g, x, z, radius, amount, heavy := false):
 				continue
 			part.hp = max(0, part.hp - amount)
 			part.hitAt = g.time
+			if frost and part.type in D.towers and part.type != "cryo":
+				part.dragUntil = g.time + D.rules.sirenDuration
 			if part.hp == 0:
 				fallen.append(part)
 	if fallen:
 		var vision := detach(g, fallen, true)
 		g.update_world(vision)
-	g.publish("shock", {"x": x, "z": z, "r": radius, "heavy": heavy})
+	# Marine pulses can occur at sea before a nest is scouted. Keep the
+	# pressure on nearby structures without revealing it through the fog.
+	if frost:
+		var tile := D.cell(roundi(x),roundi(z))
+		if tile < 0 or tile >= g.seen.size() or not g.seen[tile]:
+			return
+	g.publish("siren" if frost else "shock", {"x": x, "z": z, "r": radius, "heavy": heavy})
 
 
 static func strongest(g):
@@ -156,7 +164,7 @@ static func strongest(g):
 	return best
 
 
-static func sand_attack(g, e, dt):
+static func pulse_attack(g, e, dt):
 	var cfg = D.bugs[e.type]
 	var pulse = cfg.pulse
 	var heavy: bool = cfg.has("nearPulse")
@@ -182,7 +190,8 @@ static func sand_attack(g, e, dt):
 		D.zs[target.i] if heavy else e.z,
 		pulse.radius,
 		pulse.damage,
-		heavy
+		heavy,
+		e.type == "siren"
 	)
 
 
@@ -246,6 +255,8 @@ static func complete_refit(g, b, batch := false):
 		b.batchLevel = b.level
 	promote(b)
 	resume_refits(b)
+	if D.has(b, "supercool"):
+		g.refresh_cooling()
 	if g.lesson == "upgrade" and b.i == D.posts.academy.gun:
 		Lesson.change(g, "elite")
 	if b.type in D.towers:
@@ -271,6 +282,7 @@ static func preparing_sites(g) -> Array:
 		var wall = b.get("wall")
 		if (
 			b.cd > 0
+			or b.has("dragUntil")
 			or b.get("upgrade")
 			or b.hp < b.maxHp
 			or (wall and wall.hp < wall.maxHp)
@@ -296,7 +308,14 @@ static func step(g, dt, sites = null):
 		if g.stations and (b.hp < b.maxHp or (wall and wall.hp < wall.maxHp)):
 			g.damaged.append(b)
 		if b.cd > 0:
-			b.cd = 0.0 if b.cd <= dt + D.EPS else b.cd - dt
+			var elapsed: float = dt
+			if g.superconducting or b.has("dragUntil"):
+				var factor: float = D.effects.supercool.interval if g.superconducting.has(i) else 1.
+				var slowed := clampf(b.get("dragUntil", 0.) - (g.time - dt), 0., dt) if b.type != "cryo" else 0.
+				elapsed = (dt - slowed + slowed / D.rules.sirenDrag) / factor
+			b.cd = 0.0 if b.cd <= elapsed + D.EPS else b.cd - elapsed
+		if b.get("dragUntil", INF) <= g.time + D.EPS:
+			b.erase("dragUntil")
 		if not b.get("upgrade"):
 			continue
 		if g.instant_refits:

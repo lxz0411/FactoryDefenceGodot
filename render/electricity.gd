@@ -102,7 +102,7 @@ func field(g, b, p: Vector3, t: float, w, crowded: bool):
 	for e in g.enemies:
 		if charged.size() >= 28:
 			break
-		if charged.has(e.id) or not g.visible(e) or not w.rig.on_screen(e.x, e.z, .7):
+		if charged.has(e.id) or not g.targetable(e) or not w.rig.on_screen(e.x, e.z, .7):
 			continue
 		var at := Vector3(e.x, .083, e.z)
 		if Vector2(at.x - p.x, at.z - p.z).length_squared() > radius * radius:

@@ -18,6 +18,7 @@ func present(m):
 
 
 func refresh_settings(m):
+	$Commands/Fullscreen.visible = not OS.has_feature("mobile")
 	var full = get_window().mode in [Window.MODE_FULLSCREEN, Window.MODE_EXCLUSIVE_FULLSCREEN]
 	$Commands/Fullscreen/Caption.text = "退出全屏" if full else "进入全屏"
 	$Commands/Fullscreen/Symbol.texture = Read.icon("shrink" if full else "expand")

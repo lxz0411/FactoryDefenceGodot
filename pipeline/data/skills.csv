@@ -29,3 +29,9 @@ magma,quake,6,1,灼热地脉,#ff8350,每攻击 {shots:before} 次，下次攻击
 acid,quake,6,2,强酸钻井,#bbf66e,每次攻击向范围内敌人喷射热酸，永久降低 {shred:pct}% 护甲和 {shred:pct}% 法抗，不可叠加。
 reaper,quake,10,1,地狱鬼手,#ff796c,攻击力提高 {damage:more}%。震击后斩杀剩余生命低于上限 {threshold:pct}% 的普通敌人。精英和首领免疫斩杀。
 tunnel,quake,10,2,量子隧穿,#85dcff,每 {interval} 秒将范围内所有敌人沿原路向后传送 {distance} 格，传送后 {duration} 秒内受到的伤害提高 {damage:more}%。普通敌人至多被传送 {limit} 次，精英和首领至多 {eliteLimit} 次。
+permafrost,cryo,3,1,高效速冻,#8afaff,攻击造成的减速效果提升至 {slow:pct}%。
+brittle,cryo,3,2,低温脆化,#b2d4ff,受到速冻机减速的敌人受到的物理伤害提高 {damage:more}%。
+supercool,cryo,6,1,常温超导,#7bffda,攻击距离增加 {range} 格。范围内所有防御塔的攻击间隔缩短 {interval:less}%，对自身有效，不可叠加。
+nitrogen,cryo,6,2,液氮急冻,#9dcbff,每攻击 {shots:before} 次，下次攻击使命中的敌人冻结 {duration} 秒。
+diamond,cryo,10,1,冰晶爆发,#a0f5ff,攻击间隔变为 {cycle} 秒，攻击力提高至 {damage:pct}%。凝结冰晶，对范围内所有敌人释放冰爆。
+hail,cryo,10,2,人造冰雹,#c9bdff,每使 {targets} 个不同的敌人减速，下次攻击投出大冰球，造成攻击力 {damage:pct}%、半径 {radius} 格的范围法术伤害。

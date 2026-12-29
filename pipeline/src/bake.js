@@ -39,6 +39,18 @@ window.paintOfficer=async function(){
   return out
 }
 window.paintSeismic=()=>Object.fromEntries(Object.entries(new Atlas().createThumbs('quake')).map(([k,v])=>['thumb/'+k,v]))
+window.paintPolar=()=>{
+  const atlas=new Atlas(),out={}
+  for(const type of ['cryo','skimmer','shellback','specter','siren','leviathan']){
+    for(const [k,v] of Object.entries(atlas.createThumbs(type)))out['thumb/'+k]=v
+  }
+  const canvas=document.createElement('canvas')
+  canvas.width=720;canvas.height=410
+  drawRelief(canvas,4)
+  out.relief4=canvas.toDataURL()
+  out.landscape4=landscape(4)
+  return out
+}
 window.paintAll=async function(){
   const out={}
   for(const id in paths) out['icons/'+id]=await raster(icon(id),96,96)
@@ -47,7 +59,7 @@ window.paintAll=async function(){
   out['logo']=await raster(brand('hud'),264,224)
   out['wordmark']=await raster(wordmark,1764,448)
   Object.assign(out,await window.paintOfficer())
-  for(let n=0;n<4;n++){
+  for(let n=0;n<5;n++){
     out['landscape'+n]=landscape(n)
     const canvas=document.createElement('canvas')
     canvas.width=720;canvas.height=410
@@ -88,6 +100,12 @@ window.seismicAudio=async function(){
   for(const kind of ['aftershock','tunnel','shatter'])out[kind]=await record(s=>s.play({kind}),1)
   return out
 }
+window.polarAudio=async function(){
+  Math.random=random(15731)
+  const out={cryo:await record(s=>s.play({kind:'shot',type:'cryo'}),1)}
+  for(const kind of ['iceBreak','siren','thaw'])out[kind]=await record(s=>s.play({kind}),1.5)
+  return out
+}
 window.audioAll=async function(){
   Math.random=random(78259)
   const out={}
@@ -95,5 +113,5 @@ window.audioAll=async function(){
   for(const kind of ['build','blast','kill','pipe','warning','detected','specialize','defeat'])out[kind]=await record(s=>s.play({kind}),kind==='defeat'?3:1.6)
   out['orbital']=await record(s=>s.play({kind:'blast',orbital:true}),1)
   for(const key of ['click','notice'])for(const b of [false,true])out[key+(b?'_low':'')]=await record(s=>s[key](b),.6)
-  return Object.assign(out,await window.seismicAudio())
+  return Object.assign(out,await window.seismicAudio(),await window.polarAudio())
 }

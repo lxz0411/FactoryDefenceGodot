@@ -28,197 +28,11 @@
 [ext_resource type="PackedScene" path="res://scenes/hud/transmission.tscn" id="31_transmission"]
 [ext_resource type="PackedScene" path="res://scenes/hud/boss_meter.tscn" id="32_boss_meter"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2"]
-bg_color = Color(0.215686, 0.12549, 0.168627, 0.929412)
-border_color = Color(0.780392, 0.47451, 0.376471, 1)
-anti_aliasing = true
-border_width_left = 2
-border_width_right = 2
-border_width_top = 2
-border_width_bottom = 2
-corner_radius_top_left = 32
-corner_radius_top_right = 32
-corner_radius_bottom_left = 32
-corner_radius_bottom_right = 32
-shadow_color = Color(0, 0.0196078, 0.0509804, 0.521569)
-shadow_size = 6
-shadow_offset = Vector2(0, 3)
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3"]
-bg_color = Color(0.937255, 0.294118, 0.262745, 1)
-border_color = Color(1, 0.870588, 0.67451, 1)
-anti_aliasing = true
-border_width_left = 1
-border_width_right = 1
-border_width_top = 1
-border_width_bottom = 1
-corner_radius_top_left = 12
-corner_radius_top_right = 12
-corner_radius_bottom_left = 12
-corner_radius_bottom_right = 12
-shadow_color = Color(0, 0.0196078, 0.0509804, 0.521569)
-shadow_size = 4
-shadow_offset = Vector2(0, 3)
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4"]
-bg_color = Color(0.215686, 0.12549, 0.168627, 0.929412)
-border_color = Color(0.780392, 0.47451, 0.376471, 1)
-anti_aliasing = true
-border_width_left = 2
-border_width_right = 2
-border_width_top = 2
-border_width_bottom = 2
-corner_radius_top_left = 32
-corner_radius_top_right = 32
-corner_radius_bottom_left = 32
-corner_radius_bottom_right = 32
-shadow_color = Color(0, 0.0196078, 0.0509804, 0.521569)
-shadow_size = 6
-shadow_offset = Vector2(0, 3)
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5"]
-bg_color = Color(0.937255, 0.294118, 0.262745, 1)
-border_color = Color(1, 0.870588, 0.67451, 1)
-anti_aliasing = true
-border_width_left = 1
-border_width_right = 1
-border_width_top = 1
-border_width_bottom = 1
-corner_radius_top_left = 12
-corner_radius_top_right = 12
-corner_radius_bottom_left = 12
-corner_radius_bottom_right = 12
-shadow_color = Color(0, 0.0196078, 0.0509804, 0.521569)
-shadow_size = 4
-shadow_offset = Vector2(0, 3)
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6"]
-bg_color = Color(0.215686, 0.12549, 0.168627, 0.929412)
-border_color = Color(0.780392, 0.47451, 0.376471, 1)
-anti_aliasing = true
-border_width_left = 2
-border_width_right = 2
-border_width_top = 2
-border_width_bottom = 2
-corner_radius_top_left = 32
-corner_radius_top_right = 32
-corner_radius_bottom_left = 32
-corner_radius_bottom_right = 32
-shadow_color = Color(0, 0.0196078, 0.0509804, 0.521569)
-shadow_size = 6
-shadow_offset = Vector2(0, 3)
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7"]
-bg_color = Color(0.937255, 0.294118, 0.262745, 1)
-border_color = Color(1, 0.870588, 0.67451, 1)
-anti_aliasing = true
-border_width_left = 1
-border_width_right = 1
-border_width_top = 1
-border_width_bottom = 1
-corner_radius_top_left = 12
-corner_radius_top_right = 12
-corner_radius_bottom_left = 12
-corner_radius_bottom_right = 12
-shadow_color = Color(0, 0.0196078, 0.0509804, 0.521569)
-shadow_size = 4
-shadow_offset = Vector2(0, 3)
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8"]
-bg_color = Color(0.215686, 0.12549, 0.168627, 0.929412)
-border_color = Color(0.780392, 0.47451, 0.376471, 1)
-anti_aliasing = true
-border_width_left = 2
-border_width_right = 2
-border_width_top = 2
-border_width_bottom = 2
-corner_radius_top_left = 32
-corner_radius_top_right = 32
-corner_radius_bottom_left = 32
-corner_radius_bottom_right = 32
-shadow_color = Color(0, 0.0196078, 0.0509804, 0.521569)
-shadow_size = 6
-shadow_offset = Vector2(0, 3)
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_9"]
-bg_color = Color(0.937255, 0.294118, 0.262745, 1)
-border_color = Color(1, 0.870588, 0.67451, 1)
-anti_aliasing = true
-border_width_left = 1
-border_width_right = 1
-border_width_top = 1
-border_width_bottom = 1
-corner_radius_top_left = 12
-corner_radius_top_right = 12
-corner_radius_bottom_left = 12
-corner_radius_bottom_right = 12
-shadow_color = Color(0, 0.0196078, 0.0509804, 0.521569)
-shadow_size = 4
-shadow_offset = Vector2(0, 3)
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_10"]
-bg_color = Color(0.215686, 0.12549, 0.168627, 0.929412)
-border_color = Color(0.780392, 0.47451, 0.376471, 1)
-anti_aliasing = true
-border_width_left = 2
-border_width_right = 2
-border_width_top = 2
-border_width_bottom = 2
-corner_radius_top_left = 32
-corner_radius_top_right = 32
-corner_radius_bottom_left = 32
-corner_radius_bottom_right = 32
-shadow_color = Color(0, 0.0196078, 0.0509804, 0.521569)
-shadow_size = 6
-shadow_offset = Vector2(0, 3)
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_11"]
-bg_color = Color(0.937255, 0.294118, 0.262745, 1)
-border_color = Color(1, 0.870588, 0.67451, 1)
-anti_aliasing = true
-border_width_left = 1
-border_width_right = 1
-border_width_top = 1
-border_width_bottom = 1
-corner_radius_top_left = 12
-corner_radius_top_right = 12
-corner_radius_bottom_left = 12
-corner_radius_bottom_right = 12
-shadow_color = Color(0, 0.0196078, 0.0509804, 0.521569)
-shadow_size = 4
-shadow_offset = Vector2(0, 3)
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_12"]
-bg_color = Color(0.215686, 0.12549, 0.168627, 0.929412)
-border_color = Color(0.780392, 0.47451, 0.376471, 1)
-anti_aliasing = true
-border_width_left = 2
-border_width_right = 2
-border_width_top = 2
-border_width_bottom = 2
-corner_radius_top_left = 32
-corner_radius_top_right = 32
-corner_radius_bottom_left = 32
-corner_radius_bottom_right = 32
-shadow_color = Color(0, 0.0196078, 0.0509804, 0.521569)
-shadow_size = 6
-shadow_offset = Vector2(0, 3)
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_13"]
-bg_color = Color(0.937255, 0.294118, 0.262745, 1)
-border_color = Color(1, 0.870588, 0.67451, 1)
-anti_aliasing = true
-border_width_left = 1
-border_width_right = 1
-border_width_top = 1
-border_width_bottom = 1
-corner_radius_top_left = 12
-corner_radius_top_right = 12
-corner_radius_bottom_left = 12
-corner_radius_bottom_right = 12
-shadow_color = Color(0, 0.0196078, 0.0509804, 0.521569)
-shadow_size = 4
-shadow_offset = Vector2(0, 3)
+[ext_resource type="PackedScene" path="res://scenes/hud/contact.tscn" id="contact"]
+[ext_resource type="Texture2D" path="res://assets/hud/thumb/skimmer.png" id="portrait_skimmer"]
+[ext_resource type="Texture2D" path="res://assets/hud/thumb/shellback.png" id="portrait_shellback"]
+[ext_resource type="Texture2D" path="res://assets/hud/thumb/specter.png" id="portrait_specter"]
+[ext_resource type="Texture2D" path="res://assets/hud/thumb/siren.png" id="portrait_siren"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_15"]
 shader = ExtResource("6_console")
@@ -326,389 +140,85 @@ alignment = 2
 theme_override_constants/h_separation = 10
 theme_override_constants/v_separation = 10
 
-[node name="Crawler" type="Button" parent="Contacts"]
+[node name="Crawler" parent="Contacts" instance=ExtResource("contact")]
 layout_mode = 2
-mouse_filter = 0
-text = ""
-mouse_default_cursor_shape = 2
-theme_override_font_sizes/font_size = 16
-theme_type_variation = &"Bare"
-custom_minimum_size = Vector2(62, 64)
-visible = false
 metadata/enemy = "crawler"
 metadata/hint = "enemy/crawler"
 
-[node name="Face" type="Panel" parent="Contacts/Crawler"]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1
-anchor_bottom = 1
-grow_horizontal = 2
-grow_vertical = 2
-offset_left = 1
-offset_top = 1
-offset_right = -1
-offset_bottom = -1
-mouse_filter = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_2")
-
-[node name="Portrait" type="TextureRect" parent="Contacts/Crawler"]
-layout_mode = 0
-offset_left = -2
-offset_top = 6
-offset_right = 64
-offset_bottom = 58
-mouse_filter = 2
-expand_mode = 1
+[node name="Portrait" parent="Contacts/Crawler" index="1"]
 texture = ExtResource("13_crawler")
-stretch_mode = 5
 
-[node name="Badge" type="Panel" parent="Contacts/Crawler"]
-layout_mode = 1
-anchors_preset = -1
-anchor_left = 1
-anchor_right = 1
-offset_left = -20
-offset_right = 2
-offset_bottom = 22
-mouse_filter = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_3")
-
-[node name="Alert" type="Label" parent="Contacts/Crawler/Badge"]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1
-anchor_bottom = 1
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-text = "!"
-horizontal_alignment = 1
-vertical_alignment = 1
-theme_override_fonts/font = ExtResource("12_digits")
-theme_override_font_sizes/font_size = 17
-theme_override_colors/font_color = Color(1, 0.94902, 0.905882, 1)
-clip_text = true
-
-[node name="Swift" type="Button" parent="Contacts"]
+[node name="Swift" parent="Contacts" instance=ExtResource("contact")]
 layout_mode = 2
-mouse_filter = 0
-text = ""
-mouse_default_cursor_shape = 2
-theme_override_font_sizes/font_size = 16
-theme_type_variation = &"Bare"
-custom_minimum_size = Vector2(62, 64)
-visible = false
 metadata/enemy = "swift"
 metadata/hint = "enemy/swift"
 
-[node name="Face" type="Panel" parent="Contacts/Swift"]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1
-anchor_bottom = 1
-grow_horizontal = 2
-grow_vertical = 2
-offset_left = 1
-offset_top = 1
-offset_right = -1
-offset_bottom = -1
-mouse_filter = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_4")
-
-[node name="Portrait" type="TextureRect" parent="Contacts/Swift"]
-layout_mode = 0
-offset_left = -2
-offset_top = 6
-offset_right = 64
-offset_bottom = 58
-mouse_filter = 2
-expand_mode = 1
+[node name="Portrait" parent="Contacts/Swift" index="1"]
 texture = ExtResource("14_swift")
-stretch_mode = 5
 
-[node name="Badge" type="Panel" parent="Contacts/Swift"]
-layout_mode = 1
-anchors_preset = -1
-anchor_left = 1
-anchor_right = 1
-offset_left = -20
-offset_right = 2
-offset_bottom = 22
-mouse_filter = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_5")
-
-[node name="Alert" type="Label" parent="Contacts/Swift/Badge"]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1
-anchor_bottom = 1
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-text = "!"
-horizontal_alignment = 1
-vertical_alignment = 1
-theme_override_fonts/font = ExtResource("12_digits")
-theme_override_font_sizes/font_size = 17
-theme_override_colors/font_color = Color(1, 0.94902, 0.905882, 1)
-clip_text = true
-
-[node name="Brute" type="Button" parent="Contacts"]
+[node name="Brute" parent="Contacts" instance=ExtResource("contact")]
 layout_mode = 2
-mouse_filter = 0
-text = ""
-mouse_default_cursor_shape = 2
-theme_override_font_sizes/font_size = 16
-theme_type_variation = &"Bare"
-custom_minimum_size = Vector2(62, 64)
-visible = false
 metadata/enemy = "brute"
 metadata/hint = "enemy/brute"
 
-[node name="Face" type="Panel" parent="Contacts/Brute"]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1
-anchor_bottom = 1
-grow_horizontal = 2
-grow_vertical = 2
-offset_left = 1
-offset_top = 1
-offset_right = -1
-offset_bottom = -1
-mouse_filter = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_6")
-
-[node name="Portrait" type="TextureRect" parent="Contacts/Brute"]
-layout_mode = 0
-offset_left = -2
-offset_top = 6
-offset_right = 64
-offset_bottom = 58
-mouse_filter = 2
-expand_mode = 1
+[node name="Portrait" parent="Contacts/Brute" index="1"]
 texture = ExtResource("15_brute")
-stretch_mode = 5
 
-[node name="Badge" type="Panel" parent="Contacts/Brute"]
-layout_mode = 1
-anchors_preset = -1
-anchor_left = 1
-anchor_right = 1
-offset_left = -20
-offset_right = 2
-offset_bottom = 22
-mouse_filter = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_7")
-
-[node name="Alert" type="Label" parent="Contacts/Brute/Badge"]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1
-anchor_bottom = 1
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-text = "!"
-horizontal_alignment = 1
-vertical_alignment = 1
-theme_override_fonts/font = ExtResource("12_digits")
-theme_override_font_sizes/font_size = 17
-theme_override_colors/font_color = Color(1, 0.94902, 0.905882, 1)
-clip_text = true
-
-[node name="Swarm" type="Button" parent="Contacts"]
+[node name="Swarm" parent="Contacts" instance=ExtResource("contact")]
 layout_mode = 2
-mouse_filter = 0
-text = ""
-mouse_default_cursor_shape = 2
-theme_override_font_sizes/font_size = 16
-theme_type_variation = &"Bare"
-custom_minimum_size = Vector2(62, 64)
-visible = false
 metadata/enemy = "swarm"
 metadata/hint = "enemy/swarm"
 
-[node name="Face" type="Panel" parent="Contacts/Swarm"]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1
-anchor_bottom = 1
-grow_horizontal = 2
-grow_vertical = 2
-offset_left = 1
-offset_top = 1
-offset_right = -1
-offset_bottom = -1
-mouse_filter = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_8")
-
-[node name="Portrait" type="TextureRect" parent="Contacts/Swarm"]
-layout_mode = 0
-offset_left = -2
-offset_top = 6
-offset_right = 64
-offset_bottom = 58
-mouse_filter = 2
-expand_mode = 1
+[node name="Portrait" parent="Contacts/Swarm" index="1"]
 texture = ExtResource("16_swarm")
-stretch_mode = 5
 
-[node name="Badge" type="Panel" parent="Contacts/Swarm"]
-layout_mode = 1
-anchors_preset = -1
-anchor_left = 1
-anchor_right = 1
-offset_left = -20
-offset_right = 2
-offset_bottom = 22
-mouse_filter = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_9")
-
-[node name="Alert" type="Label" parent="Contacts/Swarm/Badge"]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1
-anchor_bottom = 1
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-text = "!"
-horizontal_alignment = 1
-vertical_alignment = 1
-theme_override_fonts/font = ExtResource("12_digits")
-theme_override_font_sizes/font_size = 17
-theme_override_colors/font_color = Color(1, 0.94902, 0.905882, 1)
-clip_text = true
-
-[node name="Queen" type="Button" parent="Contacts"]
+[node name="Queen" parent="Contacts" instance=ExtResource("contact")]
 layout_mode = 2
-mouse_filter = 0
-text = ""
-mouse_default_cursor_shape = 2
-theme_override_font_sizes/font_size = 16
-theme_type_variation = &"Bare"
-custom_minimum_size = Vector2(62, 64)
-visible = false
 metadata/enemy = "queen"
 metadata/hint = "enemy/queen"
 
-[node name="Face" type="Panel" parent="Contacts/Queen"]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1
-anchor_bottom = 1
-grow_horizontal = 2
-grow_vertical = 2
-offset_left = 1
-offset_top = 1
-offset_right = -1
-offset_bottom = -1
-mouse_filter = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_10")
-
-[node name="Portrait" type="TextureRect" parent="Contacts/Queen"]
-layout_mode = 0
-offset_left = -2
-offset_top = 6
-offset_right = 64
-offset_bottom = 58
-mouse_filter = 2
-expand_mode = 1
+[node name="Portrait" parent="Contacts/Queen" index="1"]
 texture = ExtResource("17_queen")
-stretch_mode = 5
 
-[node name="Badge" type="Panel" parent="Contacts/Queen"]
-layout_mode = 1
-anchors_preset = -1
-anchor_left = 1
-anchor_right = 1
-offset_left = -20
-offset_right = 2
-offset_bottom = 22
-mouse_filter = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_11")
-
-[node name="Alert" type="Label" parent="Contacts/Queen/Badge"]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1
-anchor_bottom = 1
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-text = "!"
-horizontal_alignment = 1
-vertical_alignment = 1
-theme_override_fonts/font = ExtResource("12_digits")
-theme_override_font_sizes/font_size = 17
-theme_override_colors/font_color = Color(1, 0.94902, 0.905882, 1)
-clip_text = true
-
-[node name="Worm" type="Button" parent="Contacts"]
+[node name="Worm" parent="Contacts" instance=ExtResource("contact")]
 layout_mode = 2
-mouse_filter = 0
-text = ""
-mouse_default_cursor_shape = 2
-theme_override_font_sizes/font_size = 16
-theme_type_variation = &"Bare"
-custom_minimum_size = Vector2(62, 64)
-visible = false
 metadata/enemy = "worm"
 metadata/hint = "enemy/worm"
 
-[node name="Face" type="Panel" parent="Contacts/Worm"]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1
-anchor_bottom = 1
-grow_horizontal = 2
-grow_vertical = 2
-offset_left = 1
-offset_top = 1
-offset_right = -1
-offset_bottom = -1
-mouse_filter = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_12")
-
-[node name="Portrait" type="TextureRect" parent="Contacts/Worm"]
-layout_mode = 0
-offset_left = -2
-offset_top = 6
-offset_right = 64
-offset_bottom = 58
-mouse_filter = 2
-expand_mode = 1
+[node name="Portrait" parent="Contacts/Worm" index="1"]
 texture = ExtResource("18_worm")
-stretch_mode = 5
 
-[node name="Badge" type="Panel" parent="Contacts/Worm"]
-layout_mode = 1
-anchors_preset = -1
-anchor_left = 1
-anchor_right = 1
-offset_left = -20
-offset_right = 2
-offset_bottom = 22
-mouse_filter = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_13")
+[node name="Skimmer" parent="Contacts" instance=ExtResource("contact")]
+layout_mode = 2
+metadata/enemy = "skimmer"
+metadata/hint = "enemy/skimmer"
 
-[node name="Alert" type="Label" parent="Contacts/Worm/Badge"]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1
-anchor_bottom = 1
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-text = "!"
-horizontal_alignment = 1
-vertical_alignment = 1
-theme_override_fonts/font = ExtResource("12_digits")
-theme_override_font_sizes/font_size = 17
-theme_override_colors/font_color = Color(1, 0.94902, 0.905882, 1)
-clip_text = true
+[node name="Portrait" parent="Contacts/Skimmer" index="1"]
+texture = ExtResource("portrait_skimmer")
+
+[node name="Shellback" parent="Contacts" instance=ExtResource("contact")]
+layout_mode = 2
+metadata/enemy = "shellback"
+metadata/hint = "enemy/shellback"
+
+[node name="Portrait" parent="Contacts/Shellback" index="1"]
+texture = ExtResource("portrait_shellback")
+
+[node name="Specter" parent="Contacts" instance=ExtResource("contact")]
+layout_mode = 2
+metadata/enemy = "specter"
+metadata/hint = "enemy/specter"
+
+[node name="Portrait" parent="Contacts/Specter" index="1"]
+texture = ExtResource("portrait_specter")
+
+[node name="Siren" parent="Contacts" instance=ExtResource("contact")]
+layout_mode = 2
+metadata/enemy = "siren"
+metadata/hint = "enemy/siren"
+
+[node name="Portrait" parent="Contacts/Siren" index="1"]
+texture = ExtResource("portrait_siren")
 
 [node name="Streak" type="Control" parent="."]
 layout_mode = 1
@@ -1104,6 +614,10 @@ duration = 0.5
 [connection signal="pressed" from="Contacts/Swarm" to="." method="_on_action" binds=["enemy/swarm"]]
 [connection signal="pressed" from="Contacts/Queen" to="." method="_on_action" binds=["enemy/queen"]]
 [connection signal="pressed" from="Contacts/Worm" to="." method="_on_action" binds=["enemy/worm"]]
+[connection signal="pressed" from="Contacts/Skimmer" to="." method="_on_action" binds=["enemy/skimmer"]]
+[connection signal="pressed" from="Contacts/Shellback" to="." method="_on_action" binds=["enemy/shellback"]]
+[connection signal="pressed" from="Contacts/Specter" to="." method="_on_action" binds=["enemy/specter"]]
+[connection signal="pressed" from="Contacts/Siren" to="." method="_on_action" binds=["enemy/siren"]]
 [connection signal="action" from="Radar" to="." method="_on_action"]
 [connection signal="navigate" from="Radar" to="." method="_navigate"]
 [connection signal="action" from="Dock" to="." method="_on_action"]
@@ -1113,3 +627,14 @@ duration = 0.5
 [connection signal="pressed" from="Paused" to="." method="_on_action" binds=["pause"]]
 [connection signal="action" from="Inspector" to="." method="_on_action"]
 [connection signal="action" from="Guide" to="." method="_on_action"]
+
+[editable path="Contacts/Crawler"]
+[editable path="Contacts/Swift"]
+[editable path="Contacts/Brute"]
+[editable path="Contacts/Swarm"]
+[editable path="Contacts/Queen"]
+[editable path="Contacts/Worm"]
+[editable path="Contacts/Skimmer"]
+[editable path="Contacts/Shellback"]
+[editable path="Contacts/Specter"]
+[editable path="Contacts/Siren"]

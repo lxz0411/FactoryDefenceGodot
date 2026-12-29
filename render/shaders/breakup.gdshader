@@ -61,6 +61,19 @@ void vertex() {
     float reach = mix(max(abs(offset.x),abs(offset.y)),length(offset),release*.7);
     at.xz = tile + offset * clamp(limit/max(reach,.001),0.,1.);
     vec3 point = at + tumble(local,axis,spin)*scale;
+    bool sinking = INSTANCE_CUSTOM.w > .5;
+    if (sinking) {
+        // One tile-space rotation for every piece of the same machine.
+        // The surface depth buffer hides submerged parts before the final fade.
+        axis = normalize(vec3(.41,0.,.91));
+        spin = .49*force*smoothstep(.0,.69,age);
+        vec3 foot = vec3(tile.x,.0,tile.y);
+        point = foot + tumble(pivot+local-foot,axis,spin);
+        point.y -= 3.72*age*age;
+        opacity = 1.-smoothstep(.56,.91,age);
+        settle = min(1.,age*1.53);
+        if (shadow_only) opacity = 0.;
+    }
     if (shadow_only) {
         // Project the very same pose onto the playable plane, toward the
         // side opposite the sun. Airborne pieces cast fainter shadows.
@@ -72,7 +85,7 @@ void vertex() {
     VERTEX = (VIEW_MATRIX*vec4(point,1.)).xyz;
     world_normal = tumble(normalize(mat3(MODEL_MATRIX)*CUSTOM0.xyz),axis,spin);
     pigment = mix(COLOR.rgb,vec3(dot(COLOR.rgb,vec3(.24,.65,.11))),.29*settle) * (1.-.41*settle);
-    heat = (1.-smoothstep(.0,.41,age)) * (.18 + .72*clamp(CUSTOM0.w,0.,1.));
+    heat = sinking ? 0. : (1.-smoothstep(.0,.41,age)) * (.18 + .72*clamp(CUSTOM0.w,0.,1.));
 }
 
 void fragment() {

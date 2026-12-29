@@ -228,7 +228,7 @@ func other_player():
 	check(m.game == second and m.profile.number == 2, "only the active player's battle is restored")
 	check(first.read("campaign") == auto and first.read("manual") == bookmark, "other player unaffected")
 	app.open_menu(true)
-	m.profile.grant("campaign")
+	m.profile.grant("dunes")
 	m.prefs.reduced = true
 	app.apply_preferences()
 
@@ -275,15 +275,15 @@ func other_states():
 			check(m.game == tutorial and m.course_prefs and not m.in_menu, "resume teaching " + mode)
 			app.open_menu(true)
 			await frames(2)
-	m.profile.grant("dunes")
-	var ongoing = Battle.new(444, "dunes")
+	m.profile.grant("polar")
+	var ongoing = Battle.new(444, "polar")
 	ongoing.endless = true
 	m.profile.save(ongoing)
 	app.refresh()
 	root.gui_release_focus()
 	key(KEY_ENTER)
 	await frames(14)
-	if not choice("dunes"):
+	if not choice("polar"):
 		return
 	key(KEY_ENTER)
 	await frames(3)

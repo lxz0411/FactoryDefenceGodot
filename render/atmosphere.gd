@@ -25,6 +25,9 @@ const SKY := Vector3(-0.82, 1.08, 0.1)
 @onready var wind: ShaderMaterial = $Wind.material_override
 var cells: ImageTexture
 var perimeter: ImageTexture
+var ice_mask: ImageTexture
+var coast: Image
+var ice_revision := -1
 var graphics := Quality.new()
 var reduced := false
 var previous_eye := -1
@@ -39,9 +42,9 @@ func _ready():
 	visibility_changed.connect(_update_capture)
 	$Shadow/Sun.position = SKY.normalized() * 46
 	$Shadow/Sun.look_at(Vector3.ZERO)
-	for mat in [ground, SOLID, GHOST, OUTSKIRTS, wind, mist, FLOOR_MAT, GLASS]:
+	for mat in [ground, $Shelf.material_override, SOLID, GHOST, OUTSKIRTS, wind, mist, FLOOR_MAT, GLASS]:
 		mat.set_shader_parameter("survey", $Survey.get_texture())
-	for mat in [ground, SOLID, GHOST]:
+	for mat in [ground, $Shelf.material_override, SOLID, GHOST]:
 		mat.set_shader_parameter("sun_depth", $Shadow.get_texture())
 	for mat in [FLOOR_MAT, GLASS]:
 		mat.set_shader_parameter("upper", $Surface.get_texture())
@@ -65,12 +68,23 @@ func reset(g, prefs):
 	previous_eye = -1
 	var bounds: Rect2 = g.field_bounds
 	var perimeter_rect := Vector4(bounds.position.x, bounds.position.y, bounds.end.x, bounds.end.y)
+	$Ground.visible = not g.polar
+	$Shelf.visible = g.polar
+	ground = $Shelf.material_override if g.polar else $Ground.material_override
+	grid = -1.
+	if g.polar:
+		_init_shelf(g)
+	mist.set_shader_parameter("marine", g.polar)
+	for band in [$LowMist, $HighMist]:
+		band.material_override.set_shader_parameter("marine", g.polar)
+	$LowMist.position.y = .38 if g.polar else .62
+	$HighMist.position.y = 1.12 if g.polar else 1.964
 	$Outskirts/Pass.visible = g.teaching
-	$Outskirts/Basin.visible = not g.teaching and not g.desert
+	$Outskirts/Basin.visible = not g.teaching and not g.desert and not g.polar
 	$Outskirts/Dunes.visible = g.desert
 	var landscape := "pass" if g.teaching else ("dunes" if g.desert else "basin")
-	ground.set_shader_parameter("scenery_shadow", OUTER_SHADOWS[landscape])
-	for mat in [ground, $LowMist.material_override, $HighMist.material_override]:
+	$Ground.material_override.set_shader_parameter("scenery_shadow", OUTER_SHADOWS[landscape])
+	for mat in [$Ground.material_override, $LowMist.material_override, $HighMist.material_override]:
 		mat.set_shader_parameter("desert", float(g.desert))
 	for mat in [
 		ground,
@@ -88,9 +102,11 @@ func reset(g, prefs):
 
 func quality(prefs):
 	graphics = Quality.new(prefs.get("quality", "auto"))
-	$Shadow.size = Vector2i.ONE * (1536 if graphics.software else 3072)
+	$Shadow.size = Vector2i.ONE * (1536 if graphics.software or graphics.handheld else 3072)
+	if graphics.handheld:
+		$Surface.msaa_3d = Viewport.MSAA_DISABLED
 	reduced = prefs.get("reduced", false)
-	for mat in [ground, SOLID, GHOST]:
+	for mat in [ground, $Shelf.material_override, SOLID, GHOST]:
 		mat.set_shader_parameter("shadowOn", float(graphics.shadows))
 	$ContactShadows.visible = graphics.high
 	$"../Effects/Breakup".shadows(graphics.shadows)
@@ -123,7 +139,7 @@ static func survey_cells(g) -> Image:
 			pixels[j + 2] = 255
 		if g.buildings.has(i):
 			pixels[j + 3] = 255
-		elif kind == "ruins" and not g.desert:
+		elif kind == "ruins" and not g.desert and not g.polar:
 			pixels[j + 3] = 128
 	for b in g.buildings.values():
 		if b.type != "beacon" or not D.standing(b) or not g.seen[b.i]:
@@ -170,7 +186,52 @@ static func mist_rim(im: Image) -> Image:
 	return Image.create_from_data(side, side, false, Image.FORMAT_R8, rim)
 
 
+## Natural depth uses a single distance transform when the map loads.
+## Only coverage and deadlines are uploaded again as the ice changes.
+func _init_shelf(g):
+	var whirlpools := []
+	for n in g.nests:
+		if g.terrain[n.i] == "whirlpool":
+			whirlpools.append(n)
+	var a = whirlpools[0]
+	var b = whirlpools[1]
+	ground.set_shader_parameter("gates", Vector4(a.x, a.z, b.x, b.z))
+	ground.set_shader_parameter("thaw_length", D.rules.iceMelt)
+	coast = Image.create(D.GRID, D.GRID, false, Image.FORMAT_RGBAF)
+	var depth := PackedInt32Array()
+	depth.resize(D.MAX_TILES)
+	depth.fill(-1)
+	var q := PackedInt32Array()
+	for i in D.MAX_TILES:
+		if g.terrain[i] not in ["water", "whirlpool"]:
+			q.append(i)
+			depth[i] = 0
+	var head := 0
+	while head < q.size():
+		var i := q[head]
+		head += 1
+		for j in D.near[i]:
+			if depth[j] < 0:
+				depth[j] = depth[i] + 1
+				q.append(j)
+	for i in D.MAX_TILES:
+		coast.set_pixel(D.xs[i] + D.DUNE_R, D.zs[i] + D.DUNE_R, Color(float(depth[i] > 0), 0, 0, depth[i]))
+	ice_revision = -1
+	ice_mask = ImageTexture.create_from_image(coast)
+	ground.set_shader_parameter("coast", ice_mask)
+
+
+func _upload_ice(g):
+	ice_revision = g.ice_revision
+	var board := coast.duplicate() as Image
+	for i in g.ice:
+		board.set_pixel(D.xs[i] + D.DUNE_R, D.zs[i] + D.DUNE_R, Color(1, 1, g.ice[i], 0))
+	ice_mask.update(board)
+
+
 func refresh(g):
+	if g.polar and g.ice_revision != ice_revision:
+		_upload_ice(g)
 	var im := survey_cells(g)
 	var resized: bool = not cells or cells.get_width() != im.get_width()
 	if resized:
@@ -209,6 +270,15 @@ func render(rig, g, t: float, ui: Dictionary):
 		grid = strength
 	for material in [ground, SOLID, GHOST, wind, METAL]:
 		material.set_shader_parameter("tm", t)
+	if g.polar:
+		ground.set_shader_parameter("battle_seconds", g.time)
+		var tile = ui.get("hover")
+		var preview := Vector2(-100, -100)
+		if ui.get("tool") == "cryo" and tile != null and g.seen[tile] and not ui.get("preview", {}).get("error"):
+			preview = Vector2(D.xs[tile], D.zs[tile])
+		ground.set_shader_parameter("preview_tile", preview)
+		if reduced:
+			ground.set_shader_parameter("tm", 0.)
 	$Wind.visible = g.desert and not under and not reduced and fmod(t + 3, 16) < 10
 	var moved: bool = previous_eye != rig.revision
 	if moved:

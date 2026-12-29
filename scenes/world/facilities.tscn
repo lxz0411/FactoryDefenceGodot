@@ -45,6 +45,23 @@
 
 [ext_resource type="ArrayMesh" path="res://assets/models/wreck-quake.res" id="mesh_wreck_quake"]
 
+[ext_resource type="ArrayMesh" path="res://assets/models/cryo.res" id="mesh_cryo"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wreck-cryo.res" id="mesh_wreck_cryo"]
+
+[sub_resource type="MultiMesh" id="MultiMesh_cryo"]
+resource_local_to_scene = true
+transform_format = 1
+use_colors = false
+mesh = ExtResource("mesh_cryo")
+custom_aabb = AABB(-25,-4,-25,50,12,50)
+
+[sub_resource type="MultiMesh" id="MultiMesh_wreck_cryo"]
+resource_local_to_scene = true
+transform_format = 1
+use_colors = false
+mesh = ExtResource("mesh_wreck_cryo")
+custom_aabb = AABB(-25,-4,-25,50,12,50)
+
 [sub_resource type="MultiMesh" id="MultiMesh_1"]
 resource_local_to_scene = true
 transform_format = 1
@@ -736,6 +753,30 @@ cast_shadow = 0
 
 [node name="wreck-quake" type="MultiMeshInstance3D" parent="Occluders"]
 multimesh = SubResource("MultiMesh_wreck_quake")
+material_override = ExtResource("3_sun_depth")
+layers = 2
+cast_shadow = 0
+
+[node name="cryo" type="MultiMeshInstance3D" parent="Models"]
+multimesh = SubResource("MultiMesh_cryo")
+material_override = ExtResource("2_solid")
+layers = 1
+cast_shadow = 0
+
+[node name="cryo" type="MultiMeshInstance3D" parent="Occluders"]
+multimesh = SubResource("MultiMesh_cryo")
+material_override = ExtResource("3_sun_depth")
+layers = 2
+cast_shadow = 0
+
+[node name="wreck-cryo" type="MultiMeshInstance3D" parent="Models"]
+multimesh = SubResource("MultiMesh_wreck_cryo")
+material_override = ExtResource("2_solid")
+layers = 1
+cast_shadow = 0
+
+[node name="wreck-cryo" type="MultiMeshInstance3D" parent="Occluders"]
+multimesh = SubResource("MultiMesh_wreck_cryo")
 material_override = ExtResource("3_sun_depth")
 layers = 2
 cast_shadow = 0
