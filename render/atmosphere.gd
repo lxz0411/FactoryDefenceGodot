@@ -3,6 +3,7 @@
 extends Node3D
 
 const D := preload("res://sim/catalog.gd")
+const Shelf := preload("res://sim/ice_shelf.gd")
 # Plain non-playable cells around the same survey. Extra space allows
 # the blur kernel and the lit perimeter to fade before the texture ends.
 const PADDING := 12
@@ -197,6 +198,7 @@ func _init_shelf(g):
 	var b = whirlpools[1]
 	ground.set_shader_parameter("gates", Vector4(a.x, a.z, b.x, b.z))
 	ground.set_shader_parameter("thaw_length", D.rules.iceMelt)
+	ground.set_shader_parameter("freeze_radius_sq", float(Shelf.FREEZE_RADIUS_SQ))
 	coast = Image.create(D.GRID, D.GRID, false, Image.FORMAT_RGBAF)
 	var depth := PackedInt32Array()
 	depth.resize(D.MAX_TILES)

@@ -2,6 +2,9 @@
 ## shared header and command tray stay fixed while the data scrolls.
 extends "res://ui/hud/inspection/panel.gd"
 
+# Reserve enough vertical space for the longer choice cards. The panel
+# grows upward from a common action row instead of moving actions with it.
+const TOWER_HEIGHT := 471.0
 const Build := preload("res://sim/construction.gd")
 const Lesson := preload("res://sim/lesson.gd")
 const ALERTS := ["off", "full", "unassigned", "unlinked", "return", "waiting", "starved", "empty"]
@@ -17,6 +20,8 @@ var teaching := false
 var previous := []
 var max_height := 425.0
 var foot_height := 0.0
+var tower_tray := false
+var panel_top := 0.0
 var compact := false
 var preview_level := 0
 var preview_phase := 0.0
@@ -48,7 +53,7 @@ func arrange(screen: Vector2, dock_y: float, nav: float):
 	var portrait := screen.x < 795
 	compact = screen.x < 1162 or screen.y < 784
 	var machine := mode in ["core", "unit"]
-	var width := 356.0 if choosing else (319.0 if machine else 302.0)
+	var width := 356.0 if tower_tray or choosing else (319.0 if machine else 302.0)
 	if portrait:
 		width = minf(324.0, screen.x - 28)
 	var y := nav + (13 if teaching else (9 if compact else 187))
@@ -59,7 +64,8 @@ func arrange(screen: Vector2, dock_y: float, nav: float):
 	# The dock handle sits in the middle, clear of the side panel.
 	max_height = maxf(204, limit - y)
 	$Panel.size.x = width
-	$Panel.position = Vector2(screen.x - width - side, y)
+	panel_top = y
+	$Panel.position.x = screen.x - width - side
 	_fit()
 
 
@@ -67,12 +73,14 @@ func _fit():
 	if not visible or not is_node_ready():
 		return
 	var height: float = $Panel/Scroll/Padding.get_combined_minimum_size().y
-	var total := minf(max_height, height + 48 + foot_height)
+	var limit := minf(max_height, TOWER_HEIGHT) if tower_tray else max_height
+	var total := minf(limit, height + 48 + foot_height)
 	# Revealing stats above pending choices, or compacting a short readout,
 	# must not move the command tray under the pointer.
 	if preview_level:
-		total = minf(max_height, $Panel.size.y)
+		total = minf(limit, $Panel.size.y)
 	$Panel.size.y = maxf(48 + foot_height + 44, total)
+	$Panel.position.y = panel_top + (maxf(0., limit - $Panel.size.y) if tower_tray else 0.)
 	$Panel/Scroll.offset_bottom = -foot_height
 	footer.offset_top = -foot_height
 	footer.visible = foot_height > 0
@@ -140,10 +148,13 @@ func _hover_level(m, b) -> int:
 		return 0
 	if mode == "unit" and (not b or not D.standing(b) or D.types[b.type].group == 2):
 		return 0
-	var button = enqueue if b and b.get("upgrade") else upgrade
+	var button = enqueue if enqueue.visible else upgrade
 	# The first click replaces Upgrade with Work and Continue. Godot drops
 	# its hover owner until the next mouse event when the old button hides.
-	if not button.is_visible_in_tree() or not button.get_global_rect().has_point(m.mouse_position):
+	if (
+		button.disabled or not button.is_visible_in_tree()
+		or not button.get_global_rect().has_point(m.mouse_position)
+	):
 		return 0
 	var hovered = get_viewport().gui_get_hovered_control()
 	if hovered and hovered != button:
@@ -169,8 +180,7 @@ func advance(m, dt: float):
 		return
 	var work = b.get("upgrade") if b else null
 	if work and progress.visible:
-		progress.get_node("Time").text = Read.countdown(work)
-		progress.get_node("Track/Fill").scale.x = 1.0 - Read.time_left(work)
+		_update_timer(work)
 	var target := _hover_level(m, b)
 	if preview_level != target:
 		if not target:
@@ -196,14 +206,44 @@ func advance(m, dt: float):
 			frame.self_modulate.a = opacity
 
 
-func _queue_button(g, b, planned: int):
+func _queue_button(g, b, planned: int, full: bool):
+	enqueue.disabled = full
+	enqueue.mouse_default_cursor_shape = Control.CURSOR_ARROW if full else Control.CURSOR_POINTING_HAND
+	enqueue.set_meta("hint", "" if full else "upgrade")
+	enqueue.get_node("Full").visible = full
+	enqueue.get_node("Metal").visible = not full
+	enqueue.get_node("Cost").visible = not full
+	if full:
+		enqueue.theme_type_variation = "Button"
+		ink(enqueue.get_node("Title"), "8cb3c4")
+		return
 	var fee := D.cost(b, planned)
 	var affordable: bool = g.stock.metal >= fee
-	enqueue.show()
 	enqueue.theme_type_variation = "Primary" if affordable else "Button"
 	ink(enqueue.get_node("Title"), "071a29" if affordable else "80e8ff")
 	enqueue.get_node("Cost").text = str(fee)
 	price_ink(enqueue.get_node("Cost"), affordable, "071a29")
+
+
+func _work_row(b, work, split: bool):
+	progress.anchor_right = 0.75 if split else 1.0
+	progress.offset_right = -14.5 if split else -13
+	var color := "ffb45b" if work else "64f0bc"
+	ink(progress.get_node("Title"), color)
+	ink(progress.get_node("Time"), color)
+	progress.get_node("Track/Fill").color = Color(color)
+	if not work:
+		progress.get_node("Title").text = "已升至 Lv.%d" % b.level
+		progress.get_node("Time").text = "可特化"
+		progress.get_node("Track/Fill").scale.x = 1.
+	else:
+		progress.get_node("Title").text = "升至 Lv.%d" % (b.level + 1)
+		_update_timer(work)
+
+
+func _update_timer(work):
+	progress.get_node("Time").text = Read.countdown(work)
+	progress.get_node("Track/Fill").scale.x = 1.0 - Read.time_left(work)
 
 
 func _unit_actions(g, b, t, work, can_work: bool, maxed: bool):
@@ -215,28 +255,36 @@ func _unit_actions(g, b, t, work, can_work: bool, maxed: bool):
 	var planned := D.planned_level(b)
 	# Repeated queue clicks keep the same live button. Temporarily hiding it
 	# would also discard Godot's hover until the mouse moves again.
-	var more: bool = work != null and not g.guided and planned < D.max_level(b, g.core_level)
+	var full := planned >= D.max_level(b, g.core_level)
 	var can_start: bool = not work and can_work and (not g.guided or Lesson.can_refit(g, b.i))
-	enqueue.visible = more
-	upgrade.visible = can_start
+	# Keep the split row even between orders while a specialization is open.
+	var idle_choice := choosing and can_start
+	var split: bool = idle_choice or (work != null and not g.guided and (tower_tray or not full))
+	enqueue.visible = split
+	upgrade.visible = can_start and not idle_choice
+	progress.visible = work != null or idle_choice
+	if split:
+		_queue_button(g, b, planned, full)
 	var parts := 0
-	if work:
-		progress.show()
-		progress.anchor_right = 0.75 if more else 1.0
-		progress.offset_right = -14.5 if more else -13
-		progress.get_node("Title").text = "升至 Lv.%d" % (b.level + 1)
-		if more:
-			_queue_button(g, b, planned)
-		if not g.guided:
+	if progress.visible:
+		_work_row(b, work, split)
+		if work and not g.guided:
 			note.show()
 			note.text = (
 				"已排至 Lv.%d" % planned if b.get("upgradeQueue") else ("升级期间停火" if t.group == 1 else "升级期间停产")
 			)
 	elif can_start:
 		_upgrade(b.level, D.cost(b), g.stock.metal >= D.cost(b), 0.0 if g.instant_refits else D.build_time(b))
-	elif maxed and not choosing and (t.group == 1 or (t.group == 0 and not g.guided)):
+	elif maxed and t.group == 1:
+		# This row also absorbs repeated presses after the final purchase.
 		note.show()
-		note.text = "✓  已满级 · %d 项特化已激活" % D.data.tiers.size() if t.group == 1 else "升级核心可提高设施等级上限"
+		var remaining: int = D.data.tiers.size() - b.skills.size()
+		note.text = "✓  已满级 · " + (
+			"%d 项特化待选" % remaining if choosing else "%d 项特化已激活" % b.skills.size()
+		)
+	elif maxed and t.group == 0 and not g.guided:
+		note.show()
+		note.text = "升级核心可提高设施等级上限"
 	if progress.visible or note.visible or upgrade.visible:
 		parts += 50
 	if not g.guided:
@@ -348,6 +396,7 @@ func refresh(m, _world, _force: bool):
 			mode = "unit"
 		elif not b and (ore or ground):
 			mode = "survey"
+	tower_tray = mode == "unit" and not g.guided and b and b.type in D.towers
 	visible = mode != ""
 	if not visible:
 		previous = []

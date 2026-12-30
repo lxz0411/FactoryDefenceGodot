@@ -4,6 +4,10 @@ extends RefCounted
 const D := preload("res://sim/catalog.gd")
 const Hull := preload("res://sim/maintenance.gd")
 
+# Tile centres within squared distance 10 form rows of 3/5/7/7/7/5/3.
+# This is independent of weapon reach and shared with the placement shader.
+const FREEZE_RADIUS_SQ := 10
+
 # Last natural shelf cell in each row, north to south.
 const COAST := [
 	-17,
@@ -58,8 +62,9 @@ static func ocean(i: int) -> bool:
 
 static func footprint(g, center: int) -> Array:
 	var cells := []
-	for dz in range(-2, 3):
-		var half := 2 - absi(dz)
+	var extent := floori(sqrt(FREEZE_RADIUS_SQ))
+	for dz in range(-extent, extent + 1):
+		var half := floori(sqrt(FREEZE_RADIUS_SQ - dz * dz))
 		for dx in range(-half, half + 1):
 			var i := D.cell(D.xs[center] + dx, D.zs[center] + dz)
 			if i >= 0 and i < g.terrain.size() and g.terrain[i] == "water":

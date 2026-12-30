@@ -133,7 +133,7 @@ func run():
 	check(not g.trophy and not app.dialogs.get_node("Report/Reward").visible, "breaching boss drops no item")
 	check(
 		g.hp == 250 and g.kills == 2698 and g.lost == 1 and g.packets.size() == 5
-		and is_equal_approx(g.stock.power, 1470.368) and is_equal_approx(g.stock.ammo, 319.072),
+		and is_equal_approx(g.stock.power, 1458.368) and is_equal_approx(g.stock.ammo, 230.072),
 		"rebuilt power line, one breach at 52472"
 	)
 	check(m.profile.cleared == D.STAGES.find("polar") and m.profile.allowed("polar") and m.profile.slots.dunes == g, "victory saved")

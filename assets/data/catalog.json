@@ -830,7 +830,7 @@
     "grenade": {
       "name": "高爆弹头",
       "color": "#ff9950",
-      "desc": "子弹在命中处爆炸，1.25 格内追加 45% 伤害。"
+      "desc": "子弹在命中处爆炸，对直径 0.8 格范围内的敌人追加 45% 伤害。"
     },
     "execute": {
       "name": "弱点追猎",
@@ -1003,7 +1003,7 @@
       "penetration": 0.2
     },
     "grenade": {
-      "radius": 1.25,
+      "radius": 0.4,
       "damage": 0.45
     },
     "execute": {

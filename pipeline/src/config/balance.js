@@ -32,7 +32,8 @@ export function format(r,field,params){
     r.check(Object.hasOwn(params,key),field+' 的占位符无效 '+key)
     const n=params[key]
     if(!mode)return n
-    r.check(typeof n==='number',field+' 只能将数值显示为百分比 '+key)
+    r.check(typeof n==='number',field+' 需要数值参数 '+key)
+    if(mode==='diameter')return 2*n
     if(mode==='before')return n-1
     const ratio={pct:n,less:1-n,more:n-1}
     r.check(Object.hasOwn(ratio,mode),field+' 的显示方式无效 '+mode)

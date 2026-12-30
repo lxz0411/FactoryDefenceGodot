@@ -601,6 +601,22 @@ theme_override_font_sizes/font_size = 14
 theme_override_colors/font_color = Color(0.929412, 0.964706, 1, 1)
 clip_text = true
 
+[node name="Full" type="Label" parent="Panel/Footer/Continue"]
+visible = false
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1
+offset_top = 21
+offset_bottom = 40
+mouse_filter = 2
+text = "已排满"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("9_sans")
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(0.55, 0.7, 0.77, 1)
+clip_text = true
+
 [node name="Upgrade" type="Button" parent="Panel/Footer"]
 layout_mode = 1
 anchors_preset = -1
@@ -891,8 +907,8 @@ offset_left = 13
 offset_top = 11
 offset_right = -13
 offset_bottom = 53
-mouse_filter = 2
-text = "在附近部署维修站可恢复运作"
+mouse_filter = 0
+text = "✓  已满级"
 horizontal_alignment = 1
 vertical_alignment = 1
 theme_override_fonts/font = ExtResource("9_sans")

@@ -764,7 +764,7 @@ metadata/catalog_text = "{skills.grenade.name}"
 [node name="Text" type="Label" parent="Padding/Rows/GunTier2/GrenadeEntry/Words"]
 layout_mode = 2
 mouse_filter = 2
-text = "子弹在命中处爆炸，1.25 格内追加 45% 伤害。"
+text = "子弹在命中处爆炸，对直径 0.8 格范围内的敌人追加 45% 伤害。"
 horizontal_alignment = 0
 vertical_alignment = 1
 theme_override_fonts/font = ExtResource("5_sans")

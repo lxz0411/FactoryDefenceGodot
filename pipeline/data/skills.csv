@@ -3,7 +3,7 @@ burst,gun,3,1,五连速射,#ffba55,每轮连射从 {baseBurst} 发增至 {shots}
 pierce,gun,3,2,钢化弹链,#81dfff,射击间隔缩短 {interval:less}%。
 ricochet,gun,6,1,磁性弹跳,#9dffe0,跳向 {radius} 格内另一目标，造成 {damage:pct}% 伤害。
 rotor,gun,6,2,钨芯穿甲,#ff8368,每发子弹无视目标 {penetration:pct}% 的护甲。
-grenade,gun,10,1,高爆弹头,#ff9950,子弹在命中处爆炸，{radius} 格内追加 {damage:pct}% 伤害。
+grenade,gun,10,1,高爆弹头,#ff9950,子弹在命中处爆炸，对直径 {radius:diameter} 格范围内的敌人追加 {damage:pct}% 伤害。
 execute,gun,10,2,弱点追猎,#e8a0ff,目标生命 ≤ {threshold:pct}% 时，主弹增伤 {damage:more}%，对精英和首领增伤 {elite:more}%。
 fuse,mortar,3,1,广域引信,#ffcb69,射击间隔缩短 {interval:less}%，主炮爆炸半径扩大至 {radius} 格。
 chamber,mortar,3,2,高压炮膛,#ff8055,炮弹伤害提高 {damage:more}%，也强化后续子弹药。

@@ -14,6 +14,7 @@ uniform float battle_seconds;
 uniform float thaw_length = 5.;
 uniform vec3 eye;
 uniform vec2 preview_tile = vec2(-100.);
+uniform float freeze_radius_sq;
 varying vec3 world;
 
 vec2 map_uv(vec2 p) {
@@ -156,8 +157,8 @@ vec3 polar_surface() {
 		float crosshair = (1.-smoothstep(.023,.079,max(delta.x,delta.y)))*trace;
 		vec3 survey_color = mix(vec3(.123,.352,.497),vec3(.298,.752,.938),water*(1.-shelf));
 		color = mix(color,survey_color,min(1.,gridStrength*(trace*.24+crosshair*.39)));
-		vec2 offset = abs(tile-preview_tile);
-		if (water>.94 && offset.x+offset.y<2.01 && length(nearest_eddy(p))>.67) {
+		vec2 offset = tile - preview_tile;
+		if (cell.r > .5 && dot(offset, offset) <= freeze_radius_sq && length(nearest_eddy(tile)) > .5) {
 			color = mix(color,vec3(.297,.93,1.),.25+.46*trace);
 		}
 	}

@@ -7,6 +7,7 @@ const Shelf := preload("res://sim/ice_shelf.gd")
 func _init():
 	landscape()
 	spawns()
+	coverage()
 	platforms()
 	lost_power()
 	rescue()
@@ -49,21 +50,34 @@ func spawns():
 		expect(all.has(kind), "scheduled " + kind)
 
 
+func coverage():
+	var g = Battle.new(0, "polar")
+	var widths := [3, 5, 7, 7, 7, 5, 3]
+	var cells := Shelf.footprint(g, D.cell(10, 0))
+	expect(cells.size() == 37, "open sea includes the generator's own cell")
+	for dz in range(-3, 4):
+		for dx in range(-3, 4):
+			var inside: bool = 2 * absi(dx) < widths[dz + 3]
+			expect(cells.has(D.cell(10 + dx, dz)) == inside, "freeze mask at %d, %d" % [dx, dz])
+	var border := Shelf.footprint(g, D.cell(g.radius, 0))
+	expect(border.size() == 22 and not border.has(-1), "no wrapping at the east edge")
+
+
 func platforms():
 	var g = Battle.new(0, "polar")
 	var coast := D.cell(3, 0)
 	var sea := D.cell(5, 0)
 	var dock := D.cell(6, 0)
 	expect(g.build(sea, "cryo") != "", "cannot build on water")
-	expect(g.build(coast, "cryo") == "" and g.ice.size() == 4, "half diamond")
-	expect(g.ice.has(D.cell(4, 1)) and not g.ice.has(D.cell(5, 1)), "diagonal edges")
+	expect(g.build(coast, "cryo") == "" and g.ice.size() == 15, "shoreline clips the seven rows")
+	expect(g.ice.has(D.cell(6, 1)) and not g.ice.has(D.cell(6, 2)), "diagonal edges")
 	expect(g.build(sea, "cryo") == "", "extend across the sea")
 	expect(g.build(dock, "wall") == "" and g.build(dock, "repair") == "", "wall with workshop")
 	expect(g.sell(coast) == "", "remove first generator")
 	for k in 165:
 		g.step()
 	expect(g.buildings.has(dock) and g.ice.has(sea) and g.ice[sea] == 0, "independent support")
-	expect(g.ice.size() == 12 and Shelf.footprint(g, dock).size() == 13, "1-3-5-3-1 mask")
+	expect(g.ice.size() == 29 and g.ice.has(D.cell(8, 1)), "offshore generator keeps its full reach")
 	g.lay_pipe([sea, dock, D.cell(6, 1)])
 	var edges: Dictionary = g.pipes.duplicate()
 	expect(edges.size() == 2, "pipe across sea")
@@ -72,7 +86,7 @@ func platforms():
 		g.step()
 	var saved: Dictionary = g.save()
 	var h = reload_state(g)
-	expect(h != null and h.ice.size() == 12, "restore countdown")
+	expect(h != null and h.ice.size() == 29, "restore countdown")
 	if not h:
 		return
 	for k in 89:
@@ -91,13 +105,13 @@ func lost_power():
 	var bank := D.cell(3, 0)
 	expect(g.build(bank, "cryo") == "", "shore facility")
 	g.toggle(bank)
-	expect(g.ice.size() == 4 and g.melt_at == INF, "disabled facility still freezes")
+	expect(g.ice.size() == 15 and g.melt_at == INF, "disabled facility still freezes")
 	g.toggle(bank)
 	g.upgrade(bank)
 	g.update_world()
-	expect(g.ice.size() == 4 and g.melt_at == INF, "refit does not thaw")
+	expect(g.ice.size() == 15 and g.melt_at == INF, "refit does not thaw")
 	Hull.shock(g, 3, 0, .2, 1000)
-	expect(g.ice.size() == 4 and g.melt_at == 5, "destruction starts clock")
+	expect(g.ice.size() == 15 and g.melt_at == 5, "destruction starts clock")
 	g.start_wave()
 	expect(g.ice.is_empty(), "skipping prep advances the thaw")
 
@@ -105,7 +119,7 @@ func lost_power():
 func rescue():
 	var g = Battle.new(0, "polar")
 	var bank := D.cell(3, 0)
-	var sea := D.cell(4, 0)
+	var sea := D.cell(6, 1)
 	g.build(bank, "cryo")
 	g.build(sea, "gun")
 	g.sell(bank)
@@ -121,8 +135,8 @@ func overlap():
 	var g = Battle.new(0, "polar")
 	var north := D.cell(3, 0)
 	var south := D.cell(3, 2)
-	var edge := D.cell(4, -1)
-	var shared := D.cell(4, 1)
+	var edge := D.cell(4, -3)
+	var shared := D.cell(6, 1)
 	expect(not g.build(north, "cryo") and not g.build(south, "cryo"), "two adjacent footprints")
 	expect(not g.build(edge, "gun") and not g.build(shared, "gun"), "two batteries")
 	g.sell(north)

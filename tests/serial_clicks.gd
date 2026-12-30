@@ -149,7 +149,9 @@ func run():
 		key(KEY_U)
 	await frames(5)
 	check(
-		not queue.visible and not button_node.visible and "10" in tray.get_node("Info").text, "cap feedback"
+		queue.visible and queue.disabled and queue.get_node("Full").visible and not button_node.visible
+		and not queue.get_node("Cost").visible and "10" in tray.get_node("Info").text,
+		"full queue shows a disabled button until completion"
 	)
 	await shot("refit-limit")
 	var spent = b.spent
@@ -194,3 +196,70 @@ func run():
 	check(queue.get_global_rect().encloses(cost_label.get_global_rect()), "high price within button")
 	key(KEY_U)
 	check(g.stock.metal == 0 and D.planned_level(factory) == 14, "pay the exact four-digit amount")
+
+	await cap_clicks(i)
+
+
+# Drive the same spot on the right of the row through 3, 6 and 10.
+# Extra clicks must not select a branch, sell the tower or reach the board.
+func cap_clicks(i: int):
+	var g = Battle.new(712)
+	app.replace(g)
+	m.paused = true
+	g.grant_supply()
+	check(g.build(i, "arc").is_empty(), "instant refit tower")
+	var b = g.buildings[i]
+	var panel = app.hud.dashboard.inspector
+	var recycle = panel.footer.get_node("Actions/Recycle")
+	var info = panel.footer.get_node("Info")
+	app.orders.select(i)
+	app.after_order()
+	app.advance_battle(0.)
+	await frames(5)
+	var original: Rect2 = panel.upgrade.get_global_rect()
+	var point := original.get_center() + Vector2(original.size.x * .375, 0)
+	var sale: Rect2 = recycle.get_global_rect()
+	for level in range(2, 11):
+		click(point)
+		if level == 10:
+			click(point)  # One more click in the very same frame.
+		app.advance_battle(.016)
+		await frames(3)
+		check(g.buildings.has(i) and b.level == level and not b.skills, "repeat order to %d" % level)
+		if not g.buildings.has(i) or b.level != level or b.skills:
+			return
+		check(recycle.get_global_rect() == sale, "stable salvage target at %d" % level)
+		if level >= 3 and level < 10:
+			check(panel.progress.visible and panel.enqueue.visible, "retained order row while deciding")
+			check(panel.progress.get_node("Time").text == "可特化", "idle bar replaces countdown")
+			check(panel.enqueue.get_global_rect().has_point(point), "continue stays under pointer")
+			check(int(panel.enqueue.get_node("Cost").text) == D.cost(b), "instant next price")
+			check(panel.preview_level == level + 1, "continue previews actual next level")
+		if level == 9:
+			await shot("refit-nine")
+	var paid = g.stock.metal
+	check(panel.choosing and not panel.preview_level, "limit clears preview without choosing")
+	check(info.is_visible_in_tree() and "已满级" in info.text and "3 项特化待选" in info.text, "three choices left")
+	check(info.get_global_rect() == original, "limit label fills the original purchase area")
+	await shot("refit-max-pending")
+	for j in 5:
+		click(point)
+	check(g.buildings.has(i) and g.stock.metal == paid and not b.skills, "post-cap clicks are inert")
+	if not g.buildings.has(i):
+		return
+	for remaining in [2, 1, 0]:
+		var choice = panel.body.get_node("Battery/Options/Choice0")
+		panel.get_node("Panel/Scroll").ensure_control_visible(choice)
+		await frames(3)
+		tap(choice)
+		app.advance_battle(.016)
+		await frames(4)
+		check(b.skills.size() == 3 - remaining, "one explicit choice")
+		var expected := "%d 项特化待选" % remaining if remaining else "3 项特化已激活"
+		check(info.visible and expected in info.text, "accurate max level feedback " + str(remaining))
+		check(recycle.get_global_rect() == sale and info.get_global_rect() == original, "fixed rows after choice")
+		click(point)
+		check(g.buildings.has(i) and g.stock.metal == paid, "max row stays inert after choosing")
+	await shot("refit-max-chosen")
+	tap(recycle)
+	check(not g.buildings.has(i), "intentional dismantling remains available")

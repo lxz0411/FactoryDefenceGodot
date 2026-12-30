@@ -4,7 +4,7 @@ pierce,interval,0.62,钢化弹链 · 间隔倍率
 ricochet,radius,2,磁性弹跳 · 半径（格）
 ricochet,damage,0.75,磁性弹跳 · 伤害倍率
 rotor,penetration,0.2,钨芯穿甲 · 穿透比例
-grenade,radius,1.25,高爆弹头 · 半径（格）
+grenade,radius,0.4,高爆弹头 · 半径（格）
 grenade,damage,0.45,高爆弹头 · 伤害倍率
 execute,threshold,0.5,弱点追猎 · 生命阈值比例
 execute,damage,1.2,弱点追猎 · 伤害倍率

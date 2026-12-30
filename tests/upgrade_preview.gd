@@ -199,7 +199,8 @@ func run():
 	await frames(3)
 	app.advance_battle(.016)
 	check(
-		not queue.visible and not panel.upgrade.visible and not health.visible and not damage.visible,
+		queue.is_visible_in_tree() and queue.disabled and not panel.upgrade.visible
+		and not panel.preview_level and not health.visible and not damage.visible,
 		"no stale preview after final order"
 	)
 	await point(Vector2(80, 200))

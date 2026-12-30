@@ -33,7 +33,10 @@ func restore_once(g, name: String):
 		var a = g.enemies[j]
 		var b = copy.enemies[j]
 		for key in ["frozen", "chill", "shellHP", "shellClock", "iceLock", "brittle", "pulseIn"]:
-			check(a.get(key) == b.get(key), "enemy %d, %s" % [a.id, key])
+			check(
+				a.has(key) == b.has(key) and same_value(a.get(key), b.get(key)),
+				"enemy %d, %s" % [a.id, key]
+			)
 	return copy
 
 
@@ -90,7 +93,7 @@ func _init():
 			snapshot = ""
 	check(not g.gm and cursor == moves.size(), "complete ordinary player inputs")
 	check(g.phase == "victory" and g.wave == 15, "victory through all waves")
-	check(g.kills == 2691 and g.lost == 8 and g.hp == 375, "same outcome after reloads")
+	check(g.kills == 2689 and g.lost == 10 and g.hp == 25, "same outcome after reloads")
 	check(g.kills + g.lost == 2699 and counts.get("clear") == 15, "every unit accounted for")
 	check(high_tide > 0 and sea_hits > 0, "boss damaged while swimming")
 	check(offshore > 0, "firing from artificial ice")

@@ -65,6 +65,28 @@ func reload_state(g):
 	return Battle.restore(D.numbers(JSON.parse_string(JSON.stringify(g.save(), "", false, true))))
 
 
+func grenade():
+	var g = arena()
+	var b = place(g, "gun", -2, 0, 10, ["burst", "rotor", "grenade"])
+	var dmg = g.damage_of(b)
+	var main = target(g, "crawler", -4, 0)
+	var inside = target(g, "crawler", -4.28, .28)
+	var edge = target(g, "crawler", -4, .4)
+	var outside = target(g, "crawler", -4, -.401)
+	var diagonal = target(g, "crawler", -3.7, .3)
+	g.drain()
+	shoot(g, b, main)
+	close(main.max - main.hp, dmg * 1.45, "direct hit plus grenade")
+	close(inside.max - inside.hp, dmg * .45, "grenade inside circle")
+	close(edge.max - edge.hp, dmg * .45, "grenade includes radius 0.4")
+	close(outside.max - outside.hp, 0., "grenade beyond radius 0.4")
+	close(diagonal.max - diagonal.hp, 0., "grenade excludes corners")
+	var blasts = g.drain().filter(func(e): return e.kind == "blast" and e.source == "grenade")
+	expect(blasts.size() == 1, "one grenade effect per shot")
+	if blasts:
+		close(blasts[0].r, .4, "grenade FX uses damage radius")
+
+
 func hunter():
 	var g = arena()
 	var b = place(g, "rail", -2, 0, 6, ["wide", "hunter"])
@@ -264,6 +286,7 @@ func power_cost():
 
 
 func descriptions():
+	expect("直径 0.8 格" in D.data.skills.grenade.desc, "grenade diameter")
 	expect(D.data.skills.frost.name == "高压拦截", "intercept skill name")
 	expect(D.data.skills.surge.desc == "每攻击3次，下次攻击对范围内所有敌人造成攻击力220%的法术伤害。", "surge description")
 	expect(
@@ -278,6 +301,7 @@ func descriptions():
 func _init():
 	power_cost()
 	descriptions()
+	grenade()
 	hunter()
 	fork()
 	surge()
