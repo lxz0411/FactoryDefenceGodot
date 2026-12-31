@@ -1,10 +1,12 @@
 # 烬星防线 · ASHEN ORBIT
 
-1.7.0 · Godot 4.8 原生项目，使用 GDScript、Forward+ 和 Mobile 渲染器、Godot 场景和已打包的三维网格。游戏可以离线运行。工程内的 [pipeline](pipeline/README.md) 是资源制作工具，运行游戏无需启动 Blender、浏览器或 Node.js。
+1.7.2 · Godot 4.8 原生项目，使用 GDScript、Forward+ 和 Mobile 渲染器、Godot 场景和已打包的三维网格。游戏可以离线运行。工程内的 [pipeline](pipeline/README.md) 是资源制作工具，运行游戏无需启动 Blender、浏览器或 Node.js。
 
 ## 运行
 
-[下载安卓版 APK](https://github.com/lxz0411/FactoryDefenceGodot/releases/latest/download/AshenOrbit-Android.apk)　安装后可离线游玩，横竖屏都能操作。单指点选或拖动，双指移动视角、捏合缩放，系统返回键可取消当前操作。手机与电脑各自保存本地进度。
+[下载安卓版 APK（通用）](https://github.com/lxz0411/FactoryDefenceGodot/releases/latest/download/AshenOrbit-Android.apk) · [下载安卓版 APK（仅 ARM64，体积更小）](https://github.com/lxz0411/FactoryDefenceGodot/releases/latest/download/AshenOrbit-Android-arm64.apk)
+
+安卓手机启动游戏时自动进入横屏，无需关闭系统方向锁。单指点选或拖动，双指移动视角、捏合缩放，系统返回键可取消当前操作。安装后可离线游玩。手机与电脑各自保存本地进度。
 
 [下载最新版 Windows 64 位压缩包](https://github.com/lxz0411/FactoryDefenceGodot/releases/latest/download/AshenOrbit-Windows-x64.zip)　解压后运行「烬星防线.exe」。[更新记录](https://github.com/lxz0411/FactoryDefenceGodot/releases/latest)
 

@@ -1,5 +1,5 @@
-## Reuse real touchscreen events in both orientations. Back gestures must
-## never close the process when a control, drawer or dialog owns the screen.
+## Android launches in landscape. Narrow windows still exercise the fallback
+## layout and back gestures without changing the device orientation.
 extends "res://tests/touch.gd"
 const Main := preload("res://game/main.gd")
 const BACK := Node.NOTIFICATION_WM_GO_BACK_REQUEST
@@ -13,6 +13,11 @@ func rotate(screen: Vector2i):
 
 
 func run():
+	check(
+		ProjectSettings.get_setting("display/window/handheld/orientation")
+		== DisplayServer.SCREEN_SENSOR_LANDSCAPE,
+		"Android starts in landscape, including when portrait rotation is locked"
+	)
 	for width in [720, 1080, 1440]:
 		var narrow := Main.handheld_size(Vector2(width, width * 20. / 9.))
 		var wide := Main.handheld_size(Vector2(width * 20. / 9., width))

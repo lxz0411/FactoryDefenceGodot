@@ -109,4 +109,5 @@ node pipeline/capture_cases.mjs 'E:\工厂塔防'
 
 1. 安装匹配的导出模板，按 [Godot 安卓导出指南](https://docs.godotengine.org/en/stable/tutorials/export/exporting_for_android.html) 配置编辑器的 Java 和 Android SDK 路径。本项目使用 JDK 17、Android 36、Build Tools 36.1、Platform Tools 和命令行工具。
 2. 每次发版同步修改项目版本、Windows 资源版本、Android 版本名称与递增的版本代码。预设输出未签名 APK。将它放在项目外，在发布机上用 Android Build Tools 的 apksigner sign 单独签署。使用同一个发布密钥，保留密钥库与口令的独立备份。
-3. 用 apksigner verify --verbose --print-certs 检查签名与上版证书指纹，用 zipalign -c -P 16 4 检查最终包。测试新装、覆盖更新、横竖屏、战斗与读档。仅把签名后的文件作为 AshenOrbit-Android.apk 上传。
+3. 用 apksigner verify --verbose --print-certs 检查签名与上版证书指纹，用 zipalign -c -P 16 4 检查最终包。通用包命名为 `AshenOrbit-Android.apk`，仅保留 arm64-v8a 的版本命名为 `AshenOrbit-Android-arm64.apk`。两者使用相同的包名、版本和发布证书。
+4. 设置手机锁定竖屏，从桌面冷启动。确认开屏、主界面、战斗和从后台恢复均为横屏，退出后系统仍锁定竖屏。分别验证新装和覆盖更新，检查旧存档。
