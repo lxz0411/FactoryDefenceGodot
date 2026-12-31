@@ -30,6 +30,19 @@ theme_override_font_sizes/font_size = 16
 theme_type_variation = &"Bare"
 focus_mode = 0
 
+[node name="Stock" type="TextureRect" parent="."]
+visible = false
+material = SubResource("Float")
+texture_filter = 2
+layout_mode = 1
+anchor_left = 0.14
+anchor_top = 0.14
+anchor_right = 0.86
+anchor_bottom = 0.86
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
 [node name="Icon" type="TextureRect" parent="."]
 material = SubResource("Float")
 texture_filter = 2

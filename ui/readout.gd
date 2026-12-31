@@ -235,7 +235,7 @@ static func order_cost(m) -> String:
 	return "%d 合金" % D.types[m.tool].cost if m.tool in D.types else ""
 
 
-const FAULTS := ["starved", "empty", "unlinked", "return", "waiting", "unassigned"]
+const FAULTS := ["starved", "unlinked", "return", "waiting", "unassigned"]
 
 
 static func status(g, b) -> String:
@@ -286,6 +286,8 @@ static func signals_for(g, b) -> Array:
 		signals.append("choice")
 	if state == "off":
 		signals.append("idle")
+	elif state == "empty":
+		signals.append(D.types[b.type].resource)
 	elif state in FAULTS:
 		signals.append("fault")
 	return signals

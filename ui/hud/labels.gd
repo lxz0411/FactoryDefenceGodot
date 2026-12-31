@@ -7,6 +7,7 @@ const Health := preload("res://ui/hud/health.gd")
 const Kind = Health.Kind
 const GAUGE := preload("res://scenes/hud/markers/health.tscn")
 const SIGNAL_SCENE := preload("res://scenes/hud/markers/status.tscn")
+const SHORTAGE := preload("res://assets/hud/badges/shortage.svg")
 const HEIGHTS := {
 	"repair": 1.02,
 	"wall": 0.54,
@@ -76,12 +77,17 @@ func _signal(b, m):
 	var cell: float = rig.pixels
 	var rise := cell * sin(rig.pitch)
 	var n := clampf(0.29 * cell, 13, 19) if full else clampf(32 * sqrt(rig.zoom), 20, 36)
+	var has_shortage := names.has("ammo") or names.has("power")
+	if has_shortage and names.size() == 1:
+		# At minimum zoom a phone can show less than 20 logical pixels per cell.
+		n = minf(n, maxf(15.0, floorf(cell) - 1))
 	var point: Vector2 = rig.project(D.pos(b.i, altitude(b)))
 	point.x += 0.37 * cell if full else 0
 	point.y -= 0.35 * rise + 2 if full else minf(27, 0.26 * rise) + n * 0.5 + 4
 	if point.x < 0 or point.x > size.x or point.y < n * 0.5 or point.y > size.y + n * 0.5:
 		return
-	var width := names.size() * n * 0.83
+	var step := ceilf(n) if has_shortage else n * 0.83
+	var width := names.size() * step
 	var bounds := Vector2(width, n + (0 if full else 10))
 	occupied.append(Rect2(point - bounds * 0.5, bounds))
 	for j in names.size():
@@ -91,7 +97,7 @@ func _signal(b, m):
 		var clickable = key in ["treasure", "choice"]
 		item.size = Vector2.ONE * n
 		item.position = (
-			(point + Vector2((j - (names.size() - 1) * 0.5) * n * 0.83, 0) - item.size * 0.5).round()
+			(point + Vector2((j - (names.size() - 1) * 0.5) * step, 0) - item.size * 0.5).round()
 		)
 		var button = item.get_node("Select")
 		button.visible = clickable
@@ -99,11 +105,19 @@ func _signal(b, m):
 		item.set_meta("order", ("cache/" if key == "treasure" else "choice/") + str(b.i))
 		button.set_meta("hint", "treasure" if key == "treasure" else "choice")
 		if item.get_meta("symbol", "") != key:
-			item.get_node("Icon").texture = load("res://assets/hud/badges/" + key + ".svg")
+			var missing: bool = key in ["ammo", "power"]
+			var stock = item.get_node("Stock")
+			stock.visible = missing
+			stock.texture = Read.stock(key) if missing else null
+			item.get_node("Icon").texture = (
+				SHORTAGE if missing else load("res://assets/hud/badges/" + key + ".svg")
+			)
 			item.set_meta("symbol", key)
 		var floating: bool = key != "full" and not m.prefs.reduced
 		if not item.has_meta("floating") or item.get_meta("floating") != floating:
-			item.get_node("Icon").set_instance_shader_parameter("amplitude", 5.0 if floating else 0.0)
+			var amplitude := 5.0 if floating else 0.0
+			item.get_node("Icon").set_instance_shader_parameter("amplitude", amplitude)
+			item.get_node("Stock").set_instance_shader_parameter("amplitude", amplitude)
 			item.set_meta("floating", floating)
 
 

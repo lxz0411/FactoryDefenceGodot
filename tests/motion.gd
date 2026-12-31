@@ -1,6 +1,7 @@
 ## Simulate ordinary/folded and interrupted toolbar motion at render cadence.
 extends "res://tests/driver.gd"
 const Hull := preload("res://sim/maintenance.gd")
+const Read := preload("res://ui/readout.gd")
 
 
 func run():
@@ -95,7 +96,7 @@ func markers(dash):
 	samples[1].off = true
 	samples[3].merge({"route": [D.HOME], "output": "ammo", "amount": 2})
 	var markers = labels.get_node("Indicators")
-	var names := ["choice", "idle", "fault", "full", "treasure"]
+	var names := ["choice", "idle", "power", "full", "treasure"]
 	for j in samples.size():
 		labels._signal(samples[j], m)
 		if markers.get_child_count() <= j:
@@ -112,6 +113,8 @@ func markers(dash):
 	await shot("signals-end")
 	if shots and suffix.is_empty():
 		await verify_cadence(markers)
+	supply_markers(labels, markers)
+	packed_row(labels, markers)
 
 
 # Sample the colors of the five icons at render time. Neither simulation ticks
@@ -165,3 +168,93 @@ func verify_cadence(markers: Node):
 			check(span < 0.1, "yellow exclamation is fixed")
 		else:
 			check(span > 6.5 and moved > 72, "continuous floating " + str(i))
+
+
+# One pooled marker must follow the current tower and the cost of its next shot.
+func supply_markers(labels, markers):
+	var g = m.game
+	var cell_id := D.cell(0, 1)
+	for type in ["gun", "arc", "mortar", "rail", "quake", "cryo"]:
+		var tower = Hull.building(cell_id, type)
+		var key := "ammo" if type in ["gun", "mortar", "quake"] else "power"
+		g.stock[key] = D.shot_cost(tower) - .01
+		labels.signal_count = 0
+		labels._signal(tower, m)
+		var badge = markers.get_child(0)
+		check(labels.signal_count == 1 and badge.get_meta("symbol") == key, type + " resource marker")
+		check(not badge.get_node("Select").visible, "shortage does not intercept clicks")
+		var stock = badge.get_node_or_null("Stock")
+		if not stock:
+			check(false, "missing resource behind prohibition mark")
+			continue
+		check(stock.visible and stock.texture == Read.stock(key), "correct HUD asset " + type)
+		check(badge.get_node("Icon").texture.resource_path.ends_with("/shortage.svg"), "no exclamation")
+		check(stock.mouse_filter == Control.MOUSE_FILTER_IGNORE, "click through resource")
+		var ban = badge.get_node("Icon")
+		check(stock.get_index() < ban.get_index(), "stock behind red circle")
+		check(stock.get_rect().get_center().is_equal_approx(ban.get_rect().get_center()), "concentric")
+		check(is_equal_approx(badge.size.x, badge.size.y), "single square footprint")
+		check(stock.get_instance_shader_parameter("amplitude") == 5.0, "resource floats with ban")
+		g.stock[key] = D.shot_cost(tower)
+		labels.signal_count = 0
+		labels._signal(tower, m)
+		check(labels.signal_count == 0, "one shot in stock clears " + type)
+	var image: Image = markers.get_child(0).get_node("Icon").texture.get_image()
+	check(image != null and not image.is_empty(), "imported prohibition texture")
+	if image and not image.is_empty():
+		var center := image.get_size() / 2
+		check(image.get_pixel(0, 0).a == 0.0, "transparent corners")
+		check(image.get_pixel(center.x, roundi(center.y * .6)).a == 0.0, "clear behind the slash")
+		var stroke := image.get_pixelv(center)
+		check(stroke.a > .95 and stroke.r > stroke.g * 2, "red slash on top")
+	var arc = Hull.building(cell_id, "arc")
+	arc.level = 3
+	g.stock.power = D.types.arc.consume
+	m.prefs.reduced = true
+	labels.signal_count = 0
+	labels._signal(arc, m)
+	var arrow = markers.get_child(0)
+	var warning = markers.get_child(1)
+	check(labels.signal_count == 2 and arrow.get_meta("symbol") == "choice", "keep upgrade choice")
+	check(arrow.get_node("Select").visible and warning.get_meta("symbol") == "power", "tier cost")
+	if warning.has_node("Stock"):
+		check(not arrow.get_node("Stock").visible, "no stale resource on arrow")
+		check(not arrow.get_global_rect().intersects(warning.get_global_rect()), "separate hit area")
+		for icon in ["Icon", "Stock"]:
+			check(warning.get_node(icon).get_instance_shader_parameter("amplitude") == 0.0, "reduced " + icon)
+	m.prefs.reduced = false
+	arc.off = true
+	check(Read.signals_for(g, arc) == ["choice", "idle"], "manual shutdown takes priority")
+	arc.off = false
+	Hull.begin_refit(arc, 1)
+	check(Read.signals_for(g, arc) == ["choice"], "suppress cost during refit")
+	var factory = Hull.building(cell_id, "ammo")
+	factory.route = []
+	check(Read.signals_for(g, factory) == ["fault"], "unlinked factory still needs attention")
+
+
+# At the minimum portrait zoom only sixteen logical pixels separate neighbours.
+func packed_row(labels, markers):
+	var rig = labels.rig
+	var yaw: float = rig.yaw
+	var zoom: float = rig.zoom
+	rig.zoom = .355
+	rig.yaw = 0
+	rig.update_camera()
+	rig.pixels = 16.08
+	m.game.stock.power = 0
+	m.game.stock.ammo = 0
+	labels.signal_count = 0
+	labels.occupied.clear()
+	var rects: Array[Rect2] = []
+	for type in ["gun", "arc", "mortar", "rail", "quake", "cryo"]:
+		var i := D.cell(rects.size() - 3, 2)
+		labels._signal(Hull.building(i, type), m)
+		var badge = markers.get_child(rects.size())
+		var body: Rect2 = badge.get_global_rect().grow_individual(0, -2, 0, -2)
+		for other in rects:
+			check(not body.intersects(other), "neighbouring resource clear " + type)
+		rects.append(body)
+	rig.yaw = yaw
+	rig.zoom = zoom
+	rig.update_camera()
